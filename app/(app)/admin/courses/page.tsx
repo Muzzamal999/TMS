@@ -22,10 +22,10 @@ export default async function Courses() {
   return (
     <div className="space-y-6">
       <PageHeader title="Courses & question bank" subtitle="Create courses, upload resources and MCQs in bulk, and assign courses to departments." />
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="stagger-children grid gap-4 md:grid-cols-2">
         {!courses?.length && <Empty>No courses yet. Run the first-time setup to load the NSCT course, or create one.</Empty>}
         {(courses ?? []).map((c) => (
-          <Link key={c.id} href={`/admin/courses/${c.id}`} className="card transition hover:border-brand-500">
+          <Link key={c.id} href={`/admin/courses/${c.id}`} className="card card-hover hover:border-brand-500">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-brand-600">{c.code}</span>
               {c.is_published ? <Badge tone="green">Published</Badge> : <Badge>Hidden</Badge>}

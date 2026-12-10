@@ -27,7 +27,7 @@ export default async function StudentHome() {
   return (
     <div className="space-y-6">
       <PageHeader title={`Welcome${me.full_name ? `, ${me.full_name.split(' ')[0]}` : ''}`} subtitle={d ? `${d.name}${d.program ? ` (${d.program})` : ''} · ${d.universities?.name ?? ''}` : undefined} />
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="stagger-children grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Stat label="Tests taken" value={s?.attempts ?? 0} />
         <Stat label="Questions answered" value={s?.questions_answered ?? 0} />
         <Stat label="Accuracy" value={<ScoreBadge score={s ? pct(s.questions_correct, s.questions_answered) : null} />} />

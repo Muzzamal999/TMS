@@ -20,7 +20,7 @@ export default async function DepartmentPage({ params }: { params: Promise<{ id:
   if (!dept) notFound();
   const uniName = (dept.universities as unknown as { name: string } | null)?.name ?? '';
   const [{ data: focal }, { data: students }, { data: summary }, { data: courses }, { data: assigned }, { data: stats }] = await Promise.all([
-    db.from('profiles').select('id, full_name, email').eq('role', 'focal_person').eq('department_id', id),
+    db.from('profiles').select('id, full_name, email').eq('role', 'dept_focal').eq('department_id', id),
     db.from('v_student_summary').select('*').eq('department_id', id).order('full_name'),
     db.from('v_department_summary').select('*').eq('department_id', id).maybeSingle(),
     db.from('courses').select('id, code, title').order('code'),

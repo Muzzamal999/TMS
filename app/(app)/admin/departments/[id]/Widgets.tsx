@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { createFocalPerson } from '@/app/actions/users';
+import { createDeptFocal } from '@/app/actions/users';
 import { setCourseDepartment, updateDepartment } from '@/app/actions/admin';
 import { downloadXlsx } from '@/lib/spreadsheet';
 
@@ -22,7 +22,7 @@ export function FocalPersonForm({ departmentId, departmentName, universityName }
       <button className="btn-primary" disabled={pending || !name || !email}
         onClick={() => start(async () => {
           setError(null);
-          const r = await createFocalPerson(departmentId, name, email);
+          const r = await createDeptFocal(departmentId, name, email);
           if (r.error) setError(r.error);
           else { setResult({ email: email.trim().toLowerCase(), password: r.password! }); setName(''); setEmail(''); router.refresh(); }
         })}>{pending ? 'Creating…' : 'Create focal person account'}</button>

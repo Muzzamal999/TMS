@@ -1,0 +1,655 @@
+{
+ "section": "web-technologies",
+ "questions": [
+  {
+   "topic": "HTML semantics",
+   "difficulty": "easy",
+   "question": "Which pair of HTML5 elements is used together to display an image or diagram along with its caption?",
+   "options": [
+    "<figure> and <figcaption>",
+    "<section> and <article>",
+    "<header> and <footer>",
+    "<aside> and <nav>"
+   ],
+   "answer": 0,
+   "explanation": "<figure> groups self-contained content such as an image, and <figcaption> provides its caption."
+  },
+  {
+   "topic": "HTML attributes",
+   "difficulty": "easy",
+   "question": "In HTML5, what is the purpose of a custom attribute written as data-user-id=\"42\" on an element?",
+   "options": [
+    "It tells the browser to validate the element against a schema named user-id",
+    "It stores custom data on the element that JavaScript can read, without affecting rendering",
+    "It sets the element's unique id for CSS styling",
+    "It loads external data from a URL named user-id"
+   ],
+   "answer": 1,
+   "explanation": "data-* attributes let developers attach custom data to HTML elements for scripting use, with no effect on default rendering."
+  },
+  {
+   "topic": "Web storage",
+   "difficulty": "easy",
+   "question": "A page stores a value with sessionStorage.setItem('draft', text). What happens to this value after the user closes the browser tab and reopens the site later?",
+   "options": [
+    "It stays available forever, like localStorage",
+    "It is automatically sent to the server on the next request",
+    "It is lost, because sessionStorage data does not survive the closing of the tab",
+    "It is kept until the user clears browser cookies"
+   ],
+   "answer": 2,
+   "explanation": "sessionStorage is scoped to a single tab/window session and is cleared once that tab is closed, unlike localStorage which persists."
+  },
+  {
+   "topic": "CSS pseudo-classes",
+   "difficulty": "easy",
+   "question": "What does the CSS rule button:hover { background: yellow; } do?",
+   "options": [
+    "Changes the background of every button permanently",
+    "Changes the background only after the button is clicked once",
+    "Disables the button while the pointer is near it",
+    "Changes the button's background to yellow only while the mouse pointer is over it"
+   ],
+   "answer": 3,
+   "explanation": ":hover applies styles only while the pointer is positioned over the matched element."
+  },
+  {
+   "topic": "CSS units",
+   "difficulty": "easy",
+   "question": "An element has font-size: 2rem while the root <html> element's font-size is 16px. What font size does this element get, assuming no other overrides?",
+   "options": [
+    "32px, because rem is always relative to the root element's font size",
+    "2px, because rem equals a fixed 1px",
+    "It depends only on the parent element's font size",
+    "32px, but only if the element is inside a <div>"
+   ],
+   "answer": 0,
+   "explanation": "1rem equals the root element's font-size, so 2rem = 2 x 16px = 32px."
+  },
+  {
+   "topic": "CSS transitions",
+   "difficulty": "easy",
+   "question": "What is the primary effect of adding the CSS declaration transition: background-color 0.3s; to a button?",
+   "options": [
+    "The button's background color is fixed and cannot be changed by JavaScript",
+    "Background-color changes smoothly over 0.3 seconds instead of changing instantly",
+    "The button becomes transparent for 0.3 seconds on page load",
+    "The button's background color cycles automatically every 0.3 seconds"
+   ],
+   "answer": 1,
+   "explanation": "The transition property animates changes to the specified property over the given duration instead of applying them instantly."
+  },
+  {
+   "topic": "JavaScript arrays",
+   "difficulty": "easy",
+   "question": "What does the following JavaScript code print?\nconst stack = [10, 20, 30];\nconst last = stack.pop();\nconsole.log(last, stack.length);",
+   "options": [
+    "10 2",
+    "30 3",
+    "30 2",
+    "undefined 3"
+   ],
+   "answer": 2,
+   "explanation": "pop() removes and returns the last element (30), shrinking the array's length from 3 to 2."
+  },
+  {
+   "topic": "JavaScript equality",
+   "difficulty": "easy",
+   "question": "Which JavaScript comparison operator checks that two values are equal in both value and type, without converting types first?",
+   "options": [
+    "==",
+    "=",
+    "!=",
+    "==="
+   ],
+   "answer": 3,
+   "explanation": "The strict equality operator === compares value and type without type coercion, unlike ==."
+  },
+  {
+   "topic": "HTTP methods",
+   "difficulty": "easy",
+   "question": "A client sends an HTTP HEAD request to a server for a resource URL. What does the server normally return?",
+   "options": [
+    "The same response headers as a GET request, but without the response body",
+    "Only the request headers echoed back",
+    "A redirect to the resource's actual location",
+    "The full response body but no headers"
+   ],
+   "answer": 0,
+   "explanation": "HEAD behaves like GET but the server omits the response body, letting the client check headers such as content length cheaply."
+  },
+  {
+   "topic": "CSS visibility",
+   "difficulty": "easy",
+   "question": "An element has visibility: hidden. How does this differ from display: none?",
+   "options": [
+    "visibility: hidden removes the element from the DOM, display: none only hides it visually",
+    "The hidden element still takes up its layout space, while display: none removes it from layout entirely",
+    "They behave identically in every browser",
+    "visibility: hidden only works on images, display: none works on all elements"
+   ],
+   "answer": 1,
+   "explanation": "visibility: hidden hides an element visually but it still reserves its space in the layout; display: none removes it from the layout flow completely."
+  },
+  {
+   "topic": "DOM selection",
+   "difficulty": "easy",
+   "question": "What is the key difference between document.getElementById('menu') and document.querySelector('#menu')?",
+   "options": [
+    "querySelector only works on class names, not ids",
+    "getElementById returns multiple elements, querySelector returns one",
+    "getElementById only matches by id, while querySelector accepts any valid CSS selector",
+    "There is no difference; they are aliases of the same method"
+   ],
+   "answer": 2,
+   "explanation": "getElementById is restricted to ids; querySelector can match any CSS selector, including the same id selector '#menu'."
+  },
+  {
+   "topic": "HTTP status codes",
+   "difficulty": "easy",
+   "question": "A status code in the 4xx range is returned by a server. What does this range generally indicate?",
+   "options": [
+    "The request succeeded but with a warning",
+    "A server-side failure unrelated to the request",
+    "The request is still being processed",
+    "An error caused by the client's request, such as bad syntax or missing authentication"
+   ],
+   "answer": 3,
+   "explanation": "4xx codes signal client errors: the request itself was invalid, unauthorized, or referred to a missing resource."
+  },
+  {
+   "topic": "Web security",
+   "difficulty": "easy",
+   "question": "What does the browser's same-origin policy restrict by default?",
+   "options": [
+    "Scripts on one origin from freely reading data from a different origin (different scheme, host, or port)",
+    "Users from visiting more than one website in the same browser session",
+    "A page from loading any images at all",
+    "Cookies from being set by any website"
+   ],
+   "answer": 0,
+   "explanation": "The same-origin policy prevents a script loaded from one origin from reading responses or data from a different origin unless explicitly permitted."
+  },
+  {
+   "topic": "Accessibility",
+   "difficulty": "easy",
+   "question": "Which HTML attribute is used on an <img> tag to describe the image's content for screen reader users?",
+   "options": [
+    "title",
+    "alt",
+    "longdesc",
+    "caption"
+   ],
+   "answer": 1,
+   "explanation": "The alt attribute provides a text alternative that screen readers announce in place of the image."
+  },
+  {
+   "topic": "HTTP headers",
+   "difficulty": "easy",
+   "question": "In an HTTP response, what does the Content-Type header tell the receiving browser?",
+   "options": [
+    "The length of time the response should be cached",
+    "Which HTTP method was used for the request",
+    "The media type (such as text/html or application/json) of the response body, so the browser knows how to interpret it",
+    "The character encoding of the request URL only"
+   ],
+   "answer": 2,
+   "explanation": "Content-Type specifies the MIME type of the body, telling the client how to parse and render it."
+  },
+  {
+   "topic": "CSS effects",
+   "difficulty": "easy",
+   "question": "What visual effect does the CSS declaration box-shadow: 2px 2px 5px gray; create on an element?",
+   "options": [
+    "A solid gray border around the element",
+    "A gray overlay that fades the element's text",
+    "A shadow that only appears when the element is clicked",
+    "A gray shadow offset below and to the right of the element, with blurred edges"
+   ],
+   "answer": 3,
+   "explanation": "box-shadow's first two values set the horizontal/vertical offset and the third sets blur radius, producing an offset, blurred shadow in the given color."
+  },
+  {
+   "topic": "WebSockets",
+   "difficulty": "easy",
+   "question": "What is the main advantage of a WebSocket connection over repeated HTTP requests for a live chat application?",
+   "options": [
+    "It keeps a single persistent connection open, letting the server push messages to the client instantly without new requests",
+    "It encrypts data automatically, which HTTP cannot do",
+    "It only works for downloading files, not messaging",
+    "It replaces the need for a server entirely"
+   ],
+   "answer": 0,
+   "explanation": "WebSockets establish one long-lived, full-duplex connection so the server can push data to the client in real time, avoiding repeated request overhead."
+  },
+  {
+   "topic": "CSS selectors",
+   "difficulty": "medium",
+   "question": "Given a <ul> with five <li> children, which element(s) does the selector li:nth-child(2n) match?",
+   "options": [
+    "The 1st, 3rd and 5th <li> elements",
+    "The 2nd and 4th <li> elements",
+    "Only the 2nd <li> element",
+    "All five <li> elements"
+   ],
+   "answer": 1,
+   "explanation": ":nth-child(2n) matches elements whose position is a multiple of 2, i.e. the 2nd and 4th children here."
+  },
+  {
+   "topic": "CSS custom properties",
+   "difficulty": "medium",
+   "question": "Given the CSS:\n:root { --gap: 10px; }\n.box { margin: var(--gap); }\n.card { --gap: 20px; margin: var(--gap); }\nWhat margin does an element with class \"card\" get?",
+   "options": [
+    "10px, because :root always wins",
+    "0px, because --gap is not a valid property name",
+    "20px, because .card redefines --gap locally, overriding the root value for its own scope",
+    "20px only if .box is also applied to the same element"
+   ],
+   "answer": 2,
+   "explanation": "Custom properties cascade like normal CSS properties; redeclaring --gap on .card overrides the inherited root value within that scope."
+  },
+  {
+   "topic": "JavaScript template literals",
+   "difficulty": "medium",
+   "question": "What does this JavaScript code print?\nconst a = 3, b = 4;\nconsole.log(`Sum is ${a + b} and square is ${a * a}`);",
+   "options": [
+    "Sum is a + b and square is a * a",
+    "Sum is 7 and square is 16",
+    "Sum is 34 and square is 9",
+    "Sum is 7 and square is 9"
+   ],
+   "answer": 3,
+   "explanation": "Template literals evaluate the expressions inside ${}: a+b = 7 and a*a = 9."
+  },
+  {
+   "topic": "JavaScript destructuring",
+   "difficulty": "medium",
+   "question": "What does this JavaScript code print?\nconst student = { name: 'Sara', marks: [80, 90] };\nconst { name, marks: [first, second] } = student;\nconsole.log(name, first, second);",
+   "options": [
+    "Sara 80 90",
+    "Sara undefined undefined",
+    "undefined 80 90",
+    "Sara [80, 90] undefined"
+   ],
+   "answer": 0,
+   "explanation": "Destructuring extracts name directly and unpacks the marks array into first and second, giving Sara 80 90."
+  },
+  {
+   "topic": "JavaScript spread operator",
+   "difficulty": "medium",
+   "question": "What does this JavaScript code print?\nconst a = [1, 2];\nconst b = [3, 4];\nconst merged = [...a, ...b, 5];\nconsole.log(merged.length, merged[2]);",
+   "options": [
+    "4 3",
+    "5 3",
+    "5 5",
+    "3 1"
+   ],
+   "answer": 1,
+   "explanation": "Spreading a and b gives [1,2,3,4] then appending 5 gives [1,2,3,4,5], length 5, and index 2 (third element) is 3."
+  },
+  {
+   "topic": "JavaScript default parameters",
+   "difficulty": "medium",
+   "question": "What does this JavaScript code print?\nfunction greet(name = 'Guest', greeting = `Hi ${name}`) {\n  console.log(greeting);\n}\ngreet();\ngreet('Ali');",
+   "options": [
+    "Hi undefined\nHi Ali",
+    "Hi Guest\nHi Guest",
+    "Hi Guest\nHi Ali",
+    "undefined\nHi Ali"
+   ],
+   "answer": 2,
+   "explanation": "Default parameters are evaluated left to right, so greeting can reference the already-defaulted name, producing 'Hi Guest' then 'Hi Ali'."
+  },
+  {
+   "topic": "JavaScript this",
+   "difficulty": "medium",
+   "question": "What does this JavaScript code print?\nconst user = {\n  name: 'Bilal',\n  show: () => {\n    console.log(this.name);\n  }\n};\nuser.show();",
+   "options": [
+    "Bilal, because arrow functions bind this to the object they are defined on",
+    "Bilal, because show is called as user.show()",
+    "It throws a ReferenceError because this is not defined",
+    "undefined, because an arrow function does not get its own this and instead uses this from the surrounding (outer) scope"
+   ],
+   "answer": 3,
+   "explanation": "Arrow functions capture this lexically from their defining scope (here, the module/global scope, not the user object), so this.name is undefined rather than 'Bilal'."
+  },
+  {
+   "topic": "JavaScript array reduce",
+   "difficulty": "medium",
+   "question": "What does this JavaScript code print?\nconst fees = [500, 1200, 300];\nconst total = fees.reduce((sum, f) => sum + f, 100);\nconsole.log(total);",
+   "options": [
+    "2100",
+    "2000",
+    "100",
+    "NaN"
+   ],
+   "answer": 0,
+   "explanation": "reduce starts the accumulator at 100 and adds each fee: 100+500+1200+300 = 2100."
+  },
+  {
+   "topic": "HTTP methods",
+   "difficulty": "medium",
+   "question": "A student profile API supports both PUT /students/5 and PATCH /students/5. A client wants to update only the student's phone number, leaving every other field untouched. Which method fits this intent, and why?",
+   "options": [
+    "PUT, because PUT is always safer for partial changes",
+    "PATCH, because it is meant for partial updates, while PUT typically replaces the whole resource",
+    "Either method works identically in all implementations, so it does not matter",
+    "Neither; only POST can update a single field"
+   ],
+   "answer": 1,
+   "explanation": "PATCH is designed for partial modification of a resource, whereas PUT conventionally replaces the entire resource representation."
+  },
+  {
+   "topic": "HTTP caching",
+   "difficulty": "medium",
+   "question": "A response includes the header Cache-Control: no-store. What must a browser or proxy do with this response?",
+   "options": [
+    "Store it but always revalidate with the server before reuse",
+    "Cache it for the browser's default duration",
+    "Never store any copy of the response in any cache, and always fetch it fresh from the server",
+    "Cache it only on proxies, not in the browser"
+   ],
+   "answer": 2,
+   "explanation": "no-store forbids storing any version of the response anywhere, unlike no-cache, which allows storage but requires revalidation before reuse."
+  },
+  {
+   "topic": "CSS position sticky",
+   "difficulty": "medium",
+   "question": "A <div> inside a scrollable container has position: sticky; top: 0;. How does it behave as the user scrolls the container?",
+   "options": [
+    "It stays fixed at the top of the browser window regardless of its container",
+    "It behaves exactly like position: static and ignores the top value",
+    "It disappears once the container starts scrolling",
+    "It scrolls normally until it reaches the top of its container's viewport, then sticks there until the container finishes scrolling past it"
+   ],
+   "answer": 3,
+   "explanation": "position: sticky toggles between relative and fixed behavior: the element scrolls normally until it hits the specified offset, then sticks within its containing block."
+  },
+  {
+   "topic": "React controlled components",
+   "difficulty": "medium",
+   "question": "In a React form, an <input> is written as <input value={name} onChange={e => setName(e.target.value)} />. What happens if onChange is removed but value={name} is kept?",
+   "options": [
+    "The input becomes read-only in effect, because React keeps resetting its displayed value to the unchanged name state on every render",
+    "The input works normally and updates name automatically",
+    "React throws a compile error because value requires onChange syntactically",
+    "The input ignores the value prop entirely without onChange"
+   ],
+   "answer": 0,
+   "explanation": "Without a handler to update state, a controlled input's displayed value is pinned to the stale state value, so user keystrokes appear not to register."
+  },
+  {
+   "topic": "Node.js modules",
+   "difficulty": "medium",
+   "question": "A Node.js file uses const fs = require('fs'); while another file in the same project uses import fs from 'fs';. What determines which syntax is valid in a given file?",
+   "options": [
+    "Both syntaxes always work interchangeably in any Node.js file with no configuration",
+    "Whether the file/project is configured to use CommonJS modules (require) or ES modules (import), e.g. via package.json's \"type\" field or file extension",
+    "require only works in the browser, import only works in Node.js",
+    "import is simply an alias for require with no configuration needed"
+   ],
+   "answer": 1,
+   "explanation": "Node.js supports two module systems; which one a file uses depends on project configuration such as package.json \"type\": \"module\" or file extensions like .mjs/.cjs."
+  },
+  {
+   "topic": "Express middleware",
+   "difficulty": "medium",
+   "question": "An Express app defines:\napp.use((req, res, next) => { console.log('A'); next(); });\napp.use((req, res, next) => { console.log('B'); next(); });\napp.get('/x', (req, res) => { console.log('C'); res.send('done'); });\nWhen a GET request hits /x, in what order do the logs print?",
+   "options": [
+    "C, B, A",
+    "A, C, B",
+    "A, B, C",
+    "B, A, C"
+   ],
+   "answer": 2,
+   "explanation": "Express runs middleware in the order they are registered, calling next() to pass control along, so A then B then the route handler C execute in sequence."
+  },
+  {
+   "topic": "JavaScript optional chaining",
+   "difficulty": "medium",
+   "question": "What does this JavaScript code print?\nconst order = { customer: { name: 'Hina' } };\nconsole.log(order.customer?.address?.city);",
+   "options": [
+    "Hina",
+    "It throws a TypeError",
+    "null",
+    "undefined"
+   ],
+   "answer": 3,
+   "explanation": "order.customer exists, but address is undefined on it; optional chaining short-circuits and returns undefined instead of throwing."
+  },
+  {
+   "topic": "JavaScript nullish coalescing",
+   "difficulty": "medium",
+   "question": "What does this JavaScript code print?\nconst count = 0;\nconst display = count ?? 'N/A';\nconsole.log(display);",
+   "options": [
+    "0",
+    "N/A",
+    "undefined",
+    "false"
+   ],
+   "answer": 0,
+   "explanation": "The nullish coalescing operator ?? only falls back when the left side is null or undefined; 0 is neither, so display stays 0."
+  },
+  {
+   "topic": "HTTP file uploads",
+   "difficulty": "medium",
+   "question": "A web form lets users upload a profile picture along with their name. Which enctype attribute must the <form> use so the file is sent correctly?",
+   "options": [
+    "application/x-www-form-urlencoded",
+    "multipart/form-data",
+    "text/plain",
+    "application/json"
+   ],
+   "answer": 1,
+   "explanation": "multipart/form-data splits the request body into parts, which is required to transmit binary file data alongside regular form fields."
+  },
+  {
+   "topic": "JavaScript prototypes",
+   "difficulty": "hard",
+   "question": "What does this JavaScript code print?\nconst base = { greet() { return 'Hi ' + this.name; } };\nconst user = Object.create(base);\nuser.name = 'Omar';\nconsole.log(user.greet());",
+   "options": [
+    "Hi undefined",
+    "It throws a TypeError because greet is not user's own property",
+    "Hi Omar",
+    "Hi base"
+   ],
+   "answer": 2,
+   "explanation": "Object.create(base) makes user inherit greet via the prototype chain; when called as user.greet(), this refers to user, whose name is 'Omar'."
+  },
+  {
+   "topic": "JavaScript Promises",
+   "difficulty": "hard",
+   "question": "What does this JavaScript code print?\nPromise.all([\n  Promise.resolve(1),\n  Promise.reject('fail'),\n  Promise.resolve(3)\n]).then(r => console.log(r))\n  .catch(e => console.log('caught', e));",
+   "options": [
+    "[1, 'fail', 3]",
+    "[1, 3]",
+    "caught 1",
+    "caught fail"
+   ],
+   "answer": 3,
+   "explanation": "Promise.all rejects as soon as any input promise rejects, so .then is skipped and .catch runs with the rejection reason 'fail'."
+  },
+  {
+   "topic": "JavaScript sort",
+   "difficulty": "hard",
+   "question": "What does this JavaScript code print?\nconst nums = [20, 3, 100, 9];\nconsole.log(nums.sort());",
+   "options": [
+    "[100, 20, 3, 9]",
+    "[3, 9, 20, 100]",
+    "[100, 9, 20, 3]",
+    "[20, 3, 100, 9]"
+   ],
+   "answer": 0,
+   "explanation": "Without a comparator, sort() converts elements to strings and compares them lexicographically by first character: '1' < '2' < '3' < '9', giving [100, 20, 3, 9]."
+  },
+  {
+   "topic": "JavaScript closures/loops",
+   "difficulty": "hard",
+   "question": "What does this JavaScript code print?\nconst fns = [];\nfor (let i = 0; i < 3; i++) {\n  fns.push(() => console.log(i));\n}\nfns[0](); fns[1](); fns[2]();",
+   "options": [
+    "2\n2\n2",
+    "0\n1\n2",
+    "0\n0\n0",
+    "undefined three times"
+   ],
+   "answer": 1,
+   "explanation": "let creates a fresh binding of i for each loop iteration, so each closure captures its own i value, printing 0, 1, 2 in order."
+  },
+  {
+   "topic": "CSS specificity",
+   "difficulty": "hard",
+   "question": "Given:\n<p id=\"msg\" class=\"note\">Hi</p>\nand the CSS rules\n#msg { color: blue; }\n.note { color: red !important; }\nWhat color is the text?",
+   "options": [
+    "Blue, because an ID selector always has higher specificity than a class selector",
+    "Black, the two conflicting rules cancel out",
+    "Red, because !important rules override normal rules regardless of the selector's specificity",
+    "Red only if .note is declared after #msg in the file"
+   ],
+   "answer": 2,
+   "explanation": "A declaration marked !important takes precedence over any normal declaration, even one with higher specificity like an ID selector, so .note's red wins."
+  },
+  {
+   "topic": "HTTP conditional requests",
+   "difficulty": "hard",
+   "question": "A browser requests /style.css and receives Last-Modified: Wed, 01 Jan 2026 10:00:00 GMT. On the next page load, it sends If-Modified-Since: Wed, 01 Jan 2026 10:00:00 GMT, and the file has not changed on the server. What does the server respond with?",
+   "options": [
+    "200 OK with the full file content again",
+    "404 Not Found, because the file's date header does not match exactly",
+    "412 Precondition Failed",
+    "304 Not Modified, with no response body, telling the browser to reuse its cached copy"
+   ],
+   "answer": 3,
+   "explanation": "If the resource has not changed since the given date, the server replies 304 Not Modified with no body, so the browser reuses its cached version."
+  },
+  {
+   "topic": "CSRF",
+   "difficulty": "hard",
+   "question": "A banking site relies only on session cookies for authentication on its POST /transfer endpoint. A security review suggests adding a CSRF token that must be included in the request body and validated server-side. Why does this stop a forged cross-site request?",
+   "options": [
+    "An attacker's page can trick the browser into sending the session cookie automatically, but cannot read or guess the per-session CSRF token to include in the forged request",
+    "The CSRF token encrypts the entire request so no attacker can read it",
+    "It prevents the browser from sending cookies on any cross-origin request",
+    "It replaces the need for HTTPS on the transfer endpoint"
+   ],
+   "answer": 0,
+   "explanation": "Browsers attach cookies automatically to cross-site requests, but an attacker's page has no way to read the victim's unique CSRF token, so a forged request fails validation."
+  },
+  {
+   "topic": "SQL injection prevention",
+   "difficulty": "hard",
+   "question": "Two Node.js handlers both look up a user by username:\nHandler 1: db.query(\"SELECT * FROM users WHERE username = '\" + name + \"'\");\nHandler 2: db.query(\"SELECT * FROM users WHERE username = ?\", [name]);\nWhich handler is safe against SQL injection from the name input, and why?",
+   "options": [
+    "Handler 1, because string concatenation is faster and safer",
+    "Handler 2, because the parameterized query sends the value separately from the SQL structure, so it cannot alter the query's logic",
+    "Both are equally safe since they query the same table",
+    "Neither is safe unless the database is NoSQL"
+   ],
+   "answer": 1,
+   "explanation": "Parameterized queries (placeholders like ?) keep user input as data, never as part of the SQL syntax, preventing injection; string concatenation lets crafted input change the query's meaning."
+  },
+  {
+   "topic": "JWT refresh tokens",
+   "difficulty": "hard",
+   "question": "A mobile app receives a short-lived JWT access token (15 minutes) plus a long-lived refresh token when a user logs in. What is the main security benefit of this two-token design compared to issuing only one long-lived access token?",
+   "options": [
+    "It removes the need for HTTPS between the app and server",
+    "It makes the access token impossible to decode",
+    "If the access token is stolen, its usefulness to an attacker is limited to a short window, while the refresh token can be revoked server-side to cut off further access",
+    "It allows the server to skip verifying the token's signature"
+   ],
+   "answer": 2,
+   "explanation": "Short-lived access tokens limit the damage from theft, and a revocable refresh token lets the server cut off a compromised session without waiting for the access token to expire naturally."
+  },
+  {
+   "topic": "Event loop",
+   "difficulty": "hard",
+   "question": "What is the output order of this JavaScript code?\nconsole.log('A');\nPromise.resolve().then(() => console.log('B'));\nsetTimeout(() => console.log('C'), 0);\nPromise.resolve().then(() => console.log('D'));\nconsole.log('E');",
+   "options": [
+    "A, B, D, E, C",
+    "A, E, C, B, D",
+    "A, B, C, D, E",
+    "A, E, B, D, C"
+   ],
+   "answer": 3,
+   "explanation": "Synchronous code (A, E) runs first; then all queued microtasks (the two .then callbacks, B then D) run before the engine processes the macrotask queue, where the setTimeout callback (C) finally runs."
+  },
+  {
+   "topic": "CORS preflight",
+   "difficulty": "hard",
+   "question": "A frontend sends fetch('https://api.example.pk/data', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Auth-Token': 't123' } }) to a different origin. Why does the browser send an OPTIONS preflight request before the actual POST?",
+   "options": [
+    "Because the request uses a custom header (X-Auth-Token) and a content type that are not covered by the simple-request rules, so the browser must confirm the server allows them first",
+    "Because all POST requests to any origin always require a preflight, with no exceptions",
+    "Because preflight is only needed when cookies are included",
+    "Because JSON bodies are never allowed in cross-origin requests"
+   ],
+   "answer": 0,
+   "explanation": "Requests with custom headers or certain content types fall outside the CORS 'simple request' criteria, so the browser first sends an OPTIONS preflight to check permissions before the actual request."
+  },
+  {
+   "topic": "Clickjacking",
+   "difficulty": "hard",
+   "question": "A bank adds the response header X-Frame-Options: DENY to its payment confirmation page. What attack does this specifically help prevent?",
+   "options": [
+    "SQL injection through the page's input fields",
+    "Clickjacking, where an attacker embeds the page in a hidden iframe on another site to trick users into clicking real buttons",
+    "Cross-site scripting via the page's query parameters",
+    "DNS spoofing of the bank's domain"
+   ],
+   "answer": 1,
+   "explanation": "X-Frame-Options: DENY stops the page from being rendered inside an iframe at all, defeating clickjacking attacks that overlay invisible frames over deceptive content."
+  },
+  {
+   "topic": "Rate limiting",
+   "difficulty": "hard",
+   "question": "A login endpoint starts returning HTTP 429 to a client after many rapid failed login attempts within a minute. What does this status code communicate, and what should the client do?",
+   "options": [
+    "Internal Server Error: the client should immediately retry the same request",
+    "Unauthorized: the client's credentials are permanently invalid",
+    "Too Many Requests: the client has exceeded a rate limit and should slow down and retry later, often after a given wait time",
+    "Service Unavailable: the server is undergoing maintenance"
+   ],
+   "answer": 2,
+   "explanation": "429 Too Many Requests specifically signals that the client has been rate-limited and should back off, typically honoring a Retry-After header if present."
+  },
+  {
+   "topic": "SSR vs CSR",
+   "difficulty": "hard",
+   "question": "A news website is currently a client-side rendered (CSR) single-page app, where the browser downloads an empty HTML shell and JavaScript builds the page. The team is concerned about slow perceived load time and poor search engine indexing of article pages. Which change would most directly address both concerns?",
+   "options": [
+    "Minify the JavaScript bundle further without changing the rendering approach",
+    "Move all API calls to use WebSockets instead of fetch",
+    "Add more client-side caching of API responses in localStorage",
+    "Switch to server-side rendering (SSR) so the server sends fully rendered HTML for each article on the initial request"
+   ],
+   "answer": 3,
+   "explanation": "SSR sends complete, crawlable HTML immediately, improving both perceived load time (content visible without waiting for JS) and SEO, since crawlers see full content right away."
+  },
+  {
+   "topic": "WebSockets vs polling",
+   "difficulty": "hard",
+   "question": "A stock ticker app needs to show price updates within a second of them happening, with many concurrent users. Compared to the client polling an HTTP endpoint every second, what is the main advantage of using a WebSocket connection instead?",
+   "options": [
+    "It avoids the overhead of repeatedly opening new HTTP requests and lets the server push updates only when prices actually change",
+    "It guarantees updates are delivered even if the user's internet connection drops",
+    "It eliminates the need for a backend server entirely",
+    "It automatically compresses all price data to zero bytes"
+   ],
+   "answer": 0,
+   "explanation": "WebSockets keep one open connection so the server can push data as events occur, avoiding the repeated connection setup and unnecessary empty responses of frequent polling."
+  },
+  {
+   "topic": "Throttle vs debounce",
+   "difficulty": "hard",
+   "question": "A page attaches a throttled scroll handler that is configured to run at most once every 200ms while the user scrolls continuously for 1 second. Roughly how many times does the handler execute during that continuous scroll, and why?",
+   "options": [
+    "Exactly once, only after scrolling stops, because throttling waits for a pause like debouncing",
+    "About 5 times, because throttling lets the function run at a fixed maximum rate throughout the event, rather than waiting for the event to stop",
+    "Once per pixel scrolled, since throttling does not limit the rate at all",
+    "Zero times, because throttling blocks the handler entirely during continuous events"
+   ],
+   "answer": 1,
+   "explanation": "Throttling caps execution to a fixed interval during ongoing activity (about every 200ms here, so around 5 times in 1 second), unlike debouncing, which waits until the activity pauses."
+  }
+ ]
+}

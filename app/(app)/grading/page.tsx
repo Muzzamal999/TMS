@@ -5,7 +5,7 @@ import { Badge, Card, Empty, PageHeader, fmtDate } from '@/components/ui';
 import { band } from '@/data/nsct/prompt-tasks';
 
 export default async function Grading({ searchParams }: { searchParams: Promise<{ show?: string }> }) {
-  const me = await requireRole('super_admin', 'focal_person');
+  const me = await requireRole('super_admin', 'dept_focal');
   const { show = 'pending' } = await searchParams;
   const db = await createClient();
   // RLS limits rows to the focal person's department (admin sees all)
@@ -17,7 +17,7 @@ export default async function Grading({ searchParams }: { searchParams: Promise<
   const data = (raw ?? []) as unknown as { id: string; word_count: number; submitted_at: string; total_marks: number | null; graded_at: string | null; prompt_tasks: unknown; profiles: unknown }[];
   return (
     <div className="space-y-6">
-      <PageHeader title="Part B grading" subtitle={me.role === 'focal_person' ? 'Prompt-writing submissions from your department.' : 'Prompt-writing submissions from all departments.'} />
+      <PageHeader title="Part B grading" subtitle={me.role === 'dept_focal' ? 'Prompt-writing submissions from your department.' : 'Prompt-writing submissions from all departments.'} />
       <div className="flex gap-2">
         <Link href="/grading" className={show !== 'graded' ? 'btn-primary btn-sm' : 'btn-secondary btn-sm'}>Awaiting grading</Link>
         <Link href="/grading?show=graded" className={show === 'graded' ? 'btn-primary btn-sm' : 'btn-secondary btn-sm'}>Graded</Link>

@@ -1,0 +1,655 @@
+{
+ "section": "information-security",
+ "questions": [
+  {
+   "topic": "SIEM",
+   "difficulty": "easy",
+   "question": "A Security Information and Event Management (SIEM) system is mainly used by a security operations team to:",
+   "options": [
+    "Collect, correlate and analyze log and event data from many systems to detect and alert on suspicious activity",
+    "Automatically patch all vulnerable software",
+    "Encrypt all outbound network traffic",
+    "Replace the need for firewalls entirely"
+   ],
+   "answer": 0,
+   "explanation": "A SIEM centralizes logs and events from across the network and applies correlation rules and analytics to surface suspicious patterns for analysts, rather than performing patching or encryption itself."
+  },
+  {
+   "topic": "Security Operations",
+   "difficulty": "hard",
+   "question": "A Security Operations Center (SOC) analyst's monitoring console suddenly shows thousands of alerts within minutes, including several marked critical, during a suspected ongoing attack. What is the most appropriate immediate action?",
+   "options": [
+    "Ignore all alerts until the next scheduled shift review",
+    "Silence the alerting system to stop the noise",
+    "Triage the alerts by severity and evidence of real impact, starting with the critical ones that indicate active compromise, rather than working through them in arrival order",
+    "Shut down the entire network immediately without investigation"
+   ],
+   "answer": 2,
+   "explanation": "Effective incident triage prioritizes alerts by severity and corroborating evidence rather than processing everything in arrival order or taking extreme, undifferentiated action like a full shutdown, which could cause unnecessary disruption without stopping the real threat."
+  },
+  {
+   "topic": "Honeypots",
+   "difficulty": "hard",
+   "question": "A company deploys a honeypot: a decoy server that looks like a real database but contains fake data, placed on the internal network purely to detect and study attackers who breach the perimeter. Which statement about this use of a honeypot is correct?",
+   "options": [
+    "It is illegal in any jurisdiction to operate a honeypot",
+    "It guarantees the real production database can never be attacked",
+    "It replaces the need for an intrusion detection system",
+    "Because it holds no real data and exists only to be probed, interactions with it are a strong indicator of unauthorized activity, and it also helps gather intelligence on attacker techniques without risking real assets"
+   ],
+   "answer": 3,
+   "explanation": "A honeypot is a decoy with no legitimate business use, so any interaction with it is highly suspicious; this lets defenders detect intrusions and study attacker behavior while keeping genuine production data out of harm's way, though it does not replace other defenses."
+  },
+  {
+   "topic": "Honeypots",
+   "difficulty": "medium",
+   "question": "What is the main difference between a single honeypot and a honeynet?",
+   "options": [
+    "A honeynet is a whole network of multiple interconnected decoy systems designed to look like a realistic environment, while a honeypot is typically a single decoy system or service",
+    "A honeynet only detects insider threats, never external attackers",
+    "A honeypot must always be the organization's real production server",
+    "A honeynet cannot log any attacker activity"
+   ],
+   "answer": 0,
+   "explanation": "A honeynet extends the honeypot concept to an entire simulated network of decoy hosts and services, offering a more realistic environment to observe how attackers move laterally, while a honeypot is usually a single decoy."
+  },
+  {
+   "topic": "Threat Intelligence",
+   "difficulty": "easy",
+   "question": "Cyber threat intelligence mainly refers to:",
+   "options": [
+    "A list of every employee's password history",
+    "The physical layout of a data center",
+    "Evidence-based knowledge about existing or emerging threats, such as attacker tactics, indicators of compromise and campaigns, used to inform security decisions",
+    "The firmware version running on network switches"
+   ],
+   "answer": 2,
+   "explanation": "Threat intelligence is analyzed information about threat actors, their techniques and indicators, collected and used to anticipate, detect and respond to attacks more effectively."
+  },
+  {
+   "topic": "CVSS",
+   "difficulty": "hard",
+   "question": "A vulnerability can be exploited only by an attacker who already has local access to the machine, requires no special privileges, needs no user interaction, and if exploited lets the attacker fully compromise confidentiality, integrity and availability. Compared with an otherwise identical vulnerability exploitable remotely over the network with no access required, how would CVSS generally treat the attack vector difference?",
+   "options": [
+    "CVSS ignores attack vector entirely when scoring severity",
+    "Both vulnerabilities always receive exactly the same CVSS score regardless of attack vector",
+    "The local-access vulnerability would always score higher than the network-exploitable one",
+    "The network-exploitable vulnerability would generally receive a higher base score than the local-access one, since a remotely reachable attack surface is considered more severe"
+   ],
+   "answer": 3,
+   "explanation": "In CVSS, the Attack Vector metric rates Network access as more severe than Local access, because a remotely reachable vulnerability can be exploited by far more potential attackers without needing physical or local presence."
+  },
+  {
+   "topic": "Security Testing",
+   "difficulty": "medium",
+   "question": "A bank wants to know not just which known vulnerabilities exist in its systems, but whether a skilled attacker could actually chain weaknesses together to reach its core banking database, including testing its detection and response team. Which engagement type best fits this goal?",
+   "options": [
+    "An automated vulnerability scan alone",
+    "A red team engagement that simulates a realistic, goal-driven adversary across the whole attack chain, including detection and response",
+    "A simple antivirus signature update",
+    "A firewall rule audit alone"
+   ],
+   "answer": 1,
+   "explanation": "A red team exercise goes beyond listing known vulnerabilities or testing a defined scope for exploitable flaws as in standard penetration testing; it simulates a realistic adversary pursuing a goal, which also tests the organization's detection and response capability."
+  },
+  {
+   "topic": "Patch Management",
+   "difficulty": "medium",
+   "question": "A critical remote-code-execution vulnerability is publicly disclosed, with a vendor patch available the same day, for software running on a bank's internet-facing servers. The change-management team schedules the patch for the next routine maintenance window, three weeks away. What is the main risk of this decision?",
+   "options": [
+    "During those three weeks the servers remain exploitable by anyone using the now-public details, significantly increasing the window of exposure to attack",
+    "The patch will no longer be compatible with the servers after three weeks",
+    "Delaying a patch has no effect on risk once a CVE has been issued",
+    "The vendor will revoke the patch if it is not applied within 24 hours"
+   ],
+   "answer": 0,
+   "explanation": "Once a vulnerability and its exploit details are public, attackers can act immediately; delaying patching on exposed, critical systems extends the window during which they remain vulnerable to a known, exploitable flaw."
+  },
+  {
+   "topic": "Security Testing",
+   "difficulty": "medium",
+   "question": "In security exercises, the 'blue team' is best described as the group that:",
+   "options": [
+    "Simulates attackers trying to breach the organization",
+    "Writes the organization's business continuity plan only",
+    "Defends the organization's systems, detecting and responding to the red team's simulated attacks",
+    "Audits financial statements for fraud"
+   ],
+   "answer": 2,
+   "explanation": "The blue team represents the defenders who must detect and respond to the red team's simulated attacks; a 'purple team' refers to collaboration between the two to improve both offense and defense."
+  },
+  {
+   "topic": "Vulnerability Management",
+   "difficulty": "easy",
+   "question": "A 'zero-day' vulnerability is best defined as one that:",
+   "options": [
+    "Has been patched for exactly zero days, meaning it was just fixed",
+    "Only affects software that is zero versions old",
+    "Has existed for zero minutes before being exploited",
+    "Is unknown to the software vendor, and therefore has no official patch yet, at the time it is discovered or exploited"
+   ],
+   "answer": 3,
+   "explanation": "A zero-day vulnerability is one the vendor does not yet know about or has not yet patched, giving defenders zero days of advance warning before it can potentially be exploited."
+  },
+  {
+   "topic": "Bug Bounty Programs",
+   "difficulty": "easy",
+   "question": "A bug bounty program mainly works by:",
+   "options": [
+    "Inviting external security researchers to find and responsibly report vulnerabilities in exchange for a reward, within defined rules of engagement",
+    "Automatically fixing bugs found by a compiler",
+    "Paying employees extra to write more code faster",
+    "Requiring every user to report software crashes to receive a refund"
+   ],
+   "answer": 0,
+   "explanation": "Bug bounty programs crowdsource vulnerability discovery by rewarding independent researchers for responsibly disclosing qualifying security flaws under the program's scope and rules."
+  },
+  {
+   "topic": "Security Awareness Training",
+   "difficulty": "hard",
+   "question": "A company runs quarterly phishing simulation emails. In the first quarter, 30% of employees clicked the simulated phishing link. After a round of targeted awareness training, the next quarter's simulation shows only 8% clicking, but the number of employees who reported the suspicious email to IT security also rose sharply. What is the best interpretation?",
+   "options": [
+    "The training had no measurable effect on security behavior",
+    "The drop in click rate is coincidental and reporting rate is irrelevant",
+    "Both the lower click rate and the higher reporting rate suggest the training is improving employees' ability to recognize and correctly respond to phishing",
+    "The company should stop phishing simulations because the risk is now zero"
+   ],
+   "answer": 2,
+   "explanation": "A falling click rate combined with a rising reporting rate are complementary positive indicators: fewer employees are falling for the simulated phish, and more are actively recognizing and escalating suspicious emails, both signs of improved awareness; no single simulation reduces risk to zero, so testing should continue."
+  },
+  {
+   "topic": "Cloud Security",
+   "difficulty": "medium",
+   "question": "A company moves its application to a public cloud provider's Infrastructure-as-a-Service (IaaS) offering. Under the typical cloud shared responsibility model, which task remains the customer's responsibility rather than the cloud provider's?",
+   "options": [
+    "Securing the physical data center's power and cooling",
+    "Maintaining the physical network hardware",
+    "Patching the hypervisor software",
+    "Configuring the guest operating system, application and data access controls correctly inside the virtual machines the customer runs"
+   ],
+   "answer": 3,
+   "explanation": "In IaaS, the provider is responsible for the physical infrastructure and virtualization layer, often called 'security of the cloud', while the customer remains responsible for securing what they put in the cloud, such as OS configuration, application security and access controls, often called 'security in the cloud'."
+  },
+  {
+   "topic": "Cloud Security",
+   "difficulty": "hard",
+   "question": "A malicious tenant on a shared cloud server exploits a flaw in the hypervisor to break out of their own virtual machine and gain access to the host system, and from there to other tenants' virtual machines on the same physical server. This attack is known as:",
+   "options": [
+    "A SQL injection attack",
+    "A VM escape (hypervisor escape) attack",
+    "A DNS amplification attack",
+    "An ARP spoofing attack"
+   ],
+   "answer": 1,
+   "explanation": "Breaking out of a virtual machine's isolation to compromise the underlying hypervisor or host, and potentially neighboring VMs, is called a VM escape, a serious risk in multi-tenant virtualized or cloud environments."
+  },
+  {
+   "topic": "Container Security",
+   "difficulty": "medium",
+   "question": "Docker containers running on the same host typically share the host's operating system kernel but are isolated from each other using Linux namespaces and control groups (cgroups). What is a key security implication of this design, compared with full virtual machines?",
+   "options": [
+    "A kernel-level vulnerability can potentially let an attacker break out of one container and affect the shared host or other containers, offering weaker isolation than separate virtual machines with their own kernels",
+    "Containers are always more secure than virtual machines in every scenario",
+    "Containers cannot be exploited because they contain no operating system at all",
+    "Namespaces and cgroups provide stronger isolation than a full hypervisor"
+   ],
+   "answer": 0,
+   "explanation": "Because containers on one host share a single kernel, a serious kernel vulnerability or misconfiguration can potentially allow container escape and affect the host or sibling containers, which is a weaker isolation boundary than separate VMs each running their own kernel under a hypervisor."
+  },
+  {
+   "topic": "Cloud Security",
+   "difficulty": "hard",
+   "question": "A company stores customer invoices in a cloud object storage bucket. A default configuration mistake leaves the bucket's access policy set to allow public read access to anyone with the bucket's URL, and this goes unnoticed for months. A security researcher later finds the bucket by scanning for predictable bucket names and downloads thousands of invoices. What is the most accurate description of the root cause?",
+   "options": [
+    "The cloud provider's infrastructure was fundamentally insecure",
+    "The customers' invoices were individually hacked one by one",
+    "A misconfigured access control setting, an overly permissive bucket policy, rather than a flaw in the cloud platform itself, exposed the data to anyone who found the bucket",
+    "The researcher used an advanced zero-day exploit to break into the bucket"
+   ],
+   "answer": 2,
+   "explanation": "Cloud storage breaches of this kind are typically caused by customer-side misconfiguration, such as leaving a bucket's access policy public, rather than a flaw in the underlying cloud platform; the data was exposed to anyone who simply guessed or found the URL."
+  },
+  {
+   "topic": "Cloud Security",
+   "difficulty": "hard",
+   "question": "A startup gives every developer's cloud account the built-in 'Administrator' role on the entire cloud account, reasoning that it avoids permission errors slowing down development. A compromised developer laptop later lets an attacker delete production databases across the whole account. Which principle, if followed, would have most limited this damage?",
+   "options": [
+    "Multi-factor authentication for the cloud console login alone",
+    "Using a single shared administrator account for the whole team",
+    "Rotating cloud provider regions every month",
+    "The principle of least privilege, granting each developer only the specific permissions and resource scopes their role actually requires, rather than full administrator access"
+   ],
+   "answer": 3,
+   "explanation": "Granting broad administrator rights to every developer violates least privilege; scoping each account to only the permissions and resources actually needed would have limited how much damage a single compromised credential could cause, since MFA alone would not have limited the blast radius of an already-authenticated session."
+  },
+  {
+   "topic": "Email Security",
+   "difficulty": "easy",
+   "question": "Sender Policy Framework (SPF) is an email authentication mechanism that mainly allows a domain owner to:",
+   "options": [
+    "Publish a DNS record listing which mail servers are authorized to send email on behalf of that domain, so receivers can reject mail claiming to be from the domain but sent from an unauthorized server",
+    "Encrypt the body of every outgoing email",
+    "Automatically translate emails into other languages",
+    "Compress email attachments to save bandwidth"
+   ],
+   "answer": 0,
+   "explanation": "SPF lets a domain publish an authorized list of sending mail servers in DNS; receiving mail servers check this list to help detect emails forged to appear as coming from that domain."
+  },
+  {
+   "topic": "Email Security",
+   "difficulty": "hard",
+   "question": "A company's outgoing emails are signed with DKIM. An employee forwards a signed email to a personal account, and the forwarding server adds a new footer and slightly rewrites the subject line before relaying it. The recipient's mail server reports the DKIM signature as invalid. What is the most likely explanation?",
+   "options": [
+    "DKIM only ever validates the sender's IP address, not the message content",
+    "DKIM signatures never expire, so this result is impossible",
+    "DKIM signs specific parts of the original message's headers and body, so changes introduced by the forwarding server after signing invalidate the signature, since the content no longer matches what was originally signed",
+    "The recipient's mail server is misconfigured and the signature is actually valid"
+   ],
+   "answer": 2,
+   "explanation": "A DKIM signature cryptographically covers specific header fields and the body, or a canonicalized version of it, so any modification to the signed content after signing, such as a forwarding server appending a footer or altering the subject, breaks that signature's validity on the next hop."
+  },
+  {
+   "topic": "Email Security",
+   "difficulty": "hard",
+   "question": "A bank publishes a DMARC record with policy p=reject, alongside working SPF and DKIM. What practical effect does the reject policy have on mail that fails both SPF and DKIM alignment checks while claiming to be from the bank's domain?",
+   "options": [
+    "DMARC only logs failures without affecting delivery, regardless of the stated policy",
+    "The reject policy only applies to emails sent internally within the bank",
+    "Such mail is marked only with a visible warning banner but still delivered",
+    "Receiving mail servers that honor DMARC are instructed to reject such mail outright, which significantly reduces domain-spoofing phishing that impersonates the bank"
+   ],
+   "answer": 3,
+   "explanation": "A DMARC policy of p=reject tells compliant receiving servers to outright reject messages that fail both the underlying SPF and DKIM alignment checks, which is a strong anti-spoofing measure compared with weaker 'none', monitor only, or 'quarantine' policies."
+  },
+  {
+   "topic": "Email Security",
+   "difficulty": "medium",
+   "question": "A domain has no SPF record and no DKIM signing configured for its outgoing mail. What does this mean for an attacker trying to send forged emails that appear to come from that domain?",
+   "options": [
+    "It is impossible to forge the domain regardless of SPF/DKIM",
+    "It is comparatively easy, because without SPF or DKIM there is no mechanism for receiving servers to verify whether a message claiming to be from that domain actually originated from an authorized sender",
+    "The attacker would need physical access to the domain's mail server",
+    "Modern email systems automatically block all unauthenticated mail"
+   ],
+   "answer": 1,
+   "explanation": "Without SPF or DKIM, there is nothing for a recipient's mail server to check the claimed sender against, making it comparatively easy to forge the 'From' address convincingly unless other, less common protections are in place."
+  },
+  {
+   "topic": "DNS Security",
+   "difficulty": "medium",
+   "question": "What problem is DNSSEC (Domain Name System Security Extensions) primarily designed to address?",
+   "options": [
+    "It lets DNS resolvers cryptographically verify that DNS responses have not been forged or tampered with in transit, protecting against attacks such as DNS cache poisoning",
+    "It encrypts the content of websites returned by DNS lookups",
+    "It compresses DNS query traffic to reduce bandwidth",
+    "It replaces IP addresses with domain names entirely"
+   ],
+   "answer": 0,
+   "explanation": "DNSSEC adds digital signatures to DNS records so resolvers can verify the authenticity and integrity of responses, defending against forged or tampered DNS data such as cache-poisoning attacks; it does not itself encrypt DNS traffic, which is addressed separately by protocols like DNS over HTTPS or TLS."
+  },
+  {
+   "topic": "Network Segmentation",
+   "difficulty": "easy",
+   "question": "A company places its guest Wi-Fi network, employee workstations, and payment-card servers on separate VLANs with restricted routing between them. What is the main security benefit of this network segmentation?",
+   "options": [
+    "It makes every device immune to malware",
+    "It eliminates the need for firewalls",
+    "If one segment, such as the guest network, is compromised, the attacker's ability to directly reach more sensitive segments like the payment servers is limited",
+    "It automatically encrypts all traffic on the network"
+   ],
+   "answer": 2,
+   "explanation": "Segmentation with VLANs and restricted inter-VLAN routing contains the blast radius of a compromise, preventing an attacker who breaches a lower-trust segment from freely reaching higher-value systems on other segments."
+  },
+  {
+   "topic": "Network Security",
+   "difficulty": "easy",
+   "question": "A security team runs a port scanning tool, such as Nmap, against its own servers before deployment. What is the main purpose of this activity?",
+   "options": [
+    "To encrypt all open ports",
+    "To automatically patch any vulnerable service found",
+    "To permanently shut down unused ports",
+    "To discover which network ports and services are open and reachable, so unnecessary or risky ones can be identified and closed"
+   ],
+   "answer": 3,
+   "explanation": "Port scanning enumerates open ports and running services on a host, which helps administrators find and close unnecessary or risky exposed services before attackers can find and abuse them."
+  },
+  {
+   "topic": "Data Sanitization",
+   "difficulty": "easy",
+   "question": "Before disposing of old hard drives that stored classified data, an organization uses a degausser to expose them to a strong magnetic field, and then physically shreds the drives. What risk is this process mainly addressing?",
+   "options": [
+    "Data remanence: residual data that could otherwise be recovered from discarded storage media by someone who obtains it",
+    "Electromagnetic interference with nearby office equipment",
+    "Overheating of the hard drives during normal operation",
+    "The warranty period of the hard drives"
+   ],
+   "answer": 0,
+   "explanation": "Degaussing and physical destruction are media sanitization methods aimed at eliminating data remanence, ensuring that sensitive data cannot be recovered from storage media after it leaves the organization's control."
+  },
+  {
+   "topic": "Physical Security",
+   "difficulty": "easy",
+   "question": "In physical security, a 'mantrap' is a controlled-entry construction that mainly functions by:",
+   "options": [
+    "Automatically alerting police whenever any door is opened",
+    "Recording video of everyone who enters a building",
+    "Allowing only one person to pass through a small enclosed space at a time, verifying authorization before releasing the second door, which prevents tailgating into secure areas",
+    "Scanning luggage for prohibited items"
+   ],
+   "answer": 2,
+   "explanation": "A mantrap is a small space with two interlocked doors that only opens the second door after verifying one authorized person at a time, specifically to prevent tailgating or piggybacking into a secure facility."
+  },
+  {
+   "topic": "Physical Security",
+   "difficulty": "medium",
+   "question": "A government facility processes highly classified information in a room shielded so that electromagnetic emissions from computer equipment cannot be picked up by eavesdropping equipment outside the room. This type of defense against electromagnetic eavesdropping is associated with the term:",
+   "options": [
+    "VLAN segmentation",
+    "Data remanence",
+    "Rainbow table",
+    "TEMPEST shielding, using a Faraday-cage-like enclosure to contain compromising emanations"
+   ],
+   "answer": 3,
+   "explanation": "TEMPEST refers to standards and shielding techniques, such as Faraday-cage-style enclosures, designed to prevent sensitive information from being recovered through unintentional electromagnetic emissions from electronic equipment."
+  },
+  {
+   "topic": "Social Engineering",
+   "difficulty": "easy",
+   "question": "An attacker searches through a company's discarded trash bins outside its office and finds printed internal memos, old invoices and a sticky note with a login written on it. This information-gathering technique is called:",
+   "options": [
+    "Shoulder surfing",
+    "Dumpster diving",
+    "Tailgating",
+    "Pretexting"
+   ],
+   "answer": 1,
+   "explanation": "Searching through an organization's physically discarded trash for useful or sensitive information is known as dumpster diving, a low-tech but often effective reconnaissance technique."
+  },
+  {
+   "topic": "Side-Channel Attacks",
+   "difficulty": "hard",
+   "question": "A login system compares a submitted password to the stored one character by character and returns the 'incorrect password' error as soon as the first mismatched character is found. A researcher measures that responses for guesses matching more of the leading characters consistently take slightly longer to return. What attack does this behavior enable?",
+   "options": [
+    "A timing side-channel attack, letting an attacker infer the correct password character by character from tiny response-time differences, rather than needing to guess the whole password at once",
+    "A SQL injection attack through the password field",
+    "A DNS amplification attack against the login server",
+    "A clickjacking attack on the login page"
+   ],
+   "answer": 0,
+   "explanation": "Comparing secrets with an early-exit, character-by-character comparison leaks timing information correlated with how many leading characters matched; measuring these tiny timing differences lets an attacker recover the secret incrementally, which is why constant-time comparison functions are used for secrets."
+  },
+  {
+   "topic": "Side-Channel Attacks",
+   "difficulty": "hard",
+   "question": "A smart card performs AES encryption using its embedded chip. A researcher with physical access measures the chip's power consumption in fine detail during thousands of encryption operations and statistically correlates the measurements with key-dependent operations to recover the secret key, without ever seeing the key directly. This technique is known as:",
+   "options": [
+    "A brute-force attack",
+    "A birthday attack",
+    "A differential power analysis side-channel attack",
+    "A replay attack"
+   ],
+   "answer": 2,
+   "explanation": "Differential power analysis exploits the fact that a chip's power consumption varies in ways statistically correlated with the secret key bits being processed, letting an attacker with physical measurement access extract the key without breaking the cryptographic algorithm itself."
+  },
+  {
+   "topic": "Side-Channel Attacks",
+   "difficulty": "hard",
+   "question": "A laptop with full-disk encryption is in sleep mode with the decryption key held in RAM. An attacker quickly removes power, cools the RAM chips, and transfers them to another machine to read their contents before they decay, recovering the encryption key. This attack is known as:",
+   "options": [
+    "A SYN flood attack",
+    "A rainbow table attack",
+    "A pass-the-hash attack",
+    "A cold boot attack, which exploits the fact that RAM contents persist briefly, especially when cooled, after power loss"
+   ],
+   "answer": 3,
+   "explanation": "Cold boot attacks exploit DRAM's property of retaining data for a short time after power loss, an effect extended further by cooling, allowing an attacker with physical access to extract sensitive material such as encryption keys still resident in memory."
+  },
+  {
+   "topic": "Hardware Vulnerabilities",
+   "difficulty": "hard",
+   "question": "The Spectre and Meltdown vulnerabilities disclosed in modern CPUs exploit which underlying performance feature to leak data across security boundaries?",
+   "options": [
+    "Speculative execution and branch prediction, which can cause the CPU to access and leave measurable traces of memory the running code should not be allowed to read",
+    "A weak default Wi-Fi password set by the CPU manufacturer",
+    "An unencrypted BIOS update mechanism",
+    "A flaw in the TLS handshake implemented in CPU microcode"
+   ],
+   "answer": 0,
+   "explanation": "Spectre and Meltdown abuse speculative execution: the CPU tentatively executes instructions along predicted paths and can transiently access memory outside the intended security boundary, leaving measurable side effects, such as cache timing, that let attackers infer protected data."
+  },
+  {
+   "topic": "Data Sanitization",
+   "difficulty": "medium",
+   "question": "NIST SP 800-88 describes 'Clear', 'Purge' and 'Destroy' as distinct levels of media sanitization. Which statement correctly distinguishes them?",
+   "options": [
+    "All three terms describe exactly the same process with different names",
+    "'Clear' always means physically destroying the media",
+    "'Clear' uses standard read/write commands to overwrite data for reuse within the organization, 'Purge' uses more intensive methods such as degaussing or cryptographic erase that resist advanced laboratory recovery, and 'Destroy' physically disfigures the media so it cannot be reused at all",
+    "'Purge' only applies to paper records, never to electronic media"
+   ],
+   "answer": 2,
+   "explanation": "NIST SP 800-88 defines increasingly thorough sanitization levels: Clear for basic overwriting suitable for internal reuse, Purge for stronger techniques resistant to laboratory data-recovery attempts, and Destroy for physical destruction that prevents any future use of the media."
+  },
+  {
+   "topic": "Biometrics",
+   "difficulty": "medium",
+   "question": "A researcher creates a realistic silicone replica of an authorized employee's fingerprint, lifted from a photograph, and uses it to unlock a fingerprint-based door lock. What does this demonstrate about biometric authentication?",
+   "options": [
+    "Biometric authentication is entirely theoretical and cannot be deployed in practice",
+    "Fingerprint sensors always require a live heartbeat to function",
+    "Biometrics eliminate every type of authentication risk once deployed",
+    "A captured biometric trait can sometimes be physically replicated to fool a sensor, so biometric systems often need liveness detection or must be combined with another authentication factor for higher-risk scenarios"
+   ],
+   "answer": 3,
+   "explanation": "Because a fingerprint or other biometric trait, once captured, can potentially be replicated, biometric systems are vulnerable to presentation (spoofing) attacks unless they include liveness detection, and for sensitive use cases they are often paired with another authentication factor."
+  },
+  {
+   "topic": "Insider Threats",
+   "difficulty": "easy",
+   "question": "Which scenario best illustrates a malicious insider threat, as distinct from an accidental or negligent one?",
+   "options": [
+    "An employee emails a sensitive spreadsheet to the wrong recipient by mistake",
+    "A disgruntled employee intentionally copies confidential customer data onto a USB drive to sell to a competitor before resigning",
+    "An employee clicks a convincing phishing link without realizing it is fake",
+    "An employee loses a company laptop that was left unattended on a train"
+   ],
+   "answer": 1,
+   "explanation": "A malicious insider threat involves an authorized person deliberately misusing their access to cause harm, such as intentionally stealing data to sell; the other scenarios are unintentional mistakes or being deceived, which are negligent or accidental insider risks rather than malicious ones."
+  },
+  {
+   "topic": "Supply Chain Security",
+   "difficulty": "hard",
+   "question": "A widely used accounting software vendor's build servers are compromised, and the attacker inserts malicious code into an official software update that is then automatically pushed to thousands of customer companies, including several banks in Pakistan, through the normal, digitally signed update mechanism. This is best described as:",
+   "options": [
+    "A supply chain attack, where trust in a legitimate vendor's software distribution process is abused to compromise many downstream customers at once",
+    "A simple phishing attack against each bank individually",
+    "A brute-force password attack against each customer's servers",
+    "A denial-of-service attack against the vendor's website"
+   ],
+   "answer": 0,
+   "explanation": "Compromising a trusted vendor's build or update pipeline to distribute malicious code to its many downstream customers through an otherwise legitimate channel is the hallmark of a software supply chain attack."
+  },
+  {
+   "topic": "Third-Party Risk",
+   "difficulty": "medium",
+   "question": "A company outsources its customer support ticketing system to a third-party cloud vendor that will store customers' personal data. Before signing the contract, what should the company's security team primarily evaluate?",
+   "options": [
+    "Only the vendor's pricing plan",
+    "Only how visually appealing the vendor's dashboard is",
+    "The vendor's security practices, certifications, data handling and breach-notification commitments, since a weakness at the vendor could expose the company's customer data",
+    "Only the number of support staff the vendor employs"
+   ],
+   "answer": 2,
+   "explanation": "Third-party or vendor risk assessment focuses on the vendor's actual security posture and contractual commitments around data protection, because outsourcing data processing extends the company's risk to however securely that vendor operates."
+  },
+  {
+   "topic": "Zero Trust",
+   "difficulty": "hard",
+   "question": "A company's network security traditionally assumed that any device already inside the corporate office network's perimeter could be trusted and granted broad access. After several breaches that started from a single compromised internal laptop with excessive internal access, the company adopts a Zero Trust approach. What is the main change in philosophy this represents?",
+   "options": [
+    "Removing all firewalls since they are no longer needed",
+    "Trusting every device slightly more than before, to reduce user friction",
+    "Allowing unrestricted access once a device is physically connected to the office Wi-Fi",
+    "No longer assuming trust based on network location alone; every access request, from any device or user, internal or external, must be continuously verified and granted only the minimum access needed"
+   ],
+   "answer": 3,
+   "explanation": "Zero Trust replaces the old assumption that being inside the perimeter equals being trusted with continuous verification of identity, device posture and context for every access request, combined with least-privilege access, regardless of whether the request originates inside or outside the traditional network boundary."
+  },
+  {
+   "topic": "Zero Trust",
+   "difficulty": "hard",
+   "question": "As part of a Zero Trust implementation, a company divides its internal network into many small segments, each with its own tightly controlled access policy, rather than relying on one large flat internal network. What does this microsegmentation primarily achieve?",
+   "options": [
+    "It limits how far an attacker who compromises one segment or host can move laterally to reach other systems, since each segment enforces its own strict access controls",
+    "It eliminates the need for user authentication entirely",
+    "It automatically encrypts all data at rest",
+    "It removes the need for endpoint antivirus software"
+   ],
+   "answer": 0,
+   "explanation": "Microsegmentation breaks the network into small, independently controlled zones so that even if an attacker compromises one host or segment, strict per-segment policies limit their ability to move laterally to other systems, reducing the impact of a breach."
+  },
+  {
+   "topic": "Mobile Security",
+   "difficulty": "easy",
+   "question": "On modern mobile operating systems, each app typically runs inside its own sandbox. What is the main security purpose of this sandboxing?",
+   "options": [
+    "To make apps load faster",
+    "To automatically translate app interfaces into other languages",
+    "To isolate each app's data and resources from other apps, so a malicious or buggy app cannot freely read or modify another app's private data without explicit permission",
+    "To reduce the size of the app when downloaded"
+   ],
+   "answer": 2,
+   "explanation": "Mobile app sandboxing confines each app to its own isolated storage and resource space, preventing one app from directly accessing another app's private data unless an explicit, user-granted permission or API allows it."
+  },
+  {
+   "topic": "Mobile Security",
+   "difficulty": "medium",
+   "question": "An employee jailbreaks their personal iPhone to install apps from outside the official App Store, then uses the same phone to access company email through mobile device management (MDM) controls. What is the main security concern this raises for the company?",
+   "options": [
+    "Jailbreaking always improves the phone's security by giving the user more control",
+    "MDM software runs faster on a jailbroken device",
+    "Jailbreaking has no effect on any of the operating system's built-in security protections",
+    "Jailbreaking typically removes or weakens built-in OS security protections and sandboxing, which can let malicious apps bypass the controls the MDM solution depends on to protect company data"
+   ],
+   "answer": 3,
+   "explanation": "Jailbreaking or rooting removes vendor-imposed restrictions and often disables key security protections such as code signing checks and sandboxing, which can undermine the assumptions that MDM and app-level controls rely on to keep company data secure."
+  },
+  {
+   "topic": "Mobile Device Management",
+   "difficulty": "easy",
+   "question": "Mobile Device Management (MDM) software, deployed by an organization on employee smartphones, is mainly used to:",
+   "options": [
+    "Centrally enforce security policies on managed devices, such as requiring a passcode, enabling encryption, and allowing the organization to remotely locate or wipe a lost device",
+    "Automatically generate app source code",
+    "Replace the need for a mobile data plan",
+    "Provide free unlimited cloud storage to every employee"
+   ],
+   "answer": 0,
+   "explanation": "MDM platforms let organizations enforce configuration and security policies on managed mobile devices, and provide capabilities such as remote wipe for lost or stolen devices, to protect corporate data accessed from those devices."
+  },
+  {
+   "topic": "Mobile Security",
+   "difficulty": "medium",
+   "question": "A free flashlight app on an app store requests permission to access the user's contacts, location history and camera, none of which a flashlight function needs. What is the main security concern this illustrates?",
+   "options": [
+    "Over-privileged apps requesting far more access than their stated function requires, which, if granted, could let the app, or an attacker who compromises it, collect and misuse sensitive personal data unnecessarily",
+    "The app is guaranteed to be free of any bugs",
+    "The operating system will automatically deny excessive permission requests",
+    "Flashlight apps cannot function correctly without contacts access"
+   ],
+   "answer": 0,
+   "explanation": "Requesting permissions unrelated to an app's actual function is a classic sign of over-privileged or potentially malicious software; users and administrators should apply least privilege by denying permissions not genuinely needed for the app's purpose."
+  },
+  {
+   "topic": "BYOD",
+   "difficulty": "medium",
+   "question": "A company allows employees to access corporate email and file shares from their own personal smartphones, known as Bring Your Own Device (BYOD), without any device management or security policy in place. What is the main security risk this creates?",
+   "options": [
+    "The company saves no money compared with issuing corporate devices",
+    "Personal devices automatically become immune to malware",
+    "Sensitive corporate data may end up stored, unprotected and unmanaged, on devices the company does not control, increasing the risk of data loss if a device is lost, sold, or compromised",
+    "BYOD always violates copyright law"
+   ],
+   "answer": 2,
+   "explanation": "Without management or policy controls, BYOD devices can accumulate copies of sensitive corporate data outside the organization's control, so a lost, stolen, resold or compromised personal device can lead to a data breach the company cannot remotely remediate."
+  },
+  {
+   "topic": "Secure Software",
+   "difficulty": "hard",
+   "question": "A file-processing service checks whether a user is authorized to access a file, and then, in a separate later step, opens and processes that file. Between the check and the use, an attacker who can alter which file the path points to, for example by swapping a symbolic link, causes the service to process a different, unauthorized file than the one that was checked. This vulnerability class is known as:",
+   "options": [
+    "A buffer overflow",
+    "A denial-of-service attack",
+    "An SQL injection",
+    "A Time-Of-Check-to-Time-Of-Use (TOCTOU) race condition"
+   ],
+   "answer": 3,
+   "explanation": "TOCTOU vulnerabilities arise when there is a gap between checking a condition, such as authorization for a resource, and acting on it, during which an attacker can change the underlying resource, causing the action to apply to something different from what was actually checked."
+  },
+  {
+   "topic": "Secure Software",
+   "difficulty": "medium",
+   "question": "Modern compilers can insert a random 'stack canary' value just before the return address on the stack in vulnerable functions. What is the main purpose of this protection?",
+   "options": [
+    "To detect stack-based buffer overflows before they corrupt the return address, by checking whether the canary value has been overwritten before the function returns, and aborting if it has",
+    "To encrypt all local variables in the function",
+    "To speed up function calls by skipping stack frame setup",
+    "To automatically fix any buffer overflow found at runtime"
+   ],
+   "answer": 0,
+   "explanation": "A stack canary sits between buffers and the saved return address; if a buffer overflow overwrites memory sequentially, it will corrupt the canary first, and the program checks the canary's value before returning, aborting execution if it has changed, which helps prevent control-flow hijacking."
+  },
+  {
+   "topic": "Secure Software",
+   "difficulty": "easy",
+   "question": "Address Space Layout Randomization (ASLR) is an operating system protection that mainly works by:",
+   "options": [
+    "Encrypting all memory contents at rest",
+    "Preventing any program from allocating more than a fixed amount of memory",
+    "Randomizing the memory addresses where key areas such as the stack, heap and libraries are loaded each time a program runs, making it harder for an attacker to reliably predict addresses needed for an exploit",
+    "Compressing memory pages to save RAM"
+   ],
+   "answer": 2,
+   "explanation": "ASLR randomizes the base addresses of memory regions on each execution, which makes it much harder for attackers crafting memory-corruption exploits to reliably know the addresses of useful code or data in advance."
+  },
+  {
+   "topic": "Secure Software",
+   "difficulty": "medium",
+   "question": "A CPU/OS feature marks memory pages used for data, such as the stack, as non-executable, so that even if an attacker manages to inject code into that memory via a buffer overflow, the processor refuses to execute it. This protection is known as:",
+   "options": [
+    "Stack canary protection",
+    "Address Space Layout Randomization",
+    "Transport Layer Security",
+    "Data Execution Prevention (DEP), implemented using the hardware NX (No-eXecute) bit"
+   ],
+   "answer": 3,
+   "explanation": "DEP/NX marks data-only memory regions as non-executable at the hardware level, so injected shellcode placed into such regions during a buffer overflow cannot simply be executed directly, forcing attackers toward more complex techniques such as return-oriented programming."
+  },
+  {
+   "topic": "Secure Software",
+   "difficulty": "hard",
+   "question": "A C program logs user-supplied input directly as the format string in a call like printf(user_input); instead of the safer printf(\"%s\", user_input);. If an attacker supplies an input containing format specifiers such as %x or %n, what can result?",
+   "options": [
+    "The program will always crash immediately with no other effect",
+    "The attacker can potentially read arbitrary values from the stack, or even write to arbitrary memory addresses using %n, depending on the platform and compiler protections, which is known as a format string vulnerability",
+    "The input will simply be printed literally as harmless text",
+    "The vulnerability only allows denial of service and nothing else"
+   ],
+   "answer": 1,
+   "explanation": "Passing untrusted input directly as a format string lets an attacker use specifiers like %x to read stack values or, on vulnerable platforms, %n to write to memory, a classic format string vulnerability that can lead to information disclosure or even code execution, well beyond a mere crash."
+  },
+  {
+   "topic": "Secure Software",
+   "difficulty": "hard",
+   "question": "A C function allocates a buffer sized as the sum of two user-controlled 32-bit integers, user_len1 + user_len2, without checking for overflow, and then copies that many bytes of attacker-controlled data into the buffer. An attacker chooses values whose sum wraps around to a small number due to integer overflow. What is the likely consequence?",
+   "options": [
+    "A much smaller buffer than intended is allocated, but the subsequent copy still writes the attacker's full, larger amount of data into it, causing a heap/buffer overflow that corrupts adjacent memory",
+    "The program automatically detects the overflow and safely aborts in all C implementations",
+    "The allocation function will reject the request outright in standard C",
+    "No data will be copied at all, so no harm occurs"
+   ],
+   "answer": 0,
+   "explanation": "If the size calculation overflows and wraps to a small value, a buffer far smaller than the attacker's actual intended data length gets allocated; copying the real, larger amount of attacker-controlled data into that undersized buffer causes an overflow that corrupts adjacent memory, which is exactly why unvalidated arithmetic on sizes used for allocation is dangerous."
+  }
+ ]
+}

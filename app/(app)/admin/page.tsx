@@ -15,7 +15,7 @@ export default async function AdminHome() {
     db.from('universities').select('id', head),
     db.from('departments').select('id', head),
     db.from('profiles').select('id', head).eq('role', 'student'),
-    db.from('profiles').select('id', head).eq('role', 'focal_person'),
+    db.from('profiles').select('id', head).eq('role', 'dept_focal'),
     db.from('questions').select('id', head),
     db.from('attempts').select('id', head).not('submitted_at', 'is', null),
     db.from('prompt_submissions').select('id', head).not('submitted_at', 'is', null),
@@ -36,14 +36,19 @@ export default async function AdminHome() {
       {(uni.count ?? 0) === 0 && (
         <Notice>Start here: <Link className="font-semibold underline" href="/admin/institutions">register a university and its departments</Link>, add a focal person for each department, then assign the NSCT course to departments from <Link className="font-semibold underline" href="/admin/courses">Courses</Link>.</Notice>
       )}
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4 xl:grid-cols-7">
+      <div className="stagger-children grid grid-cols-2 gap-4 md:grid-cols-4 xl:grid-cols-7">
         <Stat label="Universities" value={uni.count ?? 0} />
         <Stat label="Departments" value={dept.count ?? 0} />
         <Stat label="Focal persons" value={focal.count ?? 0} />
         <Stat label="Students" value={students.count ?? 0} />
         <Stat label="Questions" value={questions.count ?? 0} />
         <Stat label="Tests submitted" value={attempts.count ?? 0} />
-        <Stat label="Part B prompts" value={<Link href="/grading" className="hover:underline">{prompts.count ?? 0}</Link>} hint={`${promptsPending.count ?? 0} awaiting grading`} />
+        <Stat
+          label="Part B prompts"
+          value={<Link href="/grading" className="hover:underline">{prompts.count ?? 0}</Link>}
+          hint={`${promptsPending.count ?? 0} awaiting grading`}
+          pulse={(promptsPending.count ?? 0) > 0}
+        />
       </div>
       <Card title="Departments" actions={<ExportButton filename="departments.xlsx" rows={d.map((x) => ({ University: x.university_name, Department: x.department_name, Programme: x.program ?? '', Students: x.students, 'Active students': x.active_students, Tests: x.attempts, 'Average %': x.avg_score ?? '', 'Last active': x.last_active ?? '' }))} />}>
         {!d.length ? <Empty>No departments yet.</Empty> : (

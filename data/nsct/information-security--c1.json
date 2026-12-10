@@ -1,0 +1,655 @@
+{
+ "section": "information-security",
+ "questions": [
+  {
+   "topic": "Command Injection",
+   "difficulty": "easy",
+   "question": "An application builds a shell command by concatenating user input, such as running ping with a user-supplied hostname, without sanitizing it. An attacker enters \"8.8.8.8; rm -rf /\" as the hostname. Which attack is this?",
+   "options": [
+    "Command injection",
+    "SQL injection",
+    "Cross-site scripting",
+    "Buffer overflow"
+   ],
+   "answer": 0,
+   "explanation": "The attacker appends a shell separator (;) and an OS command to input passed to a system/shell call, which is command injection, not SQL injection, XSS, or a memory-corruption buffer overflow."
+  },
+  {
+   "topic": "Path Traversal",
+   "difficulty": "easy",
+   "question": "A web server lets users download files through a URL like /download?file=report.pdf. An attacker requests /download?file=../../../../etc/passwd to read a file outside the intended folder. This is an example of:",
+   "options": [
+    "Session fixation",
+    "Directory (path) traversal",
+    "Cross-site scripting",
+    "SQL injection"
+   ],
+   "answer": 1,
+   "explanation": "Using '../' sequences to escape the intended directory and reach arbitrary files is directory/path traversal."
+  },
+  {
+   "topic": "Clickjacking",
+   "difficulty": "easy",
+   "question": "An attacker loads a bank's genuine funds-transfer page inside an invisible iframe on his own site and places a 'Claim your prize' button exactly over the bank's hidden 'Confirm Transfer' button, so a click the victim thinks claims a prize actually confirms a transfer. This attack is called:",
+   "options": [
+    "Cross-site request forgery",
+    "DNS spoofing",
+    "Clickjacking",
+    "Session hijacking"
+   ],
+   "answer": 2,
+   "explanation": "Overlaying an invisible legitimate page/button under attacker-controlled content to hijack a user's click is clickjacking (UI redressing)."
+  },
+  {
+   "topic": "Open Redirect",
+   "difficulty": "medium",
+   "question": "A site's login page redirects users after success to whatever URL is given in a 'next' parameter, e.g. https://trustedsite.com/login?next=https://evil-example.com. An attacker sends a victim this trusted-looking link; after login the browser is silently redirected to the attacker's phishing page. This flaw is called:",
+   "options": [
+    "Command injection",
+    "Clickjacking",
+    "Cross-site scripting",
+    "Open redirect"
+   ],
+   "answer": 3,
+   "explanation": "Because the application blindly redirects to an attacker-supplied URL carried in a parameter of a trusted link, this is an open redirect vulnerability."
+  },
+  {
+   "topic": "SSRF",
+   "difficulty": "hard",
+   "question": "A web app lets users submit a URL that the server fetches and returns the content of, for example to generate link previews. An attacker submits http://169.254.169.254/latest/meta-data/ (a cloud instance metadata address) and receives the server's internal cloud credentials. This attack is best described as:",
+   "options": [
+    "Server-Side Request Forgery (SSRF)",
+    "Cross-Site Request Forgery (CSRF)",
+    "DNS cache poisoning",
+    "Reflected XSS"
+   ],
+   "answer": 0,
+   "explanation": "The attacker tricks the server itself into making a request to an internal/cloud-internal resource on the attacker's behalf, which is SSRF; CSRF instead forges a request from a victim's browser."
+  },
+  {
+   "topic": "XXE",
+   "difficulty": "hard",
+   "question": "An application accepts XML uploads and parses them with default settings that resolve external entities. An attacker submits XML containing an ENTITY declaration pointing to file:///etc/passwd and a reference to it inside an element, and the parsed output includes the contents of /etc/passwd. This attack is:",
+   "options": [
+    "SQL injection",
+    "XML External Entity (XXE) injection",
+    "Cross-site scripting",
+    "Command injection"
+   ],
+   "answer": 1,
+   "explanation": "Exploiting an XML parser's external entity resolution to read local files is an XXE attack; the fix is disabling external entity processing in the parser."
+  },
+  {
+   "topic": "Insecure Deserialization",
+   "difficulty": "hard",
+   "question": "A Java web app accepts a serialized object from a cookie and deserializes it without validation. A security researcher crafts a malicious serialized object that, once deserialized, triggers code that deletes files on the server. This is an example of:",
+   "options": [
+    "Cross-site scripting",
+    "SQL injection",
+    "Insecure deserialization",
+    "Path traversal"
+   ],
+   "answer": 2,
+   "explanation": "Deserializing attacker-controlled data without validation can trigger unintended code execution through 'gadget chains'; this class of flaw is insecure deserialization."
+  },
+  {
+   "topic": "LDAP Injection",
+   "difficulty": "medium",
+   "question": "A login form builds an LDAP filter as (&(uid=\"+username+\")(password=\"+password+\")). An attacker enters a username of *)(uid=*))(|(uid=* to manipulate the filter's logic and bypass authentication. This attack is:",
+   "options": [
+    "Cross-site scripting",
+    "Buffer overflow",
+    "SQL injection",
+    "LDAP injection"
+   ],
+   "answer": 3,
+   "explanation": "Injecting special LDAP filter characters to alter the query's logic, similar in spirit to SQL injection but against a directory service, is LDAP injection."
+  },
+  {
+   "topic": "File Upload Security",
+   "difficulty": "hard",
+   "question": "A site lets users upload profile pictures and only checks that the filename ends in .jpg, .png or .gif before saving the file directly into the public web root. An attacker uploads a file named shell.php.jpg that is actually interpreted as PHP by a misconfigured server, giving remote code execution. Which fix best addresses the real weakness?",
+   "options": [
+    "Rename all uploaded files to use only lowercase extensions",
+    "Increase the maximum allowed upload size",
+    "Validate actual file content/type, store uploads outside the web root with no execute permission, and serve them through a controlled handler",
+    "Ask users to confirm they are not uploading executable files"
+   ],
+   "answer": 2,
+   "explanation": "Extension checks alone are unreliable; the real fix is verifying actual content type, storing files outside the executable web root, and serving them so the server never executes them as code."
+  },
+  {
+   "topic": "CORS Misconfiguration",
+   "difficulty": "hard",
+   "question": "A web API's server reflects whatever Origin header a browser sends back as the value of Access-Control-Allow-Origin, and also sets Access-Control-Allow-Credentials: true. What is the main security problem with this configuration?",
+   "options": [
+    "It disables HTTPS entirely",
+    "It lets any website's script make authenticated cross-origin requests and read the response in a logged-in victim's browser",
+    "It prevents the API from being cached by proxies",
+    "It forces all requests to use the OPTIONS method"
+   ],
+   "answer": 1,
+   "explanation": "Echoing any origin while allowing credentials effectively lets any website's script make authenticated cross-origin requests and read the response in a logged-in victim's browser, defeating the same-origin policy's protection."
+  },
+  {
+   "topic": "Content Security Policy",
+   "difficulty": "easy",
+   "question": "What is the main purpose of a Content-Security-Policy (CSP) HTTP response header?",
+   "options": [
+    "To compress HTTP responses for faster loading",
+    "To encrypt cookies before sending them to the browser",
+    "To restrict which sources of scripts, styles and other content a browser may load for a page, reducing the impact of XSS",
+    "To redirect all traffic to HTTPS automatically"
+   ],
+   "answer": 2,
+   "explanation": "CSP lets a server declare allowed sources for scripts, styles, images etc., so even if an XSS flaw injects markup, the browser can refuse to run or load unauthorized content."
+  },
+  {
+   "topic": "HSTS",
+   "difficulty": "easy",
+   "question": "What does the HTTP Strict-Transport-Security (HSTS) header instruct a browser to do?",
+   "options": [
+    "Block all cookies from being set by the site",
+    "Compress all future responses from the site",
+    "Allow the page to be embedded in an iframe from any origin",
+    "Always connect to the site using HTTPS, even if the user types http:// or follows a plain-HTTP link"
+   ],
+   "answer": 3,
+   "explanation": "HSTS tells the browser to automatically upgrade and only use HTTPS for that domain for a set period, preventing protocol-downgrade and some SSL-stripping attacks."
+  },
+  {
+   "topic": "Security Headers",
+   "difficulty": "medium",
+   "question": "A bank sets the response header X-Frame-Options: DENY on its online banking pages. What attack does this header mainly defend against?",
+   "options": [
+    "Clickjacking, by preventing the page from being loaded inside a frame/iframe on another site",
+    "SQL injection against the login form",
+    "Brute-force password guessing",
+    "DNS cache poisoning"
+   ],
+   "answer": 0,
+   "explanation": "X-Frame-Options (and the newer CSP frame-ancestors directive) stops other sites from embedding the page in an iframe, which is the technique clickjacking relies on."
+  },
+  {
+   "topic": "Cookie Security",
+   "difficulty": "medium",
+   "question": "A web app sets its session cookie with the attribute SameSite=Strict. How does this help defend the app against CSRF attacks?",
+   "options": [
+    "It encrypts the cookie value so attackers cannot read it",
+    "The browser will not send the cookie along with requests that originate from a different site, so a forged cross-site request arrives without the victim's session cookie",
+    "It forces the cookie to expire after exactly one hour",
+    "It prevents the cookie from being sent over HTTP, only HTTPS"
+   ],
+   "answer": 1,
+   "explanation": "SameSite=Strict stops the browser from attaching the cookie to requests triggered from another origin, so a CSRF request forged on an attacker's page reaches the bank without the victim's session cookie attached."
+  },
+  {
+   "topic": "Same-Origin Policy",
+   "difficulty": "easy",
+   "question": "The Same-Origin Policy is a browser security mechanism that mainly:",
+   "options": [
+    "Encrypts all data stored in browser cookies",
+    "Blocks a website from using JavaScript running on one origin to read response data from a different origin without permission",
+    "Prevents websites from using HTTPS",
+    "Stops users from opening more than one tab at a time"
+   ],
+   "answer": 1,
+   "explanation": "The Same-Origin Policy restricts scripts on one origin (scheme+host+port) from reading responses/DOM content belonging to a different origin, unless that origin explicitly opts in, for example via CORS."
+  },
+  {
+   "topic": "CORS",
+   "difficulty": "medium",
+   "question": "What does the Access-Control-Allow-Origin response header control in Cross-Origin Resource Sharing (CORS)?",
+   "options": [
+    "Whether the response is compressed with gzip",
+    "The maximum size of the response body",
+    "Whether the page can set third-party tracking cookies",
+    "Which origins a browser will allow a cross-origin script to read the response from"
+   ],
+   "answer": 3,
+   "explanation": "CORS headers like Access-Control-Allow-Origin tell the browser which other origins are permitted to read the response of a cross-origin request; without a matching entry, the browser blocks the script from reading it."
+  },
+  {
+   "topic": "OAuth 2.0",
+   "difficulty": "easy",
+   "question": "OAuth 2.0 is primarily designed to let a user:",
+   "options": [
+    "Grant a third-party application limited access to their resources on another service, without sharing their password with that application",
+    "Encrypt all traffic between a browser and a server",
+    "Prove their identity to a website using a digital certificate",
+    "Recover a forgotten password automatically"
+   ],
+   "answer": 0,
+   "explanation": "OAuth 2.0 is an authorization framework: it issues access tokens so a third-party app can act on a user's behalf on another service without ever seeing the user's password."
+  },
+  {
+   "topic": "SAML",
+   "difficulty": "easy",
+   "question": "Security Assertion Markup Language (SAML) is mainly used to:",
+   "options": [
+    "Encrypt files stored in cloud storage",
+    "Exchange XML-based authentication and authorization assertions, commonly for single sign-on between an identity provider and a service provider",
+    "Define access control lists for a Linux file system",
+    "Hash passwords before storage"
+   ],
+   "answer": 1,
+   "explanation": "SAML defines XML 'assertions' that an identity provider issues about a user, which a service provider trusts to grant single sign-on access."
+  },
+  {
+   "topic": "Single Sign-On",
+   "difficulty": "medium",
+   "question": "A university adopts Single Sign-On (SSO) so students use one login for the portal, library system and email. What is the main security trade-off this introduces?",
+   "options": [
+    "Students must now remember more passwords than before",
+    "SSO always disables multi-factor authentication",
+    "Compromise of the single SSO credential can give an attacker access to every connected system, so the SSO login itself must be very strongly protected",
+    "SSO automatically encrypts all stored student data"
+   ],
+   "answer": 2,
+   "explanation": "SSO improves usability by centralizing authentication, but it also concentrates risk: one stolen SSO credential can unlock every linked application, so that single login needs strong protection such as MFA."
+  },
+  {
+   "topic": "JWT",
+   "difficulty": "medium",
+   "question": "A JSON Web Token (JWT) typically has the form header.payload.signature, where the header and payload are Base64url-encoded JSON. What is true about the payload of a standard (non-encrypted) JWT?",
+   "options": [
+    "It is encrypted and unreadable without the secret key",
+    "It is hashed and cannot be reversed to see its contents",
+    "It is compressed so it cannot be read as text",
+    "It is only encoded, not encrypted, so anyone who intercepts the token can read its claims even without the signing key"
+   ],
+   "answer": 3,
+   "explanation": "A standard JWT's payload is merely Base64url-encoded, not encrypted, so its claims are readable by anyone with the token; only tampering is prevented by the signature, not disclosure."
+  },
+  {
+   "topic": "JWT",
+   "difficulty": "hard",
+   "question": "A JWT library accepts tokens whose header declares \"alg\":\"none\" and skips signature verification in that case. An attacker takes a valid token, changes its payload to claim admin rights, sets the header to \"alg\":\"none\", and removes the signature. What is the most direct consequence?",
+   "options": [
+    "The server will reject the token immediately because the signature section is empty",
+    "The attacker gains forged admin privileges, because the server trusts the unsigned, attacker-modified claims",
+    "The token becomes larger and triggers a size-limit rejection",
+    "The attacker's browser will refuse to send a token without a signature"
+   ],
+   "answer": 1,
+   "explanation": "If a server naively honors the attacker-chosen 'alg':'none' header and skips verification, it will accept the tampered, unsigned claims as genuine, letting the attacker forge any claim such as admin rights; servers must enforce an allow-list of expected algorithms."
+  },
+  {
+   "topic": "OpenID Connect",
+   "difficulty": "hard",
+   "question": "A developer says 'We don't need OpenID Connect (OIDC) because OAuth 2.0 already tells us who the user is.' Why is this reasoning flawed?",
+   "options": [
+    "OAuth 2.0 is purely an authorization framework for delegated resource access; it has no standardized way to authenticate the user or prove their identity, which is what OIDC adds with ID tokens",
+    "OAuth 2.0 cannot issue access tokens at all",
+    "OIDC and OAuth 2.0 are unrelated protocols with no technical connection",
+    "OAuth 2.0 only works over unencrypted HTTP"
+   ],
+   "answer": 0,
+   "explanation": "OAuth 2.0 was designed for delegated authorization (letting an app access resources), not authentication; OpenID Connect builds an identity layer on top of OAuth, adding a signed ID token that actually proves who the user is."
+  },
+  {
+   "topic": "FIDO2/WebAuthn",
+   "difficulty": "easy",
+   "question": "FIDO2/WebAuthn passwordless authentication mainly works by:",
+   "options": [
+    "Sending a one-time code over SMS to the user's phone",
+    "Comparing a hash of a typed password against a stored hash",
+    "Having the user's device prove possession of a private key through a public-key challenge-response, with the private key never leaving the device",
+    "Emailing the user a magic link that logs them in automatically"
+   ],
+   "answer": 2,
+   "explanation": "WebAuthn/FIDO2 uses public-key cryptography: the authenticator, such as a security key or phone, signs a server challenge with a private key that never leaves the device, and the server verifies it with the matching public key, removing the need for a shared password."
+  },
+  {
+   "topic": "CAPTCHA",
+   "difficulty": "easy",
+   "question": "What is the main purpose of a CAPTCHA on a web form?",
+   "options": [
+    "To encrypt the data submitted through the form",
+    "To verify the user's email address",
+    "To compress uploaded files",
+    "To distinguish human users from automated bots or scripts"
+   ],
+   "answer": 3,
+   "explanation": "CAPTCHAs present a challenge that is easy for humans but hard for automated programs, helping to block bots from mass form submissions, account creation, or credential stuffing."
+  },
+  {
+   "topic": "Merkle Trees",
+   "difficulty": "easy",
+   "question": "A Merkle tree, used in systems such as blockchains and version-control tools, is best described as:",
+   "options": [
+    "A binary tree of hashes where each leaf hashes a data block and each parent hashes the combination of its children, letting the whole data set's integrity be verified from one root hash",
+    "A table that maps usernames to password hashes",
+    "A list of all public keys trusted by a certificate authority",
+    "A tree-structured firewall rule set"
+   ],
+   "answer": 0,
+   "explanation": "In a Merkle tree, leaves hold hashes of data blocks and each internal node hashes its children, so a single root hash can efficiently verify the integrity of a large data set or let a small proof verify one block."
+  },
+  {
+   "topic": "Merkle Trees",
+   "difficulty": "hard",
+   "question": "A Merkle tree is built over exactly 8 equal-sized data blocks, pairing nodes level by level up to a single root. Counting the leaf level as level 1, how many levels does the tree have in total, including the root?",
+   "options": [
+    "3",
+    "4",
+    "6",
+    "8"
+   ],
+   "answer": 1,
+   "explanation": "8 leaves (level 1) combine into 4 nodes (level 2), then 2 nodes (level 3), then 1 root (level 4): log2(8)+1 = 4 levels in total."
+  },
+  {
+   "topic": "Secret Sharing",
+   "difficulty": "medium",
+   "question": "In Shamir's Secret Sharing scheme configured as a 3-of-5 threshold scheme, a secret is split into 5 shares. What is true about reconstructing the secret?",
+   "options": [
+    "All 5 shares are always required, with no exceptions",
+    "Any single share alone can reconstruct the secret",
+    "Any 3 of the 5 shares are sufficient to reconstruct the secret, but any 2 or fewer reveal nothing about it",
+    "The secret can only be reconstructed by the original creator, regardless of shares"
+   ],
+   "answer": 2,
+   "explanation": "A (3,5) threshold scheme is designed so that any 3 shares suffice to reconstruct the secret via polynomial interpolation, while fewer than 3 shares give no information about it at all."
+  },
+  {
+   "topic": "Post-Quantum Cryptography",
+   "difficulty": "medium",
+   "question": "If large-scale, fault-tolerant quantum computers capable of running Shor's algorithm become practical, which currently widely used public-key schemes would become broken?",
+   "options": [
+    "AES and other symmetric block ciphers",
+    "SHA-256 and other hash functions",
+    "HMAC-based message authentication",
+    "RSA, Diffie-Hellman and elliptic-curve cryptography, since Shor's algorithm efficiently solves integer factorization and discrete logarithm problems"
+   ],
+   "answer": 3,
+   "explanation": "Shor's algorithm gives an efficient quantum solution to integer factorization and discrete logarithms, which are exactly the hard problems RSA, classic Diffie-Hellman and ECC rely on; symmetric ciphers and hash functions are affected far less, mainly by Grover's algorithm."
+  },
+  {
+   "topic": "Post-Quantum Cryptography",
+   "difficulty": "hard",
+   "question": "Grover's quantum search algorithm gives roughly a square-root speedup for brute-force key search. If a symmetric cipher currently offers 256 bits of security against classical brute force, about how many bits of security would it offer against an attacker able to run Grover's algorithm?",
+   "options": [
+    "128 bits",
+    "192 bits",
+    "64 bits",
+    "256 bits, unchanged"
+   ],
+   "answer": 0,
+   "explanation": "Grover's algorithm reduces the effective key-search work from 2^n to about 2^(n/2), which halves the security level in bits; 256 bits of classical security becomes about 128 bits under a quantum search attack."
+  },
+  {
+   "topic": "Homomorphic Encryption",
+   "difficulty": "easy",
+   "question": "Homomorphic encryption is a form of encryption that mainly allows:",
+   "options": [
+    "Passwords to be hashed twice for extra security",
+    "Computations, such as addition or multiplication, to be performed directly on encrypted data, producing an encrypted result that decrypts to the correct answer",
+    "A single key to decrypt data encrypted by any other key",
+    "Encrypted data to be compressed without first decrypting it"
+   ],
+   "answer": 1,
+   "explanation": "Homomorphic encryption lets a party compute on ciphertexts without decrypting them first, so operations performed on encrypted data, once decrypted, match the result of doing the same operations on the plaintext."
+  },
+  {
+   "topic": "Steganography",
+   "difficulty": "medium",
+   "question": "A whistleblower hides a secret text message inside the unused bits of an ordinary-looking photo, so that anyone viewing the photo sees nothing unusual and does not even suspect a hidden message exists. This technique is best classified as:",
+   "options": [
+    "Symmetric encryption",
+    "Digital signing",
+    "Steganography, because it hides the existence of the message rather than just scrambling its content",
+    "Hashing"
+   ],
+   "answer": 2,
+   "explanation": "Steganography conceals the very existence of a message inside other, innocuous-looking content; this differs from encryption, which scrambles a message's content but does not hide that a message exists."
+  },
+  {
+   "topic": "Perfect Forward Secrecy",
+   "difficulty": "medium",
+   "question": "A server uses ephemeral Diffie-Hellman (DHE/ECDHE) to negotiate a fresh session key for every TLS connection, discarding the ephemeral private keys afterward. Years later, an attacker steals the server's long-term RSA signing key and has recordings of past encrypted sessions. What is the security consequence?",
+   "options": [
+    "The attacker can immediately decrypt all previously recorded sessions",
+    "The attacker can decrypt only sessions established in the last 24 hours",
+    "The attacker gains the plaintext of all future sessions automatically",
+    "The attacker still cannot decrypt the past sessions, because forward secrecy means each session's key depended on ephemeral values that were never stored and are now gone"
+   ],
+   "answer": 3,
+   "explanation": "Perfect forward secrecy means each session key is derived from temporary, discarded ephemeral keys, so compromising the long-term signing key later does not let an attacker recover old session keys or decrypt previously recorded traffic."
+  },
+  {
+   "topic": "Key Derivation Functions",
+   "difficulty": "medium",
+   "question": "A new web application must turn user passwords into storage-ready hashes. Compared with PBKDF2, why might the designers prefer Argon2 or scrypt?",
+   "options": [
+    "Argon2 and scrypt are deliberately memory-hard, making large-scale parallel cracking on GPUs or ASICs much more expensive than with PBKDF2 alone",
+    "Argon2 and scrypt do not require a salt",
+    "Argon2 and scrypt produce shorter, weaker hash outputs",
+    "Argon2 and scrypt skip hashing entirely and store the password directly"
+   ],
+   "answer": 0,
+   "explanation": "Argon2 and scrypt are designed to require significant memory as well as computation, which blunts the advantage that GPUs and custom ASICs have when cracking PBKDF2-style hashes that are only CPU-intensive."
+  },
+  {
+   "topic": "Password Hashing",
+   "difficulty": "hard",
+   "question": "A system stores, for each user, a random salt alongside the password hash in the same database row, following standard practice. A security architect proposes also adding a single secret 'pepper' value, stored only in application configuration and not in the database, that is combined with every password before hashing. What benefit does the pepper add beyond the salt?",
+   "options": [
+    "It removes the need for a salt entirely",
+    "If only the password database is stolen, for example via SQL injection, but the application's configuration/secret store is not, the pepper is still unknown to the attacker, making offline cracking of the stolen hashes much harder",
+    "It allows passwords to be recovered in plain text if forgotten",
+    "It makes every user's hash identical, simplifying lookups"
+   ],
+   "answer": 1,
+   "explanation": "Because the pepper is kept outside the database that typically leaks, for example through SQL injection or a backup theft, an attacker who only gets the hashes and per-user salts still lacks the pepper and cannot run an offline cracking attack as effectively; the salt alone only defeats precomputed rainbow tables and equal-password detection."
+  },
+  {
+   "topic": "Digital Forensics",
+   "difficulty": "easy",
+   "question": "In digital forensics, the 'chain of custody' refers to:",
+   "options": [
+    "The order in which firewall rules are evaluated",
+    "The sequence of cryptographic keys used in a session",
+    "A documented record of who collected, handled, and had access to a piece of evidence, and when, from seizure until it is presented in court",
+    "The list of software installed on a seized computer"
+   ],
+   "answer": 2,
+   "explanation": "Chain of custody is the complete, documented trail of evidence handling that proves the evidence was not altered or tampered with between collection and presentation in legal proceedings."
+  },
+  {
+   "topic": "Digital Forensics",
+   "difficulty": "medium",
+   "question": "A forensic investigator arrives at a live, running server suspected of compromise and has limited time before it must be seized. Following the standard 'order of volatility' principle, which item should generally be captured first?",
+   "options": [
+    "Data in archived backup tapes stored off-site",
+    "The contents of files on the hard disk",
+    "Printed system documentation",
+    "The contents of RAM and active network connections, since they disappear as soon as the machine is powered off"
+   ],
+   "answer": 3,
+   "explanation": "The order of volatility principle says to collect the most perishable evidence first; RAM contents, running processes and active network connections vanish on shutdown, so they must be captured before less volatile evidence such as disk files or backups."
+  },
+  {
+   "topic": "Digital Forensics",
+   "difficulty": "easy",
+   "question": "Why do digital forensic investigators attach a hardware write blocker before examining a seized hard drive?",
+   "options": [
+    "To prevent any write operation from the analysis workstation from modifying the original evidence drive while it is being examined",
+    "To speed up the copying process",
+    "To encrypt the drive automatically",
+    "To erase deleted files so they cannot be recovered"
+   ],
+   "answer": 0,
+   "explanation": "A write blocker physically or logically prevents writes to the original evidence media, ensuring the examination cannot alter the source drive and preserving its integrity for legal purposes."
+  },
+  {
+   "topic": "Digital Forensics",
+   "difficulty": "medium",
+   "question": "When seizing a hard drive as evidence, an investigator computes its SHA-256 hash immediately and records it. Before presenting the drive's image in court months later, the hash is recomputed. Why is this step important?",
+   "options": [
+    "It decrypts any encrypted files on the drive",
+    "Matching hashes prove the image presented in court is bit-for-bit identical to what was originally seized, demonstrating it was not altered",
+    "It compresses the forensic image for storage",
+    "It confirms the drive's manufacturer and serial number"
+   ],
+   "answer": 1,
+   "explanation": "If the hash computed before and after matches, it proves the data has not changed since it was first seized and hashed, which is essential for the evidence to be considered reliable and admissible."
+  },
+  {
+   "topic": "Digital Forensics",
+   "difficulty": "hard",
+   "question": "A server is suspected of running malware entirely in memory (a 'fileless' attack) with no trace left on disk. An investigator powers the machine off immediately and images only the hard disk. What is the most likely consequence for the investigation?",
+   "options": [
+    "The disk image will now contain a perfect copy of the malware's memory-resident code",
+    "Key evidence of the attack, which existed only in volatile memory, is permanently lost because it was never captured before shutdown",
+    "Powering off has no effect on forensic evidence of any kind",
+    "The malware will automatically write itself to disk when the power is cut"
+   ],
+   "answer": 1,
+   "explanation": "Fileless malware exists only in RAM; shutting the machine down before performing live memory acquisition destroys that evidence forever, which is why live forensics that captures RAM first is critical in suspected fileless-attack cases."
+  },
+  {
+   "topic": "Digital Forensics",
+   "difficulty": "hard",
+   "question": "An IT administrator who first discovers a suspected intrusion spends two hours personally investigating log files on the live production server, using his own tools and without recording any of his actions, before calling in a forensic team. What is the main risk this creates for any later legal case?",
+   "options": [
+    "The server will run out of disk space",
+    "Logs will be automatically deleted after two hours",
+    "The company will be fined for a late report",
+    "His undocumented actions on the live system may have altered evidence and broken the chain of custody, which a court could use to challenge the reliability or admissibility of the evidence"
+   ],
+   "answer": 3,
+   "explanation": "Unsupervised, undocumented interaction with a system that is later used as evidence risks modifying data such as timestamps, logs or memory state and breaks the chain of custody, giving the opposing side grounds to challenge the evidence's integrity and admissibility in court."
+  },
+  {
+   "topic": "Data Sanitization",
+   "difficulty": "medium",
+   "question": "A company retires old hard drives that contained customer financial records and simply deletes the files and empties the recycle bin before donating the drives. What is the main risk, and why?",
+   "options": [
+    "No risk exists, because deleted files are immediately overwritten by the operating system",
+    "Ordinary deletion typically only removes the file system's pointers to the data, leaving the actual data recoverable with forensic tools; secure wiping or physical destruction is needed to prevent data remanence",
+    "The drives will no longer function after deletion",
+    "Donation always requires the recipient to reformat the drive, which solves the problem"
+   ],
+   "answer": 1,
+   "explanation": "Standard file deletion usually just marks space as free without erasing the underlying bits, so the data remains recoverable, a problem called data remanence; sensitive drives should be securely wiped with verified overwrite patterns or physically destroyed before disposal or donation."
+  },
+  {
+   "topic": "Digital Forensics",
+   "difficulty": "medium",
+   "question": "In digital forensics, why do investigators create a 'forensic image' (a bit-for-bit copy) of a seized storage device rather than working directly on the original?",
+   "options": [
+    "To make the original device run faster",
+    "So all analysis is performed on an exact copy, preserving the original evidence unaltered and available for verification or re-examination",
+    "Because forensic tools cannot read original hard drives at all",
+    "To automatically translate file contents into plain English"
+   ],
+   "answer": 1,
+   "explanation": "Working only on a verified bit-for-bit copy keeps the original evidence pristine, so its integrity can be independently verified and it remains available if the analysis needs to be repeated or challenged."
+  },
+  {
+   "topic": "Security Standards",
+   "difficulty": "easy",
+   "question": "ISO/IEC 27001 is an international standard mainly concerned with:",
+   "options": [
+    "Programming language syntax",
+    "Network cable specifications",
+    "Requirements for establishing, implementing, maintaining and continually improving an organization's Information Security Management System (ISMS)",
+    "Encryption algorithm benchmarking"
+   ],
+   "answer": 2,
+   "explanation": "ISO/IEC 27001 specifies requirements for an organization's overall Information Security Management System, covering governance, risk management and controls, rather than any single technology."
+  },
+  {
+   "topic": "Security Standards",
+   "difficulty": "easy",
+   "question": "The NIST Cybersecurity Framework organizes an organization's security activities into which five core functions?",
+   "options": [
+    "Encrypt, Hash, Sign, Verify, Archive",
+    "Plan, Design, Build, Test, Deploy",
+    "Collect, Store, Process, Transmit, Destroy",
+    "Identify, Protect, Detect, Respond, Recover"
+   ],
+   "answer": 3,
+   "explanation": "The NIST Cybersecurity Framework structures risk management activities around five functions: Identify, Protect, Detect, Respond, and Recover."
+  },
+  {
+   "topic": "Compliance",
+   "difficulty": "medium",
+   "question": "An online store in Lahore stores customers' full credit card numbers in its own database, unencrypted, to make future checkouts faster. Which widely used standard most directly requires this practice to change?",
+   "options": [
+    "PCI DSS (Payment Card Industry Data Security Standard), which sets requirements for protecting cardholder data",
+    "ISO 9001, a quality management standard",
+    "IEEE 802.11, a wireless networking standard",
+    "RFC 791, the original Internet Protocol specification"
+   ],
+   "answer": 0,
+   "explanation": "PCI DSS specifically governs how merchants and processors must store, process and transmit cardholder data, generally requiring strong protection such as encryption or tokenization rather than storing raw card numbers unprotected."
+  },
+  {
+   "topic": "Compliance",
+   "difficulty": "hard",
+   "question": "A Pakistani software company processes personal data of customers located in the European Union through a web app. A data breach exposes those EU customers' personal data. Under the GDPR, what is the company generally required to do?",
+   "options": [
+    "Nothing, because GDPR only applies to companies physically located in the EU",
+    "Notify the relevant supervisory authority, typically within 72 hours of becoming aware of the breach, and in certain cases notify the affected individuals",
+    "Wait until the next annual report to disclose the breach",
+    "Only notify the affected individuals if they specifically ask about a breach"
+   ],
+   "answer": 1,
+   "explanation": "GDPR applies based on whose data is processed, not just the company's location, and generally requires notifying the supervisory authority within 72 hours of becoming aware of a qualifying breach, plus notifying affected individuals when there is high risk to their rights."
+  },
+  {
+   "topic": "Security Standards",
+   "difficulty": "easy",
+   "question": "A SOC 2 report, commonly requested from cloud service providers by their business customers, is best described as:",
+   "options": [
+    "A vulnerability scanner's output file",
+    "A list of CVE numbers affecting the provider's software",
+    "An independent auditor's report on a service organization's controls relevant to security, availability, processing integrity, confidentiality or privacy",
+    "A penetration test exploit script"
+   ],
+   "answer": 2,
+   "explanation": "SOC 2 reports are produced by independent auditors evaluating a service organization's controls against the AICPA Trust Services Criteria, giving customers assurance about the provider's security and operational practices."
+  },
+  {
+   "topic": "IT Governance",
+   "difficulty": "easy",
+   "question": "COBIT is best described as a framework primarily aimed at:",
+   "options": [
+    "Encrypting database records at rest",
+    "Designing elliptic curve parameters",
+    "Writing secure C++ code",
+    "IT governance and management, helping organizations align IT processes, risk and controls with business goals"
+   ],
+   "answer": 3,
+   "explanation": "COBIT (Control Objectives for Information and Related Technologies) is an IT governance and management framework, not a technical security control or cryptographic standard."
+  },
+  {
+   "topic": "Vulnerability Management",
+   "difficulty": "medium",
+   "question": "What is the key difference between a CVE identifier and a CWE identifier?",
+   "options": [
+    "A CVE identifies a specific, publicly disclosed vulnerability instance in a particular product/version, while a CWE identifies a general category or type of software weakness that could cause such vulnerabilities",
+    "CVE is used only for hardware, while CWE is used only for software",
+    "CWE numbers are assigned only after a CVE has been patched",
+    "CVE and CWE are two names for exactly the same database"
+   ],
+   "answer": 0,
+   "explanation": "CVE (Common Vulnerabilities and Exposures) catalogs specific known vulnerabilities in named products, while CWE (Common Weakness Enumeration) catalogs the general types of coding/design weaknesses, such as 'improper input validation', that such vulnerabilities fall under."
+  },
+  {
+   "topic": "Security Policy",
+   "difficulty": "hard",
+   "question": "An organization's security documentation includes: (1) a short, high-level statement that passwords must be 'strong', approved by top management; (2) a document stating the mandatory minimum password length and complexity rules that must be followed with no exceptions; (3) a step-by-step document showing exactly how to configure the password policy in Active Directory; (4) a document recommending, but not requiring, the use of password managers. In standard policy terminology, document (2) is best classified as a:",
+   "options": [
+    "Guideline",
+    "Standard",
+    "Procedure",
+    "Policy"
+   ],
+   "answer": 1,
+   "explanation": "A 'standard' specifies mandatory, specific requirements, such as exact minimum length and complexity, that must be followed; the high-level statement is the policy, the step-by-step instructions form a procedure, and the optional recommendation is a guideline."
+  }
+ ]
+}

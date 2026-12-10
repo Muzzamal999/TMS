@@ -1,5 +1,5 @@
 -- =====================================================================
--- University LMS (NSCT prep) - full database schema
+-- Skill Prep (NSCT prep) - full database schema
 -- Run this once in Supabase: Dashboard > SQL Editor > New query > paste > Run
 -- Safe to re-run: it drops and recreates the app objects in "public".
 -- =====================================================================
@@ -23,6 +23,7 @@ drop function if exists public.grade_prompt_submission(uuid, jsonb, text);
 drop table if exists public.attempt_answers cascade;
 drop table if exists public.attempts cascade;
 drop table if exists public.questions cascade;
+drop table if exists public.topics cascade;
 drop table if exists public.resources cascade;
 drop table if exists public.enrollments cascade;
 drop table if exists public.course_departments cascade;
@@ -33,7 +34,9 @@ drop table if exists public.departments cascade;
 drop table if exists public.universities cascade;
 drop type if exists public.user_role cascade;
 
-create type public.user_role as enum ('super_admin', 'focal_person', 'student');
+create type public.user_role as enum (
+  'super_admin', 'university_admin', 'university_focal', 'hod', 'dept_focal', 'teacher', 'student'
+);
 
 -- ---------- core tables ----------
 create table public.universities (
@@ -60,11 +63,13 @@ create table public.profiles (
   email text not null,
   full_name text not null default '',
   role public.user_role not null default 'student',
+  university_id uuid references public.universities(id) on delete set null,
   department_id uuid references public.departments(id) on delete set null,
   roll_no text,
   must_change_password boolean not null default true,
   created_at timestamptz not null default now()
 );
+create index on public.profiles (university_id);
 create index on public.profiles (department_id);
 create index on public.profiles (role);
 
@@ -74,8 +79,12 @@ create table public.courses (
   title text not null,
   description text,
   is_published boolean not null default true,
+  -- NULL = global/admin-owned (e.g. the shared NSCT course). NOT NULL = owned by that department,
+  -- authored by its own teachers, isolated from other departments.
+  department_id uuid references public.departments(id) on delete cascade,
   created_at timestamptz not null default now()
 );
+create index on public.courses (department_id);
 
 create table public.course_sections (
   id uuid primary key default gen_random_uuid(),
@@ -89,6 +98,32 @@ create table public.course_sections (
   sort_order int not null default 0,
   unique (course_id, slug)
 );
+
+-- A teacher is scoped to exactly one subject (course_section). Added here (after course_sections
+-- exists) rather than reordering the whole file around it.
+alter table public.profiles add column course_section_id uuid references public.course_sections(id) on delete set null;
+create index on public.profiles (course_section_id);
+alter table public.profiles add constraint profiles_scope_matches_role check (
+  (role = 'super_admin' and university_id is null and department_id is null and course_section_id is null)
+  or (role in ('university_admin', 'university_focal') and university_id is not null and department_id is null and course_section_id is null)
+  or (role in ('hod', 'dept_focal') and department_id is not null and course_section_id is null)
+  or (role = 'teacher' and course_section_id is not null)
+  or (role = 'student')
+);
+
+-- Topics: a teacher-authored grouping of questions within their one assigned subject.
+-- Parallel to (not a replacement for) the free-text questions.topic column used by the
+-- existing global NSCT bank.
+create table public.topics (
+  id uuid primary key default gen_random_uuid(),
+  section_id uuid not null references public.course_sections(id) on delete cascade,
+  name text not null,
+  description text,
+  created_by uuid references public.profiles(id) on delete set null,
+  created_at timestamptz not null default now(),
+  unique (section_id, name)
+);
+create index on public.topics (section_id);
 
 -- A course assigned to a department: every student in that department gets it.
 create table public.course_departments (
@@ -123,6 +158,10 @@ create table public.questions (
   course_id uuid not null references public.courses(id) on delete cascade,
   section_id uuid not null references public.course_sections(id) on delete cascade,
   topic text,
+  topic_id uuid references public.topics(id) on delete set null,
+  -- Bloom's Taxonomy, used by teacher-authored department content. Nullable: the existing
+  -- global NSCT bank has no cognitive level set and is displayed as "-".
+  cognitive_level text check (cognitive_level in ('L1', 'L2', 'L3', 'L4', 'L5', 'L6')),
   difficulty text not null check (difficulty in ('easy', 'medium', 'hard')),
   question text not null,
   options jsonb not null check (jsonb_typeof(options) = 'array' and jsonb_array_length(options) between 2 and 6),
@@ -174,14 +213,46 @@ language sql stable security definer set search_path = public as $$
   select department_id from public.profiles where id = auth.uid()
 $$;
 
+create or replace function public.my_university() returns uuid
+language sql stable security definer set search_path = public as $$
+  select university_id from public.profiles where id = auth.uid()
+$$;
+
 create or replace function public.is_admin() returns boolean
 language sql stable security definer set search_path = public as $$
   select coalesce((select role = 'super_admin' from public.profiles where id = auth.uid()), false)
 $$;
 
+create or replace function public.is_university_admin_of(uni uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select coalesce((select role = 'university_admin' and university_id = uni
+                   from public.profiles where id = auth.uid()), false)
+$$;
+
+create or replace function public.is_university_focal_of(uni uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select coalesce((select role = 'university_focal' and university_id = uni
+                   from public.profiles where id = auth.uid()), false)
+$$;
+
+create or replace function public.is_hod_of(dept uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select coalesce((select role = 'hod' and department_id = dept
+                   from public.profiles where id = auth.uid()), false)
+$$;
+
+-- Kept the name "is_focal_of": it now means the department's dept_focal (the operational
+-- role that replaces the old focal_person), so grade_prompt_submission() and every other
+-- existing call site need no edit.
 create or replace function public.is_focal_of(dept uuid) returns boolean
 language sql stable security definer set search_path = public as $$
-  select coalesce((select role = 'focal_person' and department_id = dept
+  select coalesce((select role = 'dept_focal' and department_id = dept
+                   from public.profiles where id = auth.uid()), false)
+$$;
+
+create or replace function public.is_teacher_of(sec uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select coalesce((select role = 'teacher' and course_section_id = sec
                    from public.profiles where id = auth.uid()), false)
 $$;
 
@@ -190,6 +261,11 @@ language sql stable security definer set search_path = public as $$
   select sid = auth.uid()
       or public.is_admin()
       or exists (select 1 from public.profiles p where p.id = sid and public.is_focal_of(p.department_id))
+      or exists (select 1 from public.profiles p where p.id = sid and public.is_hod_of(p.department_id))
+      or exists (select 1 from public.profiles p
+                 join public.departments d on d.id = p.department_id
+                 where p.id = sid and (public.is_university_admin_of(d.university_id)
+                                    or public.is_university_focal_of(d.university_id)))
 $$;
 
 create or replace function public.can_access_course(cid uuid) returns boolean
@@ -201,6 +277,23 @@ language sql stable security definer set search_path = public as $$
       or exists (select 1 from public.courses c
                  join public.enrollments e on e.course_id = c.id
                  where c.id = cid and c.is_published and e.student_id = auth.uid())
+      -- department-owned course: visible to its own students once published
+      or exists (select 1 from public.courses c
+                 where c.id = cid and c.department_id is not null and c.is_published
+                   and c.department_id = public.my_department())
+      -- department-owned course: visible (incl. unpublished drafts) to its own hod/dept_focal for oversight/management
+      or exists (select 1 from public.courses c
+                 where c.id = cid and c.department_id is not null
+                   and (public.is_hod_of(c.department_id) or public.is_focal_of(c.department_id)))
+      -- a teacher can access the course that owns their one assigned subject
+      or exists (select 1 from public.courses c
+                 join public.course_sections cs on cs.course_id = c.id
+                 where c.id = cid and public.is_teacher_of(cs.id))
+      -- university_admin/university_focal: oversight of any department-owned course in their university
+      or exists (select 1 from public.courses c
+                 join public.departments d on d.id = c.department_id
+                 where c.id = cid and c.department_id is not null
+                   and (public.is_university_admin_of(d.university_id) or public.is_university_focal_of(d.university_id)))
 $$;
 
 -- ---------- new auth user -> profile ----------
@@ -209,13 +302,15 @@ $$;
 create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
-  insert into public.profiles (id, email, full_name, role, department_id, roll_no, must_change_password)
+  insert into public.profiles (id, email, full_name, role, university_id, department_id, course_section_id, roll_no, must_change_password)
   values (
     new.id,
     new.email,
     coalesce(new.raw_user_meta_data->>'full_name', ''),
     coalesce((new.raw_app_meta_data->>'role')::public.user_role, 'student'),
+    nullif(new.raw_app_meta_data->>'university_id', '')::uuid,
     nullif(new.raw_app_meta_data->>'department_id', '')::uuid,
+    nullif(new.raw_app_meta_data->>'course_section_id', '')::uuid,
     new.raw_user_meta_data->>'roll_no',
     coalesce((new.raw_app_meta_data->>'must_change_password')::boolean, true)
   )
@@ -240,6 +335,7 @@ alter table public.departments enable row level security;
 alter table public.profiles enable row level security;
 alter table public.courses enable row level security;
 alter table public.course_sections enable row level security;
+alter table public.topics enable row level security;
 alter table public.course_departments enable row level security;
 alter table public.enrollments enable row level security;
 alter table public.resources enable row level security;
@@ -252,6 +348,10 @@ create policy uni_read on public.universities for select to authenticated using 
 create policy uni_admin on public.universities for all to authenticated using (public.is_admin()) with check (public.is_admin());
 create policy dept_read on public.departments for select to authenticated using (true);
 create policy dept_admin on public.departments for all to authenticated using (public.is_admin()) with check (public.is_admin());
+-- a university_admin creates/manages departments within their own university
+create policy dept_university_admin on public.departments for all to authenticated
+  using (public.is_university_admin_of(university_id))
+  with check (public.is_university_admin_of(university_id));
 
 -- profiles: self, focal person of the same department, admin
 create policy profile_read on public.profiles for select to authenticated using (public.can_see_student(id));
@@ -261,17 +361,53 @@ create policy profile_admin on public.profiles for all to authenticated using (p
 create policy profile_focal_update on public.profiles for update to authenticated
   using (role = 'student' and public.is_focal_of(department_id))
   with check (role = 'student' and public.is_focal_of(department_id));
--- Users may only change these columns on their own row (role/department are locked).
+-- an hod oversees (can update) the dept_focal and student rows in their own department
+create policy profile_hod_update on public.profiles for update to authenticated
+  using (role in ('dept_focal', 'student') and public.is_hod_of(department_id))
+  with check (role in ('dept_focal', 'student') and public.is_hod_of(department_id));
+-- a university_admin manages every profile scoped to their own university (directly via
+-- university_id, or transitively via a department that belongs to their university)
+create policy profile_university_admin_all on public.profiles for all to authenticated
+  using (public.is_university_admin_of(university_id)
+         or exists (select 1 from public.departments d where d.id = department_id and public.is_university_admin_of(d.university_id)))
+  with check (public.is_university_admin_of(university_id)
+         or exists (select 1 from public.departments d where d.id = department_id and public.is_university_admin_of(d.university_id)));
+-- Users may only change these columns on their own row (role/scope are locked).
 revoke update on public.profiles from authenticated;
 grant update (full_name, roll_no, must_change_password) on public.profiles to authenticated;
 
 -- courses and content: visible when the course is assigned to you; admin writes
 create policy course_read on public.courses for select to authenticated using (public.can_access_course(id));
 create policy course_admin on public.courses for all to authenticated using (public.is_admin()) with check (public.is_admin());
+-- a dept_focal owns (creates/edits) their own department's own courses
+create policy course_dept_focal on public.courses for all to authenticated
+  using (department_id is not null and public.is_focal_of(department_id))
+  with check (department_id is not null and public.is_focal_of(department_id));
+
 create policy section_read on public.course_sections for select to authenticated using (public.can_access_course(course_id));
 create policy section_admin on public.course_sections for all to authenticated using (public.is_admin()) with check (public.is_admin());
+create policy section_dept_focal on public.course_sections for all to authenticated
+  using (exists (select 1 from public.courses c where c.id = course_id and c.department_id is not null and public.is_focal_of(c.department_id)))
+  with check (exists (select 1 from public.courses c where c.id = course_id and c.department_id is not null and public.is_focal_of(c.department_id)));
+
 create policy resource_read on public.resources for select to authenticated using (public.can_access_course(course_id));
 create policy resource_admin on public.resources for all to authenticated using (public.is_admin()) with check (public.is_admin());
+create policy resource_dept_focal on public.resources for all to authenticated
+  using (exists (select 1 from public.courses c where c.id = course_id and c.department_id is not null and public.is_focal_of(c.department_id)))
+  with check (exists (select 1 from public.courses c where c.id = course_id and c.department_id is not null and public.is_focal_of(c.department_id)));
+
+-- topics: visible wherever the owning course is; teacher manages their own subject's topics,
+-- dept_focal manages topics across their whole department's own courses (oversight/cleanup)
+create policy topic_read on public.topics for select to authenticated
+  using (public.can_access_course((select course_id from public.course_sections where id = section_id)));
+create policy topic_teacher on public.topics for all to authenticated
+  using (public.is_teacher_of(section_id))
+  with check (public.is_teacher_of(section_id));
+create policy topic_dept_focal on public.topics for all to authenticated
+  using (exists (select 1 from public.course_sections cs join public.courses c on c.id = cs.course_id
+                 where cs.id = section_id and c.department_id is not null and public.is_focal_of(c.department_id)))
+  with check (exists (select 1 from public.course_sections cs join public.courses c on c.id = cs.course_id
+                 where cs.id = section_id and c.department_id is not null and public.is_focal_of(c.department_id)));
 
 create policy cd_read on public.course_departments for select to authenticated
   using (public.is_admin() or department_id = public.my_department());
@@ -283,9 +419,16 @@ create policy enr_admin on public.enrollments for all to authenticated using (pu
 -- questions: students may read the question text but never the answer key columns.
 create policy question_read on public.questions for select to authenticated using (public.can_access_course(course_id));
 create policy question_admin on public.questions for all to authenticated using (public.is_admin()) with check (public.is_admin());
+-- teacher manages questions in their own subject only; dept_focal across their whole department
+create policy question_teacher on public.questions for all to authenticated
+  using (public.is_teacher_of(section_id))
+  with check (public.is_teacher_of(section_id));
+create policy question_dept_focal on public.questions for all to authenticated
+  using (exists (select 1 from public.courses c where c.id = course_id and c.department_id is not null and public.is_focal_of(c.department_id)))
+  with check (exists (select 1 from public.courses c where c.id = course_id and c.department_id is not null and public.is_focal_of(c.department_id)));
 revoke select on public.questions from authenticated, anon;
-grant select (id, course_id, section_id, topic, difficulty, question, options, created_at, fingerprint) on public.questions to authenticated;
-grant insert, update, delete on public.questions to authenticated; -- still limited to admin by RLS
+grant select (id, course_id, section_id, topic, topic_id, cognitive_level, difficulty, question, options, created_at, fingerprint) on public.questions to authenticated;
+grant insert, update, delete on public.questions to authenticated; -- still limited by RLS above
 
 -- attempts: read own / department / all; writes only via the functions below
 create policy attempt_read on public.attempts for select to authenticated using (public.can_see_student(student_id));

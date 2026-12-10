@@ -6,7 +6,7 @@ import { StudentActions } from '@/components/StudentActions';
 
 export default async function StudentDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const me = await requireRole('super_admin', 'focal_person');
+  const me = await requireRole('super_admin', 'dept_focal');
   const db = await createClient();
   const { data: s } = await db.from('v_student_summary').select('full_name, email, roll_no, department_name, university_name').eq('student_id', id).maybeSingle();
   return (

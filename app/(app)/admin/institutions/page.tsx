@@ -5,16 +5,20 @@ import { Card, Empty, PageHeader, Badge } from '@/components/ui';
 import { ActionForm } from '@/components/forms/ActionForm';
 import { ConfirmButton } from '@/components/forms/ConfirmButton';
 import { createDepartment, createUniversity, deleteUniversity } from '@/app/actions/admin';
+import { createUniversityAdmin } from '@/app/actions/users';
+import { CreateAccountForm } from '@/components/CreateAccountForm';
 import { PROGRAMS } from '@/data/nsct/sections';
 
 export default async function Institutions() {
   await requireRole('super_admin');
   const db = await createClient();
-  const [{ data: unis }, { data: summary }] = await Promise.all([
+  const [{ data: unis }, { data: summary }, { data: admins }] = await Promise.all([
     db.from('universities').select('id, name, city, departments(id, name, code, program)').order('name'),
     db.from('v_department_summary').select('department_id, students'),
+    db.from('profiles').select('id, full_name, email, university_id').eq('role', 'university_admin'),
   ]);
   const studentCount = new Map((summary ?? []).map((s) => [s.department_id, s.students]));
+  const adminByUni = new Map((admins ?? []).map((a) => [a.university_id, a]));
   return (
     <div className="space-y-6">
       <PageHeader title="Universities & departments" subtitle="Register universities, then their departments. Open a department to add its focal person, students and courses." />
@@ -50,6 +54,14 @@ export default async function Institutions() {
       {!unis?.length ? <Empty>No universities registered yet.</Empty> : unis.map((u) => (
         <Card key={u.id} title={`${u.name}${u.city ? ` · ${u.city}` : ''}`}
           actions={<ConfirmButton label="Delete university" confirmLabel="Delete with all departments and students' links?" onConfirm={deleteUniversity.bind(null, u.id)} />}>
+          <div className="mb-4 rounded-lg border border-slate-200 p-3">
+            <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">University admin</div>
+            {adminByUni.has(u.id) ? (
+              <p className="text-sm text-slate-700"><b>{adminByUni.get(u.id)!.full_name}</b> · {adminByUni.get(u.id)!.email}</p>
+            ) : (
+              <CreateAccountForm scopeId={u.id} action={createUniversityAdmin} roleLabel="University admin" buttonLabel="Create university admin account" extraXlsxFields={{ University: u.name }} />
+            )}
+          </div>
           {!(u.departments as unknown[]).length ? <Empty>No departments yet.</Empty> : (
             <table className="table">
               <thead><tr><th>Department</th><th>Code</th><th>Programme</th><th className="text-right">Students</th><th></th></tr></thead>

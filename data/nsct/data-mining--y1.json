@@ -1,0 +1,655 @@
+{
+ "section": "data-mining",
+ "questions": [
+  {
+   "topic": "CRISP-DM",
+   "difficulty": "easy",
+   "question": "In the CRISP-DM methodology, which phase comes immediately before 'Modeling'?",
+   "options": [
+    "Data Preparation",
+    "Deployment",
+    "Business Understanding",
+    "Evaluation"
+   ],
+   "answer": 0,
+   "explanation": "CRISP-DM follows Business Understanding, Data Understanding, Data Preparation, Modeling, Evaluation and Deployment, so Data Preparation feeds directly into Modeling."
+  },
+  {
+   "topic": "CRISP-DM",
+   "difficulty": "easy",
+   "question": "Which CRISP-DM phase involves checking whether the mined patterns actually meet the original business objectives, before the model is deployed?",
+   "options": [
+    "Data Understanding",
+    "Evaluation",
+    "Business Understanding",
+    "Data Preparation"
+   ],
+   "answer": 1,
+   "explanation": "The Evaluation phase reviews whether the model satisfies the business success criteria defined earlier, before moving to Deployment."
+  },
+  {
+   "topic": "Data mining process",
+   "difficulty": "medium",
+   "question": "A telecom company first defines its churn-reduction goals, then profiles subscriber data for quality issues, then cleans and merges billing and call-record tables, then trains a churn model, and finally checks the model against the business goals before rolling it out. The step of merging billing and call-record tables belongs to which CRISP-DM phase?",
+   "options": [
+    "Business Understanding",
+    "Modeling",
+    "Data Preparation",
+    "Deployment"
+   ],
+   "answer": 2,
+   "explanation": "Cleaning and merging source tables into a single analysis-ready dataset is the Data Preparation phase, which happens before Modeling."
+  },
+  {
+   "topic": "Data types",
+   "difficulty": "easy",
+   "question": "A hotel records room ratings as 1-star, 2-star, 3-star, 4-star and 5-star. What type of attribute is this?",
+   "options": [
+    "Nominal",
+    "Ratio",
+    "Interval",
+    "Ordinal"
+   ],
+   "answer": 3,
+   "explanation": "The star ratings have a meaningful order but the gaps between them are not numerically defined, which is the definition of an ordinal attribute."
+  },
+  {
+   "topic": "Data types",
+   "difficulty": "easy",
+   "question": "Temperature measured in Celsius is an example of which attribute type, since 0 degrees C does not mean 'no temperature'?",
+   "options": [
+    "Interval",
+    "Ratio",
+    "Ordinal",
+    "Nominal"
+   ],
+   "answer": 0,
+   "explanation": "Interval attributes have meaningful differences but no true zero point; 0C is an arbitrary reference, not an absence of temperature."
+  },
+  {
+   "topic": "Data types",
+   "difficulty": "easy",
+   "question": "Which of these attributes is measured on a ratio scale, where a value of zero means a true absence of the quantity?",
+   "options": [
+    "Customer satisfaction rating (1-5)",
+    "Number of items purchased in a transaction",
+    "Exam grade (A, B, C, D)",
+    "Credit card expiry month"
+   ],
+   "answer": 1,
+   "explanation": "A count of zero items truly means none were purchased, giving a meaningful zero point and equal ratios, which defines a ratio-scaled attribute."
+  },
+  {
+   "topic": "Preprocessing",
+   "difficulty": "easy",
+   "question": "Which normalization technique rescales a value by dividing it by 10^j, where j is the smallest integer such that the maximum absolute value becomes less than 1?",
+   "options": [
+    "Min-max normalization",
+    "Z-score normalization",
+    "Decimal scaling normalization",
+    "Log transformation"
+   ],
+   "answer": 2,
+   "explanation": "Decimal scaling normalization moves the decimal point of attribute values by dividing by a power of 10 chosen so the largest value falls below 1."
+  },
+  {
+   "topic": "Preprocessing",
+   "difficulty": "medium",
+   "question": "An attribute ranges from 5 to 45. What is the min-max normalized value of 15, scaled to the range [0, 1]?",
+   "options": [
+    "0.20",
+    "0.33",
+    "0.15",
+    "0.25"
+   ],
+   "answer": 3,
+   "explanation": "Min-max normalization gives (15-5)/(45-5) = 10/40 = 0.25."
+  },
+  {
+   "topic": "Preprocessing",
+   "difficulty": "medium",
+   "question": "Marks in a quiz have mean 70 and standard deviation 5. What is the z-score of a student who scored 58?",
+   "options": [
+    "-2.4",
+    "-2.0",
+    "2.4",
+    "-1.4"
+   ],
+   "answer": 0,
+   "explanation": "The z-score is (x - mean)/sd = (58 - 70)/5 = -12/5 = -2.4."
+  },
+  {
+   "topic": "Preprocessing",
+   "difficulty": "medium",
+   "question": "An attribute ranges from 100 to 900. Using decimal scaling, by what power of 10 should every value be divided so that the largest absolute value becomes less than 1?",
+   "options": [
+    "10^2 (divide by 100)",
+    "10^3 (divide by 1000)",
+    "10^4 (divide by 10000)",
+    "10^1 (divide by 10)"
+   ],
+   "answer": 1,
+   "explanation": "900/1000 = 0.9, which is less than 1, and 1000 is the smallest such power of 10 since 900/100 = 9 is not less than 1."
+  },
+  {
+   "topic": "Preprocessing",
+   "difficulty": "hard",
+   "question": "An attribute ranges from 0 to 200, and is min-max normalized to the new range [-2, 2]. What does a raw value of 150 become?",
+   "options": [
+    "1.5",
+    "0.5",
+    "1.0",
+    "2.0"
+   ],
+   "answer": 2,
+   "explanation": "New value = (150-0)/(200-0) * (2 - (-2)) + (-2) = 0.75 * 4 - 2 = 3 - 2 = 1.0."
+  },
+  {
+   "topic": "Preprocessing",
+   "difficulty": "easy",
+   "question": "Replacing a missing categorical value with the most frequently occurring category of that attribute is called imputation by:",
+   "options": [
+    "Mean",
+    "Median",
+    "Regression",
+    "Mode"
+   ],
+   "answer": 3,
+   "explanation": "For categorical attributes, the most frequent category is the mode, so filling gaps with it is called mode imputation."
+  },
+  {
+   "topic": "Preprocessing",
+   "difficulty": "medium",
+   "question": "A numeric attribute has values 12, 18, ?, 24, 30, ? (two missing). After mean imputation using the four known values, what value replaces each '?'?",
+   "options": [
+    "21",
+    "18",
+    "24",
+    "20"
+   ],
+   "answer": 0,
+   "explanation": "The mean of the known values is (12+18+24+30)/4 = 84/4 = 21, and both missing entries are replaced with this mean."
+  },
+  {
+   "topic": "Preprocessing",
+   "difficulty": "medium",
+   "question": "A bin after sorting contains the values {4, 15, 21, 28}. What does the bin hold after smoothing by bin boundaries?",
+   "options": [
+    "{4, 15, 21, 28} unchanged",
+    "{4, 4, 28, 28}",
+    "{17, 17, 17, 17}",
+    "{4, 17, 17, 28}"
+   ],
+   "answer": 1,
+   "explanation": "Each value is replaced by the nearer of the bin's min (4) or max (28): 15 is closer to 4, and 21 is closer to 28, while the boundary values stay the same."
+  },
+  {
+   "topic": "Preprocessing",
+   "difficulty": "easy",
+   "question": "Smoothing a bin of sorted values by replacing every value in the bin with the bin's median is known as smoothing by:",
+   "options": [
+    "Bin means",
+    "Bin boundaries",
+    "Bin medians",
+    "Equal-width binning"
+   ],
+   "answer": 2,
+   "explanation": "Smoothing by bin medians replaces every value in a bin with that bin's median value."
+  },
+  {
+   "topic": "Discretization",
+   "difficulty": "medium",
+   "question": "Values from 10 to 90 are discretized into 4 equal-width bins. Which bin does the value 55 fall into (bins numbered 1 to 4 from lowest to highest)?",
+   "options": [
+    "Bin 2",
+    "Bin 4",
+    "Bin 1",
+    "Bin 3"
+   ],
+   "answer": 3,
+   "explanation": "Each bin has width (90-10)/4 = 20, giving bins [10,30), [30,50), [50,70), [70,90], so 55 falls in the third bin, [50,70)."
+  },
+  {
+   "topic": "Discretization",
+   "difficulty": "hard",
+   "question": "The sorted values 2, 4, 6, 8, 10, 12, 14, 16, 18, 20 are split into 5 equal-frequency bins. Which values fall in the 3rd bin?",
+   "options": [
+    "10 and 12",
+    "6 and 8",
+    "14 and 16",
+    "8 and 10"
+   ],
+   "answer": 0,
+   "explanation": "With 10 values split into 5 equal-frequency bins of 2 values each, the bins are {2,4},{6,8},{10,12},{14,16},{18,20}, so the third bin holds 10 and 12."
+  },
+  {
+   "topic": "Discretization",
+   "difficulty": "easy",
+   "question": "Grouping continuous ages into categories such as 'Child', 'Teen', 'Adult' and 'Senior' is an example of:",
+   "options": [
+    "Normalization",
+    "Discretization",
+    "Aggregation",
+    "Sampling"
+   ],
+   "answer": 1,
+   "explanation": "Converting a continuous attribute into a small number of discrete categories is called discretization."
+  },
+  {
+   "topic": "Distance measures",
+   "difficulty": "medium",
+   "question": "What is the Euclidean distance between points (1, 2) and (4, 6)?",
+   "options": [
+    "7",
+    "4.5",
+    "5",
+    "6"
+   ],
+   "answer": 2,
+   "explanation": "Euclidean distance = sqrt((4-1)^2 + (6-2)^2) = sqrt(9+16) = sqrt(25) = 5."
+  },
+  {
+   "topic": "Distance measures",
+   "difficulty": "medium",
+   "question": "What is the Manhattan distance between points (3, -2, 5) and (1, 4, 2)?",
+   "options": [
+    "9",
+    "13",
+    "7",
+    "11"
+   ],
+   "answer": 3,
+   "explanation": "Manhattan distance sums absolute differences: |3-1| + |-2-4| + |5-2| = 2 + 6 + 3 = 11."
+  },
+  {
+   "topic": "Distance measures",
+   "difficulty": "easy",
+   "question": "The Minkowski distance with parameter p = 2 is equivalent to the:",
+   "options": [
+    "Euclidean distance",
+    "Manhattan distance",
+    "Chebyshev distance",
+    "Hamming distance"
+   ],
+   "answer": 0,
+   "explanation": "Setting p = 2 in the Minkowski distance formula reduces it to the familiar Euclidean distance."
+  },
+  {
+   "topic": "Similarity measures",
+   "difficulty": "medium",
+   "question": "Two binary attribute vectors are x = (1,1,0,0,1) and y = (1,0,0,1,1). What is the Hamming distance between them?",
+   "options": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ],
+   "answer": 1,
+   "explanation": "Comparing position by position, x and y differ only at the 2nd and 4th positions, giving a Hamming distance of 2."
+  },
+  {
+   "topic": "Similarity measures",
+   "difficulty": "hard",
+   "question": "Basket X = {rice, oil, sugar, tea} and basket Y = {oil, sugar, salt, flour, tea}. What is the Jaccard similarity between X and Y?",
+   "options": [
+    "0.6",
+    "0.33",
+    "0.5",
+    "0.75"
+   ],
+   "answer": 2,
+   "explanation": "The intersection {oil, sugar, tea} has 3 items and the union {rice, oil, sugar, tea, salt, flour} has 6 items, so Jaccard similarity = 3/6 = 0.5."
+  },
+  {
+   "topic": "Similarity measures",
+   "difficulty": "hard",
+   "question": "What is the cosine similarity between vectors x = (3, 4) and y = (4, 3)? (round to two decimals)",
+   "options": [
+    "0.80",
+    "1.00",
+    "0.75",
+    "0.96"
+   ],
+   "answer": 3,
+   "explanation": "Dot product = 3*4+4*3 = 24, and |x| = |y| = 5, so cosine similarity = 24/(5*5) = 24/25 = 0.96."
+  },
+  {
+   "topic": "Association rules",
+   "difficulty": "easy",
+   "question": "The lift of a rule A to B is defined as:",
+   "options": [
+    "confidence(A to B) divided by support(B)",
+    "support(A to B) divided by support(A)",
+    "support(A) multiplied by support(B)",
+    "confidence(A to B) divided by support(A)"
+   ],
+   "answer": 0,
+   "explanation": "Lift measures how much more often A and B occur together than expected if independent, computed as confidence(A to B) / support(B)."
+  },
+  {
+   "topic": "Association rules",
+   "difficulty": "medium",
+   "question": "In a store with 500 transactions, 120 contain juice and 80 contain juice and sandwiches together. What is the confidence of the rule juice to sandwiches?",
+   "options": [
+    "about 0.24",
+    "about 0.67",
+    "about 0.16",
+    "about 0.60"
+   ],
+   "answer": 1,
+   "explanation": "Confidence = count(juice and sandwiches) / count(juice) = 80/120 = 0.667."
+  },
+  {
+   "topic": "Association rules",
+   "difficulty": "medium",
+   "question": "support(bread) = 0.5, support(butter) = 0.4, support(bread and butter together) = 0.3. What is the lift of the rule bread to butter?",
+   "options": [
+    "1.2",
+    "0.75",
+    "1.5",
+    "2.0"
+   ],
+   "answer": 2,
+   "explanation": "Confidence = 0.3/0.5 = 0.6, and lift = confidence/support(butter) = 0.6/0.4 = 1.5."
+  },
+  {
+   "topic": "Association rules",
+   "difficulty": "hard",
+   "question": "A rule X to Y has lift = 0.8. What can be correctly concluded?",
+   "options": [
+    "X and Y are independent",
+    "X and Y are strongly positively correlated",
+    "The rule has very high confidence",
+    "X and Y are negatively correlated; buying X makes buying Y less likely"
+   ],
+   "answer": 3,
+   "explanation": "A lift below 1 means X and Y co-occur less often than expected under independence, indicating a negative correlation."
+  },
+  {
+   "topic": "Association rules",
+   "difficulty": "medium",
+   "question": "In an electronics shop with 800 transactions, 200 contain a charger and 60 contain both a charger and earphones. What is the support of the rule charger to earphones?",
+   "options": [
+    "0.075",
+    "0.3",
+    "0.25",
+    "0.133"
+   ],
+   "answer": 0,
+   "explanation": "Support of a rule is the joint occurrence over all transactions: 60/800 = 0.075."
+  },
+  {
+   "topic": "Association rules",
+   "difficulty": "hard",
+   "question": "support(A) = 0.25, support(B) = 0.20, and A and B are statistically independent. What is support(A and B occurring together)?",
+   "options": [
+    "0.45",
+    "0.05",
+    "0.025",
+    "0.20"
+   ],
+   "answer": 1,
+   "explanation": "Under independence, the joint support equals the product of the individual supports: 0.25 * 0.20 = 0.05."
+  },
+  {
+   "topic": "Apriori",
+   "difficulty": "medium",
+   "question": "Apriori has found frequent 1-itemsets {A, B, C, D}. How many candidate 2-itemsets does the join step generate before pruning?",
+   "options": [
+    "4",
+    "8",
+    "6",
+    "10"
+   ],
+   "answer": 2,
+   "explanation": "The number of 2-item combinations from 4 items is C(4,2) = 6."
+  },
+  {
+   "topic": "Apriori",
+   "difficulty": "hard",
+   "question": "Frequent 2-itemsets are L2 = {AB, AC, AD, BC, CD}. Which 3-itemset candidate generated by the Apriori join step gets removed during pruning?",
+   "options": [
+    "ABC, because BC is not a frequent 2-itemset",
+    "ACD, because CD is not a frequent 2-itemset",
+    "BCD, because it was never generated by the join step",
+    "ABD, because BD is not a frequent 2-itemset"
+   ],
+   "answer": 3,
+   "explanation": "Joining items sharing a common prefix item from L2 produces candidates ABC, ABD and ACD; ABD fails the prune test because its subset BD is not in L2, while ABC and ACD have all subsets present."
+  },
+  {
+   "topic": "FP-growth",
+   "difficulty": "easy",
+   "question": "In FP-growth, items in each transaction are inserted into the FP-tree after being sorted by:",
+   "options": [
+    "Descending order of frequency (support count)",
+    "Ascending alphabetical order",
+    "Ascending order of frequency",
+    "The order they appear in the original transaction"
+   ],
+   "answer": 0,
+   "explanation": "FP-growth sorts items within each transaction by descending support count before inserting them into the FP-tree, so shared prefixes merge efficiently."
+  },
+  {
+   "topic": "Frequent itemsets",
+   "difficulty": "hard",
+   "question": "Frequent itemsets with minimum support count 3 are: A:6, B:5, C:4, AB:5, AC:4, BC:3, ABC:3. Which itemsets are maximal frequent?",
+   "options": [
+    "AB, AC and BC",
+    "Only ABC",
+    "A, B and C",
+    "All of the listed itemsets"
+   ],
+   "answer": 1,
+   "explanation": "A maximal frequent itemset has no frequent superset; ABC is the largest itemset here and every other listed itemset has ABC as a frequent superset, so only ABC is maximal."
+  },
+  {
+   "topic": "FP-growth",
+   "difficulty": "hard",
+   "question": "Transactions, after removing infrequent items and sorting by descending frequency, are T1: {b, a, c}, T2: {b, a}, T3: {b, c}, T4: {a, c}. Item b is the most frequent item overall. Which item is placed as the root's child by the largest number of transaction paths when the FP-tree is built?",
+   "options": [
+    "a, because it is the second most frequent item",
+    "c, because it appears in all transactions",
+    "b, because it is the most frequent item and starts most transaction paths",
+    "Both b and a equally share the root's first child position"
+   ],
+   "answer": 2,
+   "explanation": "T1, T2 and T3 all begin with b after sorting, so three of the four paths share b as the first node under the root, while only T4 (which lacks b) starts with a."
+  },
+  {
+   "topic": "Classification",
+   "difficulty": "easy",
+   "question": "In a decision tree, the Gini index for a node is minimized (equal to 0) when:",
+   "options": [
+    "The node has equal numbers of all classes",
+    "The node has the maximum number of examples",
+    "The tree has reached its maximum depth",
+    "All examples in the node belong to a single class"
+   ],
+   "answer": 3,
+   "explanation": "The Gini index measures class impurity, and it reaches its minimum value of 0 only when a node is pure, containing examples of just one class."
+  },
+  {
+   "topic": "Classification",
+   "difficulty": "medium",
+   "question": "A node has 8 'Yes' and 8 'No' examples. What is its entropy (base 2)?",
+   "options": [
+    "1",
+    "0.5",
+    "0",
+    "2"
+   ],
+   "answer": 0,
+   "explanation": "With equal proportions (p = 0.5 for each class), entropy = -0.5*log2(0.5) - 0.5*log2(0.5) = 0.5 + 0.5 = 1."
+  },
+  {
+   "topic": "Classification",
+   "difficulty": "medium",
+   "question": "A node has 9 'Yes' and 1 'No' example. What is its Gini index?",
+   "options": [
+    "0.09",
+    "0.18",
+    "0.82",
+    "0.90"
+   ],
+   "answer": 1,
+   "explanation": "Gini index = 1 - (p_yes^2 + p_no^2) = 1 - (0.81 + 0.01) = 1 - 0.82 = 0.18."
+  },
+  {
+   "topic": "Classification",
+   "difficulty": "hard",
+   "question": "A parent node has 10 'Yes' and 10 'No' (entropy = 1). It is split into a left child with 8 Yes, 2 No and a right child with 2 Yes, 8 No, each child having 10 examples. What is the information gain of this split?",
+   "options": [
+    "about 0.50",
+    "about 0.72",
+    "about 0.28",
+    "about 1.00"
+   ],
+   "answer": 2,
+   "explanation": "Each child has entropy of about 0.722 (from proportions 0.8/0.2), and since both children are the same size the weighted average entropy is also about 0.722, giving information gain = 1 - 0.722 = 0.278."
+  },
+  {
+   "topic": "Classification",
+   "difficulty": "hard",
+   "question": "A decision tree achieves 100% accuracy on the training set but only 65% accuracy on an independent test set, while a simpler tree of smaller depth achieves 90% training accuracy and 85% test accuracy. What should the analyst conclude and do?",
+   "options": [
+    "The first tree is underfitting; grow it even deeper",
+    "The test set is mislabeled and should be discarded",
+    "Both trees perform equally well, so either can be deployed",
+    "The first tree is overfitting; prefer the simpler, pruned tree"
+   ],
+   "answer": 3,
+   "explanation": "A huge gap between training and test accuracy, resolved by a shallower tree with better test performance, is a classic sign of overfitting that pruning or limiting depth corrects."
+  },
+  {
+   "topic": "Classification",
+   "difficulty": "easy",
+   "question": "In the k-nearest neighbor (KNN) algorithm, increasing the value of k generally makes the decision boundary:",
+   "options": [
+    "Smoother and less sensitive to noise",
+    "Sharper and more sensitive to noise",
+    "Unrelated to the boundary shape",
+    "Always more accurate on the training set"
+   ],
+   "answer": 0,
+   "explanation": "Averaging over more neighbors reduces the influence of individual noisy points, producing a smoother decision boundary as k increases."
+  },
+  {
+   "topic": "Classification",
+   "difficulty": "medium",
+   "question": "For a query point, the five nearest training points sorted by distance are labelled: Spam, Spam, Not Spam, Spam, Not Spam. Using k = 3 and majority vote on the 3 closest points, what is the predicted class?",
+   "options": [
+    "Not Spam",
+    "Spam",
+    "Tie, no prediction possible",
+    "Depends on distance weighting only"
+   ],
+   "answer": 1,
+   "explanation": "The three closest points are Spam, Spam and Not Spam, so the majority vote (2 out of 3) predicts Spam."
+  },
+  {
+   "topic": "Classification",
+   "difficulty": "hard",
+   "question": "A dataset has two classes with very different sizes (900 majority-class points and 100 minority-class points), and KNN with k = 15 is used. What problem is most likely to occur, and why?",
+   "options": [
+    "KNN cannot run at all on imbalanced data",
+    "The minority class will always be predicted correctly",
+    "The majority class tends to dominate the neighborhood, so minority-class points are often misclassified",
+    "Increasing k will always fix the imbalance problem completely"
+   ],
+   "answer": 2,
+   "explanation": "With a large k on an imbalanced dataset, most neighborhoods are filled mainly with majority-class points, biasing predictions toward the majority class."
+  },
+  {
+   "topic": "Classification",
+   "difficulty": "hard",
+   "question": "A naive Bayes model has P(Yes) = 0.5, P(No) = 0.5, P(Rainy | Yes) = 0.4 and P(Rainy | No) = 0.1. For a day that is Rainy, which class is predicted (ignoring the normalizing constant)?",
+   "options": [
+    "No, because 0.1 is less than 0.4",
+    "Yes and No are equally likely",
+    "No, because P(No) is also 0.5",
+    "Yes, because 0.5 times 0.4 is greater than 0.5 times 0.1"
+   ],
+   "answer": 3,
+   "explanation": "The unnormalized posterior scores are 0.5*0.4 = 0.2 for Yes and 0.5*0.1 = 0.05 for No, so Yes has the higher score and is predicted."
+  },
+  {
+   "topic": "Classification",
+   "difficulty": "hard",
+   "question": "A naive Bayes spam filter has P(Spam) = 0.3, P(Ham) = 0.7, P('free' | Spam) = 0.6, P('free' | Ham) = 0.05, P('urgent' | Spam) = 0.4 and P('urgent' | Ham) = 0.02. For an email containing both words 'free' and 'urgent', assuming conditional independence, which class is predicted?",
+   "options": [
+    "Spam, because its unnormalized score (0.072) is far higher than Ham's (0.0007)",
+    "Ham, because P(Ham) is higher",
+    "Spam and Ham are equally likely",
+    "Ham, because 'free' is more common in Ham overall"
+   ],
+   "answer": 0,
+   "explanation": "Spam's score is 0.3*0.6*0.4 = 0.072 and Ham's score is 0.7*0.05*0.02 = 0.0007, so Spam is overwhelmingly predicted despite the lower prior."
+  },
+  {
+   "topic": "Classification",
+   "difficulty": "easy",
+   "question": "Naive Bayes classifiers make which simplifying assumption about the attributes of an instance, given its class?",
+   "options": [
+    "The attributes are perfectly correlated with each other",
+    "The attributes are conditionally independent of each other",
+    "There is only one relevant attribute",
+    "All attributes must be numeric"
+   ],
+   "answer": 1,
+   "explanation": "Naive Bayes assumes that, given the class label, the attributes contribute independently to the probability, which is why it is called 'naive'."
+  },
+  {
+   "topic": "Classification",
+   "difficulty": "easy",
+   "question": "Combining predictions from many decision trees trained on different bootstrap samples of the data, and averaging or voting their results, is the core idea behind:",
+   "options": [
+    "K-means clustering",
+    "Apriori algorithm",
+    "Random forest (bagging)",
+    "Single-linkage hierarchical clustering"
+   ],
+   "answer": 2,
+   "explanation": "Random forest builds many trees on bootstrap samples and combines their votes, which is the bagging approach to ensemble learning."
+  },
+  {
+   "topic": "Classification",
+   "difficulty": "easy",
+   "question": "Which of the following is a typical remedy for a decision tree that is overfitting the training data?",
+   "options": [
+    "Increase the tree's maximum depth further",
+    "Remove the test set entirely",
+    "Train on fewer, more repeated copies of the same examples",
+    "Prune the tree or limit its maximum depth"
+   ],
+   "answer": 3,
+   "explanation": "Pruning or restricting tree depth reduces model complexity and helps an overfit tree generalize better to unseen data."
+  },
+  {
+   "topic": "Classification",
+   "difficulty": "easy",
+   "question": "A boosting algorithm such as AdaBoost builds successive weak classifiers mainly by:",
+   "options": [
+    "Giving higher weight to training examples that previous classifiers misclassified",
+    "Training all classifiers independently on random disjoint subsets",
+    "Always using the same weights for every example",
+    "Discarding all misclassified examples from future rounds"
+   ],
+   "answer": 0,
+   "explanation": "Boosting focuses each new weak classifier on the examples earlier classifiers got wrong by increasing their weights, gradually improving overall performance."
+  },
+  {
+   "topic": "Classification",
+   "difficulty": "hard",
+   "question": "A support vector machine with a linear kernel separates two classes using a hyperplane that maximizes the margin. If the data is not linearly separable in its original feature space, which approach lets an SVM still classify it effectively?",
+   "options": [
+    "Always increase the number of training examples until it becomes separable",
+    "Apply a kernel function (e.g., polynomial or RBF) to map data into a higher-dimensional space",
+    "Switch to the Apriori algorithm instead",
+    "Remove the margin constraint from the optimization"
+   ],
+   "answer": 1,
+   "explanation": "The kernel trick implicitly projects data into a higher-dimensional space where a linear separator can correspond to a non-linear boundary in the original space."
+  }
+ ]
+}

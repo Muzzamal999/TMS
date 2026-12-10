@@ -8,7 +8,7 @@ import { WeakTopics } from '@/components/WeakTopics';
 import type { DepartmentSummary, SectionStat, StudentSummary } from '@/lib/types';
 
 export default async function FocalHome() {
-  const me = await requireRole('focal_person');
+  const me = await requireRole('dept_focal');
   const dept = await getMyDepartment(me.department_id);
   if (!dept) return <Notice tone="warn">Your account is not linked to a department. Please contact the super admin.</Notice>;
   const db = await createClient();
@@ -32,16 +32,16 @@ export default async function FocalHome() {
     <div className="space-y-6">
       <PageHeader title={dept.name} subtitle={`${dept.university}${dept.program ? ` · ${dept.program}` : ''}`}
         actions={<Link href="/focal/register" className="btn-primary">Register students</Link>} />
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
+      <div className="stagger-children grid grid-cols-2 gap-4 lg:grid-cols-5">
         <Stat label="Students" value={s?.students ?? 0} />
         <Stat label="Ever active" value={s?.active_students ?? 0} />
         <Stat label="Active this week" value={activeWeek} />
         <Stat label="Tests submitted" value={s?.attempts ?? 0} />
         <Stat label="Average score" value={<ScoreBadge score={s?.avg_score} />} />
       </div>
-      <Card title="Courses available to your students">
+      <Card title="Courses available to your students" actions={<Link href="/focal/courses" className="link text-sm">Manage department courses →</Link>}>
         {courses?.length ? <ul className="list-disc pl-5 text-sm">{courses.map((c) => <li key={c.id}><b>{c.code}</b> {c.title}</li>)}</ul>
-          : <Empty>No course is assigned to your department yet. Ask the super admin to assign the NSCT course.</Empty>}
+          : <Empty>No course is assigned to your department yet. Ask the super admin to assign the NSCT course, or create your own below.</Empty>}
       </Card>
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="Department's weakest topics"><WeakTopics rows={topics ?? []} min={5} /></Card>

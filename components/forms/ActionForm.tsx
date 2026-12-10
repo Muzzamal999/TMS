@@ -19,8 +19,8 @@ export function ActionForm({ action, children, className = '', submitLabel = 'Sa
       {children}
       <div className="flex items-center gap-3">
         <button className="btn-primary" disabled={pending}>{pending ? 'Saving…' : submitLabel}</button>
-        {state.ok && <span className="text-sm text-emerald-700">{state.ok}</span>}
-        {state.error && <span className="text-sm text-red-600">{state.error}</span>}
+        {state.ok && <span className="animate-fade-in-up text-sm text-emerald-700">{state.ok}</span>}
+        {state.error && <span className="animate-fade-in-up text-sm text-red-600">{state.error}</span>}
       </div>
     </form>
   );

@@ -1,0 +1,655 @@
+{
+ "section": "software-construction",
+ "questions": [
+  {
+   "topic": "Coupling and cohesion",
+   "difficulty": "hard",
+   "question": "Module A calls a function in Module B by passing an integer flag that tells Module B which internal branch of logic to execute, for example 1 means validate only and 2 means validate and save. Which type of coupling is this, and why is it considered worse than simple data coupling?",
+   "options": [
+    "Control coupling: the passed value tells Module B which internal logic branch to execute, which is more fragile than simple data coupling because B's behaviour changes based on hidden flag meanings the caller must know",
+    "Content coupling: Module B directly accesses Module A's private internals",
+    "Common coupling: both modules read and write the same global variable",
+    "Data coupling: a single primitive value is passed with no shared meaning beyond its value"
+   ],
+   "answer": 0,
+   "explanation": "Passing a flag that dictates internal control flow is control coupling, tighter than plain data coupling because caller and callee must agree on hidden flag semantics rather than just a value's meaning."
+  },
+  {
+   "topic": "Coupling and cohesion",
+   "difficulty": "hard",
+   "question": "A utility class StringUtils has unrelated static methods: reverse(String), isValidEmail(String) and computeTax(double). The methods happen to take similar-looking parameter types but perform completely unrelated tasks with no shared purpose. What kind of cohesion does this class have, and is that desirable?",
+   "options": [
+    "Functional cohesion, the strongest kind, where every part contributes to one single well-defined task; it is desirable",
+    "Coincidental cohesion, the weakest kind, where unrelated functions are grouped only by chance or convenience; it is generally undesirable",
+    "Sequential cohesion, where outputs of one part feed the next; it is desirable",
+    "Logical cohesion, where operations are grouped because they are logically similar categories; it is always best"
+   ],
+   "answer": 1,
+   "explanation": "Grouping unrelated functions with no shared purpose is coincidental cohesion, the weakest and least desirable form, since the class has no single clear responsibility."
+  },
+  {
+   "topic": "Encapsulation",
+   "difficulty": "easy",
+   "question": "What is a key benefit of encapsulating an object's fields as private and exposing only necessary methods?",
+   "options": [
+    "It makes the class run faster at execution time",
+    "It guarantees the class never has bugs",
+    "Internal representation can change later without breaking code outside the class, as long as the public interface stays the same",
+    "It removes the need for any unit tests"
+   ],
+   "answer": 2,
+   "explanation": "Encapsulation hides implementation details behind a stable interface, so internal changes do not ripple out to every caller."
+  },
+  {
+   "topic": "Code metrics",
+   "difficulty": "hard",
+   "question": "What is the cyclomatic complexity of this function, counting one decision point for each if or elif and using the standard formula of decision points plus one?\ndef classify(x):\n    if x < 0:\n        return 'negative'\n    elif x == 0:\n        return 'zero'\n    elif x < 10:\n        return 'small'\n    else:\n        return 'large'",
+   "options": [
+    "3",
+    "5",
+    "2",
+    "4"
+   ],
+   "answer": 3,
+   "explanation": "There are three decision points, the if and two elif checks, so cyclomatic complexity equals 3 + 1 = 4."
+  },
+  {
+   "topic": "Technical debt",
+   "difficulty": "easy",
+   "question": "What does 'technical debt' refer to in software construction?",
+   "options": [
+    "The implied future cost of extra rework caused by choosing a quick, easy solution now instead of a better approach that would take longer",
+    "Money owed to a hosting provider for cloud servers",
+    "The number of open bugs in a bug tracker",
+    "The total lines of code in a legacy system"
+   ],
+   "answer": 0,
+   "explanation": "Technical debt is a metaphor for the extra future effort created when short-term shortcuts are chosen over more thorough solutions."
+  },
+  {
+   "topic": "Concurrency",
+   "difficulty": "hard",
+   "question": "Two threads both run this method on a shared, non-thread-safe HashMap balances without any synchronization:\nif (!balances.containsKey(id)) {\n  balances.put(id, 0);\n}\nbalances.put(id, balances.get(id) + amount);\nWhat problem can occur, and why?",
+   "options": [
+    "No problem, because HashMap automatically synchronizes all operations",
+    "A race condition: both threads can see containsKey(id) as false at the same time, or read the same old value before the other's update is visible, leading to a lost update or inconsistent state",
+    "A compile error, because put() cannot be called twice",
+    "A deadlock, because both threads wait for each other forever"
+   ],
+   "answer": 1,
+   "explanation": "Without synchronization, the check-then-act and read-then-write steps can interleave between threads, causing lost updates; plain HashMap provides no thread safety."
+  },
+  {
+   "topic": "Concurrency",
+   "difficulty": "hard",
+   "question": "Thread 1 locks accountA then tries to lock accountB. Thread 2 locks accountB then tries to lock accountA, at the same time. Both threads then wait forever. What causes this deadlock, and what is a standard fix?",
+   "options": [
+    "Using too many threads; fix by using only one thread for everything",
+    "Using HashMap instead of ConcurrentHashMap; fix by switching collections",
+    "Inconsistent lock ordering between threads; fix by always acquiring locks in a single, consistent global order, such as by account ID, across all threads",
+    "Garbage collection pausing both threads; fix by disabling garbage collection"
+   ],
+   "answer": 2,
+   "explanation": "Circular waiting caused by acquiring locks in different orders is a classic deadlock; enforcing a consistent lock acquisition order across all threads prevents it."
+  },
+  {
+   "topic": "Concurrency",
+   "difficulty": "hard",
+   "question": "A class Point has private final int x, y fields set only in the constructor, with no setters, and no method ever mutates its own fields. Multiple threads read the same Point instance concurrently without any locks. Is this safe, and why?",
+   "options": [
+    "No, because any object shared between threads needs explicit synchronized blocks regardless of mutability",
+    "No, because final fields are still mutable through reflection by default in normal production code",
+    "Yes, but only if exactly two threads are used",
+    "Yes, it is thread-safe: since the object is immutable after construction, assuming safe publication, there is no shared mutable state for threads to race on"
+   ],
+   "answer": 3,
+   "explanation": "Immutable objects with no mutable state cannot be corrupted by concurrent reads, so no synchronization is needed for safe concurrent access once properly published."
+  },
+  {
+   "topic": "Static analysis",
+   "difficulty": "easy",
+   "question": "What is the main purpose of a static analysis tool or linter, such as ESLint, Pylint or SonarQube, in software construction?",
+   "options": [
+    "To examine source code without executing it, flagging style violations, potential bugs and code smells early",
+    "To execute the program and measure its performance under load",
+    "To automatically fix all business logic bugs",
+    "To deploy the application to production servers"
+   ],
+   "answer": 0,
+   "explanation": "Static analysis inspects code structure and patterns without running it, catching many issues before tests or runtime even execute."
+  },
+  {
+   "topic": "Logging",
+   "difficulty": "medium",
+   "question": "A payment service logs every successful transaction at ERROR level so operators 'definitely notice them in the dashboard'. What is the problem with this choice, and what level should be used instead?",
+   "options": [
+    "ERROR level messages are not written to any log file, so this works fine",
+    "Routine successful events should be logged at INFO or DEBUG level; misusing ERROR for normal events drowns out real failures and triggers false alerts",
+    "There is no problem; more ERROR logs always mean better visibility",
+    "Successful transactions should not be logged at all, at any level"
+   ],
+   "answer": 1,
+   "explanation": "Log levels communicate severity; using ERROR for routine success buries genuine failures in noise and desensitizes operators to real alerts."
+  },
+  {
+   "topic": "Logging",
+   "difficulty": "easy",
+   "question": "Which of the following should generally NOT be written to application logs, even at DEBUG level?",
+   "options": [
+    "The name of the function that handled a request",
+    "A request's unique correlation ID",
+    "Full credit card numbers, passwords or other sensitive personal data",
+    "The HTTP status code returned"
+   ],
+   "answer": 2,
+   "explanation": "Logging sensitive data creates a security and compliance risk, since logs are often stored, shipped and retained far longer and more widely than intended."
+  },
+  {
+   "topic": "Refactoring",
+   "difficulty": "easy",
+   "question": "A class FileLogger is used throughout a codebase, but tests want to substitute a fake logger. The team extracts a Logger interface containing FileLogger's public methods and makes FileLogger implement it, so other code can depend on Logger instead. Which refactoring is this?",
+   "options": [
+    "Extract Superclass",
+    "Inline Class",
+    "Collapse Hierarchy",
+    "Extract Interface"
+   ],
+   "answer": 3,
+   "explanation": "Extract Interface pulls out a common interface from an existing class so other code can depend on the abstraction instead of the concrete type."
+  },
+  {
+   "topic": "Refactoring",
+   "difficulty": "hard",
+   "question": "Consider this method:\ndouble calc() {\n  double basePrice = quantity * itemPrice;\n  if (basePrice > 1000) {\n    return basePrice * 0.95;\n  }\n  return basePrice;\n}\nApplying 'Replace Temp with Query' to the local variable basePrice means:",
+   "options": [
+    "Extracting a basePrice() method that recomputes quantity * itemPrice, and calling that method wherever the temporary variable was used, removing the local variable",
+    "Deleting the discount logic entirely",
+    "Turning basePrice into a global variable shared across the class",
+    "Renaming basePrice to totalPrice without changing its computation"
+   ],
+   "answer": 0,
+   "explanation": "Replace Temp with Query moves a local variable's expression into its own method, letting other methods reuse the same computation without duplicating the logic."
+  },
+  {
+   "topic": "Refactoring",
+   "difficulty": "medium",
+   "question": "This code is hard to read:\nif (date.before(SUMMER_START) || date.after(SUMMER_END)) {\n  charge = quantity * winterRate + winterServiceCharge;\n} else {\n  charge = quantity * summerRate;\n}\nApplying 'Decompose Conditional' means:",
+   "options": [
+    "Removing the else branch entirely",
+    "Extracting the condition and each branch into well-named methods, such as notSummer(date), winterCharge(quantity) and summerCharge(quantity), so the if statement reads like a summary",
+    "Merging both branches into a single formula using multiplication by a boolean",
+    "Converting the if into a switch statement on the date's month number"
+   ],
+   "answer": 1,
+   "explanation": "Decompose Conditional extracts the condition and each branch's logic into named methods, making the overall structure self-explanatory."
+  },
+  {
+   "topic": "Refactoring",
+   "difficulty": "easy",
+   "question": "A class has a public field, public String email, accessed directly throughout the codebase. The team wants to add validation whenever the email changes, without having to find every assignment site first. Which refactoring enables this?",
+   "options": [
+    "Extract Class",
+    "Replace Magic Number with Symbolic Constant",
+    "Encapsulate Field: make the field private and add getEmail and setEmail accessor methods, so setEmail can validate input",
+    "Inline Method"
+   ],
+   "answer": 2,
+   "explanation": "Encapsulating a field behind accessors lets validation or other logic be added centrally inside the setter, without touching every call site."
+  },
+  {
+   "topic": "Refactoring",
+   "difficulty": "hard",
+   "question": "A class Employee has a constructor Employee(String type, ...) where type is \"ENGINEER\", \"MANAGER\" or \"INTERN\", and the constructor body branches internally to set up type-specific fields, while ideally it should return a different subclass per type. Which refactoring addresses this, and how?",
+   "options": [
+    "Replace Method with Method Object, turning the constructor into its own class",
+    "Inline the constructor into every call site",
+    "Add more constructor overloads, one per possible type string",
+    "Replace Constructor with Factory Method: introduce a static method such as Employee.create(type, ...) that decides internally which subclass to instantiate and return, hiding that decision from callers"
+   ],
+   "answer": 3,
+   "explanation": "A constructor cannot change which class is instantiated, but a static factory method can decide and return the correct subclass, hiding that decision from callers."
+  },
+  {
+   "topic": "Dependency management",
+   "difficulty": "medium",
+   "question": "In an Inversion of Control, or Dependency Injection, framework such as Spring, who is responsible for creating a service's dependencies and providing them to it?",
+   "options": [
+    "The container or framework creates and injects the dependencies into the service, rather than the service creating them itself",
+    "The service always creates its own dependencies using the new keyword",
+    "The end user manually supplies dependencies at runtime through the UI",
+    "Dependencies are never needed once a framework is used"
+   ],
+   "answer": 0,
+   "explanation": "Inversion of Control hands over object creation and wiring to a container, so the service only declares what it needs rather than constructing it."
+  },
+  {
+   "topic": "Dependency management",
+   "difficulty": "hard",
+   "question": "A package.json lists \"lodash\": \"~4.17.10\". Using the standard tilde range semantics, which of these versions is npm allowed to install?",
+   "options": [
+    "4.18.0",
+    "4.17.21",
+    "5.0.0",
+    "4.16.0"
+   ],
+   "answer": 1,
+   "explanation": "A tilde range with a patch version specified, ~4.17.10, allows patch-level updates only, meaning any version from 4.17.10 up to, but excluding, 4.18.0."
+  },
+  {
+   "topic": "Dependency management",
+   "difficulty": "hard",
+   "question": "A company uses an internal package named @acme/auth-utils on a private registry, but a developer's laptop is misconfigured to also check the public npm registry, where an attacker has published a package with the identical name. What attack does this scenario describe, and what is a standard mitigation?",
+   "options": [
+    "SQL injection; mitigate by parameterizing queries",
+    "Cross-site scripting; mitigate by escaping HTML output",
+    "Dependency confusion attack; mitigate by scoping or reserving internal package names on the public registry, or configuring the package manager to only resolve that scope from the private registry, so the public impostor is never installed",
+    "A merge conflict; mitigate by rebasing before pushing"
+   ],
+   "answer": 2,
+   "explanation": "Dependency confusion exploits ambiguity between private and public registries for the same package name; scoping and registry configuration close this gap."
+  },
+  {
+   "topic": "Dependency management",
+   "difficulty": "easy",
+   "question": "What does 'vendoring' a dependency mean?",
+   "options": [
+    "Publishing your own package to a public registry",
+    "Deleting unused dependencies from the lock file",
+    "Upgrading a dependency to its newest major version automatically",
+    "Copying a dependency's source code directly into your own repository instead of fetching it via a package manager at build time"
+   ],
+   "answer": 3,
+   "explanation": "Vendoring embeds a dependency's code directly in the repository, trading automatic updates for independence from external package registries."
+  },
+  {
+   "topic": "Documentation",
+   "difficulty": "easy",
+   "question": "Which set of items is most appropriate for a typical project README file?",
+   "options": [
+    "Project purpose, setup or installation steps, basic usage examples, and how to run tests",
+    "A complete line-by-line explanation of every function in the codebase",
+    "The personal resume of each contributor",
+    "The full commit history of the repository"
+   ],
+   "answer": 0,
+   "explanation": "A README's job is to orient a new reader quickly: what the project does, how to set it up, and how to use and test it."
+  },
+  {
+   "topic": "Documentation",
+   "difficulty": "easy",
+   "question": "What is an Architecture Decision Record, or ADR, used for?",
+   "options": [
+    "To automatically generate UML diagrams from code",
+    "To document a significant architectural decision, including the context, options considered and the reasoning, so the team remembers why it was made",
+    "To record every individual git commit message",
+    "To track daily stand-up notes"
+   ],
+   "answer": 1,
+   "explanation": "ADRs capture the context and rationale behind important technical decisions, helping future maintainers understand why the system is built a certain way."
+  },
+  {
+   "topic": "Documentation",
+   "difficulty": "easy",
+   "question": "What is the main purpose of an OpenAPI, or Swagger, specification for a REST API?",
+   "options": [
+    "To compile the API server into a faster binary",
+    "To replace the need for any authentication",
+    "To describe the API's endpoints, request and response formats, and parameters in a machine-readable way, enabling generated docs and client code",
+    "To store the API's runtime logs"
+   ],
+   "answer": 2,
+   "explanation": "OpenAPI specifications describe an API's contract in a standard, machine-readable format, enabling tooling such as documentation sites and client SDK generation."
+  },
+  {
+   "topic": "Documentation",
+   "difficulty": "medium",
+   "question": "Following the 'Keep a Changelog' convention, under which heading should a bug fix in a new release be listed?",
+   "options": [
+    "Added",
+    "Deprecated",
+    "Removed",
+    "Fixed"
+   ],
+   "answer": 3,
+   "explanation": "The convention groups changes by category; bug fixes belong under 'Fixed', while new features go under 'Added' and removed functionality under 'Removed'."
+  },
+  {
+   "topic": "Code reviews",
+   "difficulty": "medium",
+   "question": "A pull request builds a SQL query as: \"SELECT * FROM users WHERE name = '\" + userInput + \"'\". What should a reviewer flag, and what is the fix?",
+   "options": [
+    "SQL injection risk from string concatenation; use parameterized queries or prepared statements instead",
+    "The query is too long; split it into two queries",
+    "SELECT * is a style issue only; everything else is fine",
+    "Nothing; string concatenation is the standard way to build SQL"
+   ],
+   "answer": 0,
+   "explanation": "Concatenating untrusted input directly into SQL text allows attackers to alter the query's meaning; parameterized queries separate code from data safely."
+  },
+  {
+   "topic": "Code reviews",
+   "difficulty": "easy",
+   "question": "In code review etiquette, which comment type should generally be lower priority than a correctness or security issue?",
+   "options": [
+    "A report that the function returns the wrong value for negative inputs",
+    "A nitpick about variable naming style or spacing, often prefixed 'nit:'",
+    "A note that a password is logged in plaintext",
+    "A note that a resource is never closed, causing a leak"
+   ],
+   "answer": 1,
+   "explanation": "Style nitpicks are minor polish items; correctness, security and resource-leak issues should take priority during review."
+  },
+  {
+   "topic": "Code reviews",
+   "difficulty": "medium",
+   "question": "A team's pull requests often sit unreviewed for 3-4 days, blocking developers from merging and causing large, stale diffs. What practice most directly addresses this?",
+   "options": [
+    "Require every pull request to have five approvers before merging",
+    "Stop writing pull request descriptions to save reviewers time",
+    "Set a team norm or SLA for reviewing pull requests within a short time, such as the same day, and prioritize reviews over starting new work",
+    "Disable the CI pipeline so merges happen faster"
+   ],
+   "answer": 2,
+   "explanation": "Slow review turnaround is usually a prioritization problem; committing to fast review SLAs keeps pull requests small, fresh and quick to merge."
+  },
+  {
+   "topic": "Release management",
+   "difficulty": "hard",
+   "question": "A widely used library wants to remove an old method getUserById(int id) in favour of a new getUserById(String id) that supports UUIDs. Which approach best balances backward compatibility with moving users to the new API?",
+   "options": [
+    "Delete the old method immediately in the next patch release",
+    "Silently change the old method's behaviour to call the new one without any notice or deprecation warning",
+    "Keep both methods forever with identical names and parameter types",
+    "Mark the old method deprecated with a clear migration note, keep it working for one or more minor releases, announce a removal timeline, then remove it in a major version bump"
+   ],
+   "answer": 3,
+   "explanation": "A deprecation period with clear communication lets consumers migrate at their own pace, while the eventual removal in a major release respects semantic versioning's compatibility promise."
+  },
+  {
+   "topic": "Release management",
+   "difficulty": "hard",
+   "question": "Production is running release branch release-3.2, while develop already contains unfinished work for version 4.0. A critical security bug is found in production. Using a hotfix-style workflow, what is the correct approach?",
+   "options": [
+    "Branch a hotfix from the production release, fix and test it there, then merge the hotfix into both the production branch for an immediate patch release and into develop so the fix is not lost for future releases",
+    "Fix the bug directly on develop and wait for version 4.0 to ship before deploying it",
+    "Fix the bug only on release-3.2 and never merge it into develop",
+    "Delete release-3.2 and create a new release from develop immediately"
+   ],
+   "answer": 0,
+   "explanation": "A hotfix branched from production lets the fix ship quickly without pulling in unfinished 4.0 work, and merging it back into develop prevents the bug from reappearing in the next release."
+  },
+  {
+   "topic": "Release management",
+   "difficulty": "medium",
+   "question": "A team practices trunk-based development and wants to merge an incomplete 'new search UI' feature into main daily without exposing it to real users yet. What technique allows this?",
+   "options": [
+    "Keep the feature on a separate long-lived branch until it is fully finished",
+    "Wrap the incomplete feature behind a feature flag or toggle that is off by default in production, enabling small merges without affecting users",
+    "Merge it directly and tell users to ignore the broken UI",
+    "Comment out all the new code until the feature is complete"
+   ],
+   "answer": 1,
+   "explanation": "Feature flags let unfinished code live safely in the main line, decoupling deployment of code from release of the feature to users."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "hard",
+   "question": "A compiler's AST has many node types, such as NumberNode, AddNode and VarNode, and new operations, such as pretty-printing, type-checking and code generation, are added periodically, while node types rarely change. Each operation needs type-specific logic for every node type. Which pattern lets new operations be added without modifying the node classes each time, and how?",
+   "options": [
+    "Composite pattern: nodes are grouped into a tree, which alone solves adding new operations",
+    "Singleton pattern: one global AST instance exists, so operations share state",
+    "Visitor pattern: each node implements accept(visitor), which calls the matching visit method on a Visitor interface; new operations become new Visitor implementations without touching node classes",
+    "Builder pattern: nodes are constructed step by step, which handles new operations automatically"
+   ],
+   "answer": 2,
+   "explanation": "Visitor separates operations from the object structure they act on, so adding a new operation means adding a new Visitor rather than editing every node class."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "medium",
+   "question": "In a chat application, dozens of UI widgets, such as buttons, text fields and lists, would otherwise need direct references to each other to coordinate, for example enabling a send button only once text is entered, creating a tangled web of dependencies. Introducing a single ChatMediator object that each widget talks to, instead of talking to each other directly, is an example of which pattern?",
+   "options": [
+    "Facade, which simplifies access to a subsystem's external interface",
+    "Observer, which always requires a publish-subscribe event bus",
+    "Proxy, which controls access to another object",
+    "Mediator, which centralizes communication between objects so they do not refer to each other directly"
+   ],
+   "answer": 3,
+   "explanation": "Mediator encapsulates how a set of objects interact, replacing many-to-many references between them with references to one central coordinator."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "hard",
+   "question": "A drawing application has shapes, such as Circle and Square, that must each be rendered by different rendering engines, such as VectorRenderer and RasterRenderer, and both shapes and renderers are expected to grow independently over time. Using subclassing for every shape-renderer combination would explode combinatorially. Which pattern separates the shape abstraction from the rendering implementation so each hierarchy can vary independently?",
+   "options": [
+    "Bridge pattern: Shape holds a reference to a Renderer interface, so new shapes or new renderers can be added independently without multiplying subclasses",
+    "Decorator pattern: renderers wrap shapes at run time to add behaviour",
+    "Adapter pattern: renderers are adapted to match an existing shape interface",
+    "Flyweight pattern: shared renderer instances reduce memory use"
+   ],
+   "answer": 0,
+   "explanation": "Bridge decouples an abstraction from its implementation by composition rather than inheritance, letting both hierarchies evolve independently."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "medium",
+   "question": "A text editor represents a document as millions of Character objects, and creating a separate object per character, each storing font, size and color, uses too much memory, even though many characters share the same font, size and color. Which pattern reduces memory use by sharing the common, unchanging data across many objects?",
+   "options": [
+    "Prototype, which clones one character for every new character",
+    "Flyweight, which shares intrinsic, common, state across many objects while keeping extrinsic, unique, state such as position separate",
+    "Singleton, which allows only one character object system-wide",
+    "Builder, which assembles a character step by step"
+   ],
+   "answer": 1,
+   "explanation": "Flyweight minimizes memory use by sharing the parts of an object's state that are identical across many instances, storing only the unique parts per instance."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "easy",
+   "question": "A game needs to create many enemy objects that are mostly identical to an existing configured enemy, with only minor tweaks, and creating each one from scratch is expensive. Which pattern creates new objects by copying an existing instance?",
+   "options": [
+    "Observer",
+    "Command",
+    "Prototype",
+    "Chain of Responsibility"
+   ],
+   "answer": 2,
+   "explanation": "Prototype creates new objects by cloning a pre-configured instance, avoiding the cost and complexity of building each one from scratch."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "easy",
+   "question": "A drawing application wants to support 'undo' by saving a snapshot of a canvas's internal state before an edit, without exposing that internal state to other classes, then restoring it later if the user clicks Undo. Which pattern is designed for this?",
+   "options": [
+    "Strategy, which swaps algorithms",
+    "Iterator, which traverses a collection",
+    "Facade, which simplifies a subsystem's interface",
+    "Memento, which captures and restores an object's internal state without violating its encapsulation"
+   ],
+   "answer": 3,
+   "explanation": "Memento lets an object's state be saved and restored externally while keeping that state's details hidden from the objects doing the saving and restoring."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "hard",
+   "question": "A codebase has, first, a VehicleFactory base class with a single abstract createVehicle() method overridden by CarFactory and TruckFactory, and, second, in a different module, a UIFactory interface with three methods, createButton(), createCheckbox() and createScrollbar(), implemented consistently by WinUIFactory and MacUIFactory. Which statement correctly distinguishes the two patterns used?",
+   "options": [
+    "The first is Factory Method, which creates one kind of product per overriding subclass; the second is Abstract Factory, which creates a whole family of related products through one interface",
+    "Both are the same pattern, just with different names",
+    "The first is Abstract Factory because it has subclasses; the second is Factory Method because it has one interface",
+    "The first is Singleton; the second is Prototype"
+   ],
+   "answer": 0,
+   "explanation": "Factory Method relies on subclassing to override creation of a single product, while Abstract Factory provides an interface producing a consistent family of multiple related products."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "hard",
+   "question": "Running git log --oneline --graph --all shows:\n* c3 (main) Merge branch 'feature'\n|\\\n| * c2 (feature) add validation\n* | c1 fix typo\n|/\n* c0 initial commit\nWhat does this graph indicate about how main and feature diverged and were reunited?",
+   "options": [
+    "feature was rebased onto main, so c1 and c2 share the same parent chain with new hashes",
+    "Both main, via c1, and feature, via c2, branched from c0 and progressed independently, then were joined by a merge commit c3 with two parents",
+    "c3 is a fast-forward of main onto feature, so no merge commit exists",
+    "c1 and c2 are the same commit shown twice"
+   ],
+   "answer": 1,
+   "explanation": "The branching lines show c1 and c2 diverging separately from c0, and the merge commit c3 reunites them, meaning c3 has two parents rather than being a rebase or fast-forward."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "easy",
+   "question": "A cross-platform team has issues with git reporting entire files as changed just because of CRLF versus LF line endings. Which git feature is designed to normalize this?",
+   "options": [
+    "git clean -fdx",
+    "A larger .gitignore file",
+    "A .gitattributes file with text=auto, or similar, settings to normalize line endings on checkin and checkout",
+    "git gc"
+   ],
+   "answer": 2,
+   "explanation": ".gitattributes lets git normalize line endings consistently across platforms, avoiding spurious whole-file diffs caused only by CRLF versus LF."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "hard",
+   "question": "Branch main is at commit B. Branch feature was created from B and has one commit C, and main has not moved. Comparing git merge feature, the default, with git merge --no-ff feature on main, what is the difference in the resulting history?",
+   "options": [
+    "Both produce an identical fast-forward with no merge commit",
+    "--no-ff deletes the feature branch's commit entirely",
+    "The default merge always creates a merge commit, while --no-ff fast-forwards",
+    "The default merge fast-forwards main to C with no merge commit, while --no-ff forces a new merge commit with parents B and C even though a fast-forward was possible"
+   ],
+   "answer": 3,
+   "explanation": "When a fast-forward is possible, git merge takes it by default; --no-ff explicitly forces a merge commit to be created anyway, preserving a record that a branch was merged."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "easy",
+   "question": "A CI job only needs the latest commit of a large repository's history to run tests, not the full history, to save time and bandwidth. Which git feature is designed for this?",
+   "options": [
+    "git clone --depth 1, a shallow clone",
+    "git stash",
+    "git cherry-pick",
+    "git bisect"
+   ],
+   "answer": 0,
+   "explanation": "A shallow clone with --depth 1 fetches only the most recent commit's snapshot, skipping the full commit history to save time and bandwidth."
+  },
+  {
+   "topic": "CI/CD",
+   "difficulty": "medium",
+   "question": "A project must be tested against Python 3.9, 3.10 and 3.11 on both Linux and Windows. Instead of writing six nearly identical pipeline jobs, the CI configuration defines one job template with a matrix of python-version and os values. What is the benefit of this matrix build approach?",
+   "options": [
+    "It merges all six environments into a single container to save memory",
+    "It runs the same job definition across every combination of the specified variables automatically, avoiding duplicated pipeline configuration",
+    "It skips testing on all but one combination to save time",
+    "It replaces the need for any version control"
+   ],
+   "answer": 1,
+   "explanation": "Matrix builds generate one job per combination of specified variables from a single template, avoiding copy-pasted pipeline definitions for each environment."
+  },
+  {
+   "topic": "CI/CD",
+   "difficulty": "medium",
+   "question": "A CI pipeline needs an API key to deploy to a cloud provider. What is the recommended way to provide it, compared to hardcoding it in the pipeline YAML file committed to the repository?",
+   "options": [
+    "Hardcode it directly in the YAML file since the repository is private",
+    "Email it to each developer so they can paste it in manually before each run",
+    "Store it in the CI platform's encrypted secrets or variables store and reference it at runtime, so it never appears in the repository or logs",
+    "Store it in a public gist for convenience"
+   ],
+   "answer": 2,
+   "explanation": "Encrypted CI secrets stores keep credentials out of source control and version history, reducing the risk of accidental exposure."
+  },
+  {
+   "topic": "CI/CD",
+   "difficulty": "easy",
+   "question": "What does 'Infrastructure as Code', for example using Terraform, mean?",
+   "options": [
+    "Writing application business logic inside the database schema",
+    "Storing infrastructure diagrams as image files in the repository",
+    "Running infrastructure only inside Docker containers",
+    "Defining and provisioning servers, networks and other infrastructure through version-controlled configuration files instead of manual, ad-hoc setup"
+   ],
+   "answer": 3,
+   "explanation": "Infrastructure as Code manages infrastructure through declarative, version-controlled definitions, making provisioning repeatable, reviewable and auditable."
+  },
+  {
+   "topic": "Build tools",
+   "difficulty": "medium",
+   "question": "A Makefile has a target named 'clean' that deletes build output, but a file literally named 'clean' also exists in the directory, causing make to think the target is already up to date and skip it. What is the standard fix?",
+   "options": [
+    "Declare clean as .PHONY: clean, telling make it is not a real file and should always run its recipe",
+    "Rename the Makefile to Makefile2",
+    "Delete the file literally named clean from version control history",
+    "Add a dependency from clean to all other targets"
+   ],
+   "answer": 0,
+   "explanation": ".PHONY marks a target as not corresponding to a real file, so make always runs its recipe instead of comparing timestamps against an unrelated file of the same name."
+  },
+  {
+   "topic": "Dependency management",
+   "difficulty": "hard",
+   "question": "Package App depends on LibA, which needs utilLib 1.x, and LibB, which needs utilLib 2.x. Unlike Maven's single 'nearest wins' resolution per artifact, how does npm, since version 3 with its de-duplication and nested node_modules, typically resolve this kind of conflicting transitive version requirement?",
+   "options": [
+    "npm always fails the install when two transitive dependencies need different major versions",
+    "npm can install both incompatible major versions simultaneously by nesting one inside the dependent package's own node_modules folder, so LibA and LibB each get a utilLib version they are compatible with",
+    "npm silently keeps only the first version it encounters and ignores the second dependency's requirement entirely",
+    "npm merges both versions' code into a single hybrid module"
+   ],
+   "answer": 1,
+   "explanation": "npm's nested node_modules resolution allows incompatible transitive versions to coexist by nesting one inside the package that needs it, unlike Maven's single-version-per-artifact model."
+  },
+  {
+   "topic": "Error handling",
+   "difficulty": "medium",
+   "question": "A service calls a flaky downstream payment gateway. After several consecutive failures, the service should stop calling the gateway for a cooldown period and immediately return a fallback response, instead of repeatedly waiting for timeouts. Which pattern is this?",
+   "options": [
+    "Retry with exponential backoff, which keeps calling the same endpoint indefinitely",
+    "Observer, which notifies subscribers of gateway status",
+    "Circuit breaker, which 'opens' after repeated failures to fail fast and periodically tests whether the dependency has recovered",
+    "Singleton, which ensures only one gateway client object exists"
+   ],
+   "answer": 2,
+   "explanation": "A circuit breaker trips open after repeated failures, short-circuiting further calls until a cooldown passes and a trial call shows the dependency has recovered."
+  },
+  {
+   "topic": "Error handling",
+   "difficulty": "medium",
+   "question": "Many client instances all retry a failed call using the exact same exponential backoff schedule of 1s, 2s, 4s and so on. Adding random 'jitter' to each retry delay is recommended mainly to:",
+   "options": [
+    "Make the retries happen faster overall",
+    "Guarantee that every retry succeeds",
+    "Reduce the total number of retries to zero",
+    "Avoid all the clients retrying at exactly the same moment and overwhelming the recovering server with a synchronized burst, the 'thundering herd' problem"
+   ],
+   "answer": 3,
+   "explanation": "Without jitter, many synchronized clients retry simultaneously and can overwhelm a recovering server; randomizing delays spreads retries out over time."
+  },
+  {
+   "topic": "Performance tuning",
+   "difficulty": "hard",
+   "question": "A product catalog service caches product prices for 10 minutes to reduce database load. A price correction must be reflected to all users within seconds, but shortening the cache time for all products would significantly increase database load. What is a better approach than simply reducing the global cache duration?",
+   "options": [
+    "Explicitly invalidate, evict or update the specific cached entry when its price changes, instead of relying solely on a fixed time-based expiry for every entry",
+    "Remove caching entirely from the whole service",
+    "Increase the cache duration to 1 hour to reduce load further",
+    "Cache the price only on the client's browser instead of the server"
+   ],
+   "answer": 0,
+   "explanation": "Event-driven cache invalidation updates only the affected entry immediately, giving fast consistency for changed data without sacrificing the cache's benefit for everything else."
+  },
+  {
+   "topic": "Performance tuning",
+   "difficulty": "hard",
+   "question": "A long-running desktop application repeatedly creates short-lived DialogWindow objects, each of which registers itself as a listener on a single long-lived EventBus singleton but never unregisters when closed. Over time, memory usage grows. What causes this, and what is the fix?",
+   "options": [
+    "Java's garbage collector cannot ever collect objects that implement listener interfaces",
+    "The long-lived EventBus holds references to all the closed DialogWindow listeners, preventing garbage collection; fix by unregistering the listener when the dialog closes, or using weak references",
+    "The leak is caused by using DialogWindow instead of a singleton dialog",
+    "This is normal and does not actually leak memory, since Java has automatic garbage collection"
+   ],
+   "answer": 1,
+   "explanation": "Listener references held by a long-lived object keep supposedly closed listeners reachable, preventing garbage collection; explicit unregistration or weak references fix the leak."
+  }
+ ]
+}

@@ -7,11 +7,11 @@ insert into departments (id, university_id, name, code, program) values
  ('00000000-0000-0000-0000-0000000000d2', '00000000-0000-0000-0000-0000000000a1', 'Information Technology', 'IT', 'BS IT');
 insert into auth.users (id, email, raw_user_meta_data, raw_app_meta_data) values
  ('00000000-0000-0000-0000-000000000001', 'admin@gmail.com', '{"full_name":"Admin"}', '{"role":"super_admin"}'),
- ('00000000-0000-0000-0000-000000000002', 'focal.cs@x.pk', '{"full_name":"Focal CS"}', '{"role":"focal_person","department_id":"00000000-0000-0000-0000-0000000000d1"}'),
+ ('00000000-0000-0000-0000-000000000002', 'focal.cs@x.pk', '{"full_name":"Focal CS"}', '{"role":"dept_focal","department_id":"00000000-0000-0000-0000-0000000000d1"}'),
  ('00000000-0000-0000-0000-000000000003', 'a@x.pk', '{"full_name":"Student A","roll_no":"CS-1"}', '{"role":"student","department_id":"00000000-0000-0000-0000-0000000000d1"}'),
  ('00000000-0000-0000-0000-000000000004', 'b@x.pk', '{"full_name":"Student B"}', '{"role":"student","department_id":"00000000-0000-0000-0000-0000000000d2"}'),
  ('00000000-0000-0000-0000-000000000005', 'hacker@x.pk', '{"full_name":"Self signup"}', '{}'),
- ('00000000-0000-0000-0000-000000000006', 'focal.it@x.pk', '{"full_name":"Focal IT"}', '{"role":"focal_person","department_id":"00000000-0000-0000-0000-0000000000d2"}');
+ ('00000000-0000-0000-0000-000000000006', 'focal.it@x.pk', '{"full_name":"Focal IT"}', '{"role":"dept_focal","department_id":"00000000-0000-0000-0000-0000000000d2"}');
 insert into course_departments (course_id, department_id) values ('00000000-0000-0000-0000-0000000000c1', '00000000-0000-0000-0000-0000000000d1');
 select email, role, department_id is not null as has_dept from profiles order by email;
 

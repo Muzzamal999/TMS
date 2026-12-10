@@ -14,14 +14,14 @@ export function ConfirmButton({ onConfirm, label = 'Delete', confirmLabel = 'Con
   const router = useRouter();
   if (!stage) return <button type="button" className={className} onClick={() => setStage(true)}>{label}</button>;
   return (
-    <span className="inline-flex flex-wrap items-center gap-1">
+    <span className="inline-flex animate-fade-in-up flex-wrap items-center gap-1">
       <button type="button" className="btn-danger btn-sm" disabled={pending}
         onClick={() => start(async () => {
           const r = await onConfirm();
           if (r && r.error) setErr(r.error); else { setStage(false); router.refresh(); }
         })}>{pending ? '…' : confirmLabel}</button>
       <button type="button" className="btn-secondary btn-sm" onClick={() => setStage(false)}>Cancel</button>
-      {err && <span className="text-xs text-red-600">{err}</span>}
+      {err && <span className="animate-fade-in text-xs text-red-600">{err}</span>}
     </span>
   );
 }

@@ -5,7 +5,7 @@ import { assertRole } from '@/lib/auth';
 import { createClient } from '@/lib/supabase/server';
 
 export async function startTest(_: unknown, form: FormData): Promise<{ error?: string }> {
-  await assertRole('student', 'super_admin', 'focal_person');
+  await assertRole('student', 'super_admin', 'dept_focal');
   const db = await createClient();
   const mode = String(form.get('mode') ?? 'practice');
   const course = String(form.get('course_id'));

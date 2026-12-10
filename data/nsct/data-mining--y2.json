@@ -1,0 +1,655 @@
+{
+ "section": "data-mining",
+ "questions": [
+  {
+   "topic": "Clustering",
+   "difficulty": "easy",
+   "question": "In k-means clustering, the algorithm stops iterating (converges) when:",
+   "options": [
+    "Every cluster contains exactly the same number of points",
+    "The number of clusters k increases",
+    "Cluster assignments no longer change between iterations",
+    "All distances become exactly zero"
+   ],
+   "answer": 2,
+   "explanation": "K-means is considered converged once reassigning points to centroids no longer changes any cluster membership."
+  },
+  {
+   "topic": "Clustering",
+   "difficulty": "hard",
+   "question": "1-D points {2, 4, 6, 20, 22} are clustered with k-means (k=2), starting with initial centroids 2 and 4. After the first assignment step, which points belong to the cluster centered at 4?",
+   "options": [
+    "Only 4",
+    "2, 4 and 6",
+    "20 and 22 only",
+    "4, 6, 20 and 22"
+   ],
+   "answer": 3,
+   "explanation": "Comparing distances to centroids 2 and 4, only the point 2 is closer to centroid 2, while 4, 6, 20 and 22 are all closer to (or equidistant favoring) centroid 4."
+  },
+  {
+   "topic": "Clustering",
+   "difficulty": "hard",
+   "question": "1-D points {1, 3, 5, 9, 11} are clustered with k-means (k=2). After convergence the two clusters are {1,3,5} with centroid 3 and {9,11} with centroid 10. What is the total SSE (sum of squared errors) of this clustering?",
+   "options": [
+    "10",
+    "8",
+    "12",
+    "6"
+   ],
+   "answer": 0,
+   "explanation": "SSE for the first cluster is (1-3)^2+(3-3)^2+(5-3)^2 = 4+0+4 = 8, and for the second cluster is (9-10)^2+(11-10)^2 = 1+1 = 2, giving a total of 10."
+  },
+  {
+   "topic": "Clustering",
+   "difficulty": "medium",
+   "question": "K-means is run with k = 3 on a dataset, but one of the three initial centroids is placed far from all data points, in a region with no nearby data. What is the most likely outcome?",
+   "options": [
+    "K-means will automatically move that centroid to k = 2 clusters",
+    "That cluster may end up empty or contain very few, scattered points, giving a poor clustering",
+    "The algorithm will fail to run and raise an error",
+    "All clusters will always end up perfectly balanced in size"
+   ],
+   "answer": 1,
+   "explanation": "A poorly placed initial centroid can attract almost no points, leading to an empty or near-empty, poorly representative cluster."
+  },
+  {
+   "topic": "Clustering",
+   "difficulty": "hard",
+   "question": "Two different random initializations of k-means (k = 2) on the same dataset converge to different final clusterings with SSE 120 and SSE 95. What does this indicate about k-means, and what is the standard practice to address it?",
+   "options": [
+    "K-means always gives a unique global optimum, so one run with 95 must be wrong",
+    "This means k should be increased until SSE becomes 0",
+    "K-means can converge to local optima; run it multiple times with different initializations and keep the lowest-SSE result",
+    "The dataset must contain duplicate points to cause this"
+   ],
+   "answer": 2,
+   "explanation": "Because k-means is sensitive to initial centroid placement and can get stuck in local optima, practitioners run it several times and choose the result with the lowest SSE."
+  },
+  {
+   "topic": "Clustering",
+   "difficulty": "easy",
+   "question": "In agglomerative hierarchical clustering, each step of the algorithm:",
+   "options": [
+    "Splits the largest cluster into two",
+    "Removes the farthest point as an outlier",
+    "Recomputes k from scratch",
+    "Merges the two closest clusters into one"
+   ],
+   "answer": 3,
+   "explanation": "Agglomerative clustering is bottom-up: at every step it merges the pair of clusters that are closest according to the chosen linkage measure."
+  },
+  {
+   "topic": "Clustering",
+   "difficulty": "medium",
+   "question": "Using single-linkage (nearest-neighbor) distance between clusters {A, B} and {C, D}, if the pairwise distances are d(A,C)=5, d(A,D)=9, d(B,C)=3 and d(B,D)=7, what is the single-linkage distance between the two clusters?",
+   "options": [
+    "3",
+    "9",
+    "6",
+    "5"
+   ],
+   "answer": 0,
+   "explanation": "Single linkage uses the minimum pairwise distance between points in the two clusters, which is d(B,C) = 3."
+  },
+  {
+   "topic": "Clustering",
+   "difficulty": "medium",
+   "question": "Using complete-linkage (farthest-neighbor) distance between clusters {A, B} and {C, D} with the same pairwise distances d(A,C)=5, d(A,D)=9, d(B,C)=3 and d(B,D)=7, what is the complete-linkage distance between the two clusters?",
+   "options": [
+    "3",
+    "9",
+    "6",
+    "7"
+   ],
+   "answer": 1,
+   "explanation": "Complete linkage uses the maximum pairwise distance between points in the two clusters, which is d(A,D) = 9."
+  },
+  {
+   "topic": "Clustering",
+   "difficulty": "hard",
+   "question": "1-D points {3, 6, 7, 20} are clustered agglomeratively using average-linkage. The first merge combines 6 and 7 (distance 1). What is the average-linkage distance from the new cluster {6,7} to the point 3?",
+   "options": [
+    "3",
+    "4",
+    "3.5",
+    "7"
+   ],
+   "answer": 2,
+   "explanation": "Average linkage averages all pairwise distances between the cluster's members and the other point: (|6-3| + |7-3|)/2 = (3+4)/2 = 3.5."
+  },
+  {
+   "topic": "Clustering",
+   "difficulty": "easy",
+   "question": "In DBSCAN, a point that lies within eps distance of a core point, but does not itself have enough neighbors to be a core point, is classified as a:",
+   "options": [
+    "Core point",
+    "Noise point",
+    "Centroid",
+    "Border point"
+   ],
+   "answer": 3,
+   "explanation": "A border point is reachable from a core point's neighborhood but lacks enough neighbors of its own to qualify as a core point."
+  },
+  {
+   "topic": "Clustering",
+   "difficulty": "hard",
+   "question": "DBSCAN is run with eps = 2 and MinPts = 4 (a point counts itself) on 1-D points {1, 2, 3, 4, 15}. How many neighbors (including itself) does the point at 2 have within eps = 2?",
+   "options": [
+    "4, so it qualifies as a core point",
+    "3, so it is a border point",
+    "5, including 15",
+    "2, so it is noise"
+   ],
+   "answer": 0,
+   "explanation": "Points 1, 2, 3 and 4 are all within distance 2 of the point 2 (distances 1, 0, 1, 2), giving 4 neighbors including itself, which meets MinPts = 4."
+  },
+  {
+   "topic": "Clustering",
+   "difficulty": "hard",
+   "question": "A delivery dataset has GPS drop-off points forming one dense circular cluster, one dense elongated cluster, and a handful of isolated far-away points. Compared to k-means, why would DBSCAN generally be the better choice here?",
+   "options": [
+    "DBSCAN always runs faster than k-means on any dataset size",
+    "DBSCAN can find clusters of arbitrary shape and automatically labels isolated far points as noise, while k-means assumes roughly spherical clusters and forces every point into a cluster",
+    "K-means requires specifying eps and MinPts, which DBSCAN does not",
+    "DBSCAN always produces exactly the same number of clusters as k-means"
+   ],
+   "answer": 1,
+   "explanation": "DBSCAN's density-based approach naturally handles non-spherical clusters and separates sparse outlier points as noise, unlike k-means which assumes compact, roughly spherical clusters and must assign every point to some cluster."
+  },
+  {
+   "topic": "Clustering evaluation",
+   "difficulty": "easy",
+   "question": "A data point has a silhouette coefficient close to -1. What does this suggest?",
+   "options": [
+    "The point is perfectly placed within its own cluster",
+    "The point lies exactly at the centroid of its cluster",
+    "The point is probably assigned to the wrong cluster, since it is closer to another cluster than to its own",
+    "The clustering has converged to the global optimum"
+   ],
+   "answer": 2,
+   "explanation": "A silhouette coefficient near -1 means the average distance to points in a neighboring cluster is much smaller than to points in its own cluster, suggesting a poor assignment."
+  },
+  {
+   "topic": "Clustering evaluation",
+   "difficulty": "hard",
+   "question": "K-means SSE values for different k are: k=1: 1200, k=2: 700, k=3: 300, k=4: 280, k=5: 270. Using the elbow method, which k is the best choice?",
+   "options": [
+    "k = 1",
+    "k = 5",
+    "k = 2",
+    "k = 3"
+   ],
+   "answer": 3,
+   "explanation": "SSE drops sharply from k=1 to k=3 (1200 to 700 to 300) but only marginally afterwards (300 to 280 to 270), so the elbow, where additional clusters stop giving much benefit, is at k = 3."
+  },
+  {
+   "topic": "Clustering evaluation",
+   "difficulty": "medium",
+   "question": "Clustering A (k=3) has an average silhouette coefficient of 0.62, and Clustering B (k=5) has an average silhouette coefficient of 0.35 on the same dataset. Based on silhouette score alone, which clustering represents better-separated, more cohesive clusters?",
+   "options": [
+    "Clustering A, because a higher average silhouette coefficient means better cohesion and separation",
+    "Clustering B, because it has more clusters",
+    "Both are equally good since silhouette does not depend on k",
+    "Clustering B, because lower values always indicate tighter clusters"
+   ],
+   "answer": 0,
+   "explanation": "A higher average silhouette coefficient indicates points are, on average, much closer to their own cluster than to neighboring clusters, which is the case for Clustering A."
+  },
+  {
+   "topic": "Evaluation",
+   "difficulty": "easy",
+   "question": "Which metric answers the question: 'Of all instances that actually belong to the positive class, how many did the model correctly identify?'",
+   "options": [
+    "Precision",
+    "Recall",
+    "Specificity",
+    "F1 score"
+   ],
+   "answer": 1,
+   "explanation": "Recall (sensitivity) is defined as TP/(TP+FN), measuring how many actual positives the model correctly found."
+  },
+  {
+   "topic": "Evaluation",
+   "difficulty": "medium",
+   "question": "A classifier gives TP = 60, FP = 15, FN = 25, TN = 100. What is its precision?",
+   "options": [
+    "0.71",
+    "0.86",
+    "0.80",
+    "0.60"
+   ],
+   "answer": 2,
+   "explanation": "Precision = TP/(TP+FP) = 60/(60+15) = 60/75 = 0.80."
+  },
+  {
+   "topic": "Evaluation",
+   "difficulty": "medium",
+   "question": "A classifier gives TP = 45, FP = 5, FN = 15, TN = 135. What is its accuracy?",
+   "options": [
+    "0.75",
+    "0.82",
+    "0.95",
+    "0.90"
+   ],
+   "answer": 3,
+   "explanation": "Accuracy = (TP+TN)/total = (45+135)/200 = 180/200 = 0.90."
+  },
+  {
+   "topic": "Evaluation",
+   "difficulty": "medium",
+   "question": "A classifier has precision 0.6 and recall 0.9. What is its F1 score (rounded to two decimals)?",
+   "options": [
+    "0.72",
+    "0.75",
+    "0.60",
+    "0.90"
+   ],
+   "answer": 0,
+   "explanation": "F1 = 2*precision*recall/(precision+recall) = 2*0.6*0.9/1.5 = 1.08/1.5 = 0.72."
+  },
+  {
+   "topic": "Evaluation",
+   "difficulty": "hard",
+   "question": "A disease-screening test has TP=18, FN=2, TN=760, FP=20 out of 800 patients. What is its specificity?",
+   "options": [
+    "about 0.90",
+    "about 0.97",
+    "about 0.95",
+    "about 0.47"
+   ],
+   "answer": 1,
+   "explanation": "Specificity = TN/(TN+FP) = 760/780 = 0.974, which rounds to about 0.97."
+  },
+  {
+   "topic": "Evaluation",
+   "difficulty": "hard",
+   "question": "Two classifiers are compared on a dataset where only 2% of cases are positive. Classifier A has 98% accuracy but recall 0.05 on the positive class. Classifier B has 93% accuracy but recall 0.80 on the positive class. For a task where missing a true positive is very costly (e.g., detecting a rare disease), which classifier is actually preferable, and why?",
+   "options": [
+    "Classifier A, because accuracy is always the most important metric",
+    "Classifier A, because 98% is closer to 100%",
+    "Classifier B, because high accuracy on an imbalanced dataset is misleading, and B catches far more true positives (higher recall)",
+    "Both are equally good since their accuracies are close"
+   ],
+   "answer": 2,
+   "explanation": "On a highly imbalanced dataset, accuracy is dominated by the majority class, so Classifier A's 98% accuracy mostly reflects correctly predicting negatives while missing almost all true positives; Classifier B's much higher recall makes it far better suited to a cost-sensitive task."
+  },
+  {
+   "topic": "Evaluation",
+   "difficulty": "easy",
+   "question": "In a multi-class problem, macro-averaged precision is computed by:",
+   "options": [
+    "Pooling all TP and FP counts across classes before computing a single precision value",
+    "Using only the precision of the majority class",
+    "Multiplying each class's precision by its recall",
+    "Computing precision separately for each class and taking the unweighted average across classes"
+   ],
+   "answer": 3,
+   "explanation": "Macro-averaging computes the metric independently for every class and then takes a simple, unweighted average, treating every class equally regardless of its size."
+  },
+  {
+   "topic": "Evaluation",
+   "difficulty": "easy",
+   "question": "In 10-fold cross-validation, each fold is used as the test set exactly:",
+   "options": [
+    "Once, while the other 9 folds form the training set for that round",
+    "Ten times, once per other fold",
+    "Never, folds are only used for training",
+    "Only if the model's accuracy is below 90%"
+   ],
+   "answer": 0,
+   "explanation": "In k-fold cross-validation, each of the k folds serves as the test set exactly once, with the remaining folds used for training in that round."
+  },
+  {
+   "topic": "Evaluation",
+   "difficulty": "medium",
+   "question": "A dataset of 1,200 records is evaluated using 4-fold cross-validation. How many records are used for training in each round?",
+   "options": [
+    "300",
+    "900",
+    "1200",
+    "600"
+   ],
+   "answer": 1,
+   "explanation": "Each fold has 1200/4 = 300 records, so the training set in each round uses the remaining 1200-300 = 900 records."
+  },
+  {
+   "topic": "Evaluation",
+   "difficulty": "hard",
+   "question": "An ROC curve for a binary classifier is plotted as the decision threshold is varied from 1.0 down to 0.0. As the threshold decreases, what generally happens to the true positive rate and the false positive rate?",
+   "options": [
+    "Both decrease steadily",
+    "True positive rate decreases while false positive rate increases",
+    "Both the true positive rate and the false positive rate increase",
+    "Both stay constant regardless of threshold"
+   ],
+   "answer": 2,
+   "explanation": "Lowering the threshold makes the classifier label more instances as positive, which increases both correctly identified positives (true positive rate) and incorrectly labelled negatives (false positive rate)."
+  },
+  {
+   "topic": "Evaluation",
+   "difficulty": "hard",
+   "question": "Classifier A has an AUC of 0.95 and Classifier B has an AUC of 0.60 on the same test set. What does this most directly indicate?",
+   "options": [
+    "Classifier A has exactly 95% accuracy and B has 60% accuracy",
+    "Classifier B must be making random guesses with AUC below 0.5",
+    "AUC values do not relate to ranking ability, only to accuracy",
+    "Classifier A ranks positive instances above negative instances correctly far more often than Classifier B"
+   ],
+   "answer": 3,
+   "explanation": "AUC represents the probability that a randomly chosen positive instance is ranked higher than a randomly chosen negative instance, so a much higher AUC means much better ranking ability, not a direct accuracy percentage."
+  },
+  {
+   "topic": "Data warehousing",
+   "difficulty": "easy",
+   "question": "Which of these is a defining characteristic of a data warehouse, according to the standard (Inmon-style) definition?",
+   "options": [
+    "It is subject-oriented, integrated, time-variant and non-volatile",
+    "It is updated continuously by every transactional application",
+    "It stores only the most recent snapshot of operational data",
+    "It is designed mainly to support day-to-day order processing"
+   ],
+   "answer": 0,
+   "explanation": "The classic definition describes a data warehouse as subject-oriented, integrated, time-variant and non-volatile, built to support analysis rather than daily transaction processing."
+  },
+  {
+   "topic": "Data warehousing",
+   "difficulty": "easy",
+   "question": "In a snowflake schema, dimension tables differ from a star schema in that they are:",
+   "options": [
+    "Combined into a single large fact table",
+    "Normalized into multiple related tables",
+    "Always smaller than the fact table",
+    "Stored only as views, never as physical tables"
+   ],
+   "answer": 1,
+   "explanation": "A snowflake schema normalizes dimension tables into further related sub-tables, unlike the denormalized single-table dimensions of a star schema."
+  },
+  {
+   "topic": "Data warehousing",
+   "difficulty": "medium",
+   "question": "A telecom company's fact table has the grain 'one row per subscriber per call per day'. If there are 2,000 subscribers each making an average of 5 calls per day, approximately how many rows does the fact table gain per day?",
+   "options": [
+    "2,000",
+    "5,000",
+    "10,000",
+    "50,000"
+   ],
+   "answer": 2,
+   "explanation": "With the grain defined per call, the daily row count is approximately 2,000 subscribers * 5 calls = 10,000 rows."
+  },
+  {
+   "topic": "Data warehousing",
+   "difficulty": "medium",
+   "question": "In a dimensional model, when a customer's city changes and the warehouse keeps both the old and new city values by creating a new dimension row with a new surrogate key, this is an example of handling a slowly changing dimension using:",
+   "options": [
+    "Type 1 (overwrite the old value)",
+    "Type 3 (add a new column for the old value)",
+    "A fact table update",
+    "Type 2 (track history with a new row)"
+   ],
+   "answer": 3,
+   "explanation": "Type 2 slowly changing dimension handling preserves history by inserting a new dimension row with a new surrogate key whenever an attribute changes."
+  },
+  {
+   "topic": "Data warehousing",
+   "difficulty": "hard",
+   "question": "A university's dimensional model has a Student dimension and a Course dimension joined to a fact table 'Enrollment' at the grain 'one row per student per course per semester'. If the registrar now also wants to analyze enrollment by instructor, what is the best design change?",
+   "options": [
+    "Add an Instructor dimension and a foreign key to it in the fact table",
+    "Merge the Instructor data directly into the Student dimension table",
+    "Change the grain to 'one row per semester' only",
+    "Store instructor names as free text inside the fact table measures"
+   ],
+   "answer": 0,
+   "explanation": "A new analytical dimension should be modeled as its own dimension table linked to the fact table by a foreign key, keeping the model normalized and query-friendly."
+  },
+  {
+   "topic": "Data warehousing",
+   "difficulty": "hard",
+   "question": "During ETL for a bank's warehouse, the extraction step pulls daily transactions from three different core-banking systems that use different date formats and currency codes. Which ETL stage should resolve these inconsistencies before loading into the warehouse?",
+   "options": [
+    "Extraction",
+    "Transformation",
+    "Loading",
+    "Querying"
+   ],
+   "answer": 1,
+   "explanation": "The Transformation stage is responsible for cleaning, standardizing formats and converting units/currencies so that data from different sources becomes consistent before it is loaded."
+  },
+  {
+   "topic": "OLAP",
+   "difficulty": "easy",
+   "question": "Which OLAP operation involves selecting a single value for one dimension, reducing the dimensionality of the data being viewed, such as viewing data only for the year 2024?",
+   "options": [
+    "Dice",
+    "Roll-up",
+    "Slice",
+    "Pivot"
+   ],
+   "answer": 2,
+   "explanation": "A slice fixes one dimension to a single value, producing a lower-dimensional sub-cube, such as restricting the view to just the year 2024."
+  },
+  {
+   "topic": "OLAP",
+   "difficulty": "easy",
+   "question": "Rotating a data cube to view it from a different dimensional perspective, such as swapping rows and columns in a cross-tab report, is called:",
+   "options": [
+    "Drill-down",
+    "Roll-up",
+    "Slice",
+    "Pivot (rotate)"
+   ],
+   "answer": 3,
+   "explanation": "Pivoting reorients the cube's axes, for example swapping which dimensions appear as rows and columns, without changing the underlying data."
+  },
+  {
+   "topic": "OLAP",
+   "difficulty": "medium",
+   "question": "An analyst selects a subset of a sales cube by restricting Product to 'Electronics' and Region to 'Punjab' and 'Sindh' at the same time, keeping multiple values for Region. This OLAP operation is called:",
+   "options": [
+    "Dice",
+    "Slice",
+    "Roll-up",
+    "Drill-down"
+   ],
+   "answer": 0,
+   "explanation": "A dice selects a sub-cube by specifying ranges or multiple values across two or more dimensions, unlike a slice which fixes just one dimension to a single value."
+  },
+  {
+   "topic": "OLAP",
+   "difficulty": "hard",
+   "question": "A sales cube (Time x Region) has these values (in million Rs): Q1-North 20, Q1-South 15, Q2-North 25, Q2-South 10. After a roll-up on the Time dimension to the Half-year level combining Q1 and Q2, what is the value for North in H1?",
+   "options": [
+    "35",
+    "45",
+    "25",
+    "70"
+   ],
+   "answer": 1,
+   "explanation": "Rolling up sums the finer-grained values into the coarser period: North's H1 value is Q1-North (20) + Q2-North (25) = 45."
+  },
+  {
+   "topic": "Outlier detection",
+   "difficulty": "easy",
+   "question": "A statistical approach that flags a value as an outlier if it lies more than 3 standard deviations from the mean assumes the data roughly follows a:",
+   "options": [
+    "Uniform distribution",
+    "Binomial distribution",
+    "Normal (Gaussian) distribution",
+    "Any distribution, since the rule works universally"
+   ],
+   "answer": 2,
+   "explanation": "The 3-sigma rule relies on properties of the normal distribution, where almost all values fall within 3 standard deviations of the mean."
+  },
+  {
+   "topic": "Outlier detection",
+   "difficulty": "medium",
+   "question": "A dataset has Q1 = 30 and Q3 = 70. Using the 1.5 times IQR rule, what is the lower bound below which a value is flagged as an outlier?",
+   "options": [
+    "0",
+    "30",
+    "-10",
+    "-30"
+   ],
+   "answer": 3,
+   "explanation": "IQR = 70-30 = 40, so the lower bound is Q1 - 1.5*IQR = 30 - 60 = -30."
+  },
+  {
+   "topic": "Outlier detection",
+   "difficulty": "hard",
+   "question": "Exam scores have mean 65 and standard deviation 8. Using the rule |z| > 3 to flag outliers, which of these scores is flagged as an outlier?",
+   "options": [
+    "92",
+    "80",
+    "50",
+    "70"
+   ],
+   "answer": 0,
+   "explanation": "The score 92 gives z = (92-65)/8 = 3.375, which exceeds 3, while 80, 50 and 70 all give |z| below 3."
+  },
+  {
+   "topic": "Outlier detection",
+   "difficulty": "hard",
+   "question": "The Local Outlier Factor (LOF) of a point is close to 1. What does this indicate?",
+   "options": [
+    "The point is almost certainly an outlier",
+    "The point's local density is similar to its neighbors', so it is likely not an outlier",
+    "The point lies exactly at the dataset's mean",
+    "The point has no neighbors within the chosen radius"
+   ],
+   "answer": 1,
+   "explanation": "An LOF near 1 means a point's local density is comparable to that of its neighbors, which is the signature of a normal, non-outlying point; LOF values much greater than 1 indicate outliers."
+  },
+  {
+   "topic": "Data reduction",
+   "difficulty": "easy",
+   "question": "Principal Component Analysis (PCA) reduces dimensionality by transforming the original attributes into a smaller number of:",
+   "options": [
+    "Randomly selected original attributes",
+    "Cluster centroids",
+    "Uncorrelated components that capture most of the variance in the data",
+    "Association rules"
+   ],
+   "answer": 2,
+   "explanation": "PCA creates new, uncorrelated variables (principal components) ordered by how much variance of the original data they capture, allowing the least informative ones to be dropped."
+  },
+  {
+   "topic": "Data reduction",
+   "difficulty": "medium",
+   "question": "A dataset has 40 attributes, most of which are highly correlated with each other. Which data reduction strategy is most appropriate before building a model?",
+   "options": [
+    "Add more correlated attributes to strengthen the signal",
+    "Discretize every attribute into exactly 2 bins",
+    "Apply min-max normalization only, since that solves redundancy",
+    "Apply PCA or attribute subset selection to remove redundant, correlated attributes"
+   ],
+   "answer": 3,
+   "explanation": "When many attributes are redundant, PCA or attribute subset selection reduces dimensionality by removing or combining correlated attributes while retaining most of the information."
+  },
+  {
+   "topic": "Data reduction",
+   "difficulty": "hard",
+   "question": "A dataset has 40 highly correlated attributes. Why is PCA, rather than simply normalizing the attributes, the appropriate tool to address this, and what related problem does high dimensionality create for distance-based methods?",
+   "options": [
+    "PCA removes redundancy by producing uncorrelated components, and high dimensionality causes the curse of dimensionality, where distances between points become less meaningful",
+    "Normalization already removes correlation between attributes, making PCA unnecessary",
+    "High dimensionality has no effect on distance-based methods",
+    "PCA increases the number of attributes, which further worsens redundancy"
+   ],
+   "answer": 0,
+   "explanation": "Normalization only rescales values and does not remove correlation, whereas PCA directly addresses redundancy by creating uncorrelated components; separately, as dimensionality grows, distances between points tend to converge, a problem known as the curse of dimensionality."
+  },
+  {
+   "topic": "Sampling",
+   "difficulty": "easy",
+   "question": "Dividing a population into subgroups based on an attribute like city, then randomly sampling independently from each subgroup in proportion to its size, is called:",
+   "options": [
+    "Simple random sampling",
+    "Stratified sampling",
+    "Cluster sampling",
+    "Systematic sampling"
+   ],
+   "answer": 1,
+   "explanation": "Stratified sampling divides the population into strata and samples from each proportionally, ensuring subgroup representation that simple random sampling does not guarantee."
+  },
+  {
+   "topic": "Sampling",
+   "difficulty": "medium",
+   "question": "A population of 5,000 customers is split into three cities: 2,500 from Lahore, 1,500 from Karachi and 1,000 from Islamabad. For a proportionate stratified sample of size 500, how many customers should be sampled from Karachi?",
+   "options": [
+    "250",
+    "100",
+    "150",
+    "300"
+   ],
+   "answer": 2,
+   "explanation": "Karachi's proportion of the population is 1500/5000 = 0.3, so the sample should include 0.3 * 500 = 150 customers from Karachi."
+  },
+  {
+   "topic": "Data integration",
+   "difficulty": "medium",
+   "question": "When merging customer records from two different banking systems, the same real-world customer appears as 'M. Khan' in one system and 'Muhammad Khan' in the other, with matching CNIC numbers. This issue is best described as the:",
+   "options": [
+    "Curse of dimensionality",
+    "Overfitting problem",
+    "Discretization problem",
+    "Entity identification problem"
+   ],
+   "answer": 3,
+   "explanation": "Recognizing that records from different sources with differing representations refer to the same real-world entity is the entity identification problem in data integration."
+  },
+  {
+   "topic": "Data integration",
+   "difficulty": "medium",
+   "question": "Two source systems store a product's price in PKR in one system and in USD in the other, and a merged attribute 'Price' is created by simply averaging the two numbers without converting currency. This is an example of which data integration problem?",
+   "options": [
+    "Unit/representation mismatch between sources causing an invalid derived value",
+    "The curse of dimensionality",
+    "Overfitting during model training",
+    "A clustering initialization error"
+   ],
+   "answer": 0,
+   "explanation": "Combining values expressed in different units without first converting them to a common unit produces a meaningless merged value, a classic data integration pitfall."
+  },
+  {
+   "topic": "Data integration",
+   "difficulty": "hard",
+   "question": "A 2x2 contingency table for two categorical attributes (smartphone ownership and online shopping) from 500 customers shows: 150 own a smartphone and shop online, 50 own a smartphone and do not shop online, 30 do not own a smartphone but shop online, and 270 do neither. Using the chi-square idea of comparing observed to expected counts under independence, are the two attributes likely to be independent or correlated?",
+   "options": [
+    "Independent; the counts match closely what independence would predict",
+    "Correlated; the observed count of smartphone owners who shop online (150) is far higher than the 72 expected under independence",
+    "Correlated, but negatively, since smartphone owners shop online less than expected",
+    "Cannot be determined without knowing the mean of each attribute"
+   ],
+   "answer": 1,
+   "explanation": "Row and column totals give 200 smartphone owners and 180 online shoppers out of 500, so independence would predict 200*180/500 = 72 owners who shop online; the actual count of 150 is far higher, indicating a strong positive correlation."
+  },
+  {
+   "topic": "Text mining",
+   "difficulty": "easy",
+   "question": "In text mining, representing a document as a vector of word frequencies while ignoring word order and grammar is known as the:",
+   "options": [
+    "Decision tree model",
+    "Star schema model",
+    "Bag-of-words model",
+    "DBSCAN model"
+   ],
+   "answer": 2,
+   "explanation": "The bag-of-words model represents text purely by word counts or frequencies, discarding grammar and word order."
+  },
+  {
+   "topic": "Sequential pattern mining",
+   "difficulty": "medium",
+   "question": "A sequential pattern mining algorithm finds that customers who buy a SIM card frequently buy a mobile phone case within the next week, and this pattern holds for a large enough fraction of customers to meet the minimum support threshold. This type of pattern, which captures order over time, is called a:",
+   "options": [
+    "Association rule (order-independent)",
+    "Cluster centroid",
+    "Decision boundary",
+    "Sequential pattern"
+   ],
+   "answer": 3,
+   "explanation": "Unlike ordinary association rules, which ignore order, a sequential pattern captures the order in which events or purchases occur over time."
+  }
+ ]
+}

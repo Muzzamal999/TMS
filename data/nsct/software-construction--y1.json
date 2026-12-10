@@ -1,0 +1,655 @@
+{
+ "section": "software-construction",
+ "questions": [
+  {
+   "topic": "SOLID principles",
+   "difficulty": "easy",
+   "question": "A class OrderProcessor validates orders, saves them to the database, and also formats and prints PDF invoices. Which SOLID principle is most directly violated, and why?",
+   "options": [
+    "Single Responsibility Principle, because the class has multiple unrelated reasons to change",
+    "Open/Closed Principle, because the class cannot be extended",
+    "Liskov Substitution Principle, because subclasses break the contract",
+    "Interface Segregation Principle, because clients depend on unused methods"
+   ],
+   "answer": 0,
+   "explanation": "SRP states a class should have only one reason to change; validation, persistence and invoice formatting are unrelated responsibilities that should be separated."
+  },
+  {
+   "topic": "SOLID principles",
+   "difficulty": "medium",
+   "question": "A ReportExporter class has: if(type.equals(\"PDF\")) exportPdf(); else if(type.equals(\"CSV\")) exportCsv();. Every new export format requires editing this method. Which principle is violated and what design fixes it?",
+   "options": [
+    "Liskov Substitution Principle; make CSV a subclass of PDF",
+    "Open/Closed Principle; define an Exporter interface and add a new implementation per format without modifying ReportExporter",
+    "DRY; merge PDF and CSV logic into one branch",
+    "Interface Segregation Principle; remove the type parameter entirely"
+   ],
+   "answer": 1,
+   "explanation": "OCP says modules should be open for extension but closed for modification; polymorphic exporters let new formats be added as new classes."
+  },
+  {
+   "topic": "SOLID principles",
+   "difficulty": "hard",
+   "question": "Square extends Rectangle and overrides setWidth(w) to also set height=w, and setHeight(h) to also set width=h. The following code is used elsewhere:\nRectangle r = new Square();\nr.setWidth(5);\nr.setHeight(2);\nSystem.out.println(r.getArea());\nCallers normally assume setWidth only changes width and setHeight only changes height. What problem does this illustrate, and what prints?",
+   "options": [
+    "This is fine; Square is logically an 'is-a' Rectangle so no issue, and the output is 10",
+    "This is a Factory pattern violation, and the output is 25",
+    "Liskov Substitution Principle violation: substituting Square for Rectangle breaks client assumptions, and the output is 4, not the expected 10",
+    "Compile error, because Square cannot override setWidth"
+   ],
+   "answer": 2,
+   "explanation": "setWidth(5) makes width=height=5; setHeight(2) then makes height=width=2, so area=2*2=4. A client expecting setHeight to leave width alone gets a surprising result, which is exactly the kind of substitutability break LSP warns about."
+  },
+  {
+   "topic": "SOLID principles",
+   "difficulty": "medium",
+   "question": "An interface Worker has methods work() and eat(). A RobotWorker class must implement eat() even though robots do not eat, so it throws UnsupportedOperationException. Which principle is being violated, and what is the recommended fix?",
+   "options": [
+    "Single Responsibility Principle; delete the eat method entirely from everywhere",
+    "Dependency Inversion Principle; make Worker depend on RobotWorker",
+    "Open/Closed Principle; add a boolean flag canEat to Worker",
+    "Interface Segregation Principle; split Worker into smaller interfaces such as Workable and Eatable so classes only implement what they need"
+   ],
+   "answer": 3,
+   "explanation": "ISP says clients should not be forced to depend on methods they do not use; splitting the fat interface lets RobotWorker implement only Workable."
+  },
+  {
+   "topic": "SOLID principles",
+   "difficulty": "hard",
+   "question": "A NotificationService class directly instantiates a concrete class inside its constructor: this.sender = new SmtpEmailSender();. Unit tests cannot easily swap in a fake sender, and switching to SMS later requires editing NotificationService. Which principle should be applied, and how?",
+   "options": [
+    "Dependency Inversion Principle: NotificationService should depend on an abstraction, such as a MessageSender interface, injected from outside, not a concrete class",
+    "Liskov Substitution Principle: SmtpEmailSender should extend NotificationService",
+    "Interface Segregation Principle: split SmtpEmailSender into ten smaller interfaces",
+    "Single Responsibility Principle: NotificationService should also implement SmtpEmailSender directly"
+   ],
+   "answer": 0,
+   "explanation": "DIP says high-level modules should depend on abstractions, not concrete low-level details; injecting a MessageSender interface makes NotificationService testable and extensible."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "easy",
+   "question": "A document editor needs to create different Document subclasses, such as WordDoc and PdfDoc, but wants subclasses of the editor itself to decide which concrete document type to create. Which pattern fits?",
+   "options": [
+    "Singleton, so only one document ever exists",
+    "Factory Method, where a createDocument() method is overridden by subclasses to produce the right type",
+    "Observer, so documents notify the editor",
+    "Memento, to save document state"
+   ],
+   "answer": 1,
+   "explanation": "Factory Method defers object creation to subclasses by overriding a creation method, letting each editor subclass decide the concrete product."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "medium",
+   "question": "A UI toolkit must produce matching sets of Button, Checkbox and Scrollbar for either a Windows look or a Mac look, and the whole family must stay consistent at run time. Which pattern is most appropriate?",
+   "options": [
+    "Builder, to construct one widget at a time",
+    "Iterator, to loop over widgets",
+    "Abstract Factory, with WindowsFactory and MacFactory each producing a consistent family of widgets",
+    "Prototype, to clone a single widget"
+   ],
+   "answer": 2,
+   "explanation": "Abstract Factory provides an interface for creating families of related objects, guaranteeing that all widgets produced together share the same look."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "medium",
+   "question": "A file system model needs File and Folder objects, where a Folder can contain both Files and other Folders, and client code should call getSize() the same way on either without checking the type. Which pattern fits?",
+   "options": [
+    "Bridge, to separate File from Folder implementations",
+    "Flyweight, to share File objects",
+    "Chain of Responsibility, to pass size requests up the folder tree",
+    "Composite, where File and Folder implement a common FileSystemItem interface and Folder sums its children's sizes"
+   ],
+   "answer": 3,
+   "explanation": "Composite lets clients treat individual objects and compositions of objects uniformly through a shared interface."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "medium",
+   "question": "A text editor needs undo/redo for actions such as typing and deleting, where each action can be stored, executed and reversed independently of the UI code that triggered it. Which pattern is designed for this?",
+   "options": [
+    "Command, encapsulating each action as an object with execute() and undo()",
+    "Visitor, to visit each character",
+    "Singleton, to store one global undo flag",
+    "Adapter, to adapt keyboard events"
+   ],
+   "answer": 0,
+   "explanation": "Command turns a request into a standalone object, so it can be queued, logged, executed and undone uniformly."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "easy",
+   "question": "Which pattern provides a way to access the elements of a collection sequentially without exposing its underlying representation, such as an array, linked list or tree?",
+   "options": [
+    "Singleton",
+    "Iterator",
+    "Decorator",
+    "Proxy"
+   ],
+   "answer": 1,
+   "explanation": "Iterator encapsulates traversal logic behind a common next()/hasNext() style interface, hiding the collection's internal structure."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "hard",
+   "question": "A support ticket system has handlers Level1Support, Level2Support and Level3Support. Each handler either resolves the ticket or passes it to the next handler in a predetermined order, and new handlers can be added without changing existing ones. Which pattern is this, and what is a key risk if implemented carelessly?",
+   "options": [
+    "Observer; a risk is that handlers call each other recursively, causing infinite loops",
+    "State; a risk is that tickets change state without being resolved",
+    "Chain of Responsibility; a risk is that if no handler sets a 'next' link, or no handler can process the request, it may be silently dropped",
+    "Strategy; a risk is that only one handler can ever exist"
+   ],
+   "answer": 2,
+   "explanation": "Chain of Responsibility passes a request along a chain until something handles it; without a terminating default handler, unhandled requests can vanish silently."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "easy",
+   "question": "A class ImageLoader loads a large image from disk immediately when constructed, which is slow. A new class LazyImage exposes the same drawing interface but only loads the real image the first time draw() is called. Which pattern does LazyImage demonstrate?",
+   "options": [
+    "Facade, which simplifies a complex subsystem",
+    "Observer, which notifies on load completion",
+    "Builder, which assembles the image part by part",
+    "Proxy (specifically a virtual proxy), which defers expensive creation until it is actually needed"
+   ],
+   "answer": 3,
+   "explanation": "A virtual proxy stands in for an expensive object and creates the real one only on first genuine use, controlling access transparently."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "easy",
+   "question": "An abstract class DataImporter defines a method run() that calls, in fixed order, openSource(), parse() and closeSource(), where parse() is abstract and each subclass, such as CsvImporter or XmlImporter, implements only parse(). Which pattern is this?",
+   "options": [
+    "Template Method, which fixes the algorithm's skeleton in the base class and lets subclasses override specific steps",
+    "Strategy, which swaps the whole algorithm at run time via composition",
+    "Decorator, which wraps importers with extra behaviour",
+    "Mediator, which coordinates importer objects"
+   ],
+   "answer": 0,
+   "explanation": "Template Method defines the invariant steps of an algorithm in a base class while deferring specific steps to subclasses."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "hard",
+   "question": "An order can be in states New, Paid, Shipped or Cancelled. Each state allows only certain transitions, for example a Shipped order cannot be cancelled, and behaves differently when cancel() or ship() is called. Instead of one large switch statement checked everywhere, each state is modeled as its own class implementing a common OrderState interface. Which pattern is this, and what is its main benefit here?",
+   "options": [
+    "Observer pattern; it notifies all states when one changes",
+    "State pattern; it localizes state-specific behaviour and transition rules in one class per state instead of scattering conditionals",
+    "Prototype pattern; it clones the order for each state",
+    "Singleton pattern; it ensures only one order state exists system-wide"
+   ],
+   "answer": 1,
+   "explanation": "The State pattern represents each state as an object implementing a common interface, so transition logic and behaviour live with the state rather than in scattered conditionals."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "easy",
+   "question": "A VideoConverter class exposes one method, convert(file, format), that internally coordinates separate codec, container and subtitle subsystems, hiding their complexity from client code. Which pattern does this illustrate?",
+   "options": [
+    "Adapter, converting one interface into another",
+    "Bridge, separating abstraction from implementation",
+    "Facade, providing a simplified unified interface to a complex set of subsystems",
+    "Composite, treating individual and grouped objects uniformly"
+   ],
+   "answer": 2,
+   "explanation": "Facade offers a single simplified entry point to a set of complex subsystem interactions, without changing the subsystems themselves."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "easy",
+   "question": "Which git command creates an annotated tag named v2.1.0 on the current commit, suitable for marking a release?",
+   "options": [
+    "git branch v2.1.0",
+    "git commit -m v2.1.0",
+    "git checkout -b v2.1.0",
+    "git tag -a v2.1.0 -m \"release 2.1.0\""
+   ],
+   "answer": 3,
+   "explanation": "git tag -a creates an annotated tag with a message, metadata and its own checksum, unlike a lightweight tag or a branch."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "easy",
+   "question": "A developer wants to find out which commit and author last changed a specific line in billing.py. Which git command is designed for this?",
+   "options": [
+    "git blame billing.py",
+    "git log --stat",
+    "git status billing.py",
+    "git diff billing.py"
+   ],
+   "answer": 0,
+   "explanation": "git blame annotates each line of a file with the commit and author that last modified it."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "medium",
+   "question": "A developer runs git checkout 9fa21bc, an old commit hash, directly, then makes a commit. What state is git in, and what is the main risk?",
+   "options": [
+    "The developer is automatically placed on a new branch named 9fa21bc",
+    "Detached HEAD state; the new commit is not on any branch and can become unreachable, and eventually garbage collected, unless a branch is created to point at it",
+    "Git refuses to commit in this state",
+    "The commit is automatically added to main"
+   ],
+   "answer": 1,
+   "explanation": "Checking out a specific commit detaches HEAD from any branch; new commits made there are orphaned unless a branch is created to retain them."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "hard",
+   "question": "A developer accidentally ran git reset --hard HEAD~3, losing three commits with no other branch pointing at them, and has not run any other git commands since. What is the best way to recover the lost commits?",
+   "options": [
+    "The commits are permanently gone immediately after reset --hard",
+    "Run git fsck --lost-found and manually rewrite them from scratch",
+    "Run git reflog to find the commit hash before the reset, then git reset --hard <hash> or create a branch there",
+    "Run git pull to restore them from the remote"
+   ],
+   "answer": 2,
+   "explanation": "git reflog records where HEAD and branches have pointed recently; the old commit is still in the object database until garbage collected, so it can be recovered."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "easy",
+   "question": "In trunk-based development, how do developers typically integrate changes, compared to a workflow with long-lived develop and feature branches?",
+   "options": [
+    "They never create branches of any kind",
+    "They maintain a permanent develop branch and only merge to main once a year",
+    "They require every change to go through a release branch first",
+    "They work on very short-lived branches, or commit directly to main, and merge small changes frequently, often behind feature flags"
+   ],
+   "answer": 3,
+   "explanation": "Trunk-based development favors frequent small integrations to a shared main line, using feature flags to hide unfinished work rather than long-lived branches."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "hard",
+   "question": "During git rebase -i HEAD~4, a developer marks the second and third commits as 'squash' and leaves the first and fourth as 'pick'. After the rebase completes without conflicts, how many commits replace the original four?",
+   "options": [
+    "2",
+    "4",
+    "1",
+    "3"
+   ],
+   "answer": 0,
+   "explanation": "The second and third commits squash into the first, forming one combined commit, and the fourth stays separate, leaving a total of two commits."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "easy",
+   "question": "What is the key difference between git fetch and git pull?",
+   "options": [
+    "git fetch deletes local commits; git pull does not",
+    "git fetch downloads remote commits into local remote-tracking branches without merging them into the current branch; git pull fetches and then merges, or rebases, into the current branch",
+    "git pull only works on the main branch",
+    "git fetch uploads local commits to the remote"
+   ],
+   "answer": 1,
+   "explanation": "git fetch only updates the local view of the remote; git pull is effectively fetch followed by an integration step."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "easy",
+   "question": "During a merge conflict, a file shows:\n<<<<<<< HEAD\nprice = 100\n=======\nprice = 120\n>>>>>>> feature\nWhat do the two sections represent?",
+   "options": [
+    "The first section is a syntax error; the second is the valid code",
+    "Both sections must be deleted automatically by git",
+    "The first section, above =======, is the current branch's version (HEAD); the second is the incoming branch's version (feature)",
+    "The first section is from the remote; the second is always discarded"
+   ],
+   "answer": 2,
+   "explanation": "Conflict markers show both competing versions so the developer can manually choose, combine, or rewrite the final content."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "medium",
+   "question": "The same switch(shape.type) block, with cases CIRCLE, SQUARE and TRIANGLE computing area, is duplicated in an area() function and a perimeter() function, and a new shape type requires editing both. Which smell is this, and which refactoring is the classic fix?",
+   "options": [
+    "Lazy Class smell; delete the Shape class",
+    "Speculative Generality; remove the area() method",
+    "Data Clumps; group type and area into one parameter",
+    "Switch Statements smell; replace the type codes and switches with polymorphic Shape subclasses, each implementing area() and perimeter()"
+   ],
+   "answer": 3,
+   "explanation": "Repeated type-code switches are a classic smell fixed by Replace Conditional with Polymorphism, moving behaviour into the type hierarchy."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "easy",
+   "question": "A class has an abstract hook method, a strategy parameter and three configuration flags, none of which are ever used by any current caller, 'in case we need them later'. Which code smell is this?",
+   "options": [
+    "Speculative Generality: unused flexibility that adds complexity without current benefit",
+    "Shotgun Surgery: one change needs edits everywhere",
+    "Primitive Obsession: overuse of primitive types",
+    "Refused Bequest: a subclass ignoring inherited members"
+   ],
+   "answer": 0,
+   "explanation": "Speculative Generality adds hooks and parameters for imagined future needs that never materialize, making the code harder to understand for no real gain."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "medium",
+   "question": "A class Calculator has a field lastDiscount that is only set and used inside the calculateTotal() method, and is meaningless, often still holding a stale value, at any other time. Which smell is this?",
+   "options": [
+    "Data Class: a class with only fields and no behaviour",
+    "Temporary Field: a field that is only valid during one operation and otherwise confusing to readers; consider making it a local variable or extracting a class",
+    "Middle Man: a class that only delegates to another",
+    "Divergent Change: one class changed for many unrelated reasons"
+   ],
+   "answer": 1,
+   "explanation": "A Temporary Field only makes sense during a specific operation; leaving it as a field confuses readers about the object's valid state."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "hard",
+   "question": "A class UserManager has 42 public methods, 18 fields, and handles authentication, email notifications, report generation and database migrations. A teammate proposes splitting it along its four responsibilities into four classes connected by composition. Which principle justifies this split, and what should guide where to draw the boundaries?",
+   "options": [
+    "DRY; split the class into four identical copies",
+    "YAGNI; delete all 42 methods since they are probably unused",
+    "Single Responsibility Principle; group methods and fields by the reason they would change together, that is cohesion, not simply by splitting the method count evenly",
+    "Liskov Substitution Principle; make the four classes subclasses of UserManager"
+   ],
+   "answer": 2,
+   "explanation": "A God Class is split by grouping functionality that changes for the same reasons into cohesive classes, not by an arbitrary count of methods."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "medium",
+   "question": "Class ListBox has a method addItem(Object o), while class ComboBox, used interchangeably in the UI layer, has an equivalent method called insertEntry(Object o). Client code must use if/else to call the right method name depending on the type. Which smell is this, and what is the usual fix?",
+   "options": [
+    "Feature Envy; move addItem into ComboBox",
+    "Long Method; split addItem into smaller methods",
+    "Divergent Change; this cannot be fixed without removing one class",
+    "Alternative Classes with Different Interfaces; rename methods, or extract a common interface, so both classes expose the same method signature for the same behaviour"
+   ],
+   "answer": 3,
+   "explanation": "When two classes do equivalent work under different method names, unifying their interfaces removes the need for type-checking client code."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "easy",
+   "question": "Class A directly reads and writes internal-style fields of class B through several getters and setters that exist only for A's convenience, and B's internal changes constantly break A. Which smell describes this overly close coupling between two classes?",
+   "options": [
+    "Inappropriate Intimacy: two classes are too tightly coupled to each other's internals and should have their interaction narrowed, or merged if truly inseparable",
+    "Lazy Class: a class that does too little",
+    "Comments: excessive comments",
+    "Dead Code: unused code paths"
+   ],
+   "answer": 0,
+   "explanation": "Inappropriate Intimacy occurs when classes know and depend on each other's private details far more than their public contracts warrant."
+  },
+  {
+   "topic": "Clean code",
+   "difficulty": "easy",
+   "question": "According to common clean-code guidance, such as Robert C. Martin's, how long should a well-designed function typically be?",
+   "options": [
+    "Exactly 50 lines, to match a typical screen",
+    "Small, often just a few lines, doing one thing at one level of abstraction",
+    "As long as needed to avoid calling any other function",
+    "At least 200 lines, so all logic for a feature is visible at once"
+   ],
+   "answer": 1,
+   "explanation": "Clean-code guidance favors small, focused functions that do one thing well, improving readability and testability."
+  },
+  {
+   "topic": "Clean code",
+   "difficulty": "easy",
+   "question": "What does the 'Boy Scout Rule' in software construction mean?",
+   "options": [
+    "Always rewrite the entire file you are editing",
+    "Never modify code you did not originally write",
+    "Leave the code a little cleaner than you found it, making small improvements, whenever you touch it",
+    "Scout out bugs only once a year during a dedicated cleanup sprint"
+   ],
+   "answer": 2,
+   "explanation": "The Boy Scout Rule encourages continuous small improvements during normal work, gradually improving a codebase instead of requiring big rewrites."
+  },
+  {
+   "topic": "Clean code",
+   "difficulty": "medium",
+   "question": "A function is named processData(List<Object> d, int f) and internally renames d to 'list' and f to 'flag' in comments to explain them. What is the better clean-code fix?",
+   "options": [
+    "Keep the short names but add a comment block at the top of the file explaining every function",
+    "Rename only the function, not the parameters, since parameter names do not matter",
+    "Replace the parameters with a single Object[] array to simplify the signature",
+    "Rename the function and parameters directly to intention-revealing names, such as calculateMonthlyInterest(List<Transaction> transactions, boolean includeTax), removing the need for the comments"
+   ],
+   "answer": 3,
+   "explanation": "Intention-revealing names carry meaning at every point of use, making explanatory comments unnecessary and reducing the risk that code and comments drift apart."
+  },
+  {
+   "topic": "CI/CD",
+   "difficulty": "medium",
+   "question": "Two different CI runs of the same commit occasionally produce artifacts with different dependency versions because the build script does not pin them, causing 'works on CI run 1 but not run 2'. What is the best fix?",
+   "options": [
+    "Pin exact dependency versions, and commit a lock file, so every build resolves the same versions",
+    "Rerun the pipeline until it happens to pass",
+    "Remove automated builds and build manually before each release",
+    "Disable dependency resolution entirely"
+   ],
+   "answer": 0,
+   "explanation": "Reproducible builds require deterministic dependency resolution; a lock file with pinned versions ensures every run resolves identically."
+  },
+  {
+   "topic": "CI/CD",
+   "difficulty": "medium",
+   "question": "A pipeline is configured to fail the build if statement coverage drops below 80%. A developer adds a trivial test that calls a method without asserting anything, just to raise the coverage number. What is the main problem with this approach?",
+   "options": [
+    "Coverage gates are illegal under semantic versioning",
+    "The coverage number rises but the test verifies nothing, giving false confidence while real defects remain undetected",
+    "This always causes a compile error",
+    "This is a best practice recommended by TDD"
+   ],
+   "answer": 1,
+   "explanation": "Coverage measures which lines executed, not whether behaviour was verified; assertion-free tests game the metric without catching bugs."
+  },
+  {
+   "topic": "CI/CD",
+   "difficulty": "hard",
+   "question": "A new checkout flow is deployed behind a feature flag enabled for all users. Within an hour, error rates spike. What is the fastest safe way to mitigate the problem without a new deployment?",
+   "options": [
+    "Immediately roll back the entire database to yesterday's backup",
+    "Wait for the next scheduled release to include a fix",
+    "Turn the feature flag off to fall back to the previous flow, then investigate and fix before re-enabling",
+    "Ask all users to clear their browser cache"
+   ],
+   "answer": 2,
+   "explanation": "Feature flags allow instant, deployment-free rollback of risky behaviour, which is far faster and safer than a database rollback or waiting for a new release."
+  },
+  {
+   "topic": "CI/CD",
+   "difficulty": "easy",
+   "question": "What is the main purpose of an artifact repository, such as Nexus or Artifactory, in a CI/CD pipeline?",
+   "options": [
+    "To host the source code instead of git",
+    "To run unit tests automatically",
+    "To replace the need for a version control system",
+    "To store and version built packages or binaries so they can be reliably retrieved and promoted between environments without rebuilding"
+   ],
+   "answer": 3,
+   "explanation": "Artifact repositories keep versioned, immutable build outputs available for deployment and promotion across environments."
+  },
+  {
+   "topic": "Defensive programming",
+   "difficulty": "medium",
+   "question": "In Design by Contract, a method's precondition specifies:",
+   "options": [
+    "What must be true about the inputs or state before the method is called, which is the caller's responsibility to satisfy",
+    "What the method guarantees to be true after it returns",
+    "Invariants that must hold for the entire lifetime of the object",
+    "The method's expected running time"
+   ],
+   "answer": 0,
+   "explanation": "Preconditions are obligations on the caller; postconditions are guarantees from the method, and invariants hold throughout the object's life."
+  },
+  {
+   "topic": "Defensive programming",
+   "difficulty": "medium",
+   "question": "A payment method receives an amount that is negative due to a caller bug. Comparing 'fail fast', throwing immediately, with silently clamping it to zero and continuing, which is generally the better defensive choice for this kind of programmer error, and why?",
+   "options": [
+    "Silent clamping, because payment methods must never throw exceptions",
+    "Fail fast, because surfacing the bug immediately with a clear error is easier to diagnose than letting corrupted data silently propagate",
+    "Neither; the amount should be rounded instead",
+    "Fail fast is wrong because it always stops the whole server process"
+   ],
+   "answer": 1,
+   "explanation": "Failing fast on invalid input exposes bugs close to their source, whereas silently continuing with corrupted data can cause harder-to-trace failures later."
+  },
+  {
+   "topic": "Defensive programming",
+   "difficulty": "hard",
+   "question": "Many call sites do: Customer c = findCustomer(id); if (c != null) { c.sendLoyaltyEmail(); } and forgetting the null check is a recurring bug. Introducing a NullCustomer subclass whose sendLoyaltyEmail() does nothing lets findCustomer() always return a non-null object. Which pattern is this, and what is the main trade-off?",
+   "options": [
+    "Singleton pattern; it guarantees only one customer object ever exists",
+    "Proxy pattern; it defers loading the customer until needed",
+    "Null Object pattern; it removes scattered null checks but can hide genuine 'missing data' cases if overused, since callers can no longer distinguish 'no customer' from 'a customer that does nothing'",
+    "Decorator pattern; it adds loyalty email behaviour to an existing customer"
+   ],
+   "answer": 2,
+   "explanation": "The Null Object pattern substitutes a do-nothing implementation for null, simplifying call sites, but it can mask situations where the absence of data truly needs explicit handling."
+  },
+  {
+   "topic": "Build tools",
+   "difficulty": "medium",
+   "question": "In Maven's default build lifecycle, what is the correct order of these phases?",
+   "options": [
+    "package, compile, test, validate, install, deploy, verify",
+    "test, compile, validate, package, deploy, verify, install",
+    "compile, validate, package, test, verify, deploy, install",
+    "validate, compile, test, package, verify, install, deploy"
+   ],
+   "answer": 3,
+   "explanation": "Maven's default lifecycle runs validate, compile, test, package, verify, install, then deploy, each phase invoking the ones before it."
+  },
+  {
+   "topic": "Build tools",
+   "difficulty": "medium",
+   "question": "A Gradle build re-runs a compile task even though none of its declared inputs, such as source files and dependencies, changed since the last run. What feature, if properly configured, would let Gradle skip the task and reuse the previous output?",
+   "options": [
+    "Incremental build or task output caching, which skips a task when its inputs and outputs are unchanged from a previous run",
+    "Parallel execution, which runs tasks on multiple threads",
+    "The wrapper script, which pins the Gradle version",
+    "Dependency locking, which pins dependency versions"
+   ],
+   "answer": 0,
+   "explanation": "Build caching compares declared task inputs and outputs, reusing cached results when nothing relevant has changed, saving rebuild time."
+  },
+  {
+   "topic": "Build tools",
+   "difficulty": "hard",
+   "question": "A multi-module Maven project has module 'core' with no dependencies, module 'api' that depends on 'core', and module 'web' that depends on both 'api' and 'core'. In what order must the modules be built so every dependency is built before the modules that need it?",
+   "options": [
+    "web, api, core",
+    "core, api, web",
+    "api, core, web",
+    "Any order, because Maven ignores inter-module dependencies"
+   ],
+   "answer": 1,
+   "explanation": "Build order must respect the dependency graph: core has no dependencies so it builds first, then api which needs core, then web which needs both."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "medium",
+   "question": "A test double wraps a real EmailService object, letting the real send() method execute normally, while also recording how many times it was called and with what arguments for later assertions. What kind of test double is this?",
+   "options": [
+    "A dummy, which is never actually used",
+    "A fake, which has a lightweight working implementation unrelated to the real class",
+    "A spy, which wraps a real object and records interactions while still delegating to the real behaviour, unlike a mock, which usually replaces real behaviour with programmed responses",
+    "A stub, which only returns preconfigured values"
+   ],
+   "answer": 2,
+   "explanation": "A spy observes and records calls on an otherwise real implementation, combining real behaviour with verifiable interaction history."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "hard",
+   "question": "Consider: if (a > 0 && b > 0) { doX(); } else { doY(); }. A test suite calls the function once with a=5, b=5 so doX runs, and once with a=-1, b=5 so doY runs, short-circuiting before checking b. Statement coverage is 100%. Is decision/branch coverage of the if statement also 100%, and why?",
+   "options": [
+    "No, because statement coverage and branch coverage are always identical",
+    "No, because doX() and doY() must both be called twice each",
+    "Yes, but only because every possible value of a and b was tested",
+    "Yes, decision/branch coverage is also 100%, because both the true and false outcomes of the if statement were exercised, even though the sub-condition b>0 was never evaluated when a<=0"
+   ],
+   "answer": 3,
+   "explanation": "Branch or decision coverage only requires each decision's true and false outcomes to occur at least once; independently exercising every sub-condition is condition or MC-DC coverage instead."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "medium",
+   "question": "A function classifies an exam score, an integer from 0 to 100, into grades: A for 90-100, B for 80-89, C for 70-79, F below 70. Using boundary value analysis, which set of inputs most effectively targets the edges of these partitions?",
+   "options": [
+    "69, 70, 79, 80, 89, 90, 100, that is just below and at each boundary",
+    "10, 20, 30, 40, 50, evenly spaced across the whole range",
+    "95 only, since it clearly belongs to grade A",
+    "-5 and 105, since they are outside the valid range"
+   ],
+   "answer": 0,
+   "explanation": "Boundary value analysis targets the edges of each partition, where off-by-one errors in comparisons are most likely to appear."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "easy",
+   "question": "What does a mutation testing tool do?",
+   "options": [
+    "It automatically generates production code from test cases",
+    "It makes small deliberate changes, called mutants, to the code, such as flipping a comparison operator, and checks whether the existing tests fail, to measure how good the tests are at catching real bugs",
+    "It randomly deletes failing tests to speed up the suite",
+    "It mutates the database schema during testing"
+   ],
+   "answer": 1,
+   "explanation": "Mutation testing measures test suite effectiveness by seeding artificial faults and checking whether tests detect, or 'kill', each mutant."
+  },
+  {
+   "topic": "Error handling",
+   "difficulty": "hard",
+   "question": "What does this Java code print, given that each Resource's close() method always runs and prints its id?\ntry (Resource r1 = new Resource(\"A\"); Resource r2 = new Resource(\"B\")) {\n  System.out.print(\"X\");\n}",
+   "options": [
+    "XAB",
+    "ABX",
+    "XBA",
+    "BAX"
+   ],
+   "answer": 2,
+   "explanation": "The try body prints X, and try-with-resources closes resources in the reverse order of their declaration, so r2 (B) closes before r1 (A), giving XBA."
+  },
+  {
+   "topic": "Error handling",
+   "difficulty": "medium",
+   "question": "While handling a low-level SQLException, a method wants to throw a higher-level ServiceException but keep the original cause available for debugging. Which Java approach is correct?",
+   "options": [
+    "throw e; rethrowing the SQLException unchanged, losing the higher-level context",
+    "e.printStackTrace(); return null; swallowing it and returning null",
+    "catch (SQLException e) {} ignoring it silently",
+    "throw new ServiceException(\"failed to save order\", e); passing e as the cause"
+   ],
+   "answer": 3,
+   "explanation": "Passing the original exception as the cause preserves the full stack trace chain while still letting callers catch a meaningful higher-level exception type."
+  },
+  {
+   "topic": "Error handling",
+   "difficulty": "medium",
+   "question": "A banking library wants callers to be able to catch a general BankingException for any banking failure, but also catch specific subtypes like InsufficientFundsException separately when needed. What is the correct class relationship?",
+   "options": [
+    "InsufficientFundsException extends BankingException, so catching BankingException also catches InsufficientFundsException via polymorphism, while catching InsufficientFundsException specifically still works",
+    "BankingException extends InsufficientFundsException",
+    "Both classes should be unrelated, with no inheritance between them",
+    "InsufficientFundsException should be a private inner class of BankingException with no public access"
+   ],
+   "answer": 0,
+   "explanation": "Making specific exceptions subclasses of a common base lets callers choose either broad or fine-grained catch blocks, following standard exception hierarchy design."
+  },
+  {
+   "topic": "Performance tuning",
+   "difficulty": "hard",
+   "question": "What is the time complexity of this function in terms of n, and how many total iterations of the inner loop body occur when n=4?\nfor i in range(n):\n    for j in range(i, n):\n        process(i, j)",
+   "options": [
+    "O(n) time; 4 total iterations when n=4",
+    "O(n^2) time; 10 total iterations when n=4",
+    "O(n^2) time; 16 total iterations when n=4",
+    "O(n log n) time; 8 total iterations when n=4"
+   ],
+   "answer": 1,
+   "explanation": "The inner loop runs n-i times for each i, giving 4+3+2+1=10 iterations when n=4, and the sum of such triangular terms is O(n^2) overall."
+  }
+ ]
+}

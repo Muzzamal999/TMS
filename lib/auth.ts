@@ -11,7 +11,7 @@ export const getProfile = cache(async (): Promise<Profile | null> => {
   if (!user) return null;
   const { data } = await supabase
     .from('profiles')
-    .select('id, email, full_name, role, department_id, roll_no, must_change_password')
+    .select('id, email, full_name, role, university_id, department_id, course_section_id, roll_no, must_change_password')
     .eq('id', user.id)
     .single();
   return (data as Profile) ?? null;

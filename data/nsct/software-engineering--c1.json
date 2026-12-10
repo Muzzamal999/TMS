@@ -1,0 +1,655 @@
+{
+ "section": "software-engineering",
+ "questions": [
+  {
+   "topic": "Non-functional requirements",
+   "difficulty": "easy",
+   "question": "Which of the following is an example of a non-functional requirement for an online admission portal?",
+   "options": [
+    "The portal must remain available at least 99.5% of the time during the admission week",
+    "The portal must let an applicant upload a scanned transcript",
+    "The portal must compute the applicant's merit score",
+    "The portal must send an SMS when an application is submitted"
+   ],
+   "answer": 0,
+   "explanation": "Availability is a quality attribute (performance/reliability), not a function the system performs, so it is non-functional; the other options describe specific functions."
+  },
+  {
+   "topic": "Non-functional requirements",
+   "difficulty": "easy",
+   "question": "In requirements engineering, quality attributes such as security, usability, maintainability and portability are collectively known as:",
+   "options": [
+    "Functional requirements",
+    "Non-functional requirements",
+    "Domain requirements",
+    "User requirements only"
+   ],
+   "answer": 1,
+   "explanation": "These attributes describe how well the system behaves rather than what it does, which defines non-functional requirements."
+  },
+  {
+   "topic": "Non-functional requirements",
+   "difficulty": "easy",
+   "question": "A requirement stating 'the grading module must be modifiable by a new developer within one day of training' is primarily a requirement about:",
+   "options": [
+    "Functionality",
+    "Interoperability",
+    "Maintainability",
+    "Portability"
+   ],
+   "answer": 2,
+   "explanation": "Ease of modification by new staff is a maintainability concern, a quality attribute rather than a function."
+  },
+  {
+   "topic": "Non-functional requirements",
+   "difficulty": "medium",
+   "question": "A telecom self-service app must process at least 500 bill-payment requests per second without crashing. A tester classifies this as a functional requirement because it describes a user action (paying a bill). Why is this classification wrong?",
+   "options": [
+    "It is wrong because bill payment is not a real user action",
+    "It is wrong because the number 500 should instead appear in the functional specification of the payment function",
+    "It is actually correct, since any requirement mentioning a user action is functional",
+    "It specifies a performance threshold the system must meet, which is a non-functional (quality) requirement, not a description of what the function computes"
+   ],
+   "answer": 3,
+   "explanation": "Throughput/capacity constraints describe how well the system performs, which makes them non-functional even though they are attached to a functional feature."
+  },
+  {
+   "topic": "Non-functional requirements",
+   "difficulty": "hard",
+   "question": "A bank wants its mobile app to encrypt every field on every screen and also wants screens to render in under 200 milliseconds on low-end phones. During testing, enabling full-field encryption pushes render time to 800 milliseconds. This situation illustrates:",
+   "options": [
+    "A conflict between two non-functional requirements (security and performance) that must be resolved by negotiation or design trade-off",
+    "A functional requirement that was never specified",
+    "A coding defect that can be fixed by rewriting the encryption function",
+    "Evidence that non-functional requirements cannot be tested"
+   ],
+   "answer": 0,
+   "explanation": "Security and performance are both quality attributes that can compete; satisfying one fully can degrade the other, requiring a negotiated trade-off."
+  },
+  {
+   "topic": "SRS documentation",
+   "difficulty": "easy",
+   "question": "What is the main purpose of a Software Requirements Specification (SRS) document?",
+   "options": [
+    "To record the source code written during implementation",
+    "To precisely describe what the software must do and the constraints it must satisfy, serving as an agreement between stakeholders and developers",
+    "To list the salaries and roles of the project team",
+    "To describe only the hardware servers the software will run on"
+   ],
+   "answer": 1,
+   "explanation": "An SRS captures functional and non-functional requirements so that stakeholders and developers share a common, agreed understanding before design begins."
+  },
+  {
+   "topic": "SRS documentation",
+   "difficulty": "easy",
+   "question": "Which characteristic is generally considered desirable for a well-written SRS?",
+   "options": [
+    "As long and detailed as possible, regardless of clarity",
+    "Written only in source code to avoid translation errors",
+    "Unambiguous and verifiable, so each requirement can be checked objectively",
+    "Open to multiple interpretations so developers have flexibility"
+   ],
+   "answer": 2,
+   "explanation": "A good SRS requirement must be stated so clearly that it can be objectively verified; ambiguity defeats its purpose as an agreement."
+  },
+  {
+   "topic": "CMMI",
+   "difficulty": "easy",
+   "question": "In the Capability Maturity Model Integration (CMMI), an organization at the 'Initial' maturity level is best described as:",
+   "options": [
+    "Having fully optimized processes with continuous quantitative improvement",
+    "Having standardized organization-wide processes used on every project",
+    "Having processes that are measured and controlled using statistical techniques",
+    "Having unpredictable, poorly controlled processes that depend heavily on individual effort"
+   ],
+   "answer": 3,
+   "explanation": "Level 1 (Initial) in CMMI means processes are ad hoc and success depends on individual heroics rather than repeatable practice."
+  },
+  {
+   "topic": "CMMI",
+   "difficulty": "easy",
+   "question": "CMMI maturity levels are generally ordered, from least to most mature, as:",
+   "options": [
+    "Initial, Managed, Defined, Quantitatively Managed, Optimizing",
+    "Optimizing, Defined, Managed, Initial, Quantitatively Managed",
+    "Initial, Defined, Managed, Optimizing, Quantitatively Managed",
+    "Managed, Initial, Optimizing, Defined, Quantitatively Managed"
+   ],
+   "answer": 0,
+   "explanation": "CMMI defines five maturity levels in increasing order of process maturity: Initial, Managed, Defined, Quantitatively Managed, and Optimizing."
+  },
+  {
+   "topic": "CMMI",
+   "difficulty": "medium",
+   "question": "A software house has project-level documented processes, but each project team defines its own standards independently and there is no organization-wide standard process. This organization most likely sits at CMMI level:",
+   "options": [
+    "Initial (level 1)",
+    "Managed (level 2)",
+    "Defined (level 3)",
+    "Optimizing (level 5)"
+   ],
+   "answer": 1,
+   "explanation": "Managed-level organizations have basic project management in place per project, but a single, tailorable organization-wide standard process is the hallmark of the Defined level, which is still missing here."
+  },
+  {
+   "topic": "CMMI",
+   "difficulty": "hard",
+   "question": "A university's IT department has an organization-wide standard process (level 3), but after two years of measuring defect rates with statistical process control and setting quantitative quality targets for each release, the department wants to claim CMMI level 4. Which additional capability must be demonstrably in place before this claim is valid?",
+   "options": [
+    "Every developer has at least five years of experience",
+    "The organization has adopted Scrum instead of its previous process",
+    "Process performance is measured and controlled using quantitative, statistically based techniques against established targets",
+    "All documentation is converted to UML diagrams"
+   ],
+   "answer": 2,
+   "explanation": "Level 4, Quantitatively Managed, specifically requires statistically based quantitative control of process performance, beyond merely having a standard defined process."
+  },
+  {
+   "topic": "Team structures",
+   "difficulty": "easy",
+   "question": "In a chief-programmer team structure, who is primarily responsible for major technical decisions and overall design?",
+   "options": [
+    "Every team member equally, with decisions made by majority vote",
+    "The end customer, who approves each design choice",
+    "An external auditor hired only for sign-off",
+    "A senior technical lead (the chief programmer), supported by a small group of specialists"
+   ],
+   "answer": 3,
+   "explanation": "The chief-programmer team centralizes technical authority in one senior developer, who makes key decisions while others support implementation."
+  },
+  {
+   "topic": "Team structures",
+   "difficulty": "easy",
+   "question": "A 'democratic decentralized' team structure is best characterized by:",
+   "options": [
+    "Decisions are made by group consensus and leadership can shift depending on the task",
+    "One fixed leader makes all technical decisions alone",
+    "Tasks are assigned randomly without any communication between members",
+    "The client makes all day-to-day technical decisions"
+   ],
+   "answer": 0,
+   "explanation": "Democratic decentralized teams distribute authority among members, reaching decisions through group consensus rather than a single fixed leader."
+  },
+  {
+   "topic": "Team structures",
+   "difficulty": "medium",
+   "question": "A small team is building a well-understood, routine payroll module with a fixed, unambiguous specification and a tight deadline. Which team structure is generally most efficient for this kind of task?",
+   "options": [
+    "Democratic decentralized structure, since routine tasks need the most creative input",
+    "Chief-programmer (centralized) structure, since routine tasks benefit from fast, centralized decision-making",
+    "No structure at all, since the specification removes the need for coordination",
+    "A structure where every member works on a different, unrelated module"
+   ],
+   "answer": 1,
+   "explanation": "For well-defined, low-complexity, deadline-driven work, a centralized structure reduces coordination overhead and speeds up decisions; decentralized structures suit problems needing more creativity and discussion."
+  },
+  {
+   "topic": "Team structures",
+   "difficulty": "hard",
+   "question": "A 40-person team is distributed across three cities to build a novel, loosely specified research prototype where creative problem-solving is critical and no single person has all the expertise. Evaluating the options, which organizational approach best fits this situation?",
+   "options": [
+    "One chief-programmer structure covering all 40 people directly",
+    "Assigning the entire project to a single generalist developer",
+    "Several smaller democratic decentralized sub-teams, each with clear interfaces between them, rather than one large centralized hierarchy",
+    "Removing all communication channels between the three cities to avoid delays"
+   ],
+   "answer": 2,
+   "explanation": "Large, creative, loosely specified work benefits from decentralized decision-making in smaller groups with defined interfaces; a single centralized hierarchy over 40 distributed people becomes a communication bottleneck."
+  },
+  {
+   "topic": "Software reuse",
+   "difficulty": "easy",
+   "question": "A Commercial Off-The-Shelf (COTS) component is best described as:",
+   "options": [
+    "A component written from scratch exclusively for one project",
+    "A free, open-source library with no licensing terms at all",
+    "A design pattern applied during the design phase",
+    "A pre-built, ready-made software product purchased or licensed from a vendor and integrated into a system"
+   ],
+   "answer": 3,
+   "explanation": "COTS refers to finished software products available for purchase or licensing that are integrated as-is or with minor configuration, rather than being developed in-house."
+  },
+  {
+   "topic": "Software reuse",
+   "difficulty": "easy",
+   "question": "Which of the following is a commonly cited benefit of systematic software reuse?",
+   "options": [
+    "Reduced development time and cost by reusing already-tested components",
+    "Guaranteed elimination of all future maintenance work",
+    "Automatic removal of the need for integration testing",
+    "Complete independence from the reused component's future updates"
+   ],
+   "answer": 0,
+   "explanation": "Reuse saves time and cost because components have already been built and tested, though integration testing and ongoing maintenance are still needed."
+  },
+  {
+   "topic": "Software reuse",
+   "difficulty": "medium",
+   "question": "A development team chooses a COTS library for PDF generation instead of writing one in-house. Six months later, the vendor discontinues the library with no further updates. This scenario illustrates a key risk of COTS reuse:",
+   "options": [
+    "COTS components are always more expensive than custom-built code",
+    "Loss of control over the component's future evolution and support",
+    "COTS components cannot be integrated with in-house code",
+    "COTS components never come with documentation"
+   ],
+   "answer": 1,
+   "explanation": "A major risk of COTS reuse is dependency on the vendor; if support ends, the adopting team loses control over fixes, updates, and long-term viability."
+  },
+  {
+   "topic": "Software product lines",
+   "difficulty": "hard",
+   "question": "An ERP vendor builds a single set of reusable, configurable core components (billing, inventory, HR) and assembles different client products by selecting and configuring subsets of these components. If a critical security flaw is later found in the shared billing component, what is the most significant consequence compared to a one-off, non-reused billing module?",
+   "options": [
+    "There is no consequence, since reused components are always flaw-free by design",
+    "Only the newest client product using the component is affected",
+    "The flaw potentially affects every product built from that shared component, so the fix and re-testing effort must be propagated across all of them",
+    "The flaw cannot be fixed without rewriting the entire product line from scratch"
+   ],
+   "answer": 2,
+   "explanation": "In a product-line approach, a defect in a shared core asset ripples across every product derived from it, which is exactly the risk-concentration trade-off of component-based reuse."
+  },
+  {
+   "topic": "DevOps / CI-CD",
+   "difficulty": "easy",
+   "question": "Continuous Integration (CI) in a software project refers to the practice of:",
+   "options": [
+    "Releasing a new version to end users every single day regardless of testing",
+    "Writing all code in one long-lived feature branch until the project ends",
+    "Manually testing the system once at the very end of the project",
+    "Frequently merging developers' code changes into a shared repository and automatically building and testing it"
+   ],
+   "answer": 3,
+   "explanation": "CI is about integrating code changes frequently with automated build and test, catching integration problems early, rather than deferring integration to the end."
+  },
+  {
+   "topic": "DevOps / CI-CD",
+   "difficulty": "easy",
+   "question": "Continuous Deployment extends Continuous Delivery by:",
+   "options": [
+    "Automatically releasing every change that passes the pipeline directly to production without manual approval",
+    "Requiring a manager to manually approve and copy files to production",
+    "Deploying only once per year after a full regression cycle",
+    "Skipping automated testing to speed up releases"
+   ],
+   "answer": 0,
+   "explanation": "Continuous Delivery keeps a release ready but waits for a manual trigger, whereas Continuous Deployment automates that final push to production as well."
+  },
+  {
+   "topic": "DevOps / CI-CD",
+   "difficulty": "medium",
+   "question": "In a typical CI/CD pipeline, which ordering of stages is most appropriate?",
+   "options": [
+    "Production deployment, then build, then tests",
+    "Build, then automated unit/integration tests, then staging deployment, then production deployment",
+    "Automated tests, then build, then staging deployment",
+    "Staging deployment, then production deployment, then build"
+   ],
+   "answer": 1,
+   "explanation": "Code is first compiled/built, then validated by automated tests, then promoted to a staging environment, and only after passing there is it deployed to production."
+  },
+  {
+   "topic": "DevOps / CI-CD",
+   "difficulty": "medium",
+   "question": "A team's CI pipeline runs unit tests but no integration tests. After each developer's change passes CI individually, the nightly full-system build still frequently fails. What is the most likely explanation?",
+   "options": [
+    "Unit tests are unnecessary once CI is adopted",
+    "The nightly build tool itself must be defective",
+    "Unit tests alone cannot catch problems that only appear when multiple components interact, so integration issues slip through",
+    "CI pipelines should never include any automated tests"
+   ],
+   "answer": 2,
+   "explanation": "Unit tests verify components in isolation; without integration tests, interface mismatches between components are only caught later, such as in the nightly full build."
+  },
+  {
+   "topic": "DevOps / CI-CD",
+   "difficulty": "hard",
+   "question": "A company deploys a new microservice version automatically whenever it passes CI, with no manual gate and no automated rollback mechanism. One Friday, a change that passed all tests causes a production outage because the tests did not cover a rare edge case. What is the most important process gap this incident reveals?",
+   "options": [
+    "The company should abandon Continuous Deployment and return to writing no automated tests at all",
+    "The incident proves that CI/CD is fundamentally incompatible with microservices",
+    "The only fix needed is to stop deploying on Fridays",
+    "The pipeline lacks safeguards such as canary releases, automated rollback, or monitoring-triggered alerts to limit the impact of undetected defects reaching production"
+   ],
+   "answer": 3,
+   "explanation": "Since no test suite can be perfect, mature CI/CD pipelines add release-risk controls like canary deployments, feature flags, and automated rollback so that undetected defects have limited and quickly reversible impact."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "easy",
+   "question": "In software design, a 'code smell' is best described as:",
+   "options": [
+    "A surface indicator in the source code that suggests a deeper design or maintainability problem, without necessarily being a bug",
+    "A runtime error reported by the compiler",
+    "A security vulnerability detected by a penetration test",
+    "A formally proven defect in the requirements document"
+   ],
+   "answer": 0,
+   "explanation": "Code smells are symptoms, such as duplicated code or long methods, that hint at underlying design weaknesses even though the code may still run correctly."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "medium",
+   "question": "A method named 'processOrder' is 300 lines long and handles validation, pricing, inventory checks, and email notification all in one function. Which code smell does this best illustrate?",
+   "options": [
+    "Feature envy, where a method uses another class's data more than its own",
+    "Long method / God function, where a single function takes on too many responsibilities",
+    "Dead code, where a function is never called",
+    "Primitive obsession, where primitive types are used instead of small objects"
+   ],
+   "answer": 1,
+   "explanation": "A single very long function handling many unrelated responsibilities is the classic 'long method' or 'God function' smell, distinct from feature envy or dead code."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "hard",
+   "question": "Reviewing a class, you notice that a method calculateShippingCost(Order o) inside InvoiceService repeatedly accesses o.getItems(), o.getWeight(), and o.getDestination(), but never touches any field of InvoiceService itself. What is the most appropriate refactoring?",
+   "options": [
+    "Leave the method where it is, since methods must stay in the class where they were first written",
+    "Delete the method entirely, since it is dead code",
+    "Move the method to the Order class (or a class dedicated to shipping), since it is more interested in Order's data than InvoiceService's; this fixes the 'feature envy' smell",
+    "Make all of Order's fields public so InvoiceService can keep accessing them more easily"
+   ],
+   "answer": 2,
+   "explanation": "A method that depends almost entirely on another class's data exhibits 'feature envy'; moving it closer to the data it uses reduces coupling and resolves the smell, rather than exposing internals further."
+  },
+  {
+   "topic": "Refactoring",
+   "difficulty": "easy",
+   "question": "Refactoring is defined as the process of:",
+   "options": [
+    "Adding new features requested by the customer",
+    "Fixing a reported functional bug so outputs change correctly",
+    "Rewriting the requirements document after user feedback",
+    "Restructuring existing code to improve its internal structure without changing its external, observable behavior"
+   ],
+   "answer": 3,
+   "explanation": "Refactoring changes internal code structure for clarity or maintainability while preserving what the software does from the user's point of view."
+  },
+  {
+   "topic": "Refactoring",
+   "difficulty": "medium",
+   "question": "A developer extracts a repeated block of validation logic from five different methods into a single new method that each of the five now calls. This refactoring technique is called:",
+   "options": [
+    "Extract method",
+    "Inline method",
+    "Rename variable",
+    "Pull up field"
+   ],
+   "answer": 0,
+   "explanation": "Extract method takes duplicated or complex code and moves it into its own named method, which is exactly what is described."
+  },
+  {
+   "topic": "Refactoring",
+   "difficulty": "hard",
+   "question": "A team wants to refactor a large legacy module that has no automated tests before adding a new feature. What is the safest order of actions?",
+   "options": [
+    "Refactor the entire module in one large change, then write tests afterward to match whatever the new behavior turns out to be",
+    "First write characterization tests that capture the module's current behavior, then refactor in small steps while re-running those tests, then add the new feature",
+    "Add the new feature directly without refactoring, since refactoring is only useful for already well-tested code",
+    "Delete the legacy module and rewrite it from memory without reviewing its current behavior"
+   ],
+   "answer": 1,
+   "explanation": "Without tests, refactoring risks silently changing behavior; capturing existing behavior with characterization tests first lets the team refactor safely in small verified steps before adding new functionality."
+  },
+  {
+   "topic": "Technical debt",
+   "difficulty": "easy",
+   "question": "'Technical debt' in software engineering refers to:",
+   "options": [
+    "Money the company physically owes to a bank for buying hardware",
+    "The literal number of bugs currently open in the issue tracker",
+    "The implied future cost of extra rework caused by choosing an easy, short-term solution now instead of a better, more effortful approach",
+    "The salary still owed to departed developers"
+   ],
+   "answer": 2,
+   "explanation": "Technical debt is a metaphor for the accumulated cost of shortcuts, quick fixes, or deferred work, which must eventually be paid back as cleanup effort."
+  },
+  {
+   "topic": "Technical debt",
+   "difficulty": "medium",
+   "question": "A team ships a feature by hardcoding a configuration value instead of building a proper settings screen, intending to 'fix it later.' Three releases later, five more hardcoded values have been added the same way, and every change now risks breaking something. This illustrates:",
+   "options": [
+    "A one-time cost with no ongoing effect on future work",
+    "A non-functional requirement that was satisfied on time",
+    "Evidence that hardcoding values is always the best engineering practice",
+    "Technical debt accumulating interest, since each shortcut increases the cost and risk of future changes"
+   ],
+   "answer": 3,
+   "explanation": "Like financial debt, unresolved technical debt compounds: each additional shortcut increases the effort and risk of future changes, which is the 'interest' on the debt."
+  },
+  {
+   "topic": "Technical debt",
+   "difficulty": "hard",
+   "question": "A product manager wants to launch a feature in two weeks. The lead developer estimates that building it properly takes four weeks, but a rushed version can be shipped in two weeks by skipping automated tests and hardcoding business rules. The team ships the rushed version. Three months later, every change to business rules in that area takes twice as long as similar areas elsewhere. What is the most appropriate way to describe and address this situation?",
+   "options": [
+    "The team incurred technical debt to meet the deadline; it should now be explicitly tracked and budgeted for later repayment, such as a scheduled refactoring effort",
+    "The slowdown is unrelated to the earlier shortcut and must be a new, unrelated bug",
+    "Since the deadline was met, there is no further action needed",
+    "The correct fix is to rush every future feature the same way to stay consistent"
+   ],
+   "answer": 0,
+   "explanation": "The rushed shortcut is classic technical debt; recognizing the resulting slowdown as its cost and planning a deliberate repayment (refactoring) is the standard, responsible way to manage it rather than ignoring it or repeating it."
+  },
+  {
+   "topic": "Test doubles",
+   "difficulty": "easy",
+   "question": "A 'fake' object used in unit testing is best described as:",
+   "options": [
+    "An object that only returns canned responses and does nothing else",
+    "A working but simplified implementation of a dependency, such as an in-memory database replacing a real one, used to make tests run faster and more reliably",
+    "An object whose sole purpose is to record and verify method calls",
+    "The actual production dependency used unmodified in every test"
+   ],
+   "answer": 1,
+   "explanation": "A fake provides a real but lightweight working implementation (e.g., in-memory storage) rather than canned responses (a stub) or call-verification (a mock)."
+  },
+  {
+   "topic": "Test doubles",
+   "difficulty": "medium",
+   "question": "A unit test for a PaymentService needs a BankGateway dependency that would normally make a real network call. The test replaces it with an object that always returns a fixed 'success' response and records nothing about how it was called. This replacement object is best described as a:",
+   "options": [
+    "Mock",
+    "Spy",
+    "Stub",
+    "Fixture only, with no relation to test doubles"
+   ],
+   "answer": 2,
+   "explanation": "A stub returns canned responses to support the test but, unlike a mock, is not primarily used to verify that specific calls were made."
+  },
+  {
+   "topic": "Test doubles",
+   "difficulty": "hard",
+   "question": "A test needs to verify both that OrderService.placeOrder() returns the correct total AND that it called InventoryClient.reserveStock() exactly once with the correct item IDs. Which test double for InventoryClient best supports this test, and why?",
+   "options": [
+    "A real, unmodified InventoryClient connected to the live production database, because only real objects can be trusted in tests",
+    "A stub, because stubs are specifically built to track and assert the number of calls made to them",
+    "No test double at all, since verifying method calls is impossible in unit tests",
+    "A mock, because mocks are designed to record and let you assert on specific interactions such as call counts and arguments, in addition to returning a response"
+   ],
+   "answer": 3,
+   "explanation": "Mocks are the test double category built specifically to let a test assert on interactions, such as whether a method was called the expected number of times with the expected arguments; stubs only supply canned data."
+  },
+  {
+   "topic": "Testing types",
+   "difficulty": "easy",
+   "question": "Regression testing is performed to:",
+   "options": [
+    "Confirm that recent code changes have not broken previously working functionality",
+    "Discover entirely new requirements that were never documented",
+    "Measure how many lines of code a module contains",
+    "Replace the need for any further unit testing"
+   ],
+   "answer": 0,
+   "explanation": "Regression testing re-runs existing tests after a change specifically to catch unintended side effects on functionality that worked before."
+  },
+  {
+   "topic": "Testing types",
+   "difficulty": "medium",
+   "question": "After a new build is deployed, the QA team runs a short set of tests covering login, search, and checkout just to confirm the build is stable enough for further testing. This is best described as:",
+   "options": [
+    "Sanity testing of a single specific bug fix",
+    "Smoke testing",
+    "Full regression testing",
+    "Mutation testing"
+   ],
+   "answer": 1,
+   "explanation": "Smoke testing is a brief check on a whole new build to confirm basic stability before deeper testing; sanity testing instead narrowly focuses on one recently changed area."
+  },
+  {
+   "topic": "Testing types",
+   "difficulty": "medium",
+   "question": "A tester, without following any pre-written test script, freely navigates a new reporting feature, trying unusual input combinations and noting anything suspicious along the way. This approach is called:",
+   "options": [
+    "Boundary value analysis",
+    "Regression testing",
+    "Exploratory testing",
+    "Unit testing"
+   ],
+   "answer": 2,
+   "explanation": "Exploratory testing is simultaneous learning, test design, and execution without predefined scripts, aimed at discovering issues scripted tests might miss."
+  },
+  {
+   "topic": "Testing types",
+   "difficulty": "medium",
+   "question": "Before go-live, a university's registrar department runs the new enrollment system using real course scenarios to decide whether it meets their needs and should be accepted. This is an example of:",
+   "options": [
+    "Unit testing",
+    "White-box testing",
+    "Static analysis",
+    "User Acceptance Testing (UAT)"
+   ],
+   "answer": 3,
+   "explanation": "UAT is performed by actual end users or their representatives to judge whether the system is acceptable for real-world use, which matches the registrar's role here."
+  },
+  {
+   "topic": "Testing types",
+   "difficulty": "medium",
+   "question": "A mobile app developer releases an early version only to employees inside the company for feedback before any external users see it. This is an example of:",
+   "options": [
+    "Alpha testing",
+    "Beta testing",
+    "Regression testing",
+    "Load testing"
+   ],
+   "answer": 0,
+   "explanation": "Alpha testing is conducted internally by the developing organization's own staff, before the software is released to external users for beta testing."
+  },
+  {
+   "topic": "Security testing",
+   "difficulty": "hard",
+   "question": "A team building an online fee-payment portal lists potential threats such as 'attacker intercepts payment data in transit' and 'attacker guesses another student's session token' before writing any code, and designs mitigations for each. This activity is best described as:",
+   "options": [
+    "Load testing after deployment",
+    "Threat modeling during secure software design",
+    "Code review focused on indentation style",
+    "Regression testing of the login page"
+   ],
+   "answer": 1,
+   "explanation": "Threat modeling is the proactive identification of potential attacks and their mitigations during design, which matches the scenario of listing threats and planning defenses before coding."
+  },
+  {
+   "topic": "Usability testing",
+   "difficulty": "hard",
+   "question": "During a usability test, five first-time users are asked to register for an account without any help. Four of them cannot find the 'Submit' button because it is below the visible screen area without scrolling cues. What is the most appropriate conclusion and next step?",
+   "options": [
+    "The users are simply not technically skilled enough, so no design change is needed",
+    "This is a functional defect, not a usability issue, and should be assigned to backend developers only",
+    "The interface has a usability defect in discoverability; the design should be revised (e.g., a visible scroll indicator or repositioned button) and retested with new users",
+    "Since four out of five failed, the feature should be removed entirely rather than redesigned"
+   ],
+   "answer": 2,
+   "explanation": "A majority of representative users failing the same task for the same reason indicates a genuine usability problem in the interface design, which should be fixed and re-validated, not blamed on the users or treated as a backend bug."
+  },
+  {
+   "topic": "Performance testing",
+   "difficulty": "hard",
+   "question": "A team runs two separate tests on its exam-registration system: Test A applies the expected peak load of 2,000 concurrent users to check that response time stays acceptable; Test B keeps increasing concurrent users well beyond the expected peak until the system crashes, to find its breaking point. Test A and Test B are best labeled, respectively, as:",
+   "options": [
+    "Stress testing and load testing",
+    "Unit testing and integration testing",
+    "Smoke testing and sanity testing",
+    "Load testing and stress testing"
+   ],
+   "answer": 3,
+   "explanation": "Load testing checks behavior under expected/peak conditions, while stress testing pushes beyond normal limits to find the breaking point, matching Test A and Test B respectively."
+  },
+  {
+   "topic": "Mutation testing",
+   "difficulty": "hard",
+   "question": "A team runs mutation testing on its payment module: the tool automatically introduces 100 small artificial faults (mutants), such as changing '>' to '>=', and finds that the existing test suite detects 70 of them (kills them) while 30 survive undetected. What does this result indicate?",
+   "options": [
+    "The test suite has gaps; it does not actually exercise the logic well enough to catch 30% of the introduced faults, so more test cases are needed",
+    "The code itself contains 30 real bugs that must be fixed immediately",
+    "The test suite is perfect, since killing any mutants at all proves full coverage",
+    "Mutation testing measures how many lines of code exist in the module"
+   ],
+   "answer": 0,
+   "explanation": "A mutation score of 70% means 30% of injected faults went undetected by the existing tests, revealing weaknesses in the test suite's ability to catch certain kinds of defects, not necessarily real bugs in the code itself."
+  },
+  {
+   "topic": "Performance testing",
+   "difficulty": "hard",
+   "question": "A load test shows that an API endpoint sustains 1,200 requests over a 4-minute test window with no failed requests. Based on throughput alone (requests per second over the full test window), what is the endpoint's throughput?",
+   "options": [
+    "20 requests per second",
+    "5 requests per second",
+    "300 requests per second",
+    "0.2 requests per second"
+   ],
+   "answer": 1,
+   "explanation": "Throughput over the test window = 1200 requests / 240 seconds (4 minutes) = 5 requests per second."
+  },
+  {
+   "topic": "Software reuse",
+   "difficulty": "medium",
+   "question": "A team integrates a third-party authentication component that expects dates in 'YYYY-MM-DD' format, while the rest of the system uses 'DD-MM-YYYY'. After integration, login attempts near the start of each month silently fail for some users. What does this best illustrate about reusing third-party components?",
+   "options": [
+    "Reusable components never need any integration testing since they are already tested by the vendor",
+    "The defect proves that the third-party component itself must be completely rewritten",
+    "Even well-tested reusable components can introduce defects through interface or data-format mismatches with the rest of the system, which must be handled during integration",
+    "Reusable components eliminate the possibility of data-format mismatches by design"
+   ],
+   "answer": 2,
+   "explanation": "Reuse risk often lies at integration boundaries: a reused component can be correct in isolation yet still cause defects when its data formats or interfaces don't match the consuming system, as in this date-format mismatch."
+  },
+  {
+   "topic": "API design",
+   "difficulty": "hard",
+   "question": "A REST API's DELETE /orders/42 endpoint returns a 200 success response the first time it is called, and also returns a 200 success response (with a message that the order is already deleted) when the exact same request is repeated due to a network retry. This endpoint behavior is best described as:",
+   "options": [
+    "Non-idempotent, since the second call also returns a success response",
+    "Stateless, since it does not use HTTP at all",
+    "Insecure, since it allows deleting resources that no longer exist",
+    "Idempotent, since repeating the same request multiple times produces the same end state as calling it once, without unintended side effects"
+   ],
+   "answer": 3,
+   "explanation": "Idempotency means repeating the same operation any number of times leaves the system in the same state as doing it once; returning success without re-deleting or erroring on a repeat DELETE is the correct idempotent behavior, which matters for safe network retries."
+  },
+  {
+   "topic": "Software documentation",
+   "difficulty": "medium",
+   "question": "A reviewer notices that a project's Software Design Specification (SDD) describes module decomposition, data structures, and interface signatures, while a separate Software Requirements Specification (SRS) describes what the system must do from the user's perspective. If a new 'export to Excel' capability is requested by users, which document should be updated first, and why?",
+   "options": [
+    "The SRS first, because it must capture what the new capability should do before the SDD is updated to describe how the design will implement it",
+    "The SDD first, because requirements are only written after the design is finalized",
+    "Neither document, because new capabilities should only be reflected in the source code",
+    "Both documents simultaneously with no particular order, since they describe unrelated things"
+   ],
+   "answer": 0,
+   "explanation": "Requirements (what the system should do) are properly captured in the SRS before the design (how it will be built) is updated in the SDD to reflect a new capability, preserving the requirements-to-design traceability flow."
+  },
+  {
+   "topic": "Use case points",
+   "difficulty": "hard",
+   "question": "A project has 10 unadjusted use case points. Using a productivity factor of 20 person-hours per use case point, and an adjustment factor that increases the estimate by 15% for technical complexity, what is the adjusted effort estimate in person-hours?",
+   "options": [
+    "200 person-hours",
+    "230 person-hours",
+    "215 person-hours",
+    "250 person-hours"
+   ],
+   "answer": 1,
+   "explanation": "Base effort = 10 x 20 = 200 person-hours; applying a 15% increase gives 200 x 1.15 = 230 person-hours."
+  }
+ ]
+}

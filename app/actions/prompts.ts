@@ -51,7 +51,7 @@ export async function discardDraft(id: string): Promise<{ error?: string }> {
 
 /** Focal person (own department) or admin. The database function enforces the same rule. */
 export async function gradeSubmission(id: string, levels: Record<string, number>, feedback: string): Promise<{ error?: string; marks?: number }> {
-  await assertRole('super_admin', 'focal_person');
+  await assertRole('super_admin', 'dept_focal');
   const db = await createClient();
   const { data, error } = await db.rpc('grade_prompt_submission', { p_id: id, p_levels: levels, p_feedback: feedback });
   if (error) return { error: error.message };

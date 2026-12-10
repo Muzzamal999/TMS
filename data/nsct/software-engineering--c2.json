@@ -1,0 +1,655 @@
+{
+ "section": "software-engineering",
+ "questions": [
+  {
+   "topic": "Observability",
+   "difficulty": "easy",
+   "question": "In production systems, 'observability' primarily refers to:",
+   "options": [
+    "The number of developers who can view the source code repository",
+    "A synonym for unit test coverage percentage",
+    "The ability to understand a system's internal state from the outputs it produces, such as logs, metrics, and traces",
+    "The physical visibility of servers in a data center"
+   ],
+   "answer": 2,
+   "explanation": "Observability is about inferring internal system behavior from externally visible signals like logs, metrics, and traces, not about team size, test coverage, or physical visibility."
+  },
+  {
+   "topic": "Containerization",
+   "difficulty": "easy",
+   "question": "Packaging an application together with its dependencies and configuration into a lightweight, portable unit that runs consistently across environments is known as:",
+   "options": [
+    "Virtualization of an entire physical server only",
+    "Normalization of a relational database schema",
+    "Refactoring of legacy source code",
+    "Containerization"
+   ],
+   "answer": 3,
+   "explanation": "Containerization packages an application with its dependencies so it runs consistently across different environments, distinct from full server virtualization, database normalization, or refactoring."
+  },
+  {
+   "topic": "Feature flags",
+   "difficulty": "easy",
+   "question": "A 'feature flag' (feature toggle) in software delivery allows a team to:",
+   "options": [
+    "Turn a feature on or off at runtime without deploying new code, often to control rollout or quickly disable a problematic feature",
+    "Permanently delete a feature's source code from the repository",
+    "Automatically generate test cases for a feature",
+    "Replace the need for version control on that feature's code"
+   ],
+   "answer": 0,
+   "explanation": "Feature flags let teams control a feature's visibility or behavior at runtime, enabling gradual rollout or fast disabling, without requiring a new code deployment."
+  },
+  {
+   "topic": "Software documentation",
+   "difficulty": "easy",
+   "question": "A document written primarily to help end users operate a software product, as opposed to developers who will modify its code, is called a:",
+   "options": [
+    "Software Design Specification",
+    "User manual (user documentation)",
+    "Source code comment block",
+    "Test plan"
+   ],
+   "answer": 1,
+   "explanation": "User documentation is written for end users on how to operate the software, distinct from design specifications, code comments, or test plans aimed at developers and testers."
+  },
+  {
+   "topic": "Halstead metrics",
+   "difficulty": "easy",
+   "question": "Halstead software science metrics are primarily computed from:",
+   "options": [
+    "The number of test cases executed against the program",
+    "The number of stakeholders who reviewed the requirements",
+    "The number of distinct and total operators and operands appearing in the program's source code",
+    "The number of defects reported after release"
+   ],
+   "answer": 2,
+   "explanation": "Halstead's metrics (program length, volume, difficulty, etc.) are derived purely from counts of operators and operands in the code, not from testing or review activity."
+  },
+  {
+   "topic": "Estimation techniques",
+   "difficulty": "easy",
+   "question": "In the Wideband Delphi estimation technique, a team of experts:",
+   "options": [
+    "Let the most senior manager alone decide the final estimate",
+    "Use only historical lines-of-code data with no human judgment involved",
+    "Estimate effort using a fixed mathematical formula with no discussion",
+    "Independently estimate effort, then discuss the differences and iterate toward a converged group estimate"
+   ],
+   "answer": 3,
+   "explanation": "Wideband Delphi is an expert-judgment technique where individuals estimate independently, then discuss and revise iteratively until the group's estimates converge, rather than relying on a single person or a rigid formula."
+  },
+  {
+   "topic": "Project scheduling (Gantt)",
+   "difficulty": "easy",
+   "question": "A Gantt chart is primarily used in project management to:",
+   "options": [
+    "Visually show the schedule of project tasks over time, including their start, duration, and overlap",
+    "Show the hierarchy of classes in an object-oriented design",
+    "Record the source code change history of a file",
+    "Measure the cyclomatic complexity of a module"
+   ],
+   "answer": 0,
+   "explanation": "Gantt charts are horizontal bar charts that display task durations and timing along a calendar, used for scheduling and tracking progress."
+  },
+  {
+   "topic": "Reverse engineering",
+   "difficulty": "easy",
+   "question": "Reverse engineering of software refers to:",
+   "options": [
+    "Writing new requirements before any code exists",
+    "Analyzing existing software to recover or understand its design and structure, often because original documentation is missing",
+    "Deploying software to a production server for the first time",
+    "Deleting old code without replacement"
+   ],
+   "answer": 1,
+   "explanation": "Reverse engineering works backward from existing code or a running system to recover design information, typically for legacy systems lacking documentation."
+  },
+  {
+   "topic": "Re-engineering",
+   "difficulty": "easy",
+   "question": "Re-engineering a legacy system typically involves:",
+   "options": [
+    "Writing an entirely new system with no reference to the old one at all",
+    "Only changing the user interface colors and fonts",
+    "Examining and altering an existing system to reconstitute it in a new, improved form while preserving its essential functionality",
+    "Deleting the system permanently without migration"
+   ],
+   "answer": 2,
+   "explanation": "Re-engineering restructures or rebuilds an existing system (often after reverse engineering it) to improve quality or technology while keeping its core functionality, unlike a from-scratch rewrite."
+  },
+  {
+   "topic": "Code review",
+   "difficulty": "easy",
+   "question": "A primary purpose of formal code review (inspection) is to:",
+   "options": [
+    "Replace the need for any automated testing afterward",
+    "Measure how fast a developer types",
+    "Assign blame to the developer who wrote the buggy code",
+    "Detect defects and design issues in code through structured examination by peers before the code reaches later testing phases"
+   ],
+   "answer": 3,
+   "explanation": "Code review/inspection is a quality-assurance technique aimed at finding defects early through peer examination, complementing rather than replacing later testing."
+  },
+  {
+   "topic": "Code review",
+   "difficulty": "easy",
+   "question": "Compared to a formal inspection, an informal walkthrough is generally:",
+   "options": [
+    "Less structured, often led by the author walking peers through the code or design to gather feedback",
+    "More rigorous, with strictly defined roles, checklists, and formal defect logging",
+    "Performed only by automated tools with no human involvement",
+    "Mandatory before every single commit in all organizations"
+   ],
+   "answer": 0,
+   "explanation": "Walkthroughs are typically informal and author-led, whereas formal inspections (e.g., Fagan inspections) follow defined roles, checklists, and metrics, making them more rigorous."
+  },
+  {
+   "topic": "Pair programming",
+   "difficulty": "easy",
+   "question": "Which of the following best describes a key benefit commonly attributed to pair programming?",
+   "options": [
+    "It always reduces total project cost compared to solo development",
+    "Defects are often caught in real time as one developer actively reviews the other's code while it is being written",
+    "It eliminates the need for any code review process afterward",
+    "It requires fewer total developer-hours than solo programming for the same task"
+   ],
+   "answer": 1,
+   "explanation": "Pair programming's well-known benefit is real-time review catching issues as code is written, not a guaranteed reduction in total cost or developer-hours."
+  },
+  {
+   "topic": "Formal methods",
+   "difficulty": "easy",
+   "question": "Formal methods in software engineering refer to:",
+   "options": [
+    "Writing requirements using only plain, informal natural language",
+    "Testing software exclusively through manual exploratory sessions",
+    "The use of mathematically based techniques and notations to specify, develop, and verify software",
+    "Scheduling meetings using a fixed formal agenda template"
+   ],
+   "answer": 2,
+   "explanation": "Formal methods apply mathematical rigor (formal specification languages, proofs, model checking) to achieve high confidence in correctness, unlike informal natural-language approaches."
+  },
+  {
+   "topic": "Build vs buy",
+   "difficulty": "easy",
+   "question": "When a team is deciding whether to build a reporting module in-house or buy a COTS reporting tool, the 'build vs. buy' decision should primarily weigh:",
+   "options": [
+    "Only the purchase price of the COTS tool, ignoring all other factors",
+    "Only the number of lines of code the in-house version would require",
+    "Nothing, since buying is always cheaper than building for every feature",
+    "The trade-off between development/maintenance cost and control when building in-house, versus faster availability and vendor dependency when buying"
+   ],
+   "answer": 3,
+   "explanation": "Build vs. buy decisions weigh in-house cost, control, and maintenance burden against a vendor product's faster availability and the resulting dependency on that vendor."
+  },
+  {
+   "topic": "Service level objectives",
+   "difficulty": "easy",
+   "question": "A Service Level Objective (SLO) in software operations is best described as:",
+   "options": [
+    "A target value or range for a measurable aspect of service performance (such as 99.9% uptime) that a team aims to meet",
+    "A legal contract signed only between two competing companies",
+    "The total number of servers a company owns",
+    "A synonym for the project's final test case"
+   ],
+   "answer": 0,
+   "explanation": "An SLO defines a measurable target for service quality (like uptime or latency) that the team commits to meeting, distinct from a legal contract, hardware count, or a single test case."
+  },
+  {
+   "topic": "Halstead metrics",
+   "difficulty": "medium",
+   "question": "A tiny function uses exactly 4 distinct operators and 6 distinct operands. Using Halstead's vocabulary metric n = n1 + n2 (distinct operators + distinct operands), what is this function's vocabulary?",
+   "options": [
+    "24",
+    "10",
+    "2",
+    "6"
+   ],
+   "answer": 1,
+   "explanation": "Halstead vocabulary n = n1 (distinct operators) + n2 (distinct operands) = 4 + 6 = 10."
+  },
+  {
+   "topic": "Project scheduling (Gantt)",
+   "difficulty": "medium",
+   "question": "A Gantt chart shows Task A spanning days 1-5, Task B spanning days 3-8, and Task C spanning days 9-12, with an arrow indicating C depends on B's completion. Based on this chart alone, which statement is correct?",
+   "options": [
+    "Tasks A and B must run strictly one after another with no overlap",
+    "Task C can start before Task B finishes, since Gantt charts do not show dependencies",
+    "Tasks A and B overlap and run partly in parallel, while Task C cannot start until Task B finishes on day 8",
+    "Task A depends on Task C finishing first"
+   ],
+   "answer": 2,
+   "explanation": "The chart shows A (days 1-5) and B (days 3-8) overlapping in time (days 3-5), while the dependency arrow means C must wait until B's day-8 finish."
+  },
+  {
+   "topic": "Project scheduling",
+   "difficulty": "medium",
+   "question": "In a project network, Task X has an earliest start of day 5 and a latest start of day 9, with the same duration either way. What is Task X's slack (float)?",
+   "options": [
+    "14 days",
+    "9 days",
+    "0 days",
+    "4 days"
+   ],
+   "answer": 3,
+   "explanation": "Slack (float) = latest start - earliest start = 9 - 5 = 4 days; a non-zero slack means the task is not on the critical path."
+  },
+  {
+   "topic": "Reverse engineering",
+   "difficulty": "medium",
+   "question": "A bank has a 20-year-old core banking system with no surviving design documentation, and the original developers have left. Before any modernization can be planned, the team analyzes the running system and existing code to recover its data structures and business rules. This initial analysis step is an example of:",
+   "options": [
+    "Reverse engineering",
+    "Forward engineering",
+    "Requirements elicitation from new users only",
+    "Regression testing"
+   ],
+   "answer": 0,
+   "explanation": "Recovering design and business-rule information from an existing undocumented system by analyzing its code and behavior is reverse engineering, a necessary precursor to re-engineering or modernization."
+  },
+  {
+   "topic": "Re-engineering",
+   "difficulty": "medium",
+   "question": "After reverse engineering a legacy inventory system to understand its business rules, a team decides to rebuild it on a modern web stack while preserving those same business rules and improving the user interface. This rebuilding activity is best described as:",
+   "options": [
+    "Reverse engineering",
+    "Re-engineering (software renovation)",
+    "Static analysis",
+    "Regression testing"
+   ],
+   "answer": 1,
+   "explanation": "Re-engineering takes the understanding gained (often via reverse engineering) and restructures or rebuilds the system in improved form while preserving its essential functionality, unlike a from-scratch rewrite."
+  },
+  {
+   "topic": "Code review",
+   "difficulty": "medium",
+   "question": "Two review teams examine similar modules: Team Alpha uses a structured checklist covering common defect categories (null checks, boundary conditions, error handling), while Team Beta reviews freely with no checklist. Team Alpha consistently finds more defects per hour of review time. What does this best suggest about structured code review checklists?",
+   "options": [
+    "Checklists make reviews slower with no improvement in defects found",
+    "Checklists are only useful for test case design, not code review",
+    "A checklist helps reviewers systematically look for known categories of defects, reducing the chance that common problems are overlooked compared to an unstructured review",
+    "The checklist caused Team Alpha's code to have fewer original defects in the first place"
+   ],
+   "answer": 2,
+   "explanation": "Checklists systematically direct reviewer attention to common defect categories, which is why structured review tends to catch more defects for the same effort compared to unstructured review."
+  },
+  {
+   "topic": "Pair programming",
+   "difficulty": "medium",
+   "question": "A team adopts pair programming for its most complex module. Code review comments on pull requests for that module drop sharply, but overall developer-hours booked to the module roughly double compared to solo development. Which trade-off does this best illustrate?",
+   "options": [
+    "Pair programming always reduces total project cost with no downside",
+    "Pair programming has no effect on code quality, only on cost",
+    "The drop in review comments proves pair programming found no defects at all",
+    "Pair programming can improve code quality and reduce post-hoc review effort, at the cost of consuming more paired developer-hours for the same task"
+   ],
+   "answer": 3,
+   "explanation": "Pair programming typically catches issues during coding itself (fewer review comments later) but uses two people's time simultaneously, which is its well-known cost/quality trade-off."
+  },
+  {
+   "topic": "Formal methods",
+   "difficulty": "medium",
+   "question": "A team building safety-critical avionics control logic uses a model checker to exhaustively verify that a certain unsafe state can never be reached by the control software, given its formal specification. This activity is an example of:",
+   "options": [
+    "Formal verification using model checking",
+    "Exploratory testing",
+    "User acceptance testing",
+    "Code review by peers"
+   ],
+   "answer": 0,
+   "explanation": "Model checking exhaustively explores a formally specified system's state space to prove or disprove properties, which is a formal verification technique distinct from testing-based approaches."
+  },
+  {
+   "topic": "Build automation",
+   "difficulty": "medium",
+   "question": "Before adopting build automation, a team's developers each manually ran a 15-step checklist to compile, package, and tag a release, and releases regularly failed because someone skipped a step. What is the most direct benefit automation provides here?",
+   "options": [
+    "It guarantees that the released software has zero functional defects",
+    "It makes the release process repeatable and consistent by executing the same defined steps every time, removing reliance on manual memory",
+    "It removes the need for version control entirely",
+    "It eliminates the need for any testing before release"
+   ],
+   "answer": 1,
+   "explanation": "Build/release automation's core benefit is consistent, repeatable execution of the defined steps, directly addressing the problem of humans skipping steps in a manual checklist."
+  },
+  {
+   "topic": "Microservices",
+   "difficulty": "medium",
+   "question": "A startup's single monolithic application has grown so large that a change to the billing feature requires rebuilding and redeploying the entire application, even for a one-line fix. Splitting billing into an independently deployable microservice would primarily address this problem by:",
+   "options": [
+    "Automatically making the billing code bug-free",
+    "Eliminating the need for the billing service to communicate with any other part of the system",
+    "Allowing the billing component to be built, tested, and deployed on its own, without requiring a redeploy of the whole application",
+    "Guaranteeing lower infrastructure cost than the monolith in all cases"
+   ],
+   "answer": 2,
+   "explanation": "The key architectural benefit microservices offer here is independent deployability of a component, directly solving the all-or-nothing redeploy problem of a monolith."
+  },
+  {
+   "topic": "Contract testing",
+   "difficulty": "medium",
+   "question": "Two teams develop a payment-service producer and an order-service consumer independently. Before integration, they write automated tests that check whether the producer's API responses match the agreed-upon request/response format the consumer expects. This practice is called:",
+   "options": [
+    "Load testing",
+    "Mutation testing",
+    "Smoke testing",
+    "Contract testing"
+   ],
+   "answer": 3,
+   "explanation": "Contract testing verifies that a service provider's API conforms to the agreed contract expected by its consumers, catching integration mismatches before full system integration."
+  },
+  {
+   "topic": "Static analysis",
+   "difficulty": "medium",
+   "question": "A static analysis tool scans source code without executing it and flags a function where a variable is used before being assigned a value. This kind of check is possible because static analysis:",
+   "options": [
+    "Examines the code's structure and data flow directly, without needing to run the program",
+    "Requires running the full test suite first to collect runtime traces",
+    "Only works after the software has been deployed to production",
+    "Can only detect issues that also crash the program at runtime"
+   ],
+   "answer": 0,
+   "explanation": "Static analysis inspects source code structure and control/data flow without execution, which is how it can catch issues like use-before-assignment that might not always manifest as a runtime crash."
+  },
+  {
+   "topic": "Dynamic analysis",
+   "difficulty": "medium",
+   "question": "A team uses a tool that attaches to a running test session and reports that a particular block of code allocates memory that is never freed, only noticeable after the program actually executes that path. This is an example of:",
+   "options": [
+    "Static analysis, since no execution is involved",
+    "Dynamic analysis, since the problem is detected by observing the program while it runs",
+    "Code review, since no tool is used",
+    "Requirements validation"
+   ],
+   "answer": 1,
+   "explanation": "Dynamic analysis observes software behavior during actual execution (e.g., memory leak detection during a running test), unlike static analysis which examines code without running it."
+  },
+  {
+   "topic": "Containerization",
+   "difficulty": "medium",
+   "question": "A developer's code works fine on their laptop but crashes on a teammate's laptop due to a different installed library version. The team adopts a container image that bundles the exact OS libraries, runtime, and application code together for every environment. Which problem does this primarily solve?",
+   "options": [
+    "It automatically fixes any logic bugs already present in the code",
+    "It eliminates the need for version control entirely",
+    "Environment inconsistency ('it works on my machine') by ensuring the same dependencies and configuration run identically everywhere",
+    "It guarantees the application will run faster than on bare metal"
+   ],
+   "answer": 2,
+   "explanation": "Containers package consistent dependencies and configuration so the application behaves the same across machines, directly addressing environment-inconsistency bugs rather than fixing logic errors or replacing version control."
+  },
+  {
+   "topic": "Feature flags",
+   "difficulty": "medium",
+   "question": "A team wants to release a new checkout flow to only 5% of users initially, while the rest continue using the old flow, so they can monitor for problems before a full rollout. Which technique directly supports this without requiring a separate deployment for each group?",
+   "options": [
+    "Writing two completely separate applications and asking users to choose manually",
+    "Deploying the new flow only to a server with no monitoring at all",
+    "Disabling automated testing until the rollout is complete",
+    "Feature flags (toggles) that control which users see the new flow based on configuration, not a separate deployment"
+   ],
+   "answer": 3,
+   "explanation": "Feature flags let a running application serve different behavior to different user segments via configuration, enabling gradual rollout without maintaining separate deployments."
+  },
+  {
+   "topic": "API versioning",
+   "difficulty": "medium",
+   "question": "A mobile banking app's backend team wants to change the shape of a JSON response for '/accounts' in a way that would break older app versions still in use by many customers who haven't updated. What is the most appropriate way to introduce this change without breaking those users?",
+   "options": [
+    "Introduce a new API version (e.g., '/v2/accounts') with the new response shape while keeping the old version available for existing clients",
+    "Change the existing endpoint directly and ask all users to update their app immediately",
+    "Remove the endpoint entirely until all users update",
+    "Silently change the response shape without any versioning, since JSON is flexible"
+   ],
+   "answer": 0,
+   "explanation": "Introducing a new version alongside the unchanged old one lets existing clients keep working while new clients adopt the updated format, avoiding breaking users who haven't upgraded."
+  },
+  {
+   "topic": "Service level objectives",
+   "difficulty": "medium",
+   "question": "A team defines an SLO of 99.9% successful requests per month for its API. In a given month, out of 2,000,000 requests, 2,500 failed. Did the team meet its SLO, and why?",
+   "options": [
+    "Yes, because any failure rate under 1% automatically meets a 99.9% SLO",
+    "No, because the success rate was 99.875%, which is below the 99.9% target",
+    "Yes, because 2,500 failures out of 2,000,000 is a negligible number",
+    "No, because any failures at all violate a 99.9% SLO"
+   ],
+   "answer": 1,
+   "explanation": "Success rate = (2,000,000 - 2,500) / 2,000,000 = 1,997,500 / 2,000,000 = 0.99875 = 99.875%, which falls short of the 99.9% target, so the SLO was not met."
+  },
+  {
+   "topic": "Build vs buy",
+   "difficulty": "medium",
+   "question": "A company needs a tax-calculation engine that must comply with frequently changing government tax rules. A COTS vendor already maintains and updates such a product for many clients, while building in-house would require a dedicated team to track every tax law change. Which factor most strongly favors buying the COTS product here?",
+   "options": [
+    "COTS products are always cheaper in absolute price than any in-house software",
+    "Building in-house is always faster than buying regardless of complexity",
+    "The vendor already absorbs the ongoing cost of tracking and updating for frequently changing external regulations, which would otherwise require dedicated in-house effort",
+    "Government tax rules never change after a system is first built"
+   ],
+   "answer": 2,
+   "explanation": "When requirements are driven by frequently changing external regulations, a vendor who already maintains compliance for many clients spreads that update cost, which is the strongest argument for buying rather than building here."
+  },
+  {
+   "topic": "Reliability",
+   "difficulty": "hard",
+   "question": "A software reliability model estimates that a module has a constant failure rate (lambda) of 0.002 failures per hour. Using the exponential reliability model R(t) = e^(-lambda*t), what is the approximate probability the module runs without failure for 100 hours (rounded to the nearest whole percent)?",
+   "options": [
+    "20%",
+    "98%",
+    "2%",
+    "82%"
+   ],
+   "answer": 3,
+   "explanation": "R(100) = e^(-0.002x100) = e^(-0.2) is approximately 0.8187, which rounds to approximately 82%."
+  },
+  {
+   "topic": "Observability",
+   "difficulty": "hard",
+   "question": "A production incident causes checkout failures for 10 minutes. The team has detailed logs for every request but no aggregated metrics or distributed traces, so it takes 3 hours to manually search millions of log lines across 12 services to find the root cause. What does this scenario best illustrate about observability?",
+   "options": [
+    "Logs alone are not sufficient for fast root-cause analysis in a distributed system; metrics and traces are needed to quickly narrow down which service and request path caused the failure",
+    "Logging is unnecessary once a system is in production",
+    "The incident proves that observability tools cannot help with distributed systems",
+    "Metrics and traces are redundant with logs and provide no additional value"
+   ],
+   "answer": 0,
+   "explanation": "True observability combines logs, metrics, and traces; relying on logs alone makes it slow to localize problems across many services, which is exactly the gap metrics and distributed tracing are designed to fill."
+  },
+  {
+   "topic": "Service level objectives",
+   "difficulty": "hard",
+   "question": "A team's SLO allows at most 0.1% failed requests per 30-day month (an 'error budget' of 0.1%). By day 20, the team has already used 0.09% of that monthly budget due to a bug. Engineering leadership is now deciding whether to ship a risky new feature this week. Based on error-budget policy, what is the most appropriate action?",
+   "options": [
+    "Ship the risky feature immediately, since error budgets only restrict bug fixes, not new feature releases",
+    "Slow down or pause risky releases for the rest of the month, since the error budget is nearly exhausted and further failures could breach the SLO",
+    "Treat the remaining 0.01% budget as irrelevant since budgets have no effect on release decisions",
+    "Lower the SLO target so that 0.09% usage no longer counts as 'nearly exhausted'"
+   ],
+   "answer": 1,
+   "explanation": "Error-budget policies govern exactly this trade-off: when most of the allowed failure budget for the period is already used, teams should reduce risk (e.g., delay risky releases) rather than spend the remaining budget on a new risky change or redefine the target after the fact."
+  },
+  {
+   "topic": "Feature flags",
+   "difficulty": "hard",
+   "question": "A team has accumulated 40 feature flags in its codebase over two years, many controlling features that were fully rolled out a year ago and will never be turned off again, yet the old conditional code paths for both the 'on' and 'off' states remain in the source. What risk does this situation primarily create?",
+   "options": [
+    "No risk at all, since feature flags are designed to stay in the code forever by definition",
+    "A guaranteed runtime performance improvement from having more flags",
+    "Unnecessary complexity and technical debt, since dead conditional branches for permanently decided flags still have to be read, tested, and maintained by every developer touching that code",
+    "A security vulnerability that is automatically introduced by any feature flag"
+   ],
+   "answer": 2,
+   "explanation": "Feature flags are meant to be temporary; leaving long-resolved flags and their now-dead code branches in place accumulates unnecessary complexity and maintenance burden, a form of technical debt."
+  },
+  {
+   "topic": "API versioning",
+   "difficulty": "hard",
+   "question": "A public API provider plans to remove an old endpoint in 90 days and sends a deprecation notice to all registered developers, keeping both old and new endpoints active during that window. Three regular clients ignore the notice and only discover the removal when it breaks their integration on day 91. What does this outcome best suggest about the deprecation strategy?",
+   "options": [
+    "The deprecation strategy was pointless since some clients still broke",
+    "The provider should have removed the endpoint immediately with no notice, since notices do not help at all",
+    "The three clients are entirely at fault and the provider bears no responsibility to monitor usage during the grace period",
+    "A deprecation notice and grace period reduce but do not eliminate breakage risk; some clients will still miss or ignore the notice, so impact should still be monitored and clients proactively contacted when possible"
+   ],
+   "answer": 3,
+   "explanation": "Even a well-designed deprecation window cannot guarantee every client reacts in time; mature practice combines a grace period with usage monitoring and proactive outreach to known active clients."
+  },
+  {
+   "topic": "Project scheduling",
+   "difficulty": "hard",
+   "question": "A project schedule initially requires 3 developers in week 3 and only 1 developer in week 4, but the company only has 2 developers available at any time. The project manager shifts some non-critical week-3 tasks (which have slack) into week 4 to flatten the demand to 2 developers per week without changing the project's end date. This technique is called:",
+   "options": [
+    "Resource leveling",
+    "Critical path compression",
+    "Fast tracking",
+    "Crashing"
+   ],
+   "answer": 0,
+   "explanation": "Resource leveling adjusts the schedule, using available slack on non-critical tasks, to smooth out resource demand without changing the overall project end date."
+  },
+  {
+   "topic": "Reverse engineering",
+   "difficulty": "hard",
+   "question": "A team (1) studies an old COBOL payroll system's code to document its business rules, then (2) designs a new object-oriented system implementing those same rules with improved technology, and (3) builds that new system from the recovered requirements rather than from the COBOL code. Steps (1) and (2)+(3) are best labeled respectively as:",
+   "options": [
+    "Forward engineering, then reverse engineering",
+    "Reverse engineering, then forward engineering (together forming re-engineering of the legacy system)",
+    "Regression testing, then unit testing",
+    "Requirements elicitation, then static analysis"
+   ],
+   "answer": 1,
+   "explanation": "Recovering design and business rules from existing code is reverse engineering; building a new system forward from recovered requirements is forward engineering; performing both in sequence to replace a legacy system is the overall re-engineering process."
+  },
+  {
+   "topic": "Code review",
+   "difficulty": "hard",
+   "question": "In a formal Fagan-style code inspection, the sequence of activities is generally: planning, overview, preparation, the inspection meeting, rework, and follow-up. If the follow-up step is skipped entirely, what is the most likely consequence?",
+   "options": [
+    "The inspection becomes faster with no negative consequences at all",
+    "The preparation step becomes unnecessary for future inspections",
+    "There is no verification that defects logged during the inspection meeting were actually fixed, so some may remain unresolved despite being identified",
+    "The code automatically becomes defect-free once the meeting ends"
+   ],
+   "answer": 2,
+   "explanation": "Follow-up exists specifically to confirm that identified defects were actually corrected; skipping it removes that verification, risking unresolved defects slipping through despite having been found."
+  },
+  {
+   "topic": "Pair programming",
+   "difficulty": "hard",
+   "question": "A company measures that pair programming on its core modules increases immediate developer-hour cost by roughly 15% compared to solo work, but reduces post-release defect-fixing cost by roughly 40% for those same modules, where defect fixing historically consumed a large share of total cost. Evaluating this trade-off, which conclusion is best supported?",
+   "options": [
+    "Pairing is always more expensive overall regardless of defect-fixing savings",
+    "The 15% increase and 40% decrease cannot be compared since they measure unrelated things",
+    "Pairing should be abandoned because it increases any cost at all",
+    "If defect-fixing costs are a large enough share of total cost, the reduction from pairing can outweigh its extra up-front cost, making pairing net cost-effective for those modules"
+   ],
+   "answer": 3,
+   "explanation": "Whether pairing is net cost-effective depends on weighing its upfront cost increase against downstream savings; when defect-fixing historically dominates cost, a substantial reduction there can outweigh a smaller up-front increase."
+  },
+  {
+   "topic": "Formal methods",
+   "difficulty": "hard",
+   "question": "A team writes a formal pre/post-condition specification for a sorting function and uses a theorem prover to mathematically prove the implementation always produces a sorted permutation of its input for any input array. Compared to testing the same function with 10,000 random test cases, the formal proof provides:",
+   "options": [
+    "A guarantee that holds for all possible inputs, whereas the 10,000 test cases only provide confidence for the specific inputs actually tried",
+    "Exactly the same guarantee as the test cases, just expressed differently",
+    "Weaker assurance than testing, since proofs cannot cover edge cases",
+    "No benefit at all, since testing already covers every meaningful case"
+   ],
+   "answer": 0,
+   "explanation": "Formal proof establishes correctness for the entire input domain mathematically, while even a large number of test cases only samples the input space and cannot guarantee correctness for untested inputs."
+  },
+  {
+   "topic": "DevOps / CI-CD",
+   "difficulty": "hard",
+   "question": "A CI/CD pipeline's automated test suite passes consistently in the pipeline's containerized environment, but the same code repeatedly fails in production because production servers use a different timezone configuration that the tests never account for. What is the most accurate diagnosis?",
+   "options": [
+    "The CI/CD pipeline itself is fundamentally broken and must be abandoned",
+    "The test environment does not sufficiently mirror production configuration, so environment-dependent defects pass CI but surface only in production",
+    "The code has no actual defect, since it passed all automated tests",
+    "Automated testing should be removed since it clearly does not work"
+   ],
+   "answer": 1,
+   "explanation": "When test and production environments differ in relevant configuration (like timezone), tests can pass while production fails; the fix is to improve environment parity, not to abandon CI/CD or testing."
+  },
+  {
+   "topic": "Microservices",
+   "difficulty": "hard",
+   "question": "A company splits its monolith into 15 microservices. Feature delivery for independent features speeds up, but a single user-facing transaction now requires synchronous calls across 6 of those services, and the overall failure rate of that transaction has risen because any one of the 6 services being briefly unavailable now fails the whole transaction. What does this scenario best illustrate about microservices architecture?",
+   "options": [
+    "Microservices always reduce failure rates compared to monoliths",
+    "The failure rate increase has nothing to do with the number of services involved",
+    "Microservices can improve independent deployability and delivery speed, but chaining many synchronous service calls for one transaction increases the overall probability of failure and latency",
+    "Splitting into more services always eliminates integration problems"
+   ],
+   "answer": 2,
+   "explanation": "Each additional service in a synchronous call chain adds its own, independent chance of failure or delay, so the combined probability of the whole chain succeeding drops as more services are chained."
+  },
+  {
+   "topic": "Performance testing",
+   "difficulty": "hard",
+   "question": "A system handles its expected peak of 5,000 users with acceptable response times during a scheduled load test. During a separate test, the team keeps increasing simulated users past 5,000 until, at 11,000 users, the system's response times degrade so badly that requests start timing out, revealing the system's breaking point. If the team wants to know the maximum number of users the system can serve before failure, which test's result is directly relevant, and why?",
+   "options": [
+    "The first test (load test), because it already tested the system fully",
+    "Neither test is relevant, since breaking points can only be found through code review",
+    "Both tests are equally irrelevant to finding a breaking point",
+    "The second test (stress test), because it specifically pushes the system beyond normal limits until failure occurs, directly revealing the breaking point near 11,000 users"
+   ],
+   "answer": 3,
+   "explanation": "Load testing confirms behavior at expected/peak load, while stress testing deliberately exceeds normal limits to find where and how the system fails, which is exactly what is needed to identify the maximum sustainable load."
+  },
+  {
+   "topic": "Security testing",
+   "difficulty": "hard",
+   "question": "While threat-modeling a university result-portal login feature using the STRIDE framework, a team identifies that an attacker could replay a captured login request to impersonate a student without knowing their password. Which STRIDE category does this threat primarily fall under?",
+   "options": [
+    "Spoofing, since the attacker is impersonating a legitimate user's identity",
+    "Denial of Service, since the system becomes slower",
+    "Information Disclosure, since no data is read by the attacker in this scenario",
+    "Elevation of Privilege, since the attacker already has admin rights in this scenario"
+   ],
+   "answer": 0,
+   "explanation": "STRIDE's 'Spoofing' category covers threats where an attacker impersonates another user's identity; replaying a login request to pose as the student without knowing their credentials is a textbook spoofing threat."
+  },
+  {
+   "topic": "Usability",
+   "difficulty": "hard",
+   "question": "A usability expert reviews a course-registration screen against Nielsen's usability heuristics (without involving real users) and flags that the system gives no confirmation message after a course is successfully added, leaving users unsure if their action worked. This violates the heuristic of:",
+   "options": [
+    "Error prevention, since no error actually occurred in this scenario",
+    "Visibility of system status, which requires the system to keep users informed about what is happening through appropriate feedback",
+    "Consistency and standards, since nothing about matching conventions is at issue here",
+    "Minimalist design, since the issue is about missing feedback, not excess content"
+   ],
+   "answer": 1,
+   "explanation": "Nielsen's 'visibility of system status' heuristic requires clear, timely feedback after user actions; a missing confirmation message directly violates this, rather than the heuristics about error prevention, consistency, or minimalism."
+  },
+  {
+   "topic": "Accessibility",
+   "difficulty": "hard",
+   "question": "A registration form shows invalid fields only by changing the border color to red, with no text label, icon, or error message. A colorblind user cannot tell which fields are invalid. Which accessibility design principle does this violate, and what fix follows from it?",
+   "options": [
+    "Operability, since the issue is purely about keyboard navigation and has no fix involving color",
+    "Robustness, since the issue is purely about compatibility with assistive technology parsing of HTML tags",
+    "Perceivability: information must not rely on color alone, so the fix is to add a non-color cue such as an icon or text label alongside the red border",
+    "Understandability, since the issue is about confusing wording that should be simplified"
+   ],
+   "answer": 2,
+   "explanation": "WCAG's principle that information should not be conveyed by color alone falls under Perceivable; relying only on a red border excludes colorblind users, so adding a non-color cue (icon/text) is the correct fix."
+  },
+  {
+   "topic": "Quality models",
+   "difficulty": "hard",
+   "question": "ISO/IEC 25010 defines quality characteristics including functional suitability, performance efficiency, usability, reliability, security, maintainability, and portability. A team reports zero defects in production for six months, but customer surveys show frustration because the interface is confusing to new users and rarely used features cannot be found. Based on ISO 25010, which quality characteristic is most clearly deficient here, even though reliability appears strong?",
+   "options": [
+    "Reliability, since the complaints directly describe system crashes",
+    "Portability, since the complaints are about moving the software between platforms",
+    "Security, since the complaints describe unauthorized access",
+    "Usability, since the complaints concern how easily users can learn and operate the interface, which is distinct from the system's defect-free operation (reliability)"
+   ],
+   "answer": 3,
+   "explanation": "ISO 25010 treats usability (ease of learning, operability, user satisfaction) as distinct from reliability (fault-free operation); the scenario describes a usability problem despite strong reliability, since zero defects does not imply an easy-to-use interface."
+  }
+ ]
+}

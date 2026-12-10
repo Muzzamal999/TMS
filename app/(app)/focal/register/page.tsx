@@ -4,7 +4,7 @@ import { Card, Notice, PageHeader } from '@/components/ui';
 import { RegisterStudents } from '@/components/RegisterStudents';
 
 export default async function Register() {
-  const me = await requireRole('focal_person');
+  const me = await requireRole('dept_focal');
   const dept = await getMyDepartment(me.department_id);
   if (!dept) return <Notice tone="warn">Your account is not linked to a department.</Notice>;
   return (

@@ -7,7 +7,7 @@ import { StudentTable } from '@/components/StudentTable';
 import type { StudentSummary } from '@/lib/types';
 
 export default async function FocalStudents({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
-  const me = await requireRole('focal_person');
+  const me = await requireRole('dept_focal');
   const dept = await getMyDepartment(me.department_id);
   if (!dept) return <Notice tone="warn">Your account is not linked to a department.</Notice>;
   const sp = await searchParams;

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'University LMS · NSCT Prep',
+  title: 'Skill Prep · NSCT Prep',
   description: 'University learning management portal with NSCT preparation, practice tests and progress tracking.',
 };
 

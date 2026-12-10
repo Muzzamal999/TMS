@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { AnimatedNumber } from '@/components/AnimatedNumber';
+import { COGNITIVE_LEVEL_LABEL, type CognitiveLevel } from '@/lib/types';
 
 export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: React.ReactNode; actions?: React.ReactNode }) {
   return (
@@ -26,11 +28,21 @@ export function Card({ title, actions, children, className = '' }: { title?: str
   );
 }
 
-export function Stat({ label, value, hint }: { label: string; value: React.ReactNode; hint?: string }) {
+export function Stat({ label, value, hint, pulse = false }: { label: string; value: React.ReactNode; hint?: string; pulse?: boolean }) {
   return (
-    <div className="card">
-      <div className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</div>
-      <div className="mt-1 text-2xl font-semibold text-slate-900">{value}</div>
+    <div className="card card-hover">
+      <div className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-slate-500">
+        {pulse && (
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
+          </span>
+        )}
+        {label}
+      </div>
+      <div className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">
+        {typeof value === 'number' ? <AnimatedNumber value={value} /> : value}
+      </div>
       {hint && <div className="mt-1 text-xs text-slate-500">{hint}</div>}
     </div>
   );
@@ -64,12 +76,17 @@ export function DifficultyBadge({ d }: { d: string | null }) {
   return <Badge tone={tone}>{d[0].toUpperCase() + d.slice(1)}</Badge>;
 }
 
+export function CognitiveBadge({ l }: { l: string | null }) {
+  if (!l || !(l in COGNITIVE_LEVEL_LABEL)) return <Badge>–</Badge>;
+  return <Badge tone="brand">{l} · {COGNITIVE_LEVEL_LABEL[l as CognitiveLevel]}</Badge>;
+}
+
 export function ProgressBar({ value, className = '' }: { value: number | null; className?: string }) {
   const v = Math.max(0, Math.min(100, value ?? 0));
   const color = value == null ? 'bg-slate-300' : v >= 70 ? 'bg-emerald-500' : v >= 50 ? 'bg-amber-500' : 'bg-red-500';
   return (
     <div className={`h-2 w-full overflow-hidden rounded-full bg-slate-100 ${className}`}>
-      <div className={`h-full ${color}`} style={{ width: `${v}%` }} />
+      <div className={`h-full rounded-full transition-all duration-700 ease-out ${color}`} style={{ width: `${v}%` }} />
     </div>
   );
 }
@@ -85,7 +102,7 @@ export function Notice({ tone = 'info', children }: { tone?: 'info' | 'warn' | '
     error: 'border-red-200 bg-red-50 text-red-800',
     success: 'border-emerald-200 bg-emerald-50 text-emerald-800',
   };
-  return <div className={`rounded-lg border px-4 py-3 text-sm ${tones[tone]}`}>{children}</div>;
+  return <div className={`animate-fade-in-up rounded-lg border px-4 py-3 text-sm ${tones[tone]}`}>{children}</div>;
 }
 
 export function BackLink({ href, children }: { href: string; children: React.ReactNode }) {

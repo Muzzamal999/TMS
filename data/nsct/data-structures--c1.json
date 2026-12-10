@@ -1,0 +1,655 @@
+{
+ "section": "data-structures",
+ "questions": [
+  {
+   "topic": "Disjoint Set (Union-Find)",
+   "difficulty": "easy",
+   "question": "What two operations does a Disjoint Set Union (Union-Find) data structure mainly support?",
+   "options": [
+    "find(x) and union(x,y)",
+    "push and pop",
+    "insert and delete-min",
+    "enqueue and dequeue"
+   ],
+   "answer": 0,
+   "explanation": "Union-find is built around finding which set an element belongs to and merging two sets together."
+  },
+  {
+   "topic": "Disjoint Set (Union-Find)",
+   "difficulty": "easy",
+   "question": "In a union-find structure, what does find(x) return?",
+   "options": [
+    "The number of elements in x's set",
+    "A representative (root) element identifying which set x belongs to",
+    "The parent of x only",
+    "True if x has been unioned before"
+   ],
+   "answer": 1,
+   "explanation": "find(x) follows parent links up to the root, and that root acts as the identifier of the whole set."
+  },
+  {
+   "topic": "Disjoint Set (Union-Find)",
+   "difficulty": "easy",
+   "question": "What is the purpose of path compression in the union-find data structure?",
+   "options": [
+    "It sorts elements within each set",
+    "It merges two sets using their sizes",
+    "It flattens the tree by making nodes point directly to the root during find, speeding up future finds",
+    "It deletes an element from its set"
+   ],
+   "answer": 2,
+   "explanation": "While walking up to the root during find, each visited node is re-pointed straight at the root, shortening future paths."
+  },
+  {
+   "topic": "Disjoint Set (Union-Find)",
+   "difficulty": "easy",
+   "question": "What is the purpose of union by rank (or union by size) in union-find?",
+   "options": [
+    "It sorts the elements of each set",
+    "It guarantees O(1) union with no other optimisation needed",
+    "It removes the need for a find operation",
+    "It keeps the resulting trees shallow by attaching the smaller tree under the root of the larger one"
+   ],
+   "answer": 3,
+   "explanation": "Attaching the smaller tree under the larger one's root keeps tree height logarithmic, avoiding long chains."
+  },
+  {
+   "topic": "Minimum Spanning Tree",
+   "difficulty": "easy",
+   "question": "What is a minimum spanning tree (MST) of a connected, weighted, undirected graph?",
+   "options": [
+    "A subgraph connecting all vertices with the minimum possible total edge weight and no cycles",
+    "The shortest path between any two vertices",
+    "A spanning tree with the maximum number of edges",
+    "A cycle that visits every vertex exactly once"
+   ],
+   "answer": 0,
+   "explanation": "An MST is a tree (no cycles) that touches every vertex while minimising the sum of the chosen edge weights."
+  },
+  {
+   "topic": "Minimum Spanning Tree",
+   "difficulty": "easy",
+   "question": "Which statement correctly contrasts Prim's and Kruskal's algorithms for building an MST?",
+   "options": [
+    "Kruskal's requires a priority queue of vertices, while Prim's requires sorting edges",
+    "Prim's grows a single tree outward from a start vertex, while Kruskal's repeatedly adds the globally smallest edge that does not form a cycle",
+    "Prim's only works on directed graphs",
+    "Prim's always runs slower than Kruskal's on every graph"
+   ],
+   "answer": 1,
+   "explanation": "Prim's expands one connected tree edge by edge, while Kruskal's considers all edges in sorted order regardless of the current tree shape."
+  },
+  {
+   "topic": "Shortest Paths",
+   "difficulty": "easy",
+   "question": "What precondition does Dijkstra's algorithm require to correctly find shortest paths from a source vertex?",
+   "options": [
+    "The graph must be a tree",
+    "The graph must be undirected",
+    "All edge weights must be non-negative",
+    "The graph must be acyclic"
+   ],
+   "answer": 2,
+   "explanation": "Dijkstra assumes that once a vertex is finalised its distance cannot improve, which fails if an edge has negative weight."
+  },
+  {
+   "topic": "Shortest Paths",
+   "difficulty": "easy",
+   "question": "Compared with Dijkstra's algorithm, what extra capability does the Bellman-Ford algorithm provide?",
+   "options": [
+    "It runs in O(1) time",
+    "It only works on trees",
+    "It does not need a source vertex",
+    "It can detect negative-weight cycles and still works with some negative edge weights"
+   ],
+   "answer": 3,
+   "explanation": "Bellman-Ford relaxes every edge repeatedly and can confirm that no shorter path exists unless a negative cycle is present."
+  },
+  {
+   "topic": "Topological Sort",
+   "difficulty": "easy",
+   "question": "A topological sort (linear ordering of vertices so that every edge u->v has u before v) can be computed for which kind of graph?",
+   "options": [
+    "A directed acyclic graph (DAG) only",
+    "Any undirected graph",
+    "A graph that contains at least one cycle",
+    "A graph with no edges only"
+   ],
+   "answer": 0,
+   "explanation": "A cycle would require some vertex to come both before and after another, which is impossible, so a DAG is required."
+  },
+  {
+   "topic": "Strongly Connected Components",
+   "difficulty": "easy",
+   "question": "In a directed graph, what is a strongly connected component (SCC)?",
+   "options": [
+    "Any single vertex with no outgoing edges",
+    "A maximal set of vertices such that every vertex can reach every other vertex in the set via directed paths",
+    "A set of vertices connected only one way",
+    "The set of all vertices reachable from the root"
+   ],
+   "answer": 1,
+   "explanation": "Mutual reachability in both directions is what distinguishes an SCC from an ordinary connected set in a directed graph."
+  },
+  {
+   "topic": "Segment Trees",
+   "difficulty": "easy",
+   "question": "What is the main purpose of a segment tree built over an array?",
+   "options": [
+    "To sort the array in O(n log n)",
+    "To store the array in O(1) space",
+    "To answer range queries, such as range sum or range minimum, and support updates, both in O(log n)",
+    "To hash array elements for O(1) lookup"
+   ],
+   "answer": 2,
+   "explanation": "A segment tree stores aggregated information over ranges so both queries and point updates only touch O(log n) nodes."
+  },
+  {
+   "topic": "Fenwick Trees",
+   "difficulty": "easy",
+   "question": "What is a Fenwick tree (Binary Indexed Tree) mainly used for?",
+   "options": [
+    "Balancing a binary search tree automatically",
+    "Finding the shortest path in a graph",
+    "Resolving hash collisions",
+    "Efficient prefix-sum queries and point updates on an array, both in O(log n)"
+   ],
+   "answer": 3,
+   "explanation": "Each index in a Fenwick tree stores a partial sum, letting prefix sums and updates be computed by following a small set of indices."
+  },
+  {
+   "topic": "Huffman Coding",
+   "difficulty": "easy",
+   "question": "In Huffman coding, how are binary codes assigned to characters?",
+   "options": [
+    "More frequent characters get shorter codes and less frequent characters get longer codes, based on a binary tree built from frequencies",
+    "Every character gets a code of the same fixed length",
+    "Characters are coded in alphabetical order",
+    "Codes are assigned randomly to balance the tree"
+   ],
+   "answer": 0,
+   "explanation": "Repeatedly merging the two least frequent nodes places frequent characters near the root, giving them short codes."
+  },
+  {
+   "topic": "Skip Lists",
+   "difficulty": "easy",
+   "question": "What is the main idea behind a skip list?",
+   "options": [
+    "It is a binary search tree that never rebalances",
+    "It stores elements in multiple linked layers with shortcuts, so search, insert and delete run in expected O(log n)",
+    "It stores only the first and last elements of a list",
+    "It skips storing duplicate values"
+   ],
+   "answer": 1,
+   "explanation": "Higher layers act as express lanes over the base sorted list, letting a search skip many elements at once."
+  },
+  {
+   "topic": "Sparse Matrices",
+   "difficulty": "easy",
+   "question": "What is a sparse matrix?",
+   "options": [
+    "A matrix with more rows than columns",
+    "A matrix that has already been sorted",
+    "A matrix where most of the elements are zero, often stored as a list of (row, column, value) triples to save memory",
+    "A matrix used only for graph adjacency"
+   ],
+   "answer": 2,
+   "explanation": "Storing only the non-zero entries avoids wasting memory on the many zero cells typical of a sparse matrix."
+  },
+  {
+   "topic": "Splay Trees",
+   "difficulty": "easy",
+   "question": "What is the defining behaviour of a splay tree?",
+   "options": [
+    "It keeps every node at the same depth",
+    "It rejects duplicate keys",
+    "It stores keys in an unsorted order",
+    "Every accessed node is moved to the root through a sequence of rotations"
+   ],
+   "answer": 3,
+   "explanation": "Splaying repeatedly accessed nodes to the root keeps recently used keys cheap to reach again."
+  },
+  {
+   "topic": "Graph Terminology",
+   "difficulty": "easy",
+   "question": "What is a self-loop in a graph?",
+   "options": [
+    "An edge that connects a vertex to itself",
+    "A cycle that visits every vertex exactly once",
+    "An edge with zero weight",
+    "A vertex with no edges"
+   ],
+   "answer": 0,
+   "explanation": "A self-loop is simply an edge whose two endpoints are the same vertex."
+  },
+  {
+   "topic": "Disjoint Set (Union-Find)",
+   "difficulty": "medium",
+   "question": "A union-find structure starts with parent[i] = i for i = 1..6 (quick-union, no compression yet). The operations union(1,2), union(3,4), union(5,6), union(2,4), union(4,6) are performed, where union(x,y) sets parent[root(x)] = root(y). What value does find(1) return?",
+   "options": [
+    "4",
+    "6",
+    "2",
+    "1"
+   ],
+   "answer": 1,
+   "explanation": "Following parent pointers from 1: 1->2->4->6, and 6 is its own parent, so root(1) = 6."
+  },
+  {
+   "topic": "Minimum Spanning Tree",
+   "difficulty": "medium",
+   "question": "A weighted undirected graph has edges P-Q 2, P-R 3, Q-R 1, Q-S 4, R-S 5, R-T 6, S-T 2. What is the total weight of its minimum spanning tree found by Kruskal's algorithm?",
+   "options": [
+    "10",
+    "8",
+    "9",
+    "11"
+   ],
+   "answer": 2,
+   "explanation": "Sorted edges give Q-R(1), P-Q(2), S-T(2) and then Q-S(4) to connect the two halves (P-R(3) is skipped as it forms a cycle); total 1+2+2+4=9."
+  },
+  {
+   "topic": "Minimum Spanning Tree",
+   "difficulty": "medium",
+   "question": "Using Prim's algorithm starting at vertex 1 on this weighted undirected graph (edges 1-2=4, 1-3=1, 2-3=3, 2-4=2, 3-4=5, 3-5=6, 4-5=3), which edge is added third (the third edge chosen after the start vertex)?",
+   "options": [
+    "3-4",
+    "1-2",
+    "3-5",
+    "2-4"
+   ],
+   "answer": 3,
+   "explanation": "The frontier edges chosen in order are 1-3(1), 2-3(3), then 2-4(2) because it is now the smallest frontier edge, and finally 4-5(3)."
+  },
+  {
+   "topic": "Shortest Paths",
+   "difficulty": "medium",
+   "question": "In this weighted undirected graph with edges A-B 4, A-C 1, C-B 2, C-D 5, B-D 1, D-E 3, B-E 7, what shortest distance does Dijkstra's algorithm compute from A to E?",
+   "options": [
+    "7",
+    "10",
+    "8",
+    "9"
+   ],
+   "answer": 0,
+   "explanation": "The shortest route is A-C-B-D-E with cost 1+2+1+3 = 7, which beats A-B-D-E (8), A-C-D-E (9) and A-B-E (11)."
+  },
+  {
+   "topic": "Shortest Paths",
+   "difficulty": "medium",
+   "question": "A directed graph has edges S->A weight 4, S->B weight 5, A->B weight -3, B->C weight 2, A->C weight 6. What is the shortest distance from S to C computed by Bellman-Ford?",
+   "options": [
+    "4",
+    "3",
+    "6",
+    "10"
+   ],
+   "answer": 1,
+   "explanation": "The path S->A->B->C costs 4 + (-3) + 2 = 3, which is less than S->A->C (10) and S->B->C (7)."
+  },
+  {
+   "topic": "Topological Sort",
+   "difficulty": "medium",
+   "question": "A directed graph has edges A->C, B->C, C->D, B->D, D->E, A->E. Using Kahn's algorithm (process vertices with in-degree 0, breaking ties by picking the alphabetically smaller vertex first), what is the resulting topological order?",
+   "options": [
+    "A, B, D, C, E",
+    "B, A, C, D, E",
+    "A, B, C, D, E",
+    "A, C, B, D, E"
+   ],
+   "answer": 2,
+   "explanation": "A and B start with in-degree 0 and are processed in that order; processing them drops C and then D to in-degree 0 in turn, and E is last."
+  },
+  {
+   "topic": "Topological Sort",
+   "difficulty": "medium",
+   "question": "Using DFS-based topological sort (visit neighbours in increasing numeric order, and prepend each vertex to the result when its DFS call finishes) on the directed graph with edges 1->2, 1->3, 2->4, 3->4, 4->5, starting DFS at vertex 1, what is the resulting topological order?",
+   "options": [
+    "1, 2, 3, 4, 5",
+    "1, 2, 4, 3, 5",
+    "3, 1, 2, 4, 5",
+    "1, 3, 2, 4, 5"
+   ],
+   "answer": 3,
+   "explanation": "DFS from 1 goes to 2, then 4, then 5, finishing 5,4,2 in that order; backtracking to 1's next neighbour 3 finds 4 already visited, so 3 finishes next, then 1; reversing the finish order gives 1, 3, 2, 4, 5."
+  },
+  {
+   "topic": "Segment Trees",
+   "difficulty": "medium",
+   "question": "A segment tree is built for range-sum queries over the array [2, 5, 1, 4, 9, 3] (0-indexed). What is the result of a sum query over the range [1, 4] inclusive?",
+   "options": [
+    "19",
+    "21",
+    "15",
+    "23"
+   ],
+   "answer": 0,
+   "explanation": "The elements at indices 1 to 4 are 5, 1, 4 and 9, which sum to 19."
+  },
+  {
+   "topic": "Fenwick Trees",
+   "difficulty": "medium",
+   "question": "A Fenwick tree (BIT) is built for prefix sums over the 1-indexed array [3, 2, -1, 6, 5, 4]. After adding 3 to the element at index 2, what does a prefix-sum query for the first 4 elements (indices 1 to 4) return?",
+   "options": [
+    "10",
+    "13",
+    "16",
+    "7"
+   ],
+   "answer": 1,
+   "explanation": "Before the update the prefix sum is 3+2-1+6=10; adding 3 makes index 2 equal to 5, giving a new prefix sum of 3+5-1+6=13."
+  },
+  {
+   "topic": "Huffman Coding",
+   "difficulty": "medium",
+   "question": "Huffman coding is built for symbols with frequencies A=3, B=5, C=9, D=12, E=20, always merging the two smallest-frequency nodes first. What is the total number of bits needed to encode a message containing each symbol according to its frequency (i.e., sum of frequency times code length)?",
+   "options": [
+    "113",
+    "98",
+    "103",
+    "110"
+   ],
+   "answer": 2,
+   "explanation": "Merging gives code lengths E=1, D=2, C=3, A=4, B=4, so the total is 20*1+12*2+9*3+3*4+5*4 = 103 bits."
+  },
+  {
+   "topic": "Skip Lists",
+   "difficulty": "medium",
+   "question": "In a skip list where each node independently has a 1/2 chance of being promoted to the next level, holding about n = 1024 elements, what is the expected number of levels?",
+   "options": [
+    "1024",
+    "512",
+    "20",
+    "about 10 (log2 1024)"
+   ],
+   "answer": 3,
+   "explanation": "The expected number of levels in a skip list with promotion probability 1/2 is about log2(n), and log2(1024) = 10."
+  },
+  {
+   "topic": "Sparse Matrices",
+   "difficulty": "medium",
+   "question": "A sparse matrix has 500 rows, 500 columns, and only 60 non-zero entries. Using triplet (row, col, value) representation where each triple occupies 3 storage units, how many storage units does the sparse representation need (ignoring the header), compared with the dense array's 250000 cells?",
+   "options": [
+    "180",
+    "500",
+    "1500",
+    "250000"
+   ],
+   "answer": 0,
+   "explanation": "Each of the 60 non-zero entries needs 3 units for its triple, giving 60 * 3 = 180 units, far less than the 250000-cell dense array."
+  },
+  {
+   "topic": "Splay Trees",
+   "difficulty": "medium",
+   "question": "In a splay tree, node x = 10 is the left child of p = 20, which is the left child of g = 40 (a left-left chain). After splaying x to the root using a single zig-zig rotation, what is the new tree structure?",
+   "options": [
+    "10 is the root, with left child 20, whose left child is 40",
+    "10 is the root, with right child 20, whose right child is 40",
+    "40 is the root, with right child 20, whose right child is 10",
+    "20 is the root, with left child 10 and right child 40"
+   ],
+   "answer": 1,
+   "explanation": "A zig-zig rotation on a left-left chain brings x to the root and reverses the chain below it, so x's right child becomes p and p's right child becomes g."
+  },
+  {
+   "topic": "Graphs",
+   "difficulty": "medium",
+   "question": "BFS-based 2-colouring is run on the undirected graph with edges 1-2, 1-3, 2-4, 3-4, 4-5, 5-6, starting at vertex 1 (coloured Red). Is the graph bipartite, and if so what is the Red partition?",
+   "options": [
+    "Not bipartite, because of an odd cycle",
+    "Bipartite, Red partition {1, 2, 5}",
+    "Bipartite, Red partition {1, 4, 6}",
+    "Bipartite, Red partition {2, 3, 5}"
+   ],
+   "answer": 2,
+   "explanation": "Colouring level by level from 1 gives 1=Red, 2=Blue, 3=Blue, 4=Red, 5=Blue, 6=Red with no conflicts, so the Red partition is {1, 4, 6}."
+  },
+  {
+   "topic": "Graph Representation",
+   "difficulty": "medium",
+   "question": "An undirected graph's adjacency matrix has a 2 in cell [3][3] and the matrix is otherwise standard 0/1. What does this most likely represent?",
+   "options": [
+    "A data entry error that must always be fixed to 0",
+    "Vertex 3 has an edge to exactly two other vertices",
+    "The graph has 2 connected components",
+    "Vertex 3 has two self-loops (or the convention counts one self-loop as 2 in the degree sum)"
+   ],
+   "answer": 3,
+   "explanation": "A diagonal entry corresponds to a self-loop, and some conventions record a self-loop as 2 so that the degree sum (2 x edges) stays consistent."
+  },
+  {
+   "topic": "Disjoint Set (Union-Find)",
+   "difficulty": "medium",
+   "question": "A network being built adds cables in this order (as pairs of routers): (1,2), (2,3), (3,4), (4,1), (5,6). Using union-find to detect the first cable that creates a cycle (i.e., connects two routers already in the same set), which cable is flagged as redundant?",
+   "options": [
+    "(4, 1)",
+    "(3, 4)",
+    "(2, 3)",
+    "(5, 6)"
+   ],
+   "answer": 0,
+   "explanation": "Unioning (1,2), (2,3), (3,4) connects {1,2,3,4} without a cycle; (4,1) then connects two routers already in the same set, so it is the first redundant cable."
+  },
+  {
+   "topic": "Choosing Data Structures",
+   "difficulty": "medium",
+   "question": "You need point updates and prefix sum queries only (no range queries other than prefix), with minimal code complexity and memory. Which structure is the more lightweight and sufficient choice?",
+   "options": [
+    "A segment tree, because it is always faster",
+    "A Fenwick tree (BIT), since it handles prefix sums and point updates in O(log n) with less memory and simpler code than a full segment tree",
+    "A simple array with O(n) recomputation each time",
+    "A doubly linked list of partial sums"
+   ],
+   "answer": 1,
+   "explanation": "A Fenwick tree is specialised for exactly this task and is simpler and more memory-efficient than a general segment tree when only prefix sums are needed."
+  },
+  {
+   "topic": "Disjoint Set (Union-Find)",
+   "difficulty": "hard",
+   "question": "A union-find structure uses both union by rank and path compression. What is the amortized time per operation over m operations on n elements?",
+   "options": [
+    "O(n)",
+    "O(log n)",
+    "O(alpha(n)), i.e. nearly O(1) (inverse Ackermann function), proven via amortized analysis",
+    "O(n log n)"
+   ],
+   "answer": 2,
+   "explanation": "The combination of both optimisations gives the famous near-constant amortized bound of O(alpha(n)), where alpha grows extremely slowly."
+  },
+  {
+   "topic": "Minimum Spanning Tree",
+   "difficulty": "hard",
+   "question": "Kruskal's algorithm is implemented by sorting all E edges and using a union-find structure (with union by rank and path compression) to test cycles. What is the overall time complexity for a graph with V vertices and E edges?",
+   "options": [
+    "O(V^2)",
+    "O(E)",
+    "O(V + E)",
+    "O(E log E), dominated by sorting the edges, since the union-find operations are nearly O(1) each"
+   ],
+   "answer": 3,
+   "explanation": "Sorting the E edges costs O(E log E), which dominates the near-O(1) amortized cost of the union-find operations."
+  },
+  {
+   "topic": "Shortest Paths",
+   "difficulty": "hard",
+   "question": "A delivery network graph has V = 10,000 intersections and E = 30,000 roads, all with non-negative travel times. Dijkstra's algorithm is implemented with a binary min-heap priority queue. What is the time complexity, and is this the right algorithm choice?",
+   "options": [
+    "O((V + E) log V); yes, because weights are non-negative, Dijkstra is correct and efficient here",
+    "O(V^2); yes, because the graph is small",
+    "O(E log E); no, Bellman-Ford is required because the graph has cycles",
+    "O(VE); no, BFS should be used instead"
+   ],
+   "answer": 0,
+   "explanation": "With a binary heap, each of the V extractions and E relaxations costs O(log V), and Dijkstra is valid whenever all weights are non-negative, regardless of cycles."
+  },
+  {
+   "topic": "Shortest Paths",
+   "difficulty": "hard",
+   "question": "A directed graph has edges A->B weight 1, B->C weight -3, C->A weight 1, C->D weight 2. What does Bellman-Ford conclude after running |V| rounds of relaxation, and why?",
+   "options": [
+    "Shortest distance to D is 0, because A to D is unreachable",
+    "There is a negative-weight cycle (A->B->C->A, total weight -1), so shortest paths through it are undefined, which is detected by a further relaxation still succeeding in round V",
+    "The shortest distance to D is 3, computed normally",
+    "Dijkstra should be used instead since there is only one negative edge"
+   ],
+   "answer": 1,
+   "explanation": "The cycle A->B->C->A has total weight 1 + (-3) + 1 = -1, a negative cycle, which Bellman-Ford detects because an extra relaxation pass still reduces some distance."
+  },
+  {
+   "topic": "Topological Sort",
+   "difficulty": "hard",
+   "question": "A directed graph has edges P->Q, P->R, Q->S, R->S, R->T, S->U, T->U. Which of the following is NOT a valid topological order?",
+   "options": [
+    "P, Q, R, S, T, U",
+    "P, R, Q, T, S, U",
+    "P, Q, R, T, U, S",
+    "P, R, T, Q, S, U"
+   ],
+   "answer": 2,
+   "explanation": "In P, Q, R, T, U, S the vertex S appears after U, but the edge S->U requires S to come before U, so this order is invalid."
+  },
+  {
+   "topic": "Strongly Connected Components",
+   "difficulty": "hard",
+   "question": "A directed graph has edges 1->2, 2->3, 3->1, 3->4, 4->5, 5->4, 5->6. How many strongly connected components does it have?",
+   "options": [
+    "6",
+    "2",
+    "4",
+    "3"
+   ],
+   "answer": 3,
+   "explanation": "Vertices 1, 2, 3 form a cycle and so do 4, 5; vertex 6 only receives an edge and sends none back, giving the three components {1,2,3}, {4,5} and {6}."
+  },
+  {
+   "topic": "Segment Trees",
+   "difficulty": "hard",
+   "question": "A min-segment tree is built over [1, 3, 5, 7, 9, 11] (0-indexed). The value at index 3 is updated to 2. What does a range-minimum query over indices [2, 5] return after the update?",
+   "options": [
+    "2",
+    "5",
+    "1",
+    "7"
+   ],
+   "answer": 0,
+   "explanation": "After the update the array is [1, 3, 5, 2, 9, 11], and the minimum of positions 2 to 5 (values 5, 2, 9, 11) is 2."
+  },
+  {
+   "topic": "Fenwick Trees",
+   "difficulty": "hard",
+   "question": "An application needs frequent point updates and arbitrary range-sum queries [l, r] (not just prefix sums) on an array of 10^6 elements. Which statement about using a Fenwick tree is most accurate?",
+   "options": [
+    "A single Fenwick tree already supports arbitrary range sums directly in O(1), so nothing else is needed",
+    "A plain Fenwick tree only gives prefix sums directly; range [l, r] can be computed as prefix(r) - prefix(l-1) in O(log n), so one Fenwick tree is enough and is simpler than a segment tree here",
+    "A segment tree cannot support range-sum queries, only range-minimum queries",
+    "Two Fenwick trees are always required for any range query, regardless of the operation"
+   ],
+   "answer": 1,
+   "explanation": "Since sum is invertible, any range sum can be derived from two prefix-sum queries, so a single Fenwick tree suffices without needing a full segment tree."
+  },
+  {
+   "topic": "Huffman Coding",
+   "difficulty": "hard",
+   "question": "Huffman coding is built for frequencies K=4, L=6, M=8, N=11, O=22 (merge the two smallest each time). Compared with a fixed-length code using 3 bits per symbol, how many bits does Huffman coding save in total?",
+   "options": [
+    "40",
+    "51",
+    "45",
+    "57"
+   ],
+   "answer": 2,
+   "explanation": "The Huffman tree gives code lengths O=1, N=2, M=3, K=4, L=4, totalling 108 bits, versus 51 * 3 = 153 bits for a fixed-length code, a saving of 45 bits."
+  },
+  {
+   "topic": "Skip Lists",
+   "difficulty": "hard",
+   "question": "In a skip list with promotion probability p = 1/4 (each node promoted to the next level independently with probability 1/4) holding n = 4096 elements, approximately how many levels are expected?",
+   "options": [
+    "4096",
+    "1024",
+    "12",
+    "about 6 (log base 4 of 4096)"
+   ],
+   "answer": 3,
+   "explanation": "The expected number of levels is about log base (1/p) of n; since 4^6 = 4096, roughly 6 levels are expected."
+  },
+  {
+   "topic": "Sparse Matrices",
+   "difficulty": "hard",
+   "question": "A matrix has R rows and C columns, and triplet (row, col, value) sparse storage uses 3 units per non-zero entry while dense storage uses 1 unit per cell. For a 1000 x 1000 matrix, below what number of non-zero entries does triplet storage use less space than the dense array?",
+   "options": [
+    "Fewer than about 333,333 non-zero entries",
+    "Fewer than 1,000,000 entries",
+    "Fewer than 3,000 entries",
+    "Triplet storage is always smaller, regardless of nnz"
+   ],
+   "answer": 0,
+   "explanation": "Triplet storage uses 3*nnz units, which is smaller than the dense array's 1,000,000 units exactly when nnz is below about 1,000,000/3 = 333,333."
+  },
+  {
+   "topic": "Splay Trees",
+   "difficulty": "hard",
+   "question": "What is the key result about splay tree performance, proven using amortized analysis (e.g., the potential method)?",
+   "options": [
+    "Every single operation is worst-case O(1)",
+    "Any sequence of m operations on a splay tree with n nodes takes O(m log n) total time, even though a single operation can be O(n) in the worst case",
+    "Splay trees guarantee the same height as AVL trees after every operation",
+    "Splay trees need O(n) extra memory per node for balance information"
+   ],
+   "answer": 1,
+   "explanation": "The amortized analysis shows that although one splay can touch O(n) nodes, the total cost over any sequence of operations stays O(m log n)."
+  },
+  {
+   "topic": "Choosing Data Structures",
+   "difficulty": "hard",
+   "question": "You are building a network of 'friend suggestion' groups where you must repeatedly merge groups and quickly check if two people are already in the same group, across millions of operations. Which data structure gives the best overall performance?",
+   "options": [
+    "A fresh BFS/DFS over an adjacency list for every query, each O(V + E)",
+    "A sorted array of group ids, with binary search for each query, O(log n) per query but O(n) per merge",
+    "A union-find (disjoint set) structure with union by rank and path compression, giving nearly O(1) amortized per operation",
+    "A hash table mapping each person to a list of all other members, rebuilt after every merge"
+   ],
+   "answer": 2,
+   "explanation": "Union-find is specifically designed for repeated merge and same-set queries and reaches nearly constant amortized time per operation."
+  },
+  {
+   "topic": "Choosing Data Structures",
+   "difficulty": "hard",
+   "question": "An application needs range updates (add a value to every element in [l, r]) and range-sum queries, both frequently, on a large array. Which structure handles this most naturally?",
+   "options": [
+    "A plain array with O(n) updates and O(1) queries",
+    "A basic Fenwick tree that only supports point updates and prefix sums",
+    "A hash table keyed by index",
+    "A segment tree with lazy propagation, giving O(log n) for both range updates and range queries"
+   ],
+   "answer": 3,
+   "explanation": "Lazy propagation defers pending range updates at internal nodes, letting both range updates and range queries run in O(log n)."
+  },
+  {
+   "topic": "Strongly Connected Components",
+   "difficulty": "hard",
+   "question": "A directed graph has edges 1->2, 2->1, 2->3, 3->4, 4->3, 4->5. How many strongly connected components does it have, and which vertices form the largest one(s)?",
+   "options": [
+    "3 components: {1, 2}, {3, 4} and {5}",
+    "2 components: {1, 2, 3} and {4, 5}",
+    "5 components, one per vertex",
+    "1 component containing all vertices"
+   ],
+   "answer": 0,
+   "explanation": "Vertices 1 and 2 form a mutual cycle, 3 and 4 form another, and 5 only receives an edge, giving three components of sizes 2, 2 and 1."
+  },
+  {
+   "topic": "Minimum Spanning Tree",
+   "difficulty": "hard",
+   "question": "A connected weighted graph has two edges with equal weight that are both candidates for inclusion at some step of Kruskal's algorithm, and choosing either leads to a different spanning tree, both with the same total weight. What can be concluded?",
+   "options": [
+    "The graph has no valid minimum spanning tree",
+    "The MST weight is unique, but the MST itself (the specific set of edges) need not be unique when edge weights tie",
+    "Kruskal's algorithm fails whenever weights tie and must be rerun with Prim's",
+    "Ties always mean the graph contains a negative cycle"
+   ],
+   "answer": 1,
+   "explanation": "Any correct MST algorithm produces the same minimum total weight, but when weights tie, more than one distinct edge set can achieve that same minimum weight."
+  }
+ ]
+}

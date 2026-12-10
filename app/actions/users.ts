@@ -17,10 +17,10 @@ async function loginUrl() {
   return `${proto}://${host}/login`;
 }
 
-/** Admin can manage any department; a focal person only their own. */
+/** Admin can manage any department; a department focal person only their own. */
 async function assertCanManageDepartment(departmentId: string): Promise<Profile> {
-  const me = await assertRole('super_admin', 'focal_person');
-  if (me.role === 'focal_person' && me.department_id !== departmentId) {
+  const me = await assertRole('super_admin', 'dept_focal');
+  if (me.role === 'dept_focal' && me.department_id !== departmentId) {
     throw new Error('You can only manage students of your own department.');
   }
   return me;
@@ -30,8 +30,8 @@ async function assertCanManageStudent(studentId: string) {
   const db = createAdminClient();
   const { data: student } = await db.from('profiles').select('id, role, department_id').eq('id', studentId).single();
   if (!student) throw new Error('User not found.');
-  const me = await assertRole('super_admin', 'focal_person');
-  if (me.role === 'focal_person' && (student.role !== 'student' || student.department_id !== me.department_id)) {
+  const me = await assertRole('super_admin', 'dept_focal');
+  if (me.role === 'dept_focal' && (student.role !== 'student' || student.department_id !== me.department_id)) {
     throw new Error('You can only manage students of your own department.');
   }
   return { db, student, me };
@@ -39,6 +39,20 @@ async function assertCanManageStudent(studentId: string) {
 
 function slug(s: string) {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 30) || 'x';
+}
+
+/**
+ * Explicitly set the new profile row's role/scope right after auth.admin.createUser() succeeds,
+ * instead of relying solely on the handle_new_user() DB trigger to read it from app_metadata.
+ * Belt-and-suspenders: the trigger should already do this, but a stale/out-of-sync trigger
+ * deployment must never leave an account with the wrong role.
+ */
+async function ensureProfileScope(
+  db: ReturnType<typeof createAdminClient>,
+  userId: string,
+  fields: { role: string; university_id?: string | null; department_id?: string | null; course_section_id?: string | null },
+) {
+  await db.from('profiles').update({ university_id: null, department_id: null, course_section_id: null, ...fields }).eq('id', userId);
 }
 
 /**
@@ -66,7 +80,7 @@ export async function registerStudents(departmentId: string, rows: Row[]): Promi
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { result.errors.push(`Row ${i + 2} (${full_name}): invalid email "${email}"`); continue; }
     const password = generatePassword();
-    const { error } = await db.auth.admin.createUser({
+    const { data, error } = await db.auth.admin.createUser({
       email, password, email_confirm: true,
       app_metadata: { role: 'student', department_id: departmentId, must_change_password: true },
       user_metadata: { full_name, roll_no },
@@ -75,6 +89,7 @@ export async function registerStudents(departmentId: string, rows: Row[]): Promi
       result.errors.push(`Row ${i + 2} (${full_name}): ${/already|registered|exists/i.test(error.message) ? `${email} is already registered` : error.message}`);
       continue;
     }
+    await ensureProfileScope(db, data.user.id, { role: 'student', department_id: departmentId });
     result.ok++;
     result.credentials!.push({
       'Full name': full_name, 'Roll no': roll_no, Email: email, Password: password,
@@ -118,21 +133,133 @@ export async function deleteUser(userId: string): Promise<{ error?: string }> {
   }
 }
 
-/** Admin: create a department focal person. */
-export async function createFocalPerson(departmentId: string, full_name: string, email: string): Promise<{ password?: string; error?: string }> {
+/** Super admin (direct shortcut) or the department's hod: create a department focal person. */
+export async function createDeptFocal(departmentId: string, full_name: string, email: string): Promise<{ password?: string; error?: string }> {
+  try {
+    const me = await assertRole('super_admin', 'hod');
+    if (me.role === 'hod' && me.department_id !== departmentId) {
+      return { error: 'You can only manage your own department.' };
+    }
+    email = email.trim().toLowerCase();
+    if (!full_name.trim() || !email) return { error: 'Name and email are required.' };
+    const db = createAdminClient();
+    const password = generatePassword();
+    const { data, error } = await db.auth.admin.createUser({
+      email, password, email_confirm: true,
+      app_metadata: { role: 'dept_focal', department_id: departmentId, must_change_password: true },
+      user_metadata: { full_name: full_name.trim() },
+    });
+    if (error) return { error: error.message };
+    await ensureProfileScope(db, data.user.id, { role: 'dept_focal', department_id: departmentId });
+    revalidatePath('/admin', 'layout');
+    revalidatePath('/hod', 'layout');
+    return { password };
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : String(e) };
+  }
+}
+
+/** Super admin: create a university_admin account for one university. */
+export async function createUniversityAdmin(universityId: string, full_name: string, email: string): Promise<{ password?: string; error?: string }> {
   try {
     await assertRole('super_admin');
     email = email.trim().toLowerCase();
     if (!full_name.trim() || !email) return { error: 'Name and email are required.' };
     const db = createAdminClient();
     const password = generatePassword();
-    const { error } = await db.auth.admin.createUser({
+    const { data, error } = await db.auth.admin.createUser({
       email, password, email_confirm: true,
-      app_metadata: { role: 'focal_person', department_id: departmentId, must_change_password: true },
+      app_metadata: { role: 'university_admin', university_id: universityId, must_change_password: true },
       user_metadata: { full_name: full_name.trim() },
     });
     if (error) return { error: error.message };
+    await ensureProfileScope(db, data.user.id, { role: 'university_admin', university_id: universityId });
     revalidatePath('/admin', 'layout');
+    return { password };
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : String(e) };
+  }
+}
+
+/** Super admin (shortcut) or a university_admin for their own university: create the university_focal account. */
+export async function createUniversityFocal(universityId: string, full_name: string, email: string): Promise<{ password?: string; error?: string }> {
+  try {
+    const me = await assertRole('super_admin', 'university_admin');
+    if (me.role === 'university_admin' && me.university_id !== universityId) {
+      return { error: 'You can only manage your own university.' };
+    }
+    email = email.trim().toLowerCase();
+    if (!full_name.trim() || !email) return { error: 'Name and email are required.' };
+    const db = createAdminClient();
+    const password = generatePassword();
+    const { data, error } = await db.auth.admin.createUser({
+      email, password, email_confirm: true,
+      app_metadata: { role: 'university_focal', university_id: universityId, must_change_password: true },
+      user_metadata: { full_name: full_name.trim() },
+    });
+    if (error) return { error: error.message };
+    await ensureProfileScope(db, data.user.id, { role: 'university_focal', university_id: universityId });
+    revalidatePath('/university-admin', 'layout');
+    return { password };
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : String(e) };
+  }
+}
+
+/** Super admin (shortcut) or a university_focal: create an hod account scoped to one of their university's departments. */
+export async function createHod(departmentId: string, full_name: string, email: string): Promise<{ password?: string; error?: string }> {
+  try {
+    const me = await assertRole('super_admin', 'university_focal');
+    const db = createAdminClient();
+    if (me.role === 'university_focal') {
+      const { data: dept } = await db.from('departments').select('id, university_id').eq('id', departmentId).single();
+      if (!dept || dept.university_id !== me.university_id) {
+        return { error: 'You can only manage departments in your own university.' };
+      }
+    }
+    email = email.trim().toLowerCase();
+    if (!full_name.trim() || !email) return { error: 'Name and email are required.' };
+    const password = generatePassword();
+    const { data, error } = await db.auth.admin.createUser({
+      email, password, email_confirm: true,
+      app_metadata: { role: 'hod', department_id: departmentId, must_change_password: true },
+      user_metadata: { full_name: full_name.trim() },
+    });
+    if (error) return { error: error.message };
+    await ensureProfileScope(db, data.user.id, { role: 'hod', department_id: departmentId });
+    revalidatePath('/university-focal', 'layout');
+    return { password };
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : String(e) };
+  }
+}
+
+/** Super admin (shortcut) or a dept_focal for their own department's own course: create a teacher account scoped to one subject. */
+export async function createTeacher(courseSectionId: string, full_name: string, email: string): Promise<{ password?: string; error?: string }> {
+  try {
+    const me = await assertRole('super_admin', 'dept_focal');
+    const db = createAdminClient();
+    const { data: section } = await db
+      .from('course_sections')
+      .select('id, course_id, courses(department_id)')
+      .eq('id', courseSectionId)
+      .single();
+    const deptId = (section?.courses as unknown as { department_id: string | null } | null)?.department_id ?? null;
+    if (!section || !deptId) return { error: 'Teachers can only be assigned to a department-owned subject.' };
+    if (me.role === 'dept_focal' && deptId !== me.department_id) {
+      return { error: "You can only manage subjects in your own department's courses." };
+    }
+    email = email.trim().toLowerCase();
+    if (!full_name.trim() || !email) return { error: 'Name and email are required.' };
+    const password = generatePassword();
+    const { data, error } = await db.auth.admin.createUser({
+      email, password, email_confirm: true,
+      app_metadata: { role: 'teacher', course_section_id: courseSectionId, must_change_password: true },
+      user_metadata: { full_name: full_name.trim() },
+    });
+    if (error) return { error: error.message };
+    await ensureProfileScope(db, data.user.id, { role: 'teacher', course_section_id: courseSectionId });
+    revalidatePath('/focal', 'layout');
     return { password };
   } catch (e) {
     return { error: e instanceof Error ? e.message : String(e) };

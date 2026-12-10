@@ -1,0 +1,655 @@
+{
+ "section": "web-technologies",
+ "questions": [
+  {
+   "topic": "Responsive images",
+   "difficulty": "easy",
+   "question": "What is the main purpose of using the <picture> element with multiple <source> tags, or an <img> with a srcset attribute?",
+   "options": [
+    "To let the browser choose the most appropriate image file for the current screen size or resolution",
+    "To play a slideshow of images automatically",
+    "To force the browser to download every listed image on every visit",
+    "To apply CSS filters to an image without extra code"
+   ],
+   "answer": 0,
+   "explanation": "srcset/<picture> let the browser pick an appropriately sized image for the viewport and device, improving responsive performance."
+  },
+  {
+   "topic": "HTML forms",
+   "difficulty": "easy",
+   "question": "What is the purpose of wrapping a group of related form inputs inside a <fieldset> element with a <legend>?",
+   "options": [
+    "To validate the inputs automatically against a server-side schema",
+    "To visually and semantically group related inputs together with a caption describing the group",
+    "To make all inputs inside required by default",
+    "To submit the grouped inputs separately from the rest of the form"
+   ],
+   "answer": 1,
+   "explanation": "<fieldset> groups related controls, and <legend> gives that group a caption, aiding both layout and accessibility."
+  },
+  {
+   "topic": "CSS units",
+   "difficulty": "easy",
+   "question": "An element has height: 50vh. What does this height represent?",
+   "options": [
+    "50 pixels, since vh is a fixed unit",
+    "50% of the height of the element's parent container",
+    "50% of the height of the browser's viewport",
+    "50% of the height of the page's total scrollable content"
+   ],
+   "answer": 2,
+   "explanation": "The vh unit is relative to 1% of the viewport's height, so 50vh equals half the visible browser window height."
+  },
+  {
+   "topic": "CSS legacy layout",
+   "difficulty": "easy",
+   "question": "Before Flexbox and Grid became common, the CSS float property was often used to lay out columns. What does applying float: left to an element primarily do?",
+   "options": [
+    "Centers the element horizontally within its parent",
+    "Hides the element from view while keeping its layout space",
+    "Forces the element to always appear at the top-left corner of the viewport, ignoring scrolling",
+    "Takes the element out of normal flow and shifts it to the left, allowing content to wrap around it on the right"
+   ],
+   "answer": 3,
+   "explanation": "float: left removes an element from normal flow and pushes it to the left edge of its container, letting inline content flow around its right side."
+  },
+  {
+   "topic": "JavaScript arrays",
+   "difficulty": "easy",
+   "question": "What does this JavaScript code print?\nconst cities = ['Lahore', 'Karachi', 'Multan'];\nconsole.log(cities.includes('Karachi'), cities.includes('Quetta'));",
+   "options": [
+    "true false",
+    "false true",
+    "true true",
+    "Karachi undefined"
+   ],
+   "answer": 0,
+   "explanation": "includes() returns true if the exact value exists in the array: 'Karachi' is present, 'Quetta' is not."
+  },
+  {
+   "topic": "JavaScript types",
+   "difficulty": "easy",
+   "question": "What does typeof undefinedVariable evaluate to, if undefinedVariable was declared with let but never assigned a value, e.g. let undefinedVariable;?",
+   "options": [
+    "\"null\"",
+    "\"undefined\"",
+    "It throws a ReferenceError",
+    "\"notdefined\""
+   ],
+   "answer": 1,
+   "explanation": "A declared variable that has not been assigned a value automatically holds the value undefined, and typeof undefined is the string \"undefined\"."
+  },
+  {
+   "topic": "HTTP methods",
+   "difficulty": "easy",
+   "question": "What is the purpose of the HTTP OPTIONS method?",
+   "options": [
+    "To permanently delete a resource from the server",
+    "To request only the headers of a response without any method restrictions",
+    "To ask a server which HTTP methods and headers are allowed for a given resource, often used automatically in CORS preflight checks",
+    "To upload a new file to replace an existing resource"
+   ],
+   "answer": 2,
+   "explanation": "OPTIONS queries a server for the communication options available for a resource, and browsers use it automatically for CORS preflight requests."
+  },
+  {
+   "topic": "HTTP content negotiation",
+   "difficulty": "easy",
+   "question": "What is the purpose of the HTTP request header Accept: application/json?",
+   "options": [
+    "It tells the server to accept any uploaded file type",
+    "It forces the server to respond with status code 200 only",
+    "It tells the browser to parse the request body as JSON",
+    "It tells the server the client prefers to receive the response in JSON format"
+   ],
+   "answer": 3,
+   "explanation": "The Accept header lets the client specify which media types it can handle, letting the server choose a matching response format."
+  },
+  {
+   "topic": "Cookies",
+   "difficulty": "easy",
+   "question": "What is the primary purpose of HTTP cookies set by a web server?",
+   "options": [
+    "To let the server store small pieces of data on the client that are sent back automatically with future requests, such as for maintaining login sessions",
+    "To permanently store large files on the user's computer",
+    "To encrypt all traffic between browser and server",
+    "To block scripts from other domains from running"
+   ],
+   "answer": 0,
+   "explanation": "Cookies are small key-value pairs stored by the browser and automatically re-sent with subsequent requests to the same site, commonly used for sessions."
+  },
+  {
+   "topic": "DOM events",
+   "difficulty": "easy",
+   "question": "What is the key difference between a page's DOMContentLoaded event and its load event?",
+   "options": [
+    "They always fire at exactly the same time",
+    "DOMContentLoaded fires once the HTML is fully parsed, while load waits for all resources like images and stylesheets to finish loading too",
+    "load fires before DOMContentLoaded in every browser",
+    "DOMContentLoaded only fires on mobile browsers"
+   ],
+   "answer": 1,
+   "explanation": "DOMContentLoaded fires when the DOM tree is ready, without waiting for external assets, whereas load waits for images, stylesheets, and other subresources to finish."
+  },
+  {
+   "topic": "Accessibility",
+   "difficulty": "easy",
+   "question": "Why is keeping a logical tab order (e.g. via the natural order of focusable elements in the HTML) important for accessibility?",
+   "options": [
+    "It is only relevant for mouse users, not keyboard users",
+    "It increases the page's loading speed",
+    "It lets users who navigate with a keyboard move through interactive elements in a sensible, predictable sequence",
+    "It is required only for pages with no images"
+   ],
+   "answer": 2,
+   "explanation": "A logical tab order lets keyboard-only and screen-reader users move through a page's interactive elements in a sensible, predictable sequence."
+  },
+  {
+   "topic": "npm",
+   "difficulty": "easy",
+   "question": "What is the main purpose of a package.json file in a Node.js project?",
+   "options": [
+    "To store the compiled output of the application",
+    "To define the HTML structure of the web pages",
+    "To hold the project's database schema",
+    "To record the project's metadata, dependencies, and scripts so they can be installed and run consistently"
+   ],
+   "answer": 3,
+   "explanation": "package.json lists a project's name, version, dependencies, and run scripts, letting tools like npm install and manage it consistently."
+  },
+  {
+   "topic": "HTTP idempotency",
+   "difficulty": "easy",
+   "question": "In the context of HTTP methods, what does it mean for a method to be idempotent?",
+   "options": [
+    "Making the same request multiple times produces the same result on the server as making it once",
+    "The request can never modify any data on the server",
+    "The request must always be sent using HTTPS",
+    "The server processes the request faster each time it is repeated"
+   ],
+   "answer": 0,
+   "explanation": "An idempotent method yields the same server state whether the request is made once or many times, such as setting a resource's value repeatedly to the same thing."
+  },
+  {
+   "topic": "CSS display",
+   "difficulty": "easy",
+   "question": "An element has display: inline-block. Which combination of behaviors does it have?",
+   "options": [
+    "It always starts on a new line and ignores any width or height set on it",
+    "It flows inline with surrounding text like an inline element, but accepts width, height, margin and padding like a block element",
+    "It behaves exactly like display: none",
+    "It can only be applied to <div> elements"
+   ],
+   "answer": 1,
+   "explanation": "inline-block elements sit in the flow alongside other inline content but still respect box-model properties like width, height, and vertical margin, unlike pure inline elements."
+  },
+  {
+   "topic": "Web storage vs cookies",
+   "difficulty": "easy",
+   "question": "How does data stored in localStorage differ from data stored in a cookie, in terms of network requests?",
+   "options": [
+    "localStorage is automatically sent with every request just like cookies",
+    "Cookies are never sent to the server; only localStorage data is",
+    "localStorage data stays only in the browser and is never automatically sent to the server, while cookies are attached to every matching HTTP request automatically",
+    "Both are sent automatically with every request to any domain"
+   ],
+   "answer": 2,
+   "explanation": "Cookies are included automatically in matching requests by the browser, while localStorage is only accessible to JavaScript on the page and is not transmitted automatically."
+  },
+  {
+   "topic": "HTML semantics",
+   "difficulty": "easy",
+   "question": "Which HTML5 element is most appropriate for marking up content that is tangentially related to the main content, such as a sidebar of related links?",
+   "options": [
+    "<section>",
+    "<main>",
+    "<article>",
+    "<aside>"
+   ],
+   "answer": 3,
+   "explanation": "<aside> represents content indirectly related to the surrounding main content, such as sidebars, pull quotes, or related-link widgets."
+  },
+  {
+   "topic": "Flexbox alignment",
+   "difficulty": "medium",
+   "question": "A flex container has flex-direction: column; and three child items of different heights. Which CSS property controls how the items are aligned along the cross axis (horizontally, in this case)?",
+   "options": [
+    "align-items",
+    "justify-content",
+    "flex-wrap",
+    "align-content"
+   ],
+   "answer": 0,
+   "explanation": "In a column flex container, the main axis is vertical (controlled by justify-content) and the cross axis is horizontal, controlled by align-items for single-line flex layouts."
+  },
+  {
+   "topic": "CSS Grid areas",
+   "difficulty": "medium",
+   "question": "Given:\n.grid { display: grid; grid-template-columns: 1fr 3fr; grid-template-areas: \"sidebar content\" \"sidebar content\"; }\nAn element with grid-area: sidebar; is placed. Which grid cells does it occupy?",
+   "options": [
+    "Only the first row of the first column",
+    "Both rows of the first column, since \"sidebar\" appears in that column in both template rows",
+    "Both rows of the second column",
+    "A single cell spanning both columns in the first row"
+   ],
+   "answer": 1,
+   "explanation": "grid-template-areas names cells; since \"sidebar\" occupies the first column in both listed rows, an item assigned grid-area: sidebar spans both rows of that column."
+  },
+  {
+   "topic": "JavaScript Set",
+   "difficulty": "medium",
+   "question": "What does this JavaScript code print?\nconst ids = new Set([5, 7, 5, 9, 7]);\nconsole.log(ids.size);",
+   "options": [
+    "5",
+    "2",
+    "3",
+    "It throws an error because Sets cannot be built from arrays"
+   ],
+   "answer": 2,
+   "explanation": "A Set stores only unique values; from [5,7,5,9,7] the duplicates collapse, leaving {5,7,9}, so size is 3."
+  },
+  {
+   "topic": "JavaScript Map",
+   "difficulty": "medium",
+   "question": "What does this JavaScript code print?\nconst scores = new Map();\nscores.set('math', 90);\nscores.set('math', 95);\nscores.set('science', 80);\nconsole.log(scores.size, scores.get('math'));",
+   "options": [
+    "3 90",
+    "2 90",
+    "3 95",
+    "2 95"
+   ],
+   "answer": 3,
+   "explanation": "Setting the same key ('math') twice overwrites its value rather than adding a new entry, so the Map ends with 2 keys and math maps to the latest value, 95."
+  },
+  {
+   "topic": "JavaScript try/catch/finally",
+   "difficulty": "medium",
+   "question": "What does this JavaScript code print?\nfunction run() {\n  try {\n    console.log('try');\n    throw new Error('oops');\n  } catch (e) {\n    console.log('catch');\n  } finally {\n    console.log('finally');\n  }\n  console.log('after');\n}\nrun();",
+   "options": [
+    "try\ncatch\nfinally\nafter",
+    "try\nfinally\ncatch\nafter",
+    "try\ncatch\nafter",
+    "try\nfinally\nafter"
+   ],
+   "answer": 0,
+   "explanation": "The thrown error is caught by catch, then finally always runs afterward regardless of whether an error occurred, and execution continues normally to 'after'."
+  },
+  {
+   "topic": "JavaScript string methods",
+   "difficulty": "medium",
+   "question": "What does this JavaScript code print?\nconst text = 'Pakistan';\nconsole.log(text.slice(-4));",
+   "options": [
+    "Paki",
+    "stan",
+    "akis",
+    "undefined"
+   ],
+   "answer": 1,
+   "explanation": "A negative index in slice() counts from the end of the string, so slice(-4) returns the last 4 characters: 'stan'."
+  },
+  {
+   "topic": "Express query parsing",
+   "difficulty": "medium",
+   "question": "A client requests GET /search?category=books&sort=price. Inside an Express route handler app.get('/search', (req, res) => { ... }), how can the handler read the category value?",
+   "options": [
+    "req.params.category",
+    "req.body.category",
+    "req.query.category",
+    "req.headers.category"
+   ],
+   "answer": 2,
+   "explanation": "Express exposes URL query string parameters through req.query, so req.query.category retrieves 'books' here."
+  },
+  {
+   "topic": "React conditional rendering",
+   "difficulty": "medium",
+   "question": "In a React component, what does the expression {isLoggedIn ? <Dashboard /> : <LoginForm />} render?",
+   "options": [
+    "Both Dashboard and LoginForm at the same time",
+    "Nothing, because JSX does not support ternary expressions",
+    "LoginForm always, regardless of isLoggedIn",
+    "The Dashboard component if isLoggedIn is truthy, otherwise the LoginForm component"
+   ],
+   "answer": 3,
+   "explanation": "The ternary operator inside JSX chooses which element to render based on the condition, rendering Dashboard when isLoggedIn is truthy and LoginForm otherwise."
+  },
+  {
+   "topic": "Node.js blocking I/O",
+   "difficulty": "medium",
+   "question": "A Node.js HTTP server handler calls fs.readFileSync() to read a large file on every request, instead of fs.readFile() with a callback. What is the main consequence under concurrent load?",
+   "options": [
+    "Each synchronous read blocks the single event loop thread, delaying the handling of all other incoming requests until the file read finishes",
+    "It has no real downside since Node.js reads files in parallel threads automatically either way",
+    "It causes the server to crash immediately on the second request",
+    "It only affects requests that explicitly request that same file"
+   ],
+   "answer": 0,
+   "explanation": "Node.js runs JavaScript on a single thread; synchronous calls like readFileSync block that thread, so no other requests can be processed until the blocking call completes."
+  },
+  {
+   "topic": "HTTP caching directives",
+   "difficulty": "medium",
+   "question": "A response has the header Cache-Control: max-age=3600, must-revalidate. After 3600 seconds have passed, what must a cache do before serving this response again?",
+   "options": [
+    "Serve the stale cached copy indefinitely without checking",
+    "Revalidate with the origin server (e.g. checking if it is still fresh) before reusing the stale copy",
+    "Discard the cached copy and never request that resource again",
+    "Wait another 3600 seconds before revalidating"
+   ],
+   "answer": 1,
+   "explanation": "must-revalidate requires the cache to check with the origin server once the max-age has expired, rather than serving a stale copy without verification."
+  },
+  {
+   "topic": "CSS transform",
+   "difficulty": "medium",
+   "question": "An element with width: 100px starts with no transform. The CSS transform: scale(1.5) translateX(20px); is applied. In what order are these two transform functions effectively applied to the element?",
+   "options": [
+    "Left to right: first scale, then translate, as if they were independent steps in reading order",
+    "Both happen simultaneously with no defined order, so the result is unpredictable",
+    "Right to left: first translateX(20px) shifts the element, then scale(1.5) enlarges it (including the already-shifted position)",
+    "Only the last function listed, translateX, has any effect"
+   ],
+   "answer": 2,
+   "explanation": "CSS transform functions are composed right to left, mathematically equivalent to applying translateX first and then scale to the result."
+  },
+  {
+   "topic": "JavaScript sort with comparator",
+   "difficulty": "medium",
+   "question": "What does this JavaScript code print?\nconst nums = [40, 1, 5, 200];\nnums.sort((a, b) => a - b);\nconsole.log(nums);",
+   "options": [
+    "[200, 40, 5, 1]",
+    "[1, 200, 40, 5]",
+    "[40, 1, 5, 200]",
+    "[1, 5, 40, 200]"
+   ],
+   "answer": 3,
+   "explanation": "The comparator a - b sorts numbers in ascending numeric order, giving [1, 5, 40, 200], avoiding the default lexicographic string sort."
+  },
+  {
+   "topic": "Same-origin policy / iframes",
+   "difficulty": "medium",
+   "question": "A page at https://shop.example.pk embeds an <iframe> pointing to https://widgets.example.com, and tries to read the iframe's document content using JavaScript (iframe.contentDocument). What happens?",
+   "options": [
+    "The browser blocks the access and throws a security error, because the iframe's origin differs from the parent page's origin",
+    "It works normally because iframes are always accessible from the parent page",
+    "It works only if the iframe uses HTTPS",
+    "It silently returns an empty but accessible document object"
+   ],
+   "answer": 0,
+   "explanation": "The same-origin policy blocks a page from reading the DOM of a cross-origin iframe unless the two origins explicitly opt in to share access."
+  },
+  {
+   "topic": "GraphQL vs REST",
+   "difficulty": "medium",
+   "question": "A mobile app screen needs a user's name, their last 3 orders, and each order's item count. With a traditional REST API, this often requires multiple endpoint calls or returns extra unused fields. How does GraphQL typically address this?",
+   "options": [
+    "It requires a separate database for every query, improving performance",
+    "It lets the client send a single query specifying exactly the fields it needs across related data, returning just that shape in one response",
+    "It eliminates the need for any backend server",
+    "It only works for read operations and cannot create or update data"
+   ],
+   "answer": 1,
+   "explanation": "GraphQL lets clients request exactly the fields and relationships they need in a single query, reducing over-fetching and the need for multiple round trips."
+  },
+  {
+   "topic": "Service workers",
+   "difficulty": "medium",
+   "question": "A progressive web app registers a service worker that intercepts fetch events and serves cached responses when the network is unavailable. What capability does this primarily enable?",
+   "options": [
+    "Automatic encryption of all network traffic",
+    "Running the entire application logic on the server instead of the browser",
+    "Offline or unreliable-network support, by letting the app serve previously cached assets and data without a live network connection",
+    "Preventing the browser from ever making network requests"
+   ],
+   "answer": 2,
+   "explanation": "Service workers act as a programmable network proxy in the browser, enabling caching strategies that let web apps work offline or on flaky connections."
+  },
+  {
+   "topic": "Multipart uploads",
+   "difficulty": "medium",
+   "question": "A client uploads a form with a text field name and a file field photo using multipart/form-data. In the raw request body, how are these two parts distinguished from each other?",
+   "options": [
+    "They are distinguished only by the order fields were added to the HTML form",
+    "Each part is encoded as a separate HTTP request automatically",
+    "The server guesses the field boundaries based on file size",
+    "Each part is separated by a unique boundary string (declared in the Content-Type header) and has its own headers describing its name and content type"
+   ],
+   "answer": 3,
+   "explanation": "multipart/form-data defines a boundary string in the Content-Type header; each part in the body starts with that boundary and its own small header block identifying the field."
+  },
+  {
+   "topic": "CSS media query logic",
+   "difficulty": "medium",
+   "question": "Given the media query @media (min-width: 600px) and (max-width: 900px) { .banner { display: block; } }, when is the .banner rule applied?",
+   "options": [
+    "Only when the viewport width is between 600px and 900px, inclusive, since the two conditions are combined with AND logic",
+    "Whenever the viewport width is either below 600px or above 900px",
+    "Whenever the viewport width is exactly 600px or exactly 900px",
+    "Always, regardless of viewport width, since media queries only affect print styles"
+   ],
+   "answer": 0,
+   "explanation": "The 'and' keyword in a media query requires all listed conditions to be true simultaneously, so the rule applies only within the 600px-900px range."
+  },
+  {
+   "topic": "React stale closures",
+   "difficulty": "hard",
+   "question": "In a React component, this code runs on a button click:\nconst [count, setCount] = useState(0);\nfunction handleClick() {\n  setTimeout(() => {\n    setCount(count + 1);\n  }, 1000);\n}\nIf the user clicks the button three times quickly (within 1 second), each time count is still 0, what value does count end up as after all three timeouts fire?",
+   "options": [
+    "3, because each click's timeout adds 1 to the current count",
+    "1, because each timeout's callback captured the same stale count value of 0 from when it was created, so each just sets count to 0 + 1",
+    "0, because setTimeout callbacks never update state",
+    "It throws an error because setCount cannot be called inside setTimeout"
+   ],
+   "answer": 1,
+   "explanation": "Each handleClick call closes over the count value at the time it was created (0 for all three clicks), so every timeout computes count + 1 = 1, and the last one to run wins, ending at 1 rather than 3."
+  },
+  {
+   "topic": "Async/await error handling",
+   "difficulty": "hard",
+   "question": "What does this JavaScript code print?\nasync function fetchData() {\n  throw new Error('network down');\n}\nasync function run() {\n  try {\n    await fetchData();\n    console.log('success');\n  } catch (e) {\n    console.log('handled:', e.message);\n  }\n}\nrun();",
+   "options": [
+    "success",
+    "Uncaught Error: network down",
+    "handled: network down",
+    "undefined"
+   ],
+   "answer": 2,
+   "explanation": "An async function that throws returns a rejected promise; awaiting it inside a try block causes the rejection to be caught by the matching catch clause."
+  },
+  {
+   "topic": "Event loop complex ordering",
+   "difficulty": "hard",
+   "question": "What is the output order of this JavaScript code?\nconsole.log('1');\nsetTimeout(() => console.log('2'), 0);\nPromise.resolve().then(() => {\n  console.log('3');\n  Promise.resolve().then(() => console.log('4'));\n});\nconsole.log('5');",
+   "options": [
+    "1, 5, 3, 2, 4",
+    "1, 2, 5, 3, 4",
+    "1, 5, 2, 3, 4",
+    "1, 5, 3, 4, 2"
+   ],
+   "answer": 3,
+   "explanation": "Synchronous logs (1, 5) run first. Then the microtask queue drains completely before any macrotask: the first .then logs 3 and queues a new microtask which logs 4, and only after the microtask queue is empty does the setTimeout macrotask log 2."
+  },
+  {
+   "topic": "Object.freeze",
+   "difficulty": "hard",
+   "question": "What does this JavaScript code print?\nconst config = Object.freeze({ retries: 3 });\nconfig.retries = 10;\nconsole.log(config.retries);",
+   "options": [
+    "3, because Object.freeze prevents reassigning existing properties, and the attempted change is silently ignored outside strict mode",
+    "10, because freeze only prevents adding new properties, not changing existing ones",
+    "undefined, because freeze deletes all properties",
+    "It always throws a TypeError, even outside strict mode"
+   ],
+   "answer": 0,
+   "explanation": "Object.freeze makes an object's own properties non-writable; assigning to a frozen property has no effect (silently, in non-strict mode) so retries stays 3."
+  },
+  {
+   "topic": "CSS stacking context",
+   "difficulty": "hard",
+   "question": "Two sibling <div> elements, A and B, both have position: relative. A has z-index: 1 and contains a child C with position: absolute; z-index: 999. B has z-index: 2 and no special children. Which element appears on top where B and C visually overlap?",
+   "options": [
+    "C, because 999 is a much higher z-index number than B's 2",
+    "B, because C's z-index of 999 is only compared within A's stacking context, and A (z-index 1) as a whole is still below B (z-index 2)",
+    "A, because it was declared first in the HTML",
+    "They render at exactly the same visual layer and flicker unpredictably"
+   ],
+   "answer": 1,
+   "explanation": "z-index: 999 on C only elevates it within A's own stacking context; it cannot escape above a sibling stacking context like B, whose z-index of 2 is compared directly against A's z-index of 1."
+  },
+  {
+   "topic": "HTTP/2 multiplexing",
+   "difficulty": "hard",
+   "question": "A page loads 20 small images from the same origin. Over HTTP/1.1 with a limited number of parallel connections per host, these requests queue up, but over HTTP/2 they load noticeably faster from the same server. What HTTP/2 feature explains this?",
+   "options": [
+    "HTTP/2 compresses image files automatically, making them smaller",
+    "HTTP/2 switches the images to being served from a CDN automatically",
+    "Multiplexing: HTTP/2 can send many requests and responses concurrently over a single TCP connection, avoiding the per-connection queuing of HTTP/1.1",
+    "HTTP/2 caches all images permanently after the first request"
+   ],
+   "answer": 2,
+   "explanation": "HTTP/2 multiplexes multiple request/response streams over one connection, eliminating the head-of-line blocking caused by HTTP/1.1's limited parallel connections per host."
+  },
+  {
+   "topic": "Session fixation",
+   "difficulty": "hard",
+   "question": "A website issues a session ID to every visitor, even before login, and keeps using that same session ID after the user successfully logs in. Why is this a security risk, and what is the standard fix?",
+   "options": [
+    "It is not a risk at all, since session IDs are always random and unguessable",
+    "The fix is to remove sessions entirely and rely only on IP addresses",
+    "The risk only applies to sites that do not use HTTPS, and HTTPS alone fully resolves it",
+    "An attacker could set a victim's session ID before login (session fixation) and then use that known ID after the victim logs in; the fix is to generate a brand-new session ID immediately upon successful authentication"
+   ],
+   "answer": 3,
+   "explanation": "In session fixation, an attacker pre-sets a known session identifier for the victim; if the server keeps that same ID after login, the attacker's copy becomes valid too. Regenerating the session ID at login time invalidates any pre-set identifier."
+  },
+  {
+   "topic": "Open redirect",
+   "difficulty": "hard",
+   "question": "A login page redirects users after login using a URL parameter: /login?redirect=/dashboard, and the server blindly redirects to whatever path or URL the redirect parameter contains. Why is this considered a vulnerability?",
+   "options": [
+    "An attacker can craft a link like /login?redirect=https://evil.example.com so that after a legitimate login, the victim is silently sent to a malicious site that can mimic a trusted domain",
+    "It is not a vulnerability, because the user's credentials are always encrypted",
+    "It only exposes the server's internal file paths",
+    "It allows attackers to directly read the server's database"
+   ],
+   "answer": 0,
+   "explanation": "An unchecked open redirect lets attackers construct a link on a trusted domain that silently forwards victims to an attacker-controlled site, often used to make phishing links appear legitimate."
+  },
+  {
+   "topic": "Password hashing",
+   "difficulty": "hard",
+   "question": "A system designer considers storing user passwords using either SHA-256 directly or bcrypt. Why is bcrypt generally recommended over a plain fast hash like SHA-256 for password storage?",
+   "options": [
+    "bcrypt produces a shorter output, saving database storage space",
+    "bcrypt is deliberately slow and includes a per-password salt and configurable work factor, making large-scale brute-force or precomputed rainbow-table attacks far more costly",
+    "SHA-256 cannot be used at all to hash passwords",
+    "bcrypt encrypts the password so it can later be decrypted back to plain text if needed"
+   ],
+   "answer": 1,
+   "explanation": "bcrypt is intentionally slow and salts each hash individually, which resists brute-force and rainbow-table attacks far better than a fast general-purpose hash like SHA-256 used alone."
+  },
+  {
+   "topic": "JWT algorithm confusion",
+   "difficulty": "hard",
+   "question": "A server verifies JWTs by first reading the algorithm named in the token's own header and then using that algorithm to check the signature. An attacker submits a token with its header changed to \"alg\": \"none\" and no signature. Why is a server that blindly trusts the header's algorithm vulnerable?",
+   "options": [
+    "It is not vulnerable, because \"none\" is not a real JWT algorithm and all servers reject it automatically",
+    "The attacker's token would fail because JWTs cannot have their header modified",
+    "The attacker effectively controls how the server verifies the token, so claiming \"none\" can make the server skip signature verification entirely and accept a forged, unsigned token",
+    "This only affects tokens encoded with base64, not JSON Web Tokens specifically"
+   ],
+   "answer": 2,
+   "explanation": "If verification logic trusts the algorithm declared inside the token itself, an attacker can set it to 'none' and strip the signature, tricking a naive verifier into accepting an unsigned, forged token; secure implementations instead pin the expected algorithm server-side."
+  },
+  {
+   "topic": "Idempotency keys",
+   "difficulty": "hard",
+   "question": "A payment API's POST /payments endpoint is not idempotent: resubmitting the same request twice (e.g. due to a network timeout and automatic client retry) could charge a customer twice. What common technique prevents this while still allowing automatic retries?",
+   "options": [
+    "Switching the endpoint from POST to GET so retries become safe automatically",
+    "Disabling all client-side retry logic so timeouts are simply ignored",
+    "Requiring the client to wait 24 hours between any two payment requests",
+    "The client generates a unique idempotency key per logical payment attempt and sends it with the request; the server stores results per key and returns the original result for a repeated key instead of processing the payment again"
+   ],
+   "answer": 3,
+   "explanation": "An idempotency key lets the server recognize a retried request as a duplicate of a prior attempt and return the stored result instead of creating a second charge, without sacrificing the ability to safely retry on network failure."
+  },
+  {
+   "topic": "WebSocket handshake",
+   "difficulty": "hard",
+   "question": "A browser opens a WebSocket connection to wss://chat.example.pk/socket. Which HTTP mechanism does this connection start with, before switching to the WebSocket protocol?",
+   "options": [
+    "An HTTP request containing an Upgrade: websocket header, which the server accepts with a 101 Switching Protocols response before the connection becomes a WebSocket",
+    "A standard HTTPS POST request that stays as an ordinary HTTP connection throughout",
+    "A DNS-only exchange with no HTTP request involved",
+    "A plain TCP connection with no HTTP handshake step at all"
+   ],
+   "answer": 0,
+   "explanation": "A WebSocket connection begins life as an HTTP request with an Upgrade header; if the server agrees, it responds with status 101 Switching Protocols and the same underlying TCP connection is reused for WebSocket framing."
+  },
+  {
+   "topic": "CDN/DNS performance",
+   "difficulty": "hard",
+   "question": "A Pakistani e-commerce site serves static assets from a single server located abroad. Users across different cities in Pakistan experience slow asset load times. How does adopting a CDN (content delivery network) with edge caching typically help?",
+   "options": [
+    "It eliminates the need for the origin server to exist at all",
+    "It serves cached copies of static assets from servers geographically closer to each user, reducing the network latency of each request",
+    "It automatically rewrites the site's HTML to remove all images",
+    "It increases latency slightly but adds extra security with no speed benefit"
+   ],
+   "answer": 1,
+   "explanation": "A CDN caches content at edge locations closer to end users, so requests travel a shorter network distance, directly reducing latency compared to always fetching from one distant origin server."
+  },
+  {
+   "topic": "Critical rendering path",
+   "difficulty": "hard",
+   "question": "A page includes <script src=\"analytics.js\"></script> near the top of <head>, with no async or defer attribute, while a large external stylesheet is also linked in <head>. How does this script tag typically affect page rendering?",
+   "options": [
+    "It has no effect on rendering since scripts in <head> always load in the background",
+    "It only affects image loading, not HTML parsing",
+    "The browser must pause HTML parsing to download and execute the script before continuing, delaying when the rest of the page (and the critical rendering path) can proceed",
+    "It speeds up rendering because <head> scripts are always prioritized over everything else"
+   ],
+   "answer": 2,
+   "explanation": "A plain <script> tag without async or defer blocks HTML parsing until it is fetched and executed, delaying construction of the DOM and the overall critical rendering path."
+  },
+  {
+   "topic": "NoSQL injection",
+   "difficulty": "hard",
+   "question": "A Node.js API authenticates users with a MongoDB query built from raw request JSON:\ndb.users.findOne({ username: req.body.username, password: req.body.password });\nAn attacker sends password as the object { \"$ne\": null } instead of a string. What is the likely effect, and why?",
+   "options": [
+    "MongoDB rejects the request outright because operators are never allowed in query input",
+    "It has no effect, because MongoDB only accepts string values for every field",
+    "It only changes the username field, leaving password matching unaffected",
+    "The query becomes 'password not equal to null', which matches almost any user record with a non-null password, letting the attacker log in without knowing the real password"
+   ],
+   "answer": 3,
+   "explanation": "If user-supplied JSON is passed directly into a MongoDB query, an operator like $ne can be injected to change the query's logic, here matching any record whose password is not null rather than checking an exact password."
+  },
+  {
+   "topic": "CSP nonce",
+   "difficulty": "hard",
+   "question": "A site wants to allow one specific inline <script> block while still blocking all other inline scripts, including ones injected by an attacker. It sends Content-Security-Policy: script-src 'nonce-aXy92Lp'; and adds nonce=\"aXy92Lp\" to its own trusted <script> tag. Why does this stop an attacker's injected inline script from running?",
+   "options": [
+    "The browser only executes inline scripts whose nonce attribute matches the one declared in the policy; an attacker injecting a script cannot know or guess the server-generated nonce value for that page load",
+    "It works because the nonce encrypts the script's contents so attackers cannot read it",
+    "It works only because the attacker's script is written in a different file",
+    "Nonces have no real effect; the protection comes entirely from script-src 'self' instead"
+   ],
+   "answer": 0,
+   "explanation": "A CSP nonce is a per-response random token; only inline scripts carrying the matching nonce attribute are allowed to run, and since the nonce changes per page load and is not predictable, an attacker's injected script lacks it and is blocked."
+  },
+  {
+   "topic": "Microtask starvation",
+   "difficulty": "hard",
+   "question": "What happens when this JavaScript code runs?\nfunction loopForever() {\n  Promise.resolve().then(loopForever);\n}\nloopForever();\nsetTimeout(() => console.log('timeout fired'), 0);",
+   "options": [
+    "'timeout fired' prints immediately, since setTimeout always runs before any promise callbacks",
+    "'timeout fired' never prints (or is indefinitely delayed), because the recursively resolving promise keeps adding microtasks that the engine drains completely before ever reaching the macrotask queue",
+    "The code throws a stack overflow error immediately",
+    "'timeout fired' prints after exactly one loopForever call completes"
+   ],
+   "answer": 1,
+   "explanation": "Since each .then callback queues another microtask before yielding, the microtask queue never empties, so the event loop never gets a chance to process the macrotask (setTimeout) queue, starving it indefinitely."
+  }
+ ]
+}

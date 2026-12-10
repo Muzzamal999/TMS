@@ -1,0 +1,655 @@
+{
+ "section": "data-structures",
+ "questions": [
+  {
+   "topic": "Bloom Filters",
+   "difficulty": "easy",
+   "question": "What is a Bloom filter mainly used for?",
+   "options": [
+    "A space-efficient probabilistic test of whether an element is possibly in a set, with no false negatives but possible false positives",
+    "An exact membership test with zero error",
+    "A sorting algorithm for strings",
+    "A hashing scheme that guarantees no collisions"
+   ],
+   "answer": 0,
+   "explanation": "A Bloom filter trades a small chance of false positives for very low memory use, while never producing a false negative."
+  },
+  {
+   "topic": "Bloom Filters",
+   "difficulty": "easy",
+   "question": "What happens when a Bloom filter reports that an element is 'possibly present'?",
+   "options": [
+    "The element is definitely absent",
+    "The element might be in the set, or it might be a false positive caused by hash collisions",
+    "The filter has run out of space",
+    "The element was the first one ever inserted"
+   ],
+   "answer": 1,
+   "explanation": "Because several keys can set the same bits, a 'possibly present' answer is not a guarantee, unlike a 'definitely absent' answer."
+  },
+  {
+   "topic": "Threaded Binary Trees",
+   "difficulty": "easy",
+   "question": "What is the purpose of a threaded binary tree?",
+   "options": [
+    "To store three children per node instead of two",
+    "To guarantee the tree is always height-balanced",
+    "To replace some NULL child pointers with links to the inorder predecessor or successor, allowing traversal without a stack or recursion",
+    "To allow duplicate keys at every node"
+   ],
+   "answer": 2,
+   "explanation": "Threads reuse otherwise-wasted NULL pointers to point directly to the inorder neighbour, enabling traversal with O(1) extra space."
+  },
+  {
+   "topic": "Tree Traversal",
+   "difficulty": "easy",
+   "question": "What does Morris inorder traversal achieve that a normal recursive or stack-based inorder traversal does not?",
+   "options": [
+    "A traversal that always visits nodes in reverse order",
+    "A traversal that requires two stacks instead of one",
+    "A traversal usable only on perfectly balanced trees",
+    "An inorder traversal that uses temporary threads (links) instead of a stack or recursion, achieving O(1) extra space"
+   ],
+   "answer": 3,
+   "explanation": "Morris traversal temporarily links a node to its inorder successor while visiting its left subtree, removing the need for a stack."
+  },
+  {
+   "topic": "Self-Organizing Lists",
+   "difficulty": "easy",
+   "question": "What is a self-organizing (move-to-front) linked list?",
+   "options": [
+    "A linked list that moves a found element to the front after each access, so frequently searched elements are found faster later",
+    "A list that automatically sorts itself in ascending order after every search",
+    "A list that deletes an element after it is searched once",
+    "A list that doubles its capacity whenever searched"
+   ],
+   "answer": 0,
+   "explanation": "Moving recently accessed elements to the front exploits the common pattern where the same few elements are searched repeatedly."
+  },
+  {
+   "topic": "Caching",
+   "difficulty": "easy",
+   "question": "What does an LFU (Least Frequently Used) cache evict when it is full and a new item must be inserted?",
+   "options": [
+    "The most recently used item",
+    "The item with the smallest access frequency",
+    "The item inserted first, like a FIFO queue",
+    "No item is ever evicted"
+   ],
+   "answer": 1,
+   "explanation": "LFU tracks how often each item has been used and discards the one accessed the fewest times."
+  },
+  {
+   "topic": "Doubly Linked Lists",
+   "difficulty": "easy",
+   "question": "What is the benefit of adding permanent sentinel (dummy) head and tail nodes to a doubly linked list?",
+   "options": [
+    "It removes the need to store any data in the list",
+    "It makes every node's value automatically sorted",
+    "It lets insertion and deletion at either end avoid special-casing an empty list or a missing neighbour, since the sentinels are never NULL",
+    "It converts the list into a binary tree"
+   ],
+   "answer": 2,
+   "explanation": "With sentinels always present, every real node always has a valid prev and next to link to, removing edge-case checks for empty lists or boundary nodes."
+  },
+  {
+   "topic": "Heaps",
+   "difficulty": "easy",
+   "question": "What is a Fibonacci heap mainly valued for?",
+   "options": [
+    "It only works for a fixed set of 8 elements",
+    "It is guaranteed to be a complete binary tree",
+    "It stores Fibonacci numbers as keys",
+    "It supports amortized O(1) insert and decrease-key, which speeds up algorithms like Dijkstra's with many decrease-key operations"
+   ],
+   "answer": 3,
+   "explanation": "Fibonacci heaps trade a more complex structure for very cheap amortized insert and decrease-key, benefiting algorithms that call decrease-key often."
+  },
+  {
+   "topic": "Interval Trees",
+   "difficulty": "easy",
+   "question": "What is an interval tree mainly used for?",
+   "options": [
+    "Efficiently finding all intervals that overlap a given point or interval, often used in scheduling",
+    "Storing only single points, never ranges",
+    "Sorting a list of integers",
+    "Replacing hash tables for exact-match lookup"
+   ],
+   "answer": 0,
+   "explanation": "By augmenting a BST with interval endpoints and maximum-endpoint information, overlap queries can be answered without checking every interval."
+  },
+  {
+   "topic": "Binary Search Trees",
+   "difficulty": "easy",
+   "question": "What does an order-statistics BST (a BST augmented with subtree sizes) let you compute efficiently that a plain BST cannot?",
+   "options": [
+    "The sum of all keys",
+    "The k-th smallest key and the rank of a given key, both in O(log n) on a balanced tree",
+    "The height of the tree in O(1) without any extra field",
+    "Whether the tree contains a cycle"
+   ],
+   "answer": 1,
+   "explanation": "Comparing k against the stored left-subtree size at each node lets the k-th smallest key (and the rank of any key) be found by walking down from the root."
+  },
+  {
+   "topic": "Hashing",
+   "difficulty": "easy",
+   "question": "What is perfect hashing?",
+   "options": [
+    "A hash function that always produces the number 0",
+    "A hashing scheme that resizes the table after every single insertion",
+    "A hashing scheme, typically built in two levels for a static key set, so that every key maps to a distinct slot, giving O(1) worst-case lookup with no collisions",
+    "A hash table that stores keys in sorted order"
+   ],
+   "answer": 2,
+   "explanation": "Because the key set is known and fixed in advance, a carefully chosen two-level scheme can guarantee zero collisions and O(1) worst-case lookup."
+  },
+  {
+   "topic": "Hashing",
+   "difficulty": "easy",
+   "question": "What is the defining idea of cuckoo hashing?",
+   "options": [
+    "A key is simply rejected if its slot is full",
+    "Exactly one hash function is always used",
+    "Each slot holds an unlimited linked list of keys",
+    "Two or more hash functions and tables are used, and a colliding key evicts ('kicks out') the existing key, which then relocates using its other hash function"
+   ],
+   "answer": 3,
+   "explanation": "Like a cuckoo bird displacing eggs, an inserted key can displace an existing key, which then finds a new home using its alternate hash."
+  },
+  {
+   "topic": "B-Trees",
+   "difficulty": "easy",
+   "question": "Which operation can a B+ tree's linked leaves support efficiently that a plain B-tree generally cannot as directly?",
+   "options": [
+    "Efficient sequential range scans, by following leaf-to-leaf links",
+    "Storing keys in unsorted order",
+    "Guaranteeing O(1) search",
+    "Avoiding the need for a root node"
+   ],
+   "answer": 0,
+   "explanation": "Because B+ tree leaves are linked in key order, a range scan can continue sequentially once the first key is found, without revisiting internal nodes."
+  },
+  {
+   "topic": "Recursion",
+   "difficulty": "easy",
+   "question": "Why can a compiler optimise a tail-recursive function to use O(1) stack space instead of O(n)?",
+   "options": [
+    "Because tail recursion always runs faster in terms of CPU cycles",
+    "Because nothing remains to execute after the recursive call returns, so the compiler can reuse the current stack frame instead of pushing a new one",
+    "Because tail-recursive functions never have a base case",
+    "Because the compiler converts it into a binary search automatically"
+   ],
+   "answer": 1,
+   "explanation": "Since the recursive call is the very last action, its result can simply replace the current frame instead of stacking a new one underneath it."
+  },
+  {
+   "topic": "Memory Management",
+   "difficulty": "easy",
+   "question": "What is a free list in a dynamic memory allocator?",
+   "options": [
+    "A single global variable storing the total free memory",
+    "A sorting algorithm for allocated memory blocks",
+    "A linked list of currently unused (free) memory blocks that the allocator can reuse for new allocations",
+    "A cache that stores only the most recently freed pointer"
+   ],
+   "answer": 2,
+   "explanation": "Keeping freed blocks linked together lets the allocator quickly find and reuse space instead of always requesting more from the system."
+  },
+  {
+   "topic": "Sparse Matrices",
+   "difficulty": "easy",
+   "question": "Why does a diagonal matrix (non-zero entries only on the main diagonal) need far less storage than a full dense matrix?",
+   "options": [
+    "It must still be stored as a full 2-D array like any other matrix",
+    "It needs exactly as much space as a sparse matrix's triplet form",
+    "It cannot be stored in less than O(n^2) space",
+    "Only its n diagonal elements need to be stored, since all other entries are known to be zero"
+   ],
+   "answer": 3,
+   "explanation": "Every off-diagonal entry is known in advance to be zero, so only the n diagonal values need to be kept."
+  },
+  {
+   "topic": "Arrays",
+   "difficulty": "medium",
+   "question": "A 3-D array A[3][4][5] is stored in row-major order starting at address 1000, with each element taking 4 bytes. With 0-based indices, what is the address of A[1][2][3]?",
+   "options": [
+    "1132",
+    "1128",
+    "1120",
+    "1136"
+   ],
+   "answer": 0,
+   "explanation": "The linear offset is 1*(4*5) + 2*5 + 3 = 33 elements, so the address is 1000 + 33*4 = 1132."
+  },
+  {
+   "topic": "Linked Lists",
+   "difficulty": "medium",
+   "question": "What does this code compute for the list 2 -> 9 -> 4 -> 7 -> 6 -> 11 -> 3?\nint c = 0, i = 0; Node* p = head;\nwhile (p) {\n  if (i % 2 == 0 && p->data > 5) c++;\n  i++; p = p->next;\n}",
+   "options": [
+    "2",
+    "1",
+    "3",
+    "0"
+   ],
+   "answer": 1,
+   "explanation": "Only even positions (0,2,4,6) are checked for a value above 5: position 0 has 2, position 2 has 4, position 4 has 6 (counts), position 6 has 3; only one qualifies, so c = 1."
+  },
+  {
+   "topic": "Stack Applications",
+   "difficulty": "medium",
+   "question": "What is the value of the postfix expression 9 3 1 - 4 2 * + - ?",
+   "options": [
+    "1",
+    "19",
+    "-1",
+    "11"
+   ],
+   "answer": 2,
+   "explanation": "3 - 1 = 2; 4 * 2 = 8; 2 + 8 = 10; finally 9 - 10 = -1."
+  },
+  {
+   "topic": "Circular Queues",
+   "difficulty": "medium",
+   "question": "A circular queue has capacity 8 and tracks front and count (not rear). Initially front = 5 and count = 6. After 3 dequeues followed by 2 enqueues, what are front and count?",
+   "options": [
+    "front = 3, count = 5",
+    "front = 5, count = 5",
+    "front = 0, count = 3",
+    "front = 0, count = 5"
+   ],
+   "answer": 3,
+   "explanation": "Three dequeues advance front to (5+3) mod 8 = 0 and drop count to 3; two enqueues then raise count to 5 without moving front."
+  },
+  {
+   "topic": "Recursion",
+   "difficulty": "medium",
+   "question": "What does f(5) return?\nint f(int n) {\n  if (n == 0) return 1;\n  if (n == 1) return 2;\n  return f(n - 1) + 2 * f(n - 2);\n}",
+   "options": [
+    "32",
+    "30",
+    "26",
+    "36"
+   ],
+   "answer": 0,
+   "explanation": "f(2)=2+2*1=4, f(3)=4+2*2=8, f(4)=8+2*4=16, f(5)=16+2*8=32."
+  },
+  {
+   "topic": "Hashing",
+   "difficulty": "medium",
+   "question": "A hash table of size 9 uses h(k) = k mod 9 with quadratic probing (h(k) + i^2) mod 9 for i = 0, 1, 2, .... The keys 19, 28, 9, 37 are inserted in that order. At which slot is key 37 stored?",
+   "options": [
+    "1",
+    "5",
+    "2",
+    "4"
+   ],
+   "answer": 1,
+   "explanation": "19 goes to slot 1; 28 also hashes to 1 and moves to slot 2; 9 goes to slot 0; 37 hashes to 1 (taken), tries slot 2 (taken), then slot 1+4=5, which is free."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "medium",
+   "question": "Quick sort uses Lomuto partition with the last element as pivot on [12, 4, 9, 2, 11, 7]. What is the array after the first partition?",
+   "options": [
+    "[4, 2, 7, 12, 11, 9]",
+    "[4, 2, 9, 12, 11, 7]",
+    "[2, 4, 7, 9, 11, 12]",
+    "[4, 9, 2, 12, 11, 7]"
+   ],
+   "answer": 0,
+   "explanation": "Scanning with pivot 7 moves 4 then 2 ahead of 12 and 9, giving [4, 2, 9, 12, 11, 7], and the final swap places the pivot at index 2: [4, 2, 7, 12, 11, 9]."
+  },
+  {
+   "topic": "Searching",
+   "difficulty": "medium",
+   "question": "Binary search (low = 0, high = n - 1, mid = (low + high) / 2) searches for 28 in [2, 5, 8, 12, 16, 19, 23, 28, 31, 35, 40]. Which values are compared with 28, in order?",
+   "options": [
+    "19, 23, 28",
+    "19, 31, 28",
+    "16, 23, 28",
+    "19, 31, 23, 28"
+   ],
+   "answer": 3,
+   "explanation": "mid=5 gives 19 (too small, low=6); mid=8 gives 31 (too big, high=7); mid=6 gives 23 (too small, low=7); mid=7 gives 28, found."
+  },
+  {
+   "topic": "Binary Search Trees",
+   "difficulty": "medium",
+   "question": "A BST is built by inserting 55, 35, 75, 25, 45, 65, 85, 40 in that order. Node 35 is deleted by replacing it with its inorder successor. What is the preorder traversal afterwards?",
+   "options": [
+    "55, 40, 25, 45, 75, 65, 85",
+    "55, 45, 25, 40, 75, 65, 85",
+    "55, 25, 40, 45, 75, 65, 85",
+    "55, 40, 45, 25, 75, 65, 85"
+   ],
+   "answer": 0,
+   "explanation": "The inorder successor of 35 is 40 (the leftmost node of its right subtree); 40 takes 35's place and its old leaf position is removed, giving preorder 55, 40, 25, 45, 75, 65, 85."
+  },
+  {
+   "topic": "AVL Trees",
+   "difficulty": "medium",
+   "question": "The keys 50, 40, 30, 20 are inserted in that order into an empty AVL tree. What rebalancing happens and what is the preorder traversal of the final tree?",
+   "options": [
+    "A single left rotation after inserting 20; preorder 30, 20, 40, 50",
+    "A single right rotation after inserting 30; preorder 40, 30, 20, 50",
+    "A left-right double rotation; preorder 30, 20, 40, 50",
+    "No rotation is needed; preorder 50, 40, 30, 20"
+   ],
+   "answer": 1,
+   "explanation": "Inserting 30 makes the chain 50-40-30 left-heavy at 50, which a single right rotation fixes, making 40 the root with children 30 and 50; inserting 20 afterwards needs no further rotation."
+  },
+  {
+   "topic": "Red-Black Trees",
+   "difficulty": "medium",
+   "question": "During red-black tree insertion, the new red node z is the right child of its parent, which is the left child of the grandparent (a 'triangle' shape), and z's uncle is black. What fix-up is applied?",
+   "options": [
+    "Recolour the parent and uncle only, with no rotation",
+    "Recolour the grandparent and uncle only",
+    "Rotate left at the parent to convert the triangle into a line, then rotate right at the grandparent, swapping the colours of the (new) parent and grandparent",
+    "Delete z and reinsert it as black"
+   ],
+   "answer": 2,
+   "explanation": "The black-uncle triangle case first needs a rotation at the parent to turn it into a line case, which a second rotation at the grandparent then resolves with a colour swap."
+  },
+  {
+   "topic": "Heaps",
+   "difficulty": "medium",
+   "question": "Starting from the array [12, 7, 25, 3, 18, 9], a max-heap is built using bottom-up build-heap (0-indexed). What is the heap array after the maximum is then removed and the heap property restored (resulting in a 5-element heap)?",
+   "options": [
+    "[18, 12, 9, 3, 7]",
+    "[18, 9, 3, 12, 7]",
+    "[12, 18, 9, 3, 7]",
+    "[18, 9, 12, 3, 7]"
+   ],
+   "answer": 3,
+   "explanation": "Build-heap gives [25, 18, 12, 3, 7, 9]; removing 25 and sifting the moved 9 down through 18 then past 3 and 7 (which it already exceeds) gives [18, 9, 12, 3, 7]."
+  },
+  {
+   "topic": "Graph Traversal",
+   "difficulty": "medium",
+   "question": "An undirected graph has edges 1-2, 1-4, 2-3, 3-5, 4-5, 5-6. Recursive DFS starts at 1 and visits neighbours in increasing numeric order. What is the visiting order?",
+   "options": [
+    "1, 2, 3, 5, 4, 6",
+    "1, 2, 3, 4, 5, 6",
+    "1, 4, 5, 3, 2, 6",
+    "1, 2, 4, 5, 3, 6"
+   ],
+   "answer": 0,
+   "explanation": "From 1 go to 2, then 3, then 5 (3's only unvisited neighbour); from 5 go to 4 (nothing new there) then backtrack to visit 6."
+  },
+  {
+   "topic": "Graph Traversal",
+   "difficulty": "medium",
+   "question": "An undirected graph has edges 10-20, 10-30, 20-40, 30-40, 40-50, 30-60. BFS starts at 10 and visits neighbours in increasing numeric order (marking a vertex visited as soon as it is enqueued). What is the visiting order?",
+   "options": [
+    "10, 20, 30, 40, 50, 60",
+    "10, 20, 30, 40, 60, 50",
+    "10, 30, 20, 40, 50, 60",
+    "10, 20, 30, 60, 40, 50"
+   ],
+   "answer": 1,
+   "explanation": "10 enqueues 20, 30; processing 20 enqueues 40; processing 30 enqueues only 60 since 40 is already enqueued; processing 40 enqueues 50 last, giving 10, 20, 30, 40, 60, 50."
+  },
+  {
+   "topic": "Amortized Analysis",
+   "difficulty": "medium",
+   "question": "A dynamic array starts with capacity 2 and, whenever it is full, resizes to ceil(1.5 x current capacity). What is its capacity after 25 elements have been appended?",
+   "options": [
+    "18",
+    "25",
+    "27",
+    "20"
+   ],
+   "answer": 2,
+   "explanation": "Capacity grows 2, 3, 5, 8, 12, 18, 27; the 19th append triggers the resize from 18 to 27, which then comfortably holds the 25th element."
+  },
+  {
+   "topic": "Choosing Data Structures",
+   "difficulty": "medium",
+   "question": "A university attendance system needs to repeatedly add student IDs to today's present list and quickly check whether a given ID has already been marked present, with no need to keep any order. Which structure is the best fit?",
+   "options": [
+    "A sorted array, because binary search is always fastest",
+    "A singly linked list, scanning from the head each time",
+    "A stack, since IDs are naturally LIFO",
+    "A hash set (hash table storing only keys), giving expected O(1) insert and lookup since order does not matter"
+   ],
+   "answer": 3,
+   "explanation": "Since no ordering is required, a hash set gives the fastest expected insert and membership-check time without the overhead of keeping elements sorted."
+  },
+  {
+   "topic": "Arrays",
+   "difficulty": "medium",
+   "question": "An array [3, 7, 1, 9, 4, 2, 8] is reversed in place with two pointers i=0 and j=6, swapping arr[i] and arr[j] then moving i++ and j-- while i<j. What is the array after exactly 2 swaps?",
+   "options": [
+    "[8, 2, 1, 9, 4, 7, 3]",
+    "[8, 7, 1, 9, 4, 2, 3]",
+    "[8, 2, 4, 9, 1, 7, 3]",
+    "[3, 7, 1, 9, 4, 2, 8]"
+   ],
+   "answer": 0,
+   "explanation": "The first swap exchanges arr[0] and arr[6] (3 and 8); the second swaps arr[1] and arr[5] (7 and 2), giving [8, 2, 1, 9, 4, 7, 3]."
+  },
+  {
+   "topic": "Shortest Paths",
+   "difficulty": "hard",
+   "question": "Floyd-Warshall is run on a directed graph with direct edges 1->2=6, 1->3=3, 2->4=2, 3->2=1, 3->4=9, 4->1=4 (all other pairs initially have no direct edge). What is the shortest distance from vertex 2 to vertex 1 after the algorithm completes?",
+   "options": [
+    "6",
+    "10",
+    "8",
+    "INF (unreachable)"
+   ],
+   "answer": 0,
+   "explanation": "Vertex 2's only outgoing edge is to 4 (weight 2), and 4's only outgoing edge is to 1 (weight 4), so the only path 2->4->1 costs 2+4=6."
+  },
+  {
+   "topic": "Graphs",
+   "difficulty": "hard",
+   "question": "An undirected graph has two triangles {1,2,3} and {4,5,6} joined only by the single edge 3-4 (edges: 1-2, 2-3, 3-1, 3-4, 4-5, 5-6, 4-6). Which vertices are articulation points (cut vertices)?",
+   "options": [
+    "Only vertex 3",
+    "Vertices 3 and 4",
+    "Vertices 1 and 4",
+    "No vertex is an articulation point, since the graph has cycles"
+   ],
+   "answer": 1,
+   "explanation": "Removing vertex 3 disconnects {1,2} from {4,5,6}, and removing vertex 4 disconnects {1,2,3} from {5,6}; no other vertex disconnects the graph since both triangles stay connected without it."
+  },
+  {
+   "topic": "Hashing",
+   "difficulty": "hard",
+   "question": "Cuckoo hashing uses two tables of size 5, with h1(k) = k mod 5 for table 1 and h2(k) = floor(k/5) mod 5 for table 2. On collision in table 1, the existing key is evicted into table 2 at its h2 slot. The keys 10, 15, 7, 12 are inserted in that order. After inserting 12, which table-2 slot holds key 7?",
+   "options": [
+    "Slot 0",
+    "Slot 2",
+    "Slot 1",
+    "Slot 3"
+   ],
+   "answer": 2,
+   "explanation": "12 collides with 7 in table 1 (both hash to slot 2), evicting 7 into table 2 at h2(7) = floor(7/5) mod 5 = 1."
+  },
+  {
+   "topic": "Choosing Data Structures",
+   "difficulty": "hard",
+   "question": "You must find the k most frequent words among n = 10 million words in a document, as efficiently as possible. Which combination of structures gives the best approach?",
+   "options": [
+    "A sorted array of all distinct words by frequency, rebuilt from scratch for each query",
+    "A single BST keyed by word, traversed fully for each query",
+    "A stack of all words in input order, popped k times",
+    "A hash map to count frequencies in O(n), then a min-heap of size k to keep the k most frequent, giving O(n log k) overall"
+   ],
+   "answer": 3,
+   "explanation": "Counting with a hash map is linear, and maintaining only a size-k min-heap of the current top candidates keeps the extra cost down to O(n log k) instead of sorting everything."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "hard",
+   "question": "An external sort splits a huge file into 100 sorted runs, each too large to combine pairwise efficiently. A k-way merge using a min-heap of size 100 (one element per run) is used instead. What is the benefit over repeatedly doing simple 2-way merges of all runs?",
+   "options": [
+    "A single k-way merge pass combines all 100 runs in one pass with O(N log 100) total comparisons, instead of needing O(log2 100) separate passes over the whole data with 2-way merging",
+    "It removes the need to read the file from disk at all",
+    "It makes the sort unstable but much faster",
+    "It reduces the time complexity to O(N) regardless of the number of runs"
+   ],
+   "answer": 0,
+   "explanation": "A heap holding the current head of each run lets all 100 runs be merged together in one pass, rather than repeatedly halving the number of runs with separate 2-way merge passes."
+  },
+  {
+   "topic": "B-Trees",
+   "difficulty": "hard",
+   "question": "In a B-tree, deleting a key from a leaf node causes that node to have fewer than the minimum required keys (an underflow). If its immediate sibling also has only the minimum number of keys (so borrowing is not possible), what must happen?",
+   "options": [
+    "The key is simply left deleted, violating the B-tree properties permanently",
+    "The underflowed node is merged with that sibling and the separating key from the parent, which may itself cause the parent to underflow and need the same fix, possibly propagating up to the root",
+    "The whole tree is rebuilt from scratch",
+    "A new sibling is created out of thin air to borrow from"
+   ],
+   "answer": 1,
+   "explanation": "Merging absorbs the separating parent key into a single node; if this removal also underflows the parent, the same merge-or-borrow fix is applied there, possibly all the way to the root."
+  },
+  {
+   "topic": "Bit Manipulation",
+   "difficulty": "hard",
+   "question": "A Sieve of Eratosthenes for numbers up to 10^8 is implemented using a plain array of 10^8 booleans (1 byte each) versus a bitset (1 bit each). What is the memory saving, and why does this matter?",
+   "options": [
+    "No real saving, since booleans and bits use the same memory in practice",
+    "The bitset uses twice as much memory, because of extra indexing overhead",
+    "The bitset uses about 8 times less memory (roughly 12.5 MB versus 100 MB), which can be the difference between fitting in cache/RAM or not",
+    "The bitset eliminates the need for any memory at all"
+   ],
+   "answer": 2,
+   "explanation": "Packing 8 boolean flags into each byte cuts memory from about 100 MB to about 12.5 MB, an 8x reduction that matters a great deal for cache and RAM pressure."
+  },
+  {
+   "topic": "Tries",
+   "difficulty": "hard",
+   "question": "An ISP's autocomplete service for 50 million domain names must support both exact lookup and 'list all domains starting with this prefix', both very frequently. Which design is best, and why?",
+   "options": [
+    "A hash set only, because exact lookup is O(1); prefix listing can be approximated by scanning a random sample",
+    "A single sorted array searched with binary search for both operations",
+    "A plain unsorted array scanned linearly for both operations",
+    "A trie (or compressed trie), because it supports exact lookup in O(L) and prefix listing in O(L + results) by exploring one subtree, while a hash set cannot group keys by prefix at all"
+   ],
+   "answer": 3,
+   "explanation": "A trie naturally groups all keys sharing a prefix under one subtree, making prefix listing efficient, which a hash set's scattered buckets cannot support directly."
+  },
+  {
+   "topic": "AVL Trees",
+   "difficulty": "hard",
+   "question": "In this AVL tree:\n        50\n       /   \\\n      30    70\n     /  \\   /  \\\n    20  40 60  80\n   /\n  10\nNode 40 (a leaf) is deleted. What rebalancing is required, and what does the subtree rooted where 30 used to be look like afterwards?",
+   "options": [
+    "A single right rotation at 30; the new subtree has 20 as root with left child 10 and right child 30 (now childless)",
+    "A single left rotation at 30; new subtree root 40",
+    "A left-right double rotation; new subtree root 10",
+    "No rotation is needed; 30 simply loses its child 40"
+   ],
+   "answer": 0,
+   "explanation": "Removing 40 leaves 30 with only its left child 20 (which itself has a left child 10), making 30 left-heavy by 2; a single right rotation at 30 makes 20 the new subtree root with 10 on its left and 30 (now childless) on its right."
+  },
+  {
+   "topic": "Red-Black Trees",
+   "difficulty": "hard",
+   "question": "During red-black tree deletion fix-up, the node carrying the 'extra black' has a black sibling whose two children are both black. What fix-up step is applied?",
+   "options": [
+    "Rotate twice at the sibling and stop immediately",
+    "Recolour the sibling red, and move the 'extra black' up to the parent, continuing the fix-up from the parent (unless the parent is the root)",
+    "Simply delete the sibling node",
+    "Recolour the node being removed red and stop"
+   ],
+   "answer": 1,
+   "explanation": "With no red nephew to borrow from, recolouring the sibling red pushes the imbalance up to the parent, where the same case analysis is repeated."
+  },
+  {
+   "topic": "Graphs",
+   "difficulty": "hard",
+   "question": "An undirected graph has a triangle {1,2,3} (edges 1-2, 2-3, 3-1) plus edges 3-4 and 4-5. Which edges are bridges (cut edges)?",
+   "options": [
+    "1-2 and 2-3",
+    "3-4 and 4-5",
+    "Only 3-4",
+    "No edges are bridges, since the graph contains a cycle"
+   ],
+   "answer": 1,
+   "explanation": "Any single triangle edge can be removed without disconnecting 1, 2 and 3, but 3-4 and 4-5 are each the only link to the rest of the graph, so both are bridges."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "hard",
+   "question": "LSD radix sort processes the array [329, 457, 657, 839, 436, 720, 355] using a stable sort on the units digit first. What is the order after this first pass?",
+   "options": [
+    "329, 457, 657, 839, 436, 720, 355",
+    "720, 355, 436, 657, 457, 329, 839",
+    "720, 355, 436, 457, 657, 329, 839",
+    "720, 436, 355, 457, 657, 839, 329"
+   ],
+   "answer": 2,
+   "explanation": "Grouping stably by units digit (0,5,6,7,7,9,9) gives 720, then 355, then 436, then 457 and 657 (457 appeared first originally), then 329 and 839 (329 appeared first originally)."
+  },
+  {
+   "topic": "Fenwick Trees",
+   "difficulty": "hard",
+   "question": "You must count the number of inversions (pairs i<j with a[i] > a[j]) in an array of n = 200,000 distinct integers. Which approach is both correct and efficient?",
+   "options": [
+    "Compare every pair directly in O(n^2), which is fast enough for n = 200,000",
+    "Use a single stack to count inversions in O(n)",
+    "Process the array and use a Fenwick tree indexed by value (or rank) to count, for each element, how many larger elements have already appeared, giving O(n log n) total",
+    "Sort the array and report the number of swaps bubble sort would need as a fixed O(n) estimate"
+   ],
+   "answer": 2,
+   "explanation": "Querying and updating a Fenwick tree indexed by value, once per array element, counts all inversions in O(n log n), far faster than the O(n^2) brute force."
+  },
+  {
+   "topic": "Heaps",
+   "difficulty": "hard",
+   "question": "Compared with a binary heap, a 4-ary heap (each node has up to 4 children) has a shallower height for the same n, but what is the trade-off for the sift-down (extract-min) operation?",
+   "options": [
+    "Sift-down becomes O(1) regardless of n",
+    "A 4-ary heap cannot support extract-min at all",
+    "Sift-down must compare the node with up to 4 children instead of 2 at each level, so while there are fewer levels (height is about log4 n instead of log2 n), each level does more comparison work; the two effects partly offset, though decrease-key style operations usually still benefit from a higher branching factor",
+    "The heap property becomes impossible to maintain with more than 2 children per node"
+   ],
+   "answer": 2,
+   "explanation": "Fewer levels mean fewer rounds of comparison, but each round compares more children, so the two effects trade off rather than one simply dominating."
+  },
+  {
+   "topic": "Graphs",
+   "difficulty": "hard",
+   "question": "An undirected graph has edges 1-2, 2-3, 3-4, 4-1, 1-3. What can be concluded about Eulerian paths or circuits in this graph?",
+   "options": [
+    "It has an Eulerian circuit, because the graph is connected",
+    "It has neither an Eulerian path nor a circuit, because too many vertices have odd degree",
+    "It has an Eulerian circuit starting and ending at vertex 2",
+    "It has an Eulerian path between vertices 1 and 3, but not an Eulerian circuit, because exactly two vertices (1 and 3) have odd degree"
+   ],
+   "answer": 3,
+   "explanation": "Vertex 1 has degree 3 and vertex 3 has degree 3 (both odd), while 2 and 4 have degree 2 (even); exactly two odd-degree vertices means an Eulerian path exists between them but no Eulerian circuit."
+  },
+  {
+   "topic": "Tries",
+   "difficulty": "hard",
+   "question": "Deleting the word 'CARD' from a trie that also stores 'CAR' and 'CARDS' requires which action?",
+   "options": [
+    "Delete nodes D and R entirely, since CARD is gone",
+    "Delete the entire trie, since one word was removed",
+    "Nothing needs to change, because CARD was never marked as a word",
+    "Unmark node D (after C-A-R-D) as end-of-word, but keep the node itself, since it still has a child leading to CARDS and other words still depend on this path"
+   ],
+   "answer": 3,
+   "explanation": "Node D must stay because CARDS still passes through it and node R must stay because CAR ends there; only the end-of-word marker on D needs to be cleared."
+  },
+  {
+   "topic": "Amortized Analysis",
+   "difficulty": "hard",
+   "question": "A binary counter starts at 0 and is incremented n times by flipping bits (flip 0 to 1 and stop, or flip 1 to 0 and carry to the next bit). Using the potential method with potential = number of 1-bits, what is the amortized cost of one increment?",
+   "options": [
+    "O(log n), since in the worst case all bits flip",
+    "O(n), because the counter must be rebuilt from scratch on every increment",
+    "O(log log n), achievable only with a special auxiliary data structure",
+    "O(1), because each increment does at most one 0-to-1 flip plus some 1-to-0 flips, each of which decreases the potential by 1 and pays for itself, keeping the amortized cost constant even though a single increment can flip O(log n) bits in the worst case"
+   ],
+   "answer": 3,
+   "explanation": "Every 1-to-0 flip reduces the potential by one, which offsets its real cost in the amortized analysis, leaving only the single final 0-to-1 flip as net amortized cost."
+  }
+ ]
+}

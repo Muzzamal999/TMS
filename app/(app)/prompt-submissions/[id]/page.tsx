@@ -15,7 +15,7 @@ export default async function PromptSubmission({ params }: { params: Promise<{ i
   if (!s) notFound();
   const task = s.prompt_tasks as unknown as { title: string; scenario: string };
   const student = s.profiles as unknown as { full_name: string; email: string; roll_no: string | null; department_id: string | null };
-  const canGrade = !!s.submitted_at && (me.role === 'super_admin' || (me.role === 'focal_person' && me.department_id === student.department_id));
+  const canGrade = !!s.submitted_at && (me.role === 'super_admin' || (me.role === 'dept_focal' && me.department_id === student.department_id));
   const self = s.self_scores as Record<string, number> | null;
   const scores = s.scores as Record<string, number> | null;
   const mins = s.submitted_at ? Math.max(1, Math.round((new Date(s.submitted_at).getTime() - new Date(s.started_at).getTime()) / 60000)) : null;
