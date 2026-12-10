@@ -66,11 +66,19 @@ export async function registerStudents(departmentId: string, rows: Row[]): Promi
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { result.errors.push(`Row ${i + 2} (${full_name}): invalid email "${email}"`); continue; }
     const password = generatePassword();
-    const { error } = await db.auth.admin.createUser({
+    const { data: created, error } = await db.auth.admin.createUser({
       email, password, email_confirm: true,
       app_metadata: { role: 'student', department_id: departmentId, must_change_password: true },
       user_metadata: { full_name, roll_no },
     });
+    // Supabase writes app_metadata after the insert trigger runs, so set role/department explicitly.
+    if (!error && created.user) {
+      const { error: pErr } = await db.from('profiles').upsert({
+        id: created.user.id, email, full_name, roll_no: roll_no || null,
+        role: 'student', department_id: departmentId, must_change_password: true,
+      });
+      if (pErr) { result.errors.push(`Row ${i + 2} (${full_name}): ${pErr.message}`); continue; }
+    }
     if (error) {
       result.errors.push(`Row ${i + 2} (${full_name}): ${/already|registered|exists/i.test(error.message) ? `${email} is already registered` : error.message}`);
       continue;
@@ -126,12 +134,18 @@ export async function createFocalPerson(departmentId: string, full_name: string,
     if (!full_name.trim() || !email) return { error: 'Name and email are required.' };
     const db = createAdminClient();
     const password = generatePassword();
-    const { error } = await db.auth.admin.createUser({
+    const { data: created, error } = await db.auth.admin.createUser({
       email, password, email_confirm: true,
       app_metadata: { role: 'focal_person', department_id: departmentId, must_change_password: true },
       user_metadata: { full_name: full_name.trim() },
     });
     if (error) return { error: error.message };
+    // Supabase writes app_metadata after the insert trigger runs, so set role/department explicitly.
+    const { error: pErr } = await db.from('profiles').upsert({
+      id: created.user.id, email, full_name: full_name.trim(),
+      role: 'focal_person', department_id: departmentId, must_change_password: true,
+    });
+    if (pErr) return { error: pErr.message };
     revalidatePath('/admin', 'layout');
     return { password };
   } catch (e) {
