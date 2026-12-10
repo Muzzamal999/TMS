@@ -228,6 +228,27 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
+-- Supabase saves app_metadata after the insert, so also sync role/department on update.
+create or replace function public.sync_profile_from_auth() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if (new.raw_app_meta_data->>'role') is distinct from (old.raw_app_meta_data->>'role')
+     and (new.raw_app_meta_data->>'role') is not null then
+    update public.profiles set role = (new.raw_app_meta_data->>'role')::public.user_role where id = new.id;
+  end if;
+  if (new.raw_app_meta_data->>'department_id') is distinct from (old.raw_app_meta_data->>'department_id')
+     and nullif(new.raw_app_meta_data->>'department_id', '') is not null then
+    update public.profiles set department_id = (new.raw_app_meta_data->>'department_id')::uuid where id = new.id;
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists on_auth_user_meta_updated on auth.users;
+create trigger on_auth_user_meta_updated
+  after update of raw_app_meta_data on auth.users
+  for each row execute function public.sync_profile_from_auth();
+
+
 -- ---------- privileges (explicit, so it works whatever the project's defaults are) ----------
 grant usage on schema public to anon, authenticated, service_role;
 grant all on all tables in schema public to service_role;
