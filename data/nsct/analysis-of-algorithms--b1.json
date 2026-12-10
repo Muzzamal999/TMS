@@ -1,0 +1,655 @@
+{
+ "section": "analysis-of-algorithms",
+ "questions": [
+  {
+   "topic": "Dynamic programming",
+   "difficulty": "easy",
+   "question": "In dynamic programming, what does memoization mean?",
+   "options": [
+    "Solving top-down with recursion and storing each subproblem's result in a table so it is computed only once",
+    "Filling a table bottom-up, starting from the smallest subproblems, without any recursion",
+    "Choosing the locally best option at each step and never revisiting it",
+    "Splitting the problem into independent halves and combining their answers"
+   ],
+   "answer": 0,
+   "explanation": "Memoization keeps the natural recursive structure but caches results, so a repeated call returns the stored value instead of recomputing it."
+  },
+  {
+   "topic": "Dynamic programming",
+   "difficulty": "easy",
+   "question": "Which description matches the tabulation (bottom-up) style of dynamic programming?",
+   "options": [
+    "Subproblems are solved only when a recursive call first asks for them",
+    "Subproblems are solved iteratively in an order that guarantees every needed smaller answer is already in the table",
+    "Subproblems are solved in random order and recomputed when missing",
+    "Only the final subproblem is stored, and all others are discarded immediately"
+   ],
+   "answer": 1,
+   "explanation": "Tabulation fills the table from base cases upward with loops, so each entry depends only on entries computed earlier."
+  },
+  {
+   "topic": "Dynamic programming",
+   "difficulty": "easy",
+   "question": "Why does the plain recursive Fibonacci function fib(n) = fib(n-1) + fib(n-2) take exponential time?",
+   "options": [
+    "Each addition of two large numbers takes exponential time",
+    "The recursion depth grows exponentially with n",
+    "It solves the same overlapping subproblems again and again instead of reusing their answers",
+    "The base cases fib(0) and fib(1) are reached only after 2^n levels"
+   ],
+   "answer": 2,
+   "explanation": "fib(n-2) is computed inside fib(n-1) and again directly, and this repetition multiplies at every level; storing results removes it."
+  },
+  {
+   "topic": "Dynamic programming",
+   "difficulty": "easy",
+   "question": "A problem has optimal substructure. What does this mean?",
+   "options": [
+    "Every subproblem has exactly one feasible solution",
+    "The problem can always be solved by a greedy choice",
+    "The subproblems never share any smaller subproblems",
+    "An optimal solution to the problem contains within it optimal solutions to its subproblems"
+   ],
+   "answer": 3,
+   "explanation": "Optimal substructure lets us build the optimum from optimal answers of smaller instances, which is what DP and greedy methods rely on."
+  },
+  {
+   "topic": "Longest common subsequence",
+   "difficulty": "easy",
+   "question": "What is the time complexity of the standard dynamic programming algorithm for the LCS of strings of lengths m and n?",
+   "options": [
+    "O(m + n)",
+    "O(mn)",
+    "O(2^(m+n))",
+    "O(mn log n)"
+   ],
+   "answer": 1,
+   "explanation": "The DP table has (m+1)(n+1) cells and each cell is filled in constant time from three neighbours."
+  },
+  {
+   "topic": "0/1 knapsack",
+   "difficulty": "easy",
+   "question": "The DP algorithm for 0/1 knapsack with n items and capacity W runs in O(nW) time. How is this running time classified?",
+   "options": [
+    "Pseudo-polynomial, because it is polynomial in the numeric value W but not in the number of bits used to write W",
+    "Strongly polynomial, because it is polynomial in n alone",
+    "Exponential, because every subset of items is examined",
+    "Linear, because each item is considered only once"
+   ],
+   "answer": 0,
+   "explanation": "W can be exponentially large compared with its log W-bit encoding, so O(nW) is polynomial only in the magnitude of W."
+  },
+  {
+   "topic": "Edit distance",
+   "difficulty": "easy",
+   "question": "Which three operations are counted by the standard (Levenshtein) edit distance?",
+   "options": [
+    "Insert a character, delete a character and swap two adjacent characters",
+    "Reverse a substring, delete a character and substitute a character",
+    "Insert a character, delete a character and substitute one character for another",
+    "Rotate the string, insert a character and delete a character"
+   ],
+   "answer": 2,
+   "explanation": "Levenshtein distance is the minimum number of single-character insertions, deletions and substitutions; adjacent swaps belong to the Damerau variant."
+  },
+  {
+   "topic": "Matrix chain multiplication",
+   "difficulty": "easy",
+   "question": "What is the running time of the standard DP algorithm for matrix chain multiplication with n matrices?",
+   "options": [
+    "O(n^2)",
+    "O(n log n)",
+    "O(2^n)",
+    "O(n^3)"
+   ],
+   "answer": 3,
+   "explanation": "There are O(n^2) subchains m[i][j], and each one tries O(n) split points k."
+  },
+  {
+   "topic": "Longest increasing subsequence",
+   "difficulty": "easy",
+   "question": "What is the best running time of the common LIS algorithm that keeps, for each length, the smallest possible tail and updates it with binary search?",
+   "options": [
+    "O(n log n)",
+    "O(n^2)",
+    "O(n)",
+    "O(2^n)"
+   ],
+   "answer": 0,
+   "explanation": "Each of the n elements does one binary search over the tails array, which costs O(log n)."
+  },
+  {
+   "topic": "Rod cutting",
+   "difficulty": "easy",
+   "question": "In the rod-cutting problem, a rod of length n is cut into pieces and piece length i sells for price p[i]. Which recurrence gives the best revenue r(n)?",
+   "options": [
+    "r(n) = p[n] + r(n - 1), with r(0) = 0",
+    "r(n) = max(p[n], r(n/2) + r(n/2)), with r(1) = p[1]",
+    "r(n) = min over 1 <= i <= n of (p[i] + r(n - i)), with r(0) = 0",
+    "r(n) = max over 1 <= i <= n of (p[i] + r(n - i)), with r(0) = 0"
+   ],
+   "answer": 3,
+   "explanation": "The first piece has some length i, earning p[i], and the remaining n - i length is then cut optimally."
+  },
+  {
+   "topic": "0/1 knapsack",
+   "difficulty": "easy",
+   "question": "How does the 0/1 knapsack problem differ from the unbounded knapsack problem?",
+   "options": [
+    "In 0/1 knapsack items may be broken into fractions",
+    "In 0/1 knapsack every item has weight either 0 or 1",
+    "In 0/1 knapsack each item can be taken at most once, while unbounded knapsack allows any number of copies",
+    "In 0/1 knapsack the value of every item is either 0 or 1"
+   ],
+   "answer": 2,
+   "explanation": "The '0/1' refers to the decision for each item: leave it (0) or take one copy (1)."
+  },
+  {
+   "topic": "Backtracking",
+   "difficulty": "easy",
+   "question": "What is the key idea of backtracking?",
+   "options": [
+    "Generate every complete solution first and then check each one",
+    "Build a solution step by step and abandon a partial solution as soon as it cannot lead to a valid answer",
+    "Always choose the locally best step and never undo it",
+    "Store every subproblem answer in a table to avoid recomputation"
+   ],
+   "answer": 1,
+   "explanation": "Backtracking explores a state-space tree depth-first and prunes any branch that already violates a constraint."
+  },
+  {
+   "topic": "Branch and bound",
+   "difficulty": "easy",
+   "question": "How does branch and bound mainly differ from plain backtracking?",
+   "options": [
+    "It never prunes any branch of the state-space tree",
+    "It can only be used for decision problems with yes/no answers",
+    "It is used for optimization problems and prunes a branch when its bound shows it cannot beat the best solution found so far",
+    "It always explores nodes in depth-first order using recursion"
+   ],
+   "answer": 2,
+   "explanation": "Branch and bound computes an optimistic bound for each node and discards nodes whose bound is no better than the current best."
+  },
+  {
+   "topic": "Backtracking",
+   "difficulty": "easy",
+   "question": "A backtracking algorithm searches for a subset of positive integers whose sum equals a target T. Which pruning rule is valid?",
+   "options": [
+    "Stop extending a partial subset once it contains two elements",
+    "Stop extending a partial subset once its sum is below T",
+    "Stop extending a partial subset once it includes the largest element",
+    "Stop extending a partial subset once its sum already exceeds T"
+   ],
+   "answer": 3,
+   "explanation": "With positive numbers, adding more elements only increases the sum, so a partial sum above T can never come back down to T."
+  },
+  {
+   "topic": "N-queens",
+   "difficulty": "easy",
+   "question": "How many distinct solutions does the 4-queens problem have?",
+   "options": [
+    "2",
+    "1",
+    "4",
+    "0"
+   ],
+   "answer": 0,
+   "explanation": "The only placements (column of the queen in rows 1 to 4) are 2,4,1,3 and its mirror 3,1,4,2."
+  },
+  {
+   "topic": "N-queens",
+   "difficulty": "easy",
+   "question": "How many distinct solutions does the classic 8-queens problem have, counting rotations and reflections as different?",
+   "options": [
+    "12",
+    "92",
+    "64",
+    "8"
+   ],
+   "answer": 1,
+   "explanation": "There are 92 solutions in total; they reduce to 12 fundamentally different ones under symmetry."
+  },
+  {
+   "topic": "Graph traversal",
+   "difficulty": "easy",
+   "question": "Which data structure does an iterative depth-first search use to decide which vertex to explore next?",
+   "options": [
+    "A FIFO queue",
+    "A stack",
+    "A min-priority queue",
+    "A hash table"
+   ],
+   "answer": 1,
+   "explanation": "DFS always continues from the most recently discovered vertex, which is last-in-first-out behaviour; recursion uses the call stack for this."
+  },
+  {
+   "topic": "Graph traversal",
+   "difficulty": "easy",
+   "question": "In an unweighted graph, what does BFS from a source s give for every reachable vertex v?",
+   "options": [
+    "The maximum number of edges on a simple path from s to v",
+    "The total weight of a minimum spanning tree containing s and v",
+    "The order in which v finishes in a depth-first search",
+    "The minimum number of edges on any path from s to v"
+   ],
+   "answer": 3,
+   "explanation": "BFS visits vertices in increasing distance layers, so the first time v is reached is via a shortest path in edge count."
+  },
+  {
+   "topic": "Graph traversal",
+   "difficulty": "easy",
+   "question": "What is the running time of BFS or DFS on a graph with V vertices and E edges stored as adjacency lists?",
+   "options": [
+    "O(V + E)",
+    "O(V^2)",
+    "O(E log V)",
+    "O(V * E)"
+   ],
+   "answer": 0,
+   "explanation": "Each vertex is enqueued or visited once and each adjacency list is scanned once in total."
+  },
+  {
+   "topic": "Topological sort",
+   "difficulty": "easy",
+   "question": "When topological sorting is done with DFS, how are the vertices ordered?",
+   "options": [
+    "In increasing order of their DFS discovery times",
+    "In increasing order of their DFS finish times",
+    "In decreasing order of their DFS finish times",
+    "In decreasing order of their in-degrees"
+   ],
+   "answer": 2,
+   "explanation": "In a DAG, for every edge u -> v, u finishes after v, so listing by decreasing finish time puts u before v."
+  },
+  {
+   "topic": "Topological sort",
+   "difficulty": "easy",
+   "question": "Kahn's algorithm for topological sorting repeatedly does what?",
+   "options": [
+    "Removes the vertex with the largest out-degree and outputs it last",
+    "Runs Dijkstra from each vertex and sorts by distance",
+    "Removes a vertex with out-degree 0 and outputs it first",
+    "Removes a vertex with in-degree 0, outputs it, and decreases the in-degrees of its successors"
+   ],
+   "answer": 3,
+   "explanation": "A vertex with no remaining incoming edges has no unprocessed prerequisites, so it can safely come next in the order."
+  },
+  {
+   "topic": "Strongly connected components",
+   "difficulty": "easy",
+   "question": "What is a strongly connected component of a directed graph?",
+   "options": [
+    "Any set of vertices that forms a simple cycle",
+    "A maximal set of vertices in which every vertex can reach every other vertex along directed paths",
+    "A set of vertices with no edges between them",
+    "A maximal set of vertices that all have the same in-degree"
+   ],
+   "answer": 1,
+   "explanation": "Strong connectivity requires directed paths both ways between every pair, and the component cannot be enlarged."
+  },
+  {
+   "topic": "Strongly connected components",
+   "difficulty": "easy",
+   "question": "Kosaraju's algorithm for strongly connected components works by:",
+   "options": [
+    "Running BFS once from each vertex and intersecting the reached sets",
+    "Running Dijkstra on the graph and then on its complement",
+    "Running DFS on the graph, then running DFS on the transposed graph in decreasing order of the first finish times",
+    "Sorting the edges by weight and joining components with union-find"
+   ],
+   "answer": 2,
+   "explanation": "The first pass gives finish times; the second pass on the reversed graph, taken in that order, collects exactly one SCC per DFS tree."
+  },
+  {
+   "topic": "Shortest paths",
+   "difficulty": "easy",
+   "question": "What is the running time of Dijkstra's algorithm using a binary heap on a graph with V vertices and E edges?",
+   "options": [
+    "O((V + E) log V)",
+    "O(V * E)",
+    "O(V^3)",
+    "O(V + E)"
+   ],
+   "answer": 0,
+   "explanation": "Each vertex is extracted once and each edge may cause one decrease-key, and each heap operation costs O(log V)."
+  },
+  {
+   "topic": "Shortest paths",
+   "difficulty": "easy",
+   "question": "What is the running time of the Bellman-Ford algorithm on a graph with V vertices and E edges?",
+   "options": [
+    "O((V + E) log V)",
+    "O(VE)",
+    "O(V^3 log V)",
+    "O(E log E)"
+   ],
+   "answer": 1,
+   "explanation": "Bellman-Ford makes V - 1 passes, each relaxing all E edges."
+  },
+  {
+   "topic": "Shortest paths",
+   "difficulty": "easy",
+   "question": "Besides computing single-source shortest paths, what extra ability does Bellman-Ford have that Dijkstra lacks?",
+   "options": [
+    "It can detect a negative-weight cycle reachable from the source",
+    "It can find all-pairs shortest paths in one run",
+    "It runs faster on graphs with non-negative weights",
+    "It can find the minimum spanning tree as a by-product"
+   ],
+   "answer": 0,
+   "explanation": "If any edge can still be relaxed after V - 1 passes, a reachable negative cycle exists, and Bellman-Ford reports it."
+  },
+  {
+   "topic": "Shortest paths",
+   "difficulty": "easy",
+   "question": "What is the running time of the Floyd-Warshall algorithm on V vertices?",
+   "options": [
+    "O(V^2)",
+    "O(VE log V)",
+    "O(V^3)",
+    "O(2^V)"
+   ],
+   "answer": 2,
+   "explanation": "It runs three nested loops over the intermediate vertex k and the endpoints i and j."
+  },
+  {
+   "topic": "Minimum spanning tree",
+   "difficulty": "easy",
+   "question": "In Kruskal's algorithm, in what order are the edges considered?",
+   "options": [
+    "In decreasing order of weight, skipping any edge that would form a cycle",
+    "In breadth-first order starting from an arbitrary root",
+    "In the order they are adjacent to the growing tree",
+    "In increasing order of weight, skipping any edge that would form a cycle"
+   ],
+   "answer": 3,
+   "explanation": "Kruskal takes the lightest remaining edge that joins two different components."
+  },
+  {
+   "topic": "Union-find",
+   "difficulty": "easy",
+   "question": "Which data structure is used in Kruskal's algorithm to check efficiently whether an edge joins two different components?",
+   "options": [
+    "Binary search tree",
+    "Disjoint-set (union-find)",
+    "Min-heap of vertices",
+    "Adjacency matrix"
+   ],
+   "answer": 1,
+   "explanation": "Union-find answers 'are u and v in the same set?' with find and merges sets with union."
+  },
+  {
+   "topic": "Union-find",
+   "difficulty": "easy",
+   "question": "What is the amortized cost per operation of union-find with both union by rank and path compression?",
+   "options": [
+    "O(log n) in every case",
+    "O(n) per operation",
+    "O(sqrt n) per operation",
+    "O(alpha(n)), where alpha is the very slowly growing inverse Ackermann function"
+   ],
+   "answer": 3,
+   "explanation": "Together the two heuristics give a nearly constant amortized cost; alpha(n) is at most 4 for any practical n."
+  },
+  {
+   "topic": "Network flow",
+   "difficulty": "easy",
+   "question": "What does the max-flow min-cut theorem state?",
+   "options": [
+    "The maximum flow equals the sum of all edge capacities",
+    "The maximum flow equals the number of edges in the shortest s-t path",
+    "The value of a maximum s-t flow equals the capacity of a minimum s-t cut",
+    "The minimum cut always contains exactly one edge"
+   ],
+   "answer": 2,
+   "explanation": "Every cut bounds the flow from above, and at the maximum flow the residual graph reveals a cut whose capacity is met exactly."
+  },
+  {
+   "topic": "Network flow",
+   "difficulty": "easy",
+   "question": "How does the Ford-Fulkerson method increase the flow?",
+   "options": [
+    "By repeatedly finding an augmenting path from s to t in the residual graph and pushing flow along it",
+    "By repeatedly removing the heaviest edge until s and t are disconnected",
+    "By running Dijkstra once and sending all flow along the shortest path",
+    "By sorting edges by capacity and saturating them one by one"
+   ],
+   "answer": 0,
+   "explanation": "Each augmenting path has spare residual capacity, so pushing its bottleneck amount raises the total flow."
+  },
+  {
+   "topic": "Network flow",
+   "difficulty": "easy",
+   "question": "What distinguishes the Edmonds-Karp algorithm from a generic Ford-Fulkerson implementation?",
+   "options": [
+    "It uses DFS to find the longest augmenting path",
+    "It always chooses a shortest augmenting path (fewest edges) found by BFS, giving O(VE^2) time",
+    "It only works when all capacities are equal to 1",
+    "It augments along every path at once using matrix multiplication"
+   ],
+   "answer": 1,
+   "explanation": "Choosing shortest paths with BFS bounds the number of augmentations by O(VE), independent of capacity values."
+  },
+  {
+   "topic": "Network flow",
+   "difficulty": "easy",
+   "question": "In a flow network, the flow conservation constraint says that:",
+   "options": [
+    "Every edge must carry flow equal to its capacity",
+    "The source must have zero outgoing flow",
+    "For every vertex other than the source and sink, total incoming flow equals total outgoing flow",
+    "The flow on every edge must be the same"
+   ],
+   "answer": 2,
+   "explanation": "Intermediate vertices neither create nor absorb flow, so what enters must leave."
+  },
+  {
+   "topic": "String matching",
+   "difficulty": "easy",
+   "question": "What is the worst-case running time of the Knuth-Morris-Pratt algorithm for a text of length n and pattern of length m?",
+   "options": [
+    "O(nm)",
+    "O(n log m)",
+    "O(m^2 + n^2)",
+    "O(n + m)"
+   ],
+   "answer": 3,
+   "explanation": "Building the prefix function takes O(m) and the scan never moves the text pointer backward, taking O(n)."
+  },
+  {
+   "topic": "String matching",
+   "difficulty": "easy",
+   "question": "In the Rabin-Karp algorithm, what is a spurious hit?",
+   "options": [
+    "A text window whose hash equals the pattern's hash although the characters differ",
+    "A real occurrence of the pattern that the hash misses",
+    "A window that is skipped because it is too short",
+    "A collision between two different patterns in the hash table"
+   ],
+   "answer": 0,
+   "explanation": "Equal hashes do not guarantee equal strings, so every hash match is confirmed by a character check."
+  },
+  {
+   "topic": "String matching",
+   "difficulty": "easy",
+   "question": "What is the worst-case running time of Rabin-Karp for text length n and pattern length m?",
+   "options": [
+    "O(n + m) in every case",
+    "O(n log n) because the hashes are sorted",
+    "O(m^2) independent of the text length",
+    "O(nm), when many windows produce hash matches that need character checks"
+   ],
+   "answer": 3,
+   "explanation": "Rolling the hash is O(1) per window, but if many windows match the hash, each needs O(m) verification."
+  },
+  {
+   "topic": "Complexity classes",
+   "difficulty": "easy",
+   "question": "Which statement correctly defines the class P?",
+   "options": [
+    "Decision problems solvable by a deterministic algorithm in time polynomial in the input size",
+    "Decision problems whose answers can only be checked, not found, in polynomial time",
+    "Problems that need exponential time on every input",
+    "Problems solvable in polynomial time only by a nondeterministic machine"
+   ],
+   "answer": 0,
+   "explanation": "P is the set of decision problems with deterministic polynomial-time algorithms."
+  },
+  {
+   "topic": "Complexity classes",
+   "difficulty": "easy",
+   "question": "Which statement correctly describes an NP-hard problem?",
+   "options": [
+    "It belongs to NP and can be solved in polynomial time",
+    "It is any problem whose solution can be verified quickly",
+    "Every problem in NP reduces to it in polynomial time, but it need not belong to NP itself",
+    "It is a problem with no known algorithm of any kind"
+   ],
+   "answer": 2,
+   "explanation": "NP-hard means 'at least as hard as everything in NP'; an NP-hard problem that is also in NP is NP-complete."
+  },
+  {
+   "topic": "Complexity classes",
+   "difficulty": "easy",
+   "question": "Which problem was the first to be proved NP-complete, by the Cook-Levin theorem?",
+   "options": [
+    "Travelling salesman",
+    "Boolean satisfiability (SAT)",
+    "Graph colouring",
+    "Vertex cover"
+   ],
+   "answer": 1,
+   "explanation": "Cook and Levin showed every NP problem reduces to SAT; later NP-completeness proofs reduce from SAT or its descendants."
+  },
+  {
+   "topic": "Reductions",
+   "difficulty": "easy",
+   "question": "If problem A reduces to problem B in polynomial time (A <=p B), what does this mean?",
+   "options": [
+    "A polynomial-time algorithm for B would give a polynomial-time algorithm for A, so B is at least as hard as A",
+    "A is at least as hard as B",
+    "A and B must have identical running times",
+    "B can be solved using any algorithm for A"
+   ],
+   "answer": 0,
+   "explanation": "We can transform any instance of A into an instance of B quickly, so solving B solves A."
+  },
+  {
+   "topic": "Complexity classes",
+   "difficulty": "easy",
+   "question": "Which relationship between P and NP is known to be true?",
+   "options": [
+    "P equals NP",
+    "NP is a subset of P",
+    "P is a subset of NP",
+    "P and NP are disjoint"
+   ],
+   "answer": 2,
+   "explanation": "Any problem solvable in polynomial time can also be verified in polynomial time; whether P = NP is still open."
+  },
+  {
+   "topic": "Approximation algorithms",
+   "difficulty": "easy",
+   "question": "An algorithm for a minimization problem has approximation ratio 2. What does this guarantee?",
+   "options": [
+    "It finds the optimal answer on at least half of the inputs",
+    "On every input, the cost it returns is at most twice the optimal cost",
+    "It runs at most twice as long as the exact algorithm",
+    "Its answer is at least twice the optimal cost"
+   ],
+   "answer": 1,
+   "explanation": "A rho-approximation for minimization returns a solution with cost no more than rho times the optimum."
+  },
+  {
+   "topic": "Approximation algorithms",
+   "difficulty": "easy",
+   "question": "How does the classic 2-approximation algorithm for minimum vertex cover work?",
+   "options": [
+    "It always adds the vertex with the highest degree and removes its edges",
+    "It adds every vertex of odd degree",
+    "It finds a minimum spanning tree and takes its leaves",
+    "It repeatedly picks an uncovered edge, adds both of its endpoints to the cover, and removes all edges they touch"
+   ],
+   "answer": 3,
+   "explanation": "The chosen edges form a matching; any cover needs one endpoint per matched edge, so taking both is at most twice optimal."
+  },
+  {
+   "topic": "Complexity classes",
+   "difficulty": "easy",
+   "question": "Which of these decision problems is NP-complete?",
+   "options": [
+    "Does a graph have a path from s to t?",
+    "Is a list of n numbers already sorted?",
+    "Does a weighted graph have a spanning tree of weight at most k?",
+    "Does an undirected graph have a Hamiltonian cycle?"
+   ],
+   "answer": 3,
+   "explanation": "Hamiltonian cycle is a classic NP-complete problem; reachability, sortedness and MST weight are all solvable in polynomial time."
+  },
+  {
+   "topic": "Shortest paths",
+   "difficulty": "easy",
+   "question": "Dijkstra's algorithm belongs to which design paradigm?",
+   "options": [
+    "Greedy",
+    "Divide and conquer",
+    "Backtracking",
+    "Branch and bound"
+   ],
+   "answer": 0,
+   "explanation": "At each step it permanently finalises the unvisited vertex with the smallest tentative distance, a greedy choice."
+  },
+  {
+   "topic": "Shortest paths",
+   "difficulty": "easy",
+   "question": "Floyd-Warshall's all-pairs shortest path algorithm is based on which paradigm?",
+   "options": [
+    "Greedy",
+    "Backtracking",
+    "Dynamic programming",
+    "Divide and conquer"
+   ],
+   "answer": 2,
+   "explanation": "It builds d_k[i][j] from d_(k-1) values by allowing one more intermediate vertex at a time."
+  },
+  {
+   "topic": "Graph traversal",
+   "difficulty": "easy",
+   "question": "When DFS is run on an undirected graph, which kinds of edges can appear?",
+   "options": [
+    "Tree, forward, back and cross edges",
+    "Only tree edges and back edges",
+    "Only tree edges",
+    "Only cross edges"
+   ],
+   "answer": 1,
+   "explanation": "In an undirected DFS every non-tree edge connects a vertex to one of its ancestors, so forward and cross edges cannot occur."
+  },
+  {
+   "topic": "Graph traversal",
+   "difficulty": "easy",
+   "question": "How does DFS detect a cycle in a directed graph?",
+   "options": [
+    "A cycle exists whenever DFS visits a vertex that has in-degree 2",
+    "A cycle exists whenever the DFS forest has more than one tree",
+    "A cycle exists whenever any vertex has no outgoing edges",
+    "A cycle exists exactly when DFS finds a back edge to a vertex that is still on the recursion stack"
+   ],
+   "answer": 3,
+   "explanation": "A back edge u -> v with v an ancestor of u closes a directed path from v to u into a cycle."
+  },
+  {
+   "topic": "Graph traversal",
+   "difficulty": "easy",
+   "question": "Which condition is equivalent to an undirected graph being bipartite (2-colourable)?",
+   "options": [
+    "It contains no cycle of odd length",
+    "It contains no cycle of even length",
+    "Every vertex has even degree",
+    "It has fewer edges than vertices"
+   ],
+   "answer": 0,
+   "explanation": "A BFS 2-colouring fails exactly when some edge joins two vertices on the same level, which happens only with an odd cycle."
+  }
+ ]
+}

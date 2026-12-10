@@ -1,0 +1,447 @@
+{
+ "section": "software-requirements-engineering",
+ "questions": [
+  {
+   "topic": "Stakeholders",
+   "difficulty": "easy",
+   "question": "In requirements engineering, who is a stakeholder?",
+   "options": [
+    "Only the end users who log in to the system",
+    "Any person or organisation that affects or is affected by the system",
+    "Only the developers who build the system",
+    "Only the person who pays for the system"
+   ],
+   "answer": 1,
+   "explanation": "Stakeholders include users, customers, regulators, operators, developers and anyone else with an interest in the system."
+  },
+  {
+   "topic": "Elicitation",
+   "difficulty": "easy",
+   "question": "Which type of interview follows a predetermined list of questions asked in a fixed order?",
+   "options": [
+    "Ethnographic interview",
+    "Unstructured interview",
+    "Structured interview",
+    "Focus group"
+   ],
+   "answer": 2,
+   "explanation": "Structured interviews use a fixed question set, which makes answers easy to compare; unstructured ones are open conversations."
+  },
+  {
+   "topic": "Elicitation",
+   "difficulty": "easy",
+   "question": "In requirements elicitation, what does JAD stand for?",
+   "options": [
+    "Joint Analysis Document",
+    "Just-in-time Agile Delivery",
+    "Java Application Design",
+    "Joint Application Development"
+   ],
+   "answer": 3,
+   "explanation": "JAD is a facilitated workshop in which users and developers define requirements together."
+  },
+  {
+   "topic": "Functional vs non-functional",
+   "difficulty": "easy",
+   "question": "Which of the following is a non-functional requirement?",
+   "options": [
+    "The system shall return search results within 2 seconds for 95% of queries",
+    "The system shall allow students to download fee challans",
+    "The system shall let admins add new courses",
+    "The system shall email a receipt after payment"
+   ],
+   "answer": 0,
+   "explanation": "Response time is a performance quality attribute; the others describe functions the system performs."
+  },
+  {
+   "topic": "Requirement types",
+   "difficulty": "easy",
+   "question": "The client mandates: 'The system shall be developed using Java and deployed on the university's existing Oracle database.' What kind of requirement is this?",
+   "options": [
+    "A usability requirement",
+    "A user story",
+    "A functional requirement",
+    "A design and implementation constraint"
+   ],
+   "answer": 3,
+   "explanation": "It restricts the developers' technology choices rather than describing behaviour or quality, so it is a constraint."
+  },
+  {
+   "topic": "Use cases",
+   "difficulty": "easy",
+   "question": "In a use case diagram, what does an actor represent?",
+   "options": [
+    "A class inside the system",
+    "A role played by an external user or system that interacts with the system",
+    "A database table",
+    "A step in the main flow"
+   ],
+   "answer": 1,
+   "explanation": "Actors are external roles, human or system, that exchange information with the system under design."
+  },
+  {
+   "topic": "User stories",
+   "difficulty": "easy",
+   "question": "In the INVEST criteria for user stories, what does the 'E' stand for?",
+   "options": [
+    "Executable",
+    "Essential",
+    "Estimable",
+    "Extensible"
+   ],
+   "answer": 2,
+   "explanation": "INVEST stands for Independent, Negotiable, Valuable, Estimable, Small and Testable."
+  },
+  {
+   "topic": "Acceptance criteria",
+   "difficulty": "easy",
+   "question": "Which format is commonly used to write acceptance criteria for user stories in behaviour-driven development?",
+   "options": [
+    "Given ... When ... Then ...",
+    "Input ... Process ... Output ...",
+    "If ... Else ... End ...",
+    "Who ... What ... Why ..."
+   ],
+   "answer": 0,
+   "explanation": "Given-When-Then describes the precondition, the action and the expected outcome, and maps directly to automated tests."
+  },
+  {
+   "topic": "SRS structure",
+   "difficulty": "easy",
+   "question": "Which IEEE standard was widely used as the recommended practice for writing a Software Requirements Specification?",
+   "options": [
+    "IEEE 802.11",
+    "IEEE 1394",
+    "IEEE 830",
+    "IEEE 754"
+   ],
+   "answer": 2,
+   "explanation": "IEEE 830 (since superseded by ISO/IEC/IEEE 29148) defined the classic SRS outline; the others cover Wi-Fi, floating point and FireWire."
+  },
+  {
+   "topic": "Modelling",
+   "difficulty": "easy",
+   "question": "How is the system shown in a context diagram (level-0 DFD)?",
+   "options": [
+    "As a class hierarchy",
+    "As a single process surrounded by external entities and the data flows between them",
+    "As many detailed processes with data stores",
+    "As a sequence of screens"
+   ],
+   "answer": 1,
+   "explanation": "The context diagram sets the system boundary by showing the whole system as one process and its interactions with the environment."
+  },
+  {
+   "topic": "Modelling",
+   "difficulty": "easy",
+   "question": "In a data flow diagram, what does a data store represent?",
+   "options": [
+    "Data held at rest for later use, such as a file or database table",
+    "A person who uses the system",
+    "A transformation of input data into output",
+    "A decision between two paths"
+   ],
+   "answer": 0,
+   "explanation": "Data stores hold data between processes; processes transform data and external entities are sources or sinks."
+  },
+  {
+   "topic": "Elicitation",
+   "difficulty": "easy",
+   "question": "What is the main purpose of a throwaway prototype in requirements engineering?",
+   "options": [
+    "To measure system performance under load",
+    "To replace the SRS document",
+    "To serve as the first release of the production system",
+    "To clarify uncertain requirements with users, after which it is discarded"
+   ],
+   "answer": 3,
+   "explanation": "Throwaway prototypes are built quickly to explore and validate requirements, not to be evolved into the product."
+  },
+  {
+   "topic": "Elicitation",
+   "difficulty": "medium",
+   "question": "Nurses in a hospital ward are constantly interrupted and use informal workarounds that they never mention in interviews. Which technique is best for capturing these real work practices?",
+   "options": [
+    "Reading the original hospital building plans",
+    "Observation (ethnography) in the ward",
+    "A single kick-off meeting with the hospital director",
+    "An online questionnaire"
+   ],
+   "answer": 1,
+   "explanation": "Tacit knowledge and workarounds show up when the work is observed in context, not when people are asked to describe it."
+  },
+  {
+   "topic": "Elicitation",
+   "difficulty": "medium",
+   "question": "Finance, admissions and examination departments each have partial knowledge of a new fee policy, and requirements must be agreed within one week. Which technique fits best?",
+   "options": [
+    "A facilitated joint workshop (JAD) with representatives of all departments",
+    "Observation of each department for a month",
+    "Separate questionnaires mailed to each department",
+    "Analysis of last year's fee challans only"
+   ],
+   "answer": 0,
+   "explanation": "Workshops bring stakeholders together to resolve conflicts and reach decisions quickly."
+  },
+  {
+   "topic": "Elicitation",
+   "difficulty": "medium",
+   "question": "Users of a new mobile banking app cannot describe how the transfer screens should look and work until they see something concrete. Which technique is most effective?",
+   "options": [
+    "A traceability matrix",
+    "Document analysis of the bank's annual report",
+    "UI prototyping with clickable mock-ups",
+    "A structured interview about data fields"
+   ],
+   "answer": 2,
+   "explanation": "Prototypes give users something concrete to react to, which brings out UI and interaction requirements they cannot state in the abstract."
+  },
+  {
+   "topic": "Quality attributes",
+   "difficulty": "medium",
+   "question": "'The portal shall be available 99.5% of the time each month, excluding announced maintenance.' Which quality attribute does this specify?",
+   "options": [
+    "Maintainability",
+    "Usability",
+    "Portability",
+    "Availability"
+   ],
+   "answer": 3,
+   "explanation": "It sets the proportion of time the system must be operational, which is an availability requirement."
+  },
+  {
+   "topic": "SRS quality",
+   "difficulty": "medium",
+   "question": "Which of these requirements is verifiable as written?",
+   "options": [
+    "The system shall be easy for new students to use",
+    "The system shall lock an account after 5 consecutive failed login attempts within 10 minutes",
+    "The system shall respond as fast as possible",
+    "The system shall be highly secure"
+   ],
+   "answer": 1,
+   "explanation": "It gives measurable conditions a test can check; the others use vague terms with no pass/fail criterion."
+  },
+  {
+   "topic": "SRS quality",
+   "difficulty": "medium",
+   "question": "What is the main defect in the requirement 'The system shall generate the fee report and/or the attendance report'?",
+   "options": [
+    "It is ambiguous: 'and/or' leaves unclear whether one or both reports must be produced",
+    "It uses the keyword 'shall'",
+    "It is too short to be in an SRS",
+    "It is a non-functional requirement"
+   ],
+   "answer": 0,
+   "explanation": "'And/or' allows different interpretations, so developers and testers may disagree about what is required."
+  },
+  {
+   "topic": "SRS quality",
+   "difficulty": "medium",
+   "question": "One requirement says 'All citizen data shall be stored only on servers located in Pakistan' and another says 'The system shall store backups in a foreign public cloud region.' Which SRS quality property is violated?",
+   "options": [
+    "Modifiability",
+    "Traceability",
+    "Rankability",
+    "Consistency"
+   ],
+   "answer": 3,
+   "explanation": "The two requirements cannot both be satisfied, which is an internal conflict, i.e. a consistency problem."
+  },
+  {
+   "topic": "Use cases",
+   "difficulty": "medium",
+   "question": "'Withdraw Cash', 'Transfer Funds' and 'Check Balance' all require the same mandatory 'Verify PIN' steps. How should this be modelled?",
+   "options": [
+    "'Verify PIN' is a generalization of the three",
+    "'Verify PIN' is modelled as an actor",
+    "Each of them includes 'Verify PIN'",
+    "'Verify PIN' extends each of them"
+   ],
+   "answer": 2,
+   "explanation": "Include factors out mandatory behaviour shared by several use cases; extend is for optional or conditional behaviour."
+  },
+  {
+   "topic": "Use cases",
+   "difficulty": "medium",
+   "question": "In a student portal, a Registrar can do everything a Clerk can, plus approve degree issuance. How is this best shown on a use case diagram?",
+   "options": [
+    "Registrar includes Clerk",
+    "Clerk extends Registrar",
+    "Two unrelated actors with every association duplicated",
+    "Actor generalization: Registrar specializes Clerk and has one extra association"
+   ],
+   "answer": 3,
+   "explanation": "Actor generalization lets the specialised actor inherit all of the general actor's use cases."
+  },
+  {
+   "topic": "User stories",
+   "difficulty": "medium",
+   "question": "'As a developer, I want to upgrade the ORM library to the latest version' is presented as a user story with no stated user or business benefit. Which INVEST criterion is it weakest on?",
+   "options": [
+    "Estimable",
+    "Valuable",
+    "Testable",
+    "Small"
+   ],
+   "answer": 1,
+   "explanation": "Stories should deliver visible value to a user or customer; pure technical tasks should be framed by their benefit or tracked as tasks."
+  },
+  {
+   "topic": "User stories",
+   "difficulty": "medium",
+   "question": "The team cannot start 'View payment history' until 'Make online payment' is finished, and the two keep being planned together. Which INVEST property is most affected?",
+   "options": [
+    "Testable",
+    "Negotiable",
+    "Independent",
+    "Valuable"
+   ],
+   "answer": 2,
+   "explanation": "Dependencies between stories limit how freely they can be prioritised and scheduled; INVEST asks stories to be independent where possible."
+  },
+  {
+   "topic": "Prioritization",
+   "difficulty": "hard",
+   "question": "Using the Analytic Hierarchy Process, how many pairwise comparisons are needed to prioritise 6 requirements?",
+   "options": [
+    "15",
+    "6",
+    "36",
+    "30"
+   ],
+   "answer": 0,
+   "explanation": "Each unordered pair is compared once: n(n-1)/2 = 6 x 5 / 2 = 15."
+  },
+  {
+   "topic": "Prioritization",
+   "difficulty": "hard",
+   "question": "In an AHP comparison, requirement A is rated 3 times as important as B, and B is rated 2 times as important as C. For perfect consistency, how should A compare with C?",
+   "options": [
+    "A is 6 times as important as C",
+    "A is 1.5 times as important as C",
+    "A is equally important as C",
+    "A is 5 times as important as C"
+   ],
+   "answer": 0,
+   "explanation": "Consistent judgements are multiplicative: a_AC = a_AB x a_BC = 3 x 2 = 6."
+  },
+  {
+   "topic": "Prioritization",
+   "difficulty": "hard",
+   "question": "Requirements are ranked by value/cost: R1 (value 8, cost 4), R2 (value 9, cost 6), R3 (value 5, cost 2), R4 (value 6, cost 5). Which requirement ranks highest?",
+   "options": [
+    "R2",
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "answer": 2,
+   "explanation": "The ratios are R1 2.0, R2 1.5, R3 2.5 and R4 1.2, so R3 gives the most value per unit of cost."
+  },
+  {
+   "topic": "Prioritization",
+   "difficulty": "hard",
+   "question": "In a Kano survey, a user answers 'I like it' when a feature is present and 'I dislike it' when it is absent. How is the feature classified for this user?",
+   "options": [
+    "Indifferent",
+    "Attractive",
+    "Must-be",
+    "One-dimensional (performance)"
+   ],
+   "answer": 3,
+   "explanation": "Like-when-present plus dislike-when-absent means satisfaction rises and falls with the feature, which is the one-dimensional category."
+  },
+  {
+   "topic": "Elicitation",
+   "difficulty": "hard",
+   "question": "A government agency is replacing a 20-year-old registration system. Its business rules are embedded in undocumented code, and the original developers have left. Which elicitation source is most important to add to stakeholder interviews?",
+   "options": [
+    "Copying requirements from a similar foreign system",
+    "Analysis of the existing system's code, database and reports to recover the embedded rules",
+    "A survey of the general public",
+    "A brainstorming session with new hires"
+   ],
+   "answer": 1,
+   "explanation": "Current users often do not know all the rules the old system enforces; recovering them from the legacy artefacts prevents losing them."
+  },
+  {
+   "topic": "Traceability",
+   "difficulty": "hard",
+   "question": "A requirement for fee late-charges changes. The RTM links it to 2 design elements, 3 code modules and 4 test cases. How does the RTM help most here?",
+   "options": [
+    "It proves that the change has no side effects",
+    "It removes the need for regression testing",
+    "It automatically updates the affected code",
+    "It supports impact analysis by identifying exactly which design, code and tests must be reviewed and updated"
+   ],
+   "answer": 3,
+   "explanation": "Forward links show the downstream artefacts affected, which makes change estimates and regression scope accurate."
+  },
+  {
+   "topic": "Change management",
+   "difficulty": "hard",
+   "question": "A tax-filing system faces regulations that change several times a year; about 35% of requirements change during development. Which development approach is most suitable?",
+   "options": [
+    "A strict waterfall with the SRS frozen at the start",
+    "Iterative and incremental delivery with short cycles and frequent reprioritization",
+    "Building everything first and gathering requirements at the end",
+    "Skipping requirements documentation entirely"
+   ],
+   "answer": 1,
+   "explanation": "High volatility favours short iterations that absorb change cheaply; freezing requirements would produce an outdated system."
+  },
+  {
+   "topic": "Use cases",
+   "difficulty": "hard",
+   "question": "'Apply Late Fee' happens only when a payment is overdue during 'Pay Fee'. Using UML extend, how should the dependency arrow be drawn?",
+   "options": [
+    "No arrow; an association line to the actor is enough",
+    "From 'Pay Fee' to 'Apply Late Fee', labelled <<include>>",
+    "From 'Apply Late Fee' to 'Pay Fee', labelled <<extend>>",
+    "From 'Pay Fee' to 'Apply Late Fee', labelled <<extend>>"
+   ],
+   "answer": 2,
+   "explanation": "In extend, the arrow points from the extending (optional) use case to the base use case, which is the opposite direction to include."
+  },
+  {
+   "topic": "SRS quality",
+   "difficulty": "hard",
+   "question": "'The system shall process each transaction in under 2 seconds, unless the network is slow.' What makes this requirement weak?",
+   "options": [
+    "The escape clause 'unless the network is slow' is undefined, so the requirement cannot be verified or enforced",
+    "It mixes functional and non-functional requirements, which is forbidden",
+    "The 2-second limit is too strict for any system",
+    "It should use 'should' instead of 'shall'"
+   ],
+   "answer": 0,
+   "explanation": "Vague escape clauses let any failure be excused; the conditions must be measurable, for example network latency under 100 ms."
+  },
+  {
+   "topic": "User stories",
+   "difficulty": "hard",
+   "question": "The epic 'As a student, I want to pay fees online' is too large for one sprint. Which split best keeps each story valuable and releasable?",
+   "options": [
+    "Split by team member: one story per developer",
+    "Split by payment method: first 'pay by JazzCash', then 'pay by debit card', each working end to end",
+    "Split by layer: build the database, then the API, then the UI",
+    "Split into 'write code' and 'test code'"
+   ],
+   "answer": 1,
+   "explanation": "Vertical slices each deliver working value; horizontal layer splits deliver nothing usable until all are done."
+  },
+  {
+   "topic": "Acceptance criteria",
+   "difficulty": "hard",
+   "question": "Which acceptance criterion for an ATM withdrawal is the most testable?",
+   "options": [
+    "Given a balance of Rs. 10,000, when the customer withdraws Rs. 3,000, then Rs. 3,000 is dispensed and the balance shows Rs. 7,000",
+    "When money is withdrawn, the system should behave appropriately",
+    "Given a customer, when they withdraw, then it works correctly",
+    "Then the customer is happy with the withdrawal"
+   ],
+   "answer": 0,
+   "explanation": "It has concrete preconditions, an action and measurable expected results; the others lack a pass/fail criterion."
+  }
+ ]
+}

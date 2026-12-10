@@ -1,0 +1,655 @@
+{
+ "section": "software-engineering",
+ "questions": [
+  {
+   "topic": "Cyclomatic complexity",
+   "difficulty": "hard",
+   "question": "Counting each case label as one decision and each simple condition separately, what is the cyclomatic complexity of this function?\nint f(int n, int t) {\n  int s = 0;\n  for (int i = 0; i < n; i++) {\n    switch (t) {\n      case 1: s += i; break;\n      case 2: s -= i; break;\n      case 3: s *= 2; break;\n      default: s = 0;\n    }\n    if (s > 100 && t != 3) break;\n  }\n  return s;\n}",
+   "options": [
+    "7",
+    "6",
+    "5",
+    "8"
+   ],
+   "answer": 0,
+   "explanation": "Decisions: for (1) + three case labels (3) + 's > 100' (1) + 't != 3' (1) = 6, so V(G) = 6 + 1 = 7."
+  },
+  {
+   "topic": "Project scheduling",
+   "difficulty": "hard",
+   "question": "Activities (days): A = 4; B = 6 after A; C = 3 after A; D = 5 after C; E = 4 after B; F = 3 after both D and E. If activity D is delayed by 3 days, what is the new project duration?",
+   "options": [
+    "17 days",
+    "18 days",
+    "20 days",
+    "15 days"
+   ],
+   "answer": 1,
+   "explanation": "A-B-E-F = 17 and A-C-D-F = 15, so D has 2 days of float. A 3-day delay makes A-C-D-F = 18, which becomes the new critical path."
+  },
+  {
+   "topic": "Earned value",
+   "difficulty": "hard",
+   "question": "A 10-month project has BAC = Rs 800,000. At the end of month 4 it was planned to be 40% complete, but only 30% is complete and Rs 300,000 has been spent. Which set of figures is correct?",
+   "options": [
+    "SPI = 0.8, CPI = 0.75, EAC = Rs 1,066,667",
+    "SPI = 0.75, CPI = 0.8, EAC = Rs 640,000",
+    "SPI = 0.75, CPI = 0.8, EAC = Rs 1,000,000",
+    "SPI = 1.33, CPI = 1.25, EAC = Rs 640,000"
+   ],
+   "answer": 2,
+   "explanation": "EV = 240k and PV = 320k, so SPI = 0.75. CPI = 240/300 = 0.8, and EAC = BAC/CPI = 800k/0.8 = Rs 1,000,000."
+  },
+  {
+   "topic": "Earned value",
+   "difficulty": "hard",
+   "question": "A project has BAC = Rs 100 lakh, EV = Rs 40 lakh and AC = Rs 50 lakh. Management insists that the project must finish within the original budget. What is the To-Complete Performance Index (TCPI), and what does it imply?",
+   "options": [
+    "0.8: the team can relax its cost control",
+    "1.25: the project is already under budget",
+    "0.6: only 60% of the budget remains",
+    "1.2: the remaining work must be done 20% more cost-efficiently than planned"
+   ],
+   "answer": 3,
+   "explanation": "TCPI = (BAC - EV)/(BAC - AC) = 60/50 = 1.2. The current CPI is only 0.8, so meeting the budget would need a large improvement."
+  },
+  {
+   "topic": "PERT",
+   "difficulty": "hard",
+   "question": "A critical path has three activities with (O, M, P) estimates in days: A (2, 4, 6), B (3, 6, 15) and C (1, 2, 3). What are the PERT expected duration and standard deviation of the path?",
+   "options": [
+    "13 days, SD about 2.13 days",
+    "13 days, SD about 3.0 days",
+    "12 days, SD about 2.13 days",
+    "13 days, SD about 4.56 days"
+   ],
+   "answer": 0,
+   "explanation": "TE = 4 + 7 + 2 = 13. Variances are 0.444 + 4 + 0.111 = 4.556, so SD = sqrt(4.556), about 2.13. Variances add, not standard deviations."
+  },
+  {
+   "topic": "COCOMO",
+   "difficulty": "hard",
+   "question": "An organic-mode project is estimated at 20 KLOC. Using Basic COCOMO (E = 2.4 x KLOC^1.05 and TDEV = 2.5 x E^0.38), about how many people on average should be staffed?",
+   "options": [
+    "About 2 people",
+    "About 5 people",
+    "About 11 people",
+    "About 23 people"
+   ],
+   "answer": 1,
+   "explanation": "E = 2.4 x 23.2, about 55.8 PM. TDEV = 2.5 x 55.8^0.38, about 11.5 months. Staff = 55.8 / 11.5, about 4.8, so roughly 5 people."
+  },
+  {
+   "topic": "Function points",
+   "difficulty": "hard",
+   "question": "Count: 3 simple EI (weight 3), 3 complex EI (weight 6), 4 average EO (weight 5), 3 simple EQ (weight 3), 2 complex ILF (weight 15), 1 simple EIF (weight 5). The 14 GSCs sum to 35 and VAF = 0.65 + 0.01 x TDI. What is the adjusted FP count?",
+   "options": [
+    "95.55",
+    "86.45",
+    "91",
+    "100"
+   ],
+   "answer": 2,
+   "explanation": "UFP = 9 + 18 + 20 + 9 + 30 + 5 = 91. VAF = 0.65 + 0.35 = 1.00, so AFP = 91."
+  },
+  {
+   "topic": "Design patterns",
+   "difficulty": "hard",
+   "question": "A compiler's AST node classes are stable, but the team keeps adding new operations over the whole tree (type checking, pretty printing, optimization). Which pattern fits best, and what is its main trade-off?",
+   "options": [
+    "Composite: new node types are easy, but operations cannot be added at all",
+    "Observer: nodes notify passes, but the AST can no longer be traversed",
+    "Singleton: one global pass object, but tests become slower",
+    "Visitor: new operations are easy, but adding a new node type means changing every visitor"
+   ],
+   "answer": 3,
+   "explanation": "Visitor puts each operation in a separate class. That suits stable element types with changing operations, but every visitor must change when a new element type is added."
+  },
+  {
+   "topic": "Design patterns",
+   "difficulty": "hard",
+   "question": "What is the problem with this lazily initialized Singleton in a multi-threaded server?\npublic static Config get() {\n  if (inst == null)\n    inst = new Config();\n  return inst;\n}",
+   "options": [
+    "Two threads can both see null and create two different instances",
+    "The private constructor prevents any instance from being created",
+    "It causes infinite recursion on the first call",
+    "The instance is garbage-collected after every call"
+   ],
+   "answer": 0,
+   "explanation": "The check-then-create step is not atomic. Fixes include synchronization, eager initialization or the holder-class idiom."
+  },
+  {
+   "topic": "Architectural styles",
+   "difficulty": "hard",
+   "question": "A 4-developer startup is building an MVP for a tuition-marketplace app. Requirements are still unclear and there is no DevOps expertise. One member proposes 12 microservices from day one. What is the best evaluation?",
+   "options": [
+    "Adopt 12 microservices now, since they are always more scalable",
+    "Start with a well-modularized monolith and extract services later when scaling needs are proven",
+    "Use pipe-and-filter, since it suits interactive marketplaces",
+    "Build a separate database per developer to avoid conflicts"
+   ],
+   "answer": 1,
+   "explanation": "Microservices add distributed-system overhead that a small team with unclear boundaries cannot justify. A modular monolith keeps the option to split later."
+  },
+  {
+   "topic": "Architectural styles",
+   "difficulty": "hard",
+   "question": "After moving to an event-driven design, a customer places an order and the confirmation page appears, but the order-history page does not show the order for a few seconds. What best explains this?",
+   "options": [
+    "A deadlock between the publisher and the broker",
+    "The MVC controller was deleted",
+    "Eventual consistency: the history view is updated asynchronously when it consumes the event",
+    "Strict layering prevents reads after writes"
+   ],
+   "answer": 2,
+   "explanation": "Asynchronous consumers update their own data later, so different views can briefly disagree."
+  },
+  {
+   "topic": "Design patterns",
+   "difficulty": "hard",
+   "question": "A long admission form must let users save a checkpoint and later restore it exactly, without the form class exposing its private fields to the class that stores the checkpoints. Which pattern fits best?",
+   "options": [
+    "Prototype",
+    "Proxy",
+    "Iterator",
+    "Memento"
+   ],
+   "answer": 3,
+   "explanation": "Memento captures an object's internal state in an opaque object, so it can be restored without breaking encapsulation."
+  },
+  {
+   "topic": "Coupling",
+   "difficulty": "hard",
+   "question": "Which list orders coupling types from best (loosest) to worst (tightest)?",
+   "options": [
+    "Data, stamp, control, external, common, content",
+    "Stamp, data, control, common, external, content",
+    "Data, control, stamp, common, content, external",
+    "Content, common, external, control, stamp, data"
+   ],
+   "answer": 0,
+   "explanation": "The usual scale runs from data coupling (best) through stamp, control, external and common, to content coupling (worst)."
+  },
+  {
+   "topic": "Cohesion",
+   "difficulty": "hard",
+   "question": "Which list orders cohesion types from weakest to strongest?",
+   "options": [
+    "Logical, coincidental, temporal, sequential, procedural, communicational, functional",
+    "Coincidental, logical, temporal, procedural, communicational, sequential, functional",
+    "Coincidental, temporal, logical, procedural, sequential, communicational, functional",
+    "Functional, sequential, communicational, procedural, temporal, logical, coincidental"
+   ],
+   "answer": 1,
+   "explanation": "The standard scale goes from coincidental (weakest) up to functional (strongest)."
+  },
+  {
+   "topic": "Coverage",
+   "difficulty": "hard",
+   "question": "For 'if (a || b) x = 1; else x = 2;', the test suite is {(a = T, b = F), (a = F, b = F)}. Which statement is correct?",
+   "options": [
+    "Both branch and condition coverage are 100%",
+    "Condition coverage is 100%, but branch coverage is 50%",
+    "Branch coverage is 100%, but condition coverage is not, because b is never true",
+    "Neither branch nor condition coverage reaches 50%"
+   ],
+   "answer": 2,
+   "explanation": "The two tests make the decision true and false, which gives full branch coverage. But condition b only ever takes the value false."
+  },
+  {
+   "topic": "Coverage",
+   "difficulty": "hard",
+   "question": "For the decision (A && B), what is the minimum number of tests for MC/DC coverage, and which set works?",
+   "options": [
+    "2 tests: (T,T), (F,F)",
+    "4 tests: all combinations are always required",
+    "3 tests: (F,F), (T,F), (F,T)",
+    "3 tests: (T,T), (T,F), (F,T)"
+   ],
+   "answer": 3,
+   "explanation": "MC/DC needs n + 1 = 3 tests here. (T,T) vs (F,T) shows A alone changes the result, and (T,T) vs (T,F) shows B alone does."
+  },
+  {
+   "topic": "Quality metrics",
+   "difficulty": "hard",
+   "question": "A design review finds 30 defects. Later phases find 10 more defects that were introduced during design. What is the defect removal efficiency of the design review?",
+   "options": [
+    "75%",
+    "25%",
+    "33%",
+    "100%"
+   ],
+   "answer": 0,
+   "explanation": "DRE for the design review = 30 / (30 + 10) = 0.75, which is 75%."
+  },
+  {
+   "topic": "Quality metrics",
+   "difficulty": "hard",
+   "question": "System X has MTBF = 500 h and MTTR = 5 h. System Y has MTBF = 200 h and MTTR = 1 h. Which evaluation is correct?",
+   "options": [
+    "X has higher availability because its MTBF is larger",
+    "Y has higher availability (about 99.5% vs 99.0%) even though it fails more often",
+    "Both have the same availability because both ratios are 100:1",
+    "Availability cannot be compared without knowing the number of users"
+   ],
+   "answer": 1,
+   "explanation": "X: 500/505 is about 99.0%. Y: 200/201 is about 99.5%. Fast repair can outweigh more frequent failures."
+  },
+  {
+   "topic": "Quality metrics",
+   "difficulty": "hard",
+   "question": "Only one module can get extra code review this week. Module A has 12 defects in 4 KLOC, B has 30 defects in 20 KLOC and C has 9 defects in 2 KLOC. Based on defect density, which module should be chosen?",
+   "options": [
+    "B",
+    "A",
+    "C",
+    "A and B equally"
+   ],
+   "answer": 2,
+   "explanation": "Densities are A = 3, B = 1.5 and C = 4.5 defects/KLOC. C has the highest density even though it has the fewest defects."
+  },
+  {
+   "topic": "Testing types",
+   "difficulty": "hard",
+   "question": "A one-line fix is made in the fee-calculation module two hours before a release. The full regression suite takes 20 hours. What is the best regression strategy?",
+   "options": [
+    "Run no tests, because the change is only one line",
+    "Run only the new test written for the fix",
+    "Delay the release until the whole 20-hour suite finishes, whatever the business cost",
+    "Use impact analysis to run tests covering the fee module and its dependents, plus a smoke suite of critical flows"
+   ],
+   "answer": 3,
+   "explanation": "Selective regression based on change impact, together with a quick smoke suite, balances risk and time."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "hard",
+   "question": "A team uses feature branches that live for 6-8 weeks, and every merge into main takes days of conflict resolution. Which change most directly addresses the root cause?",
+   "options": [
+    "Integrate small changes into trunk frequently, using feature flags to hide unfinished work",
+    "Make feature branches last longer so fewer merges happen",
+    "Ban branching and email zip files of code instead",
+    "Assign one person to resolve all conflicts at the end of each quarter"
+   ],
+   "answer": 0,
+   "explanation": "Long-lived branches drift apart. Frequent integration keeps differences small, and feature flags let incomplete features ship safely turned off."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "hard",
+   "question": "A library at version 3.8.2 removes a method that was deprecated in 3.5.0. Under semantic versioning, what should the new version be?",
+   "options": [
+    "3.9.0",
+    "4.0.0",
+    "3.8.3",
+    "3.10.0"
+   ],
+   "answer": 1,
+   "explanation": "Removing a public API breaks backward compatibility, so the MAJOR number must be bumped."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "hard",
+   "question": "A developer pushes a commit containing a live payment-gateway API key to a public Git repository. What should be done first?",
+   "options": [
+    "Delete the file in a new commit and continue",
+    "Make the repository private and keep the key",
+    "Revoke or rotate the key immediately, then clean the history",
+    "Use git commit --amend locally without pushing"
+   ],
+   "answer": 2,
+   "explanation": "Once pushed, the secret must be treated as exposed. Rewriting history alone cannot undo copies others may already have."
+  },
+  {
+   "topic": "Risk management",
+   "difficulty": "hard",
+   "question": "A risk has probability 0.4 and loss Rs 5 million. A mitigation costing Rs 0.5 million would reduce the probability to 0.1. What is the risk reduction leverage (RRL)?",
+   "options": [
+    "1.5",
+    "4.0",
+    "0.33",
+    "3.0"
+   ],
+   "answer": 3,
+   "explanation": "RE before = 2.0M and RE after = 0.5M. RRL = (2.0 - 0.5) / 0.5 = 3.0, so the mitigation is worthwhile."
+  },
+  {
+   "topic": "SOLID",
+   "difficulty": "hard",
+   "question": "Which principle does this design violate, and why?\nclass ReadOnlyList<T> extends ArrayList<T> {\n  @Override public boolean add(T x) {\n    throw new UnsupportedOperationException();\n  }\n}",
+   "options": [
+    "Liskov Substitution: code expecting an ArrayList that can be added to breaks when given this subclass",
+    "Single Responsibility: the class stores data and throws exceptions",
+    "DRY: the add method is duplicated",
+    "Interface Segregation: the class has too few methods"
+   ],
+   "answer": 0,
+   "explanation": "The subtype weakens the behaviour promised by its base type, so it cannot be substituted safely."
+  },
+  {
+   "topic": "SOLID",
+   "difficulty": "hard",
+   "question": "A function computes area with 'if (s.type == CIRCLE) ... else if (s.type == RECT) ...', and every new shape requires editing it. Which refactoring best applies the Open/Closed Principle?",
+   "options": [
+    "Add another else-if branch for each new shape",
+    "Give each shape class its own area() method through a common Shape interface",
+    "Move the function into a global utility class",
+    "Store all shapes as strings and parse them"
+   ],
+   "answer": 1,
+   "explanation": "With polymorphism, new shapes are added as new classes without modifying the existing tested code."
+  },
+  {
+   "topic": "Information hiding",
+   "difficulty": "hard",
+   "question": "A Stack class exposes 'public int[] data; public int top;', and many client modules update them directly. What is the main consequence when the team switches to a linked-list implementation?",
+   "options": [
+    "Nothing changes, because public fields are automatically adapted",
+    "Only the unit tests need to change",
+    "Every client that touches data or top must be changed, because the representation was not hidden",
+    "The compiler converts the array into a linked list"
+   ],
+   "answer": 2,
+   "explanation": "Exposed internals couple clients to the representation. Private fields with push/pop methods would hide the change."
+  },
+  {
+   "topic": "Boundary value analysis",
+   "difficulty": "hard",
+   "question": "Orders from Rs 1 to Rs 100,000 get 0% discount below Rs 5,000, 5% from 5,000 to 19,999, and 10% from 20,000 upward. Which set best targets the discount-change boundaries?",
+   "options": [
+    "1, 5000, 50000, 100000",
+    "2500, 12000, 60000, 100001",
+    "5000, 10000, 15000, 20000",
+    "4999, 5000, 19999, 20000"
+   ],
+   "answer": 3,
+   "explanation": "Defects cluster where behaviour changes, so test just below and at each boundary: 4999/5000 and 19999/20000."
+  },
+  {
+   "topic": "Coverage",
+   "difficulty": "hard",
+   "question": "In this code, n can only be 0, 1 or 2. How many distinct execution paths exist?\nfor (i = 0; i < n; i++) {\n  if (a[i] > 0) p++;\n  else q++;\n}",
+   "options": [
+    "7",
+    "4",
+    "6",
+    "3"
+   ],
+   "answer": 0,
+   "explanation": "n = 0 gives 1 path, n = 1 gives 2, and n = 2 gives 2 x 2 = 4, for 7 in total. Path counts grow quickly with loops."
+  },
+  {
+   "topic": "Quality management",
+   "difficulty": "hard",
+   "question": "Defect data shows that requirement errors found in production cost about 50 times more to fix than those found during requirements review. Which investment is most justified?",
+   "options": [
+    "More hotfix engineers after release",
+    "Stronger requirement reviews and prototyping early in the project",
+    "Skipping reviews to start coding sooner",
+    "Doubling the number of UI end-to-end tests only"
+   ],
+   "answer": 1,
+   "explanation": "Finding defects close to where they are introduced is far cheaper, so early verification gives the best return."
+  },
+  {
+   "topic": "Maintenance",
+   "difficulty": "hard",
+   "question": "A 10-year-old university ERP becomes harder to change with every release, as each fix adds more special cases, unless time is spent on restructuring. Which of Lehman's laws does this illustrate?",
+   "options": [
+    "Conservation of familiarity",
+    "Self-regulation",
+    "Increasing complexity",
+    "Feedback system"
+   ],
+   "answer": 2,
+   "explanation": "Lehman's law of increasing complexity says an evolving system becomes more complex unless work is done to reduce it."
+  },
+  {
+   "topic": "Configuration management",
+   "difficulty": "hard",
+   "question": "Before release, an auditor checks that the exact file versions listed in the release manifest are the ones actually in the build and that the documentation matches them. Which activity is this?",
+   "options": [
+    "Functional configuration audit",
+    "Status accounting",
+    "Change request evaluation",
+    "Physical configuration audit"
+   ],
+   "answer": 3,
+   "explanation": "A physical configuration audit checks that the as-built configuration matches its technical documentation. A functional audit checks it against the requirements."
+  },
+  {
+   "topic": "Quality metrics",
+   "difficulty": "hard",
+   "question": "Class Account has four methods with cyclomatic complexities 1, 3, 2 and 5. Using cyclomatic complexity as the weight, what is its Weighted Methods per Class (WMC)?",
+   "options": [
+    "11",
+    "4",
+    "5",
+    "2.75"
+   ],
+   "answer": 0,
+   "explanation": "WMC is the sum of method complexities: 1 + 3 + 2 + 5 = 11."
+  },
+  {
+   "topic": "Quality metrics",
+   "difficulty": "hard",
+   "question": "A program has 10 distinct operators, 15 distinct operands, 40 total operator occurrences and 60 total operand occurrences. What is its Halstead volume (V = N x log2 n)?",
+   "options": [
+    "About 100",
+    "About 464",
+    "About 250",
+    "About 664"
+   ],
+   "answer": 1,
+   "explanation": "N = 100 and n = 25. V = 100 x log2(25), which is about 100 x 4.64 = 464."
+  },
+  {
+   "topic": "Quality metrics",
+   "difficulty": "hard",
+   "question": "Team A built a feature in assembly language: 10,000 LOC in 20 person-months. Team B built the same feature in Python: 2,000 LOC in 8 person-months. Which conclusion is valid?",
+   "options": [
+    "Team A was more productive because 500 LOC/PM > 250 LOC/PM",
+    "Both were equally productive because the feature is the same",
+    "Team B was more productive, even though its LOC per person-month is lower",
+    "Productivity cannot depend on effort"
+   ],
+   "answer": 2,
+   "explanation": "Team B delivered the same functionality with less effort. LOC/PM penalizes high-level languages, which is why function points are preferred."
+  },
+  {
+   "topic": "Design patterns",
+   "difficulty": "hard",
+   "question": "Which pattern does this code illustrate?\ninterface Shipping { int cost(int kg); }\nclass Checkout {\n  private Shipping s;\n  Checkout(Shipping s) { this.s = s; }\n  int total(int amt, int kg) { return amt + s.cost(kg); }\n}",
+   "options": [
+    "Template Method",
+    "Singleton",
+    "Composite",
+    "Strategy"
+   ],
+   "answer": 3,
+   "explanation": "Checkout delegates to an interchangeable algorithm object supplied by the client, which is the Strategy pattern."
+  },
+  {
+   "topic": "Architectural styles",
+   "difficulty": "hard",
+   "question": "In an MVC application with both web and mobile views, the rule 'CGPA must be between 0.0 and 4.0' is currently copied into both views. Where should it be placed?",
+   "options": [
+    "In the model, so every view and controller relies on one rule",
+    "In each view's JavaScript only",
+    "In the CSS stylesheet",
+    "In the database backup script"
+   ],
+   "answer": 0,
+   "explanation": "Business rules belong in the model. Duplicating them in views breaks DRY and leads to inconsistent behaviour."
+  },
+  {
+   "topic": "Architectural styles",
+   "difficulty": "hard",
+   "question": "For which system is a pipe-and-filter architecture the least suitable choice?",
+   "options": [
+    "A batch job that compresses and encrypts log files",
+    "An interactive multiplayer game with constant two-way user interaction",
+    "A compiler front end (lexing, then parsing, then semantic analysis)",
+    "An image-processing chain of resize, sharpen and watermark"
+   ],
+   "answer": 1,
+   "explanation": "Pipe-and-filter suits one-way data transformation and does not handle highly interactive, stateful, two-way flows well."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "hard",
+   "question": "Production has a critical bug, while the develop branch contains unfinished features that must not ship. In a GitFlow-style process, what is the correct approach?",
+   "options": [
+    "Fix it on develop and release develop immediately",
+    "Fix it directly on the production server without committing",
+    "Create a hotfix branch from the production tag, fix it, release, then merge it into both main and develop",
+    "Wait until all develop features are complete"
+   ],
+   "answer": 2,
+   "explanation": "A hotfix branch isolates the urgent fix from unfinished work, and merging back keeps develop from losing the fix."
+  },
+  {
+   "topic": "Design patterns",
+   "difficulty": "hard",
+   "question": "A text editor holding a 2-million-character Urdu and English document creates a separate object with font and glyph data for every character, and runs out of memory. Which pattern helps most?",
+   "options": [
+    "Prototype: clone each character object",
+    "Decorator: wrap each character with formatting",
+    "Chain of Responsibility: pass characters along handlers",
+    "Flyweight: share intrinsic glyph data and pass position as extrinsic state"
+   ],
+   "answer": 3,
+   "explanation": "Flyweight shares the common intrinsic state among many fine-grained objects and greatly reduces memory use."
+  },
+  {
+   "topic": "Design patterns",
+   "difficulty": "hard",
+   "question": "A drawing app has 3 shapes (circle, square, triangle) and 3 rendering APIs (OpenGL, DirectX, SVG). Subclassing gives 9 classes, and adding one renderer adds 3 more. Which pattern fixes this, and how many classes does it roughly need?",
+   "options": [
+    "Bridge: about 3 shape plus 3 renderer classes, combined at runtime",
+    "Adapter: still 9 classes, but with wrappers",
+    "Singleton: 1 class for everything",
+    "Facade: 9 classes behind one interface"
+   ],
+   "answer": 0,
+   "explanation": "Bridge separates the abstraction (shape) from the implementation (renderer), so classes grow as m + n, not m x n."
+  },
+  {
+   "topic": "Design patterns",
+   "difficulty": "hard",
+   "question": "In an Observer-based desktop app, closed dialog windows stay subscribed to a long-lived data model, and memory use keeps growing. What is the most likely cause and fix?",
+   "options": [
+    "Too few observers: add more subscriptions",
+    "Lapsed listeners: unsubscribe observers when the dialog closes, or use weak references",
+    "The subject is immutable: make it mutable",
+    "Observer can never be used in GUIs: switch to Singleton"
+   ],
+   "answer": 1,
+   "explanation": "The subject keeps strong references to observers it no longer needs, which prevents garbage collection."
+  },
+  {
+   "topic": "Architectural styles",
+   "difficulty": "hard",
+   "question": "An organization says it uses microservices, but all eight services read and write the same tables in one shared database. What is the main problem?",
+   "options": [
+    "There is no problem, because sharing a database is the defining feature of microservices",
+    "Performance always improves, so it is ideal",
+    "Services are tightly coupled through the schema, so they cannot be changed or deployed independently",
+    "It only affects the UI colour scheme"
+   ],
+   "answer": 2,
+   "explanation": "A shared schema creates hidden coupling. Each service should own its data and expose it through APIs or events."
+  },
+  {
+   "topic": "Verification and validation",
+   "difficulty": "hard",
+   "question": "A land-records system passes every test derived from its specification, but registry clerks refuse to use it because its workflow does not match how they actually process transfers. What does this show?",
+   "options": [
+    "Validation succeeded but verification failed",
+    "Both verification and validation succeeded",
+    "It is purely a performance-testing failure",
+    "Verification succeeded but validation failed: the right product was not built"
+   ],
+   "answer": 3,
+   "explanation": "The product meets its specification (verification) but not the users' real needs (validation)."
+  },
+  {
+   "topic": "Testing techniques",
+   "difficulty": "hard",
+   "question": "A function takes two 32-bit integers. A manager asks for exhaustive testing. What is the best evaluation?",
+   "options": [
+    "Infeasible: there are 2^64 input combinations, so systematic techniques such as EP and BVA should be used",
+    "Feasible: about 64 tests cover all combinations",
+    "Feasible: 2 x 2^32 tests are enough",
+    "Unnecessary: one random test proves correctness"
+   ],
+   "answer": 0,
+   "explanation": "2^64 (about 1.8 x 10^19) combinations cannot be run. Partitioning and boundary analysis select representative cases."
+  },
+  {
+   "topic": "Earned value",
+   "difficulty": "hard",
+   "question": "A project finished 3 months late, yet its final SPI = EV/PV is exactly 1.0. What explains this?",
+   "options": [
+    "The project was actually on schedule",
+    "At completion EV equals BAC and so does PV, so SPI always returns to 1.0 regardless of lateness",
+    "SPI measures cost, not time",
+    "EV was calculated incorrectly"
+   ],
+   "answer": 1,
+   "explanation": "Once all work is done, EV = PV = BAC. That is why time-based measures (such as earned schedule) are used near the end of late projects."
+  },
+  {
+   "topic": "Project scheduling",
+   "difficulty": "hard",
+   "question": "Activities (days): A = 4; B = 3 after A; C = 6 after A; D = 2 after B; E = 5 after both C and D. Which activities have float, and how much?",
+   "options": [
+    "C only, 1 day",
+    "B and D, 2 days each",
+    "B and D, 1 day each",
+    "A and E, 1 day each"
+   ],
+   "answer": 2,
+   "explanation": "A-C-E = 15 (critical) and A-B-D-E = 14, so B and D share 1 day of float."
+  },
+  {
+   "topic": "Project scheduling",
+   "difficulty": "hard",
+   "question": "Activities (days): A = 3; B = 5 after A; C = 2 after A; D = 4 after C; E = 3 after both B and D. Crash costs per day are A Rs 8,000, B Rs 1,000, C Rs 3,000, D Rs 5,000 and E Rs 6,000. What is the cheapest way to cut the project by 1 day?",
+   "options": [
+    "Crash B by 1 day",
+    "Crash A by 1 day",
+    "Crash E by 1 day",
+    "Crash C by 1 day"
+   ],
+   "answer": 3,
+   "explanation": "Critical path A-C-D-E = 12 and A-B-E = 11. Crashing B does not help. Among the critical activities, C is cheapest, and it brings both paths to 11."
+  },
+  {
+   "topic": "Equivalence partitioning",
+   "difficulty": "hard",
+   "question": "A tester writes one test that uses an invalid age (-5) and an invalid email ('abc') together for a registration form. What is the main risk?",
+   "options": [
+    "Error masking: the first validation error may hide whether the second input is checked at all",
+    "The test will always pass",
+    "Valid partitions become impossible to test",
+    "Boundary values become larger"
+   ],
+   "answer": 0,
+   "explanation": "Invalid partitions should be tested one at a time, so each validation rule is shown to work on its own."
+  },
+  {
+   "topic": "Cyclomatic complexity",
+   "difficulty": "hard",
+   "question": "Static analysis reports that a payroll function has a cyclomatic complexity of 23. Which conclusion is valid?",
+   "options": [
+    "The function definitely contains 23 bugs",
+    "Basis path testing needs 23 independent paths, and the function far exceeds the common limit of 10, so refactoring is advisable",
+    "Only 2 tests are needed, since complexity does not affect testing",
+    "The function has 23 lines of code"
+   ],
+   "answer": 1,
+   "explanation": "V(G) gives the number of linearly independent paths to test. Values above about 10 suggest high risk and poor maintainability."
+  }
+ ]
+}

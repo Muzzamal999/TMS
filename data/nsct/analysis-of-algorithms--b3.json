@@ -1,0 +1,655 @@
+{
+ "section": "analysis-of-algorithms",
+ "questions": [
+  {
+   "topic": "Longest common subsequence",
+   "difficulty": "hard",
+   "question": "What is the LCS length of X = \"ABAZDC\" and Y = \"BACBAD\", and which string is one LCS?",
+   "options": [
+    "3, for example \"BAD\"",
+    "5, for example \"BACAD\"",
+    "4, for example \"BACD\"",
+    "4, for example \"ABAD\""
+   ],
+   "answer": 3,
+   "explanation": "ABAD appears in X at positions A,B,A,D and in Y as A(2),B(4),A(5),D(6). BACD is not in X in that order, and no length-5 common subsequence exists."
+  },
+  {
+   "topic": "0/1 knapsack",
+   "difficulty": "hard",
+   "question": "A drone can carry 6 kg. Packages (weight, value): P1(3, 25), P2(2, 20), P3(1, 15), P4(4, 40), P5(5, 50). Each package is taken whole or not at all. What is the best total value?",
+   "options": [
+    "65, using P3 and P5",
+    "60, using P2 and P4",
+    "60, using P1, P2 and P3",
+    "70, using P3, P2 and part of P4"
+   ],
+   "answer": 0,
+   "explanation": "P3 + P5 weigh 6 kg and are worth 65; P2 + P4 and P1 + P2 + P3 both give only 60, and fractions are not allowed."
+  },
+  {
+   "topic": "Matrix chain multiplication",
+   "difficulty": "hard",
+   "question": "Five matrices have dimensions 5x10, 10x3, 3x12, 12x5 and 5x50. What is the minimum number of scalar multiplications needed for their product?",
+   "options": [
+    "1750",
+    "2010",
+    "1655",
+    "1905"
+   ],
+   "answer": 2,
+   "explanation": "The best split is after the fourth matrix: the first four cost 405 as (A1A2)(A3A4) = 150 + 180 + 5*3*5, and the final product adds 5*5*50 = 1250, for 1655."
+  },
+  {
+   "topic": "Edit distance",
+   "difficulty": "hard",
+   "question": "What is the edit distance between \"ISLAMABAD\" and \"ISLAMIA\" with unit-cost insert, delete and substitute?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "explanation": "Keep ISLAM, then turn ABAD into IA: substitute A with I, delete B, keep A, delete D. Two operations cannot work because the lengths differ by 2 and the suffix ABAD has no I."
+  },
+  {
+   "topic": "Longest increasing subsequence",
+   "difficulty": "hard",
+   "question": "The tails-array LIS algorithm processes [12, 4, 15, 7, 9, 3, 11, 14, 6, 16]. What are the LIS length and the final tails array?",
+   "options": [
+    "6, with tails [4, 7, 9, 11, 14, 16]",
+    "5, with tails [3, 6, 11, 14, 16]",
+    "7, with tails [3, 4, 6, 9, 11, 14, 16]",
+    "6, with tails [3, 6, 9, 11, 14, 16]"
+   ],
+   "answer": 3,
+   "explanation": "One LIS is 4, 7, 9, 11, 14, 16. The tails array is not itself a subsequence: 3 and 6 replace 4 and 7 because they arrive later and are smaller."
+  },
+  {
+   "topic": "Coin change",
+   "difficulty": "hard",
+   "question": "Coins of 1, 2, 5 and 10 rupees are unlimited. How many different combinations (order ignored) make Rs 12?",
+   "options": [
+    "15",
+    "13",
+    "12",
+    "18"
+   ],
+   "answer": 0,
+   "explanation": "Without 5 or 10 there are 7 ways (0 to 6 twos); with one 5, 7 remains: 4 ways; with two 5s, 2 remains: 2 ways; with one 10, 2 remains: 2 ways. Total 7 + 4 + 2 + 2 = 15."
+  },
+  {
+   "topic": "Rod cutting",
+   "difficulty": "hard",
+   "question": "A rod of length 8 has prices for lengths 1 to 8 of 2, 5, 9, 10, 12, 17, 18, 22. What is the maximum revenue from cutting it?",
+   "options": [
+    "22",
+    "23",
+    "24",
+    "18"
+   ],
+   "answer": 1,
+   "explanation": "Cutting into 3 + 3 + 2 earns 9 + 9 + 5 = 23; leaving it whole earns 22 and 6 + 2 earns 22. Length 3 has the best price per unit (3), and 8 = 3 + 3 + 2 uses it best."
+  },
+  {
+   "topic": "Dynamic programming",
+   "difficulty": "hard",
+   "question": "A recursive problem has a huge state space, but from the given start only a small, hard-to-predict fraction of states is ever needed. Which DP style is better and why?",
+   "options": [
+    "Tabulation, because it always fills fewer table cells",
+    "Tabulation, because memoized recursion cannot handle overlapping subproblems",
+    "Memoization, because it computes only the states that recursion actually reaches",
+    "Neither; dynamic programming cannot be used when states are sparse"
+   ],
+   "answer": 2,
+   "explanation": "Bottom-up tabulation must fill every state in a fixed order, while top-down memoization touches only reachable states."
+  },
+  {
+   "topic": "Subset sum",
+   "difficulty": "hard",
+   "question": "Subset sum with n numbers and target T is NP-complete, yet a DP solves it in O(nT) time. Why does this not show P = NP?",
+   "options": [
+    "O(nT) is pseudo-polynomial: T can be exponential in the number of bits of the input, so the time is not polynomial in input size",
+    "The DP is wrong for negative targets, so it does not count",
+    "NP-completeness only concerns problems on graphs",
+    "The DP uses O(nT) space, and space does not count toward P"
+   ],
+   "answer": 0,
+   "explanation": "A target written with b bits can be as large as 2^b, so O(nT) can be exponential in the actual input length."
+  },
+  {
+   "topic": "N-queens",
+   "difficulty": "hard",
+   "question": "An N-queens solver uses this check, with (r1, c1) a queen already placed and (r2, c2) a candidate square:\nbool safe = (c1 != c2) && (r1 - c1 != r2 - c2);\nWhat goes wrong?",
+   "options": [
+    "It rejects some valid boards because the column test is too strict",
+    "It misses conflicts on anti-diagonals, where r1 + c1 == r2 + c2, so it accepts invalid boards",
+    "It misses conflicts in the same row",
+    "It works correctly because one diagonal test covers both directions"
+   ],
+   "answer": 1,
+   "explanation": "Queens also attack along the other diagonal direction; the full test needs |r1 - r2| != |c1 - c2|."
+  },
+  {
+   "topic": "Subset sum",
+   "difficulty": "hard",
+   "question": "Backtracking searches {2, 4, 6, 8} for subsets summing to 10. It considers elements in increasing order, tries 'include' before 'exclude', and prunes any partial sum above 10. Which solution does it find first?",
+   "options": [
+    "{4, 6}",
+    "{2, 4}",
+    "{2, 6}",
+    "{2, 8}"
+   ],
+   "answer": 3,
+   "explanation": "2 + 4 = 6 then adding 6 or 8 exceeds 10, so 4 is excluded; 2 + 6 = 8 then adding 8 exceeds 10, so 6 is excluded; 2 + 8 = 10 succeeds before the branch without 2 (which contains {4, 6}) is explored."
+  },
+  {
+   "topic": "Branch and bound",
+   "difficulty": "hard",
+   "question": "In a branch-and-bound search for the cheapest travelling salesman tour, what property must the bound computed for each node have for pruning to be safe?",
+   "options": [
+    "It must always exceed the cost of every tour reachable from that node",
+    "It must equal the exact cost of the cheapest tour from that node",
+    "It must never exceed the cost of the best complete tour reachable from that node (an optimistic lower bound)",
+    "It must be the cost of the cheapest single edge leaving the node"
+   ],
+   "answer": 2,
+   "explanation": "A node is pruned when bound >= best found; this is safe only if the bound cannot overestimate the true best completion."
+  },
+  {
+   "topic": "Shortest paths",
+   "difficulty": "hard",
+   "question": "You need all-pairs shortest paths in a sparse directed graph (E close to V) with some negative edges but no negative cycles. Which approach is best?",
+   "options": [
+    "Floyd-Warshall, since it is always fastest for all-pairs problems",
+    "Dijkstra from every vertex on the original weights",
+    "Johnson's algorithm: reweight with Bellman-Ford potentials, then run Dijkstra from every vertex",
+    "BFS from every vertex, ignoring weights"
+   ],
+   "answer": 2,
+   "explanation": "Johnson takes O(VE + V(V + E) log V), much less than Floyd-Warshall's O(V^3) on sparse graphs, and reweighting makes Dijkstra correct."
+  },
+  {
+   "topic": "Shortest paths",
+   "difficulty": "hard",
+   "question": "To handle negative edges, a developer adds 2 to every edge weight. Edges: S->T (3), S->A (-2), A->T (4). What happens?",
+   "options": [
+    "The method fails: S->T becomes 5 and S->A->T becomes 6, so the direct edge is chosen although the true shortest path is S->A->T with cost 2",
+    "The method works because adding a constant keeps the order of all paths",
+    "The method fails because the new weights are still negative",
+    "The method works, and both paths have length 5 after the change"
+   ],
+   "answer": 0,
+   "explanation": "Adding a constant penalises paths by their number of edges, so paths with more edges are unfairly lengthened."
+  },
+  {
+   "topic": "Shortest paths",
+   "difficulty": "hard",
+   "question": "Bellman-Ford runs from A on edges A->B (1), B->C (-3), C->A (1), C->D (2). What does it report?",
+   "options": [
+    "Distance to D is 0",
+    "That a negative-weight cycle is reachable from A, so shortest distances are undefined",
+    "Distance to D is 3",
+    "Distance to C is -2 and all distances are final"
+   ],
+   "answer": 1,
+   "explanation": "The cycle A->B->C->A has weight 1 - 3 + 1 = -1, so an extra pass still relaxes an edge and Bellman-Ford reports the cycle."
+  },
+  {
+   "topic": "Shortest paths",
+   "difficulty": "hard",
+   "question": "After Floyd-Warshall finishes, how can you tell that the graph contains a negative-weight cycle?",
+   "options": [
+    "Some entry d[i][j] is still infinity",
+    "The matrix is not symmetric",
+    "Some entry d[i][j] equals 0 for i != j",
+    "Some diagonal entry d[i][i] is negative"
+   ],
+   "answer": 3,
+   "explanation": "d[i][i] starts at 0 and drops below 0 only if a cycle through i has negative total weight."
+  },
+  {
+   "topic": "Shortest paths",
+   "difficulty": "hard",
+   "question": "Floyd-Warshall runs on directed edges 1->2 (3), 2->3 (-2), 3->4 (2), 4->1 (1), 1->3 (8), 2->4 (5). What is the final d[4][3]?",
+   "options": [
+    "2",
+    "9",
+    "4",
+    "-1"
+   ],
+   "answer": 0,
+   "explanation": "The best route is 4->1->2->3 = 1 + 3 - 2 = 2, cheaper than 4->1->3 = 9."
+  },
+  {
+   "topic": "Minimum spanning tree",
+   "difficulty": "hard",
+   "question": "An edge e is the unique heaviest edge on some cycle of a connected weighted graph. What can be said about e?",
+   "options": [
+    "e is in every minimum spanning tree",
+    "e is in some MST but not all",
+    "e must be the heaviest edge of the whole graph",
+    "e is not in any minimum spanning tree"
+   ],
+   "answer": 3,
+   "explanation": "By the cycle property, swapping e for a lighter edge on the same cycle would always give a cheaper spanning tree."
+  },
+  {
+   "topic": "Minimum spanning tree",
+   "difficulty": "hard",
+   "question": "Every edge weight of a connected graph with V vertices is increased by 5. What happens to the MSTs and to the shortest paths?",
+   "options": [
+    "Both MSTs and shortest paths stay the same",
+    "MSTs stay the same (weight rises by 5(V - 1)), but shortest paths may change",
+    "MSTs may change, but shortest paths stay the same",
+    "Both may change"
+   ],
+   "answer": 1,
+   "explanation": "Kruskal's sorted order is unchanged, so the same trees are minimal; a path's length grows by 5 per edge, which can favour paths with fewer edges."
+  },
+  {
+   "topic": "Union-find",
+   "difficulty": "hard",
+   "question": "union(a, b) is implemented as parent[find(a)] = find(b), with no rank. Starting from singletons 1 to 5, the calls union(1,2), union(1,3), union(1,4), union(1,5) are made. What is the tree height, and what would it be with union by size?",
+   "options": [
+    "Height 1 without balancing; height 1 with union by size",
+    "Height 4 without balancing; height 2 with union by size",
+    "Height 4 without balancing; height 1 with union by size",
+    "Height 2 without balancing; height 1 with union by size"
+   ],
+   "answer": 2,
+   "explanation": "Naive linking builds the chain 1->2->3->4->5. Union by size attaches each new singleton under the large root, giving a star of height 1."
+  },
+  {
+   "topic": "Strongly connected components",
+   "difficulty": "hard",
+   "question": "In Kosaraju's algorithm, why is the second DFS run on the transposed graph, starting from vertices in decreasing order of first-pass finish time?",
+   "options": [
+    "Reversing edges makes the graph acyclic, so DFS trees become paths",
+    "Transposing reduces the number of edges, making the second pass faster",
+    "Starting from a vertex in a 'source' component and following reversed edges cannot leak into other unvisited components, so each DFS tree is exactly one SCC",
+    "The transposed graph has the same finish times, so no extra work is needed"
+   ],
+   "answer": 2,
+   "explanation": "The vertex finishing last lies in a component with no incoming edges from other components; in the transpose those components have no outgoing edges to unvisited ones."
+  },
+  {
+   "topic": "Strongly connected components",
+   "difficulty": "hard",
+   "question": "A directed graph has edges 1->2, 2->3, 3->1, 2->4, 4->5, 5->6, 6->4, 6->7, 7->8, 8->7, 8->9. How many strongly connected components does it have?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "9"
+   ],
+   "answer": 1,
+   "explanation": "The components are {1, 2, 3}, {4, 5, 6}, {7, 8} and {9}."
+  },
+  {
+   "topic": "Topological sort",
+   "difficulty": "hard",
+   "question": "Kahn's algorithm uses a min-priority queue (alphabetical) for the in-degree-0 vertices. Edges: B->A, C->A, C->E, D->B, F->D, F->E. What order does it output?",
+   "options": [
+    "C, F, D, B, A, E",
+    "C, F, D, E, B, A",
+    "F, C, D, B, A, E",
+    "C, D, F, B, E, A"
+   ],
+   "answer": 0,
+   "explanation": "Start {C, F}: take C (A, E drop to 1); take F (D and E become 0); take D (B becomes 0); then B before E, which frees A, and A before E."
+  },
+  {
+   "topic": "Network flow",
+   "difficulty": "hard",
+   "question": "A network has edges s->a 10, s->b 8, a->b 2, a->c 6, a->d 3, b->d 9, d->c 4, c->t 5, d->t 6. What are the maximum flow and a minimum cut?",
+   "options": [
+    "13, cut by the edges a->c, a->d and b->d",
+    "18, cut by the edges s->a and s->b",
+    "11, cut by the edges a->c and b->d",
+    "11, cut by the edges c->t and d->t"
+   ],
+   "answer": 3,
+   "explanation": "Only 5 + 6 = 11 can enter t, and 11 is achievable (for example a->c 5 -> t and b->d 6 -> t), so the cut {c->t, d->t} is minimum."
+  },
+  {
+   "topic": "Network flow",
+   "difficulty": "hard",
+   "question": "Four students apply for projects: S1 {P1, P2}, S2 {P1}, S3 {P2, P3}, S4 {P3}. Each student gets at most one project and each project at most one student. Using max flow, what is the largest number of assignments?",
+   "options": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "answer": 3,
+   "explanation": "S2 must take P1 and S4 must take P3, forcing S1 to P2 and leaving S3 with nothing; only three projects P1-P3 are wanted anyway."
+  },
+  {
+   "topic": "String matching",
+   "difficulty": "hard",
+   "question": "What is the KMP prefix function of \"ABACABAB\"?",
+   "options": [
+    "[0, 0, 1, 0, 1, 2, 3, 2]",
+    "[0, 0, 1, 0, 1, 2, 3, 4]",
+    "[0, 0, 1, 0, 1, 2, 3, 0]",
+    "[0, 0, 1, 0, 1, 2, 1, 2]"
+   ],
+   "answer": 0,
+   "explanation": "At the last B the border 'ABA' cannot extend (next is C), falls back to 'A', and 'A' + 'B' = 'AB' gives 2."
+  },
+  {
+   "topic": "String matching",
+   "difficulty": "hard",
+   "question": "Why does the KMP search phase make at most about 2n character comparisons on a text of length n?",
+   "options": [
+    "Because the prefix function is never larger than 2",
+    "Each comparison either advances the text index (at most n times) or follows a failure link that shifts the pattern forward (at most n times in total)",
+    "Because it compares two characters at a time",
+    "Because the pattern length is assumed to be at most 2"
+   ],
+   "answer": 1,
+   "explanation": "The text pointer never moves back, and each mismatch fall-back reduces the matched length, which can only grow n times in total."
+  },
+  {
+   "topic": "String matching",
+   "difficulty": "hard",
+   "question": "A Rabin-Karp implementation uses modulus 11 on long DNA texts and runs slowly. What change best restores near-linear expected time?",
+   "options": [
+    "Use modulus 2 so hash values are smaller",
+    "Remove the character-by-character verification step",
+    "Use a large random prime modulus, so spurious hits become rare",
+    "Recompute each window's hash from scratch instead of rolling it"
+   ],
+   "answer": 2,
+   "explanation": "With few hash values, many windows collide and each needs an O(m) check; a large prime makes collisions unlikely."
+  },
+  {
+   "topic": "String matching",
+   "difficulty": "hard",
+   "question": "A plagiarism checker must find which of 10,000 different 8-word phrases occur in a long document. Why is Rabin-Karp a good fit?",
+   "options": [
+    "Rabin-Karp needs no hashing, so it avoids collisions",
+    "Rabin-Karp's prefix function handles many patterns automatically",
+    "All pattern hashes can go into a hash set, and one rolling pass over the text checks every window against all patterns at once",
+    "Rabin-Karp sorts the patterns, so binary search finds matches"
+   ],
+   "answer": 2,
+   "explanation": "Each window's rolling hash is looked up in the set in O(1) expected time, so the cost does not multiply by the number of patterns."
+  },
+  {
+   "topic": "Reductions",
+   "difficulty": "hard",
+   "question": "A graph with 7 vertices has a minimum vertex cover of size 3. What is the size of its maximum independent set?",
+   "options": [
+    "3",
+    "4",
+    "7",
+    "10"
+   ],
+   "answer": 1,
+   "explanation": "S is a vertex cover exactly when V - S is an independent set, so the maximum independent set has 7 - 3 = 4 vertices."
+  },
+  {
+   "topic": "Reductions",
+   "difficulty": "hard",
+   "question": "Graph G has a maximum independent set of size 4. Which statement about its complement graph (edges exactly where G has none) is correct?",
+   "options": [
+    "Its largest clique has exactly V - 4 vertices",
+    "Its smallest vertex cover has 4 vertices",
+    "It has no clique larger than 2",
+    "Its largest clique has exactly 4 vertices"
+   ],
+   "answer": 3,
+   "explanation": "An independent set in G is a clique in the complement, which gives a simple reduction between Independent Set and Clique."
+  },
+  {
+   "topic": "Complexity classes",
+   "difficulty": "hard",
+   "question": "Why is the halting problem NP-hard but not NP-complete?",
+   "options": [
+    "Every NP problem reduces to it, but it is undecidable, so it is not in NP",
+    "It is in P, so it cannot be NP-complete",
+    "It is in NP, but no reduction from SAT exists",
+    "It is not NP-hard because it is not a graph problem"
+   ],
+   "answer": 0,
+   "explanation": "A machine that halts iff a formula is satisfiable shows SAT reduces to it, but problems in NP must be decidable."
+  },
+  {
+   "topic": "Complexity classes",
+   "difficulty": "hard",
+   "question": "Assuming P != NP, which statement is true?",
+   "options": [
+    "Every problem in NP is NP-complete",
+    "No NP-complete problem can be solved in polynomial time",
+    "Every NP-hard problem belongs to NP",
+    "Some NP-complete problems are in P and others are not"
+   ],
+   "answer": 1,
+   "explanation": "If any NP-complete problem were in P, every NP problem would reduce to it and P would equal NP."
+  },
+  {
+   "topic": "Approximation algorithms",
+   "difficulty": "hard",
+   "question": "The matching-based vertex cover algorithm finds a maximal matching of 7 edges and returns a cover of 14 vertices. What does this tell us about the optimum OPT?",
+   "options": [
+    "OPT = 14",
+    "OPT <= 7",
+    "14 <= OPT <= 28",
+    "7 <= OPT <= 14"
+   ],
+   "answer": 3,
+   "explanation": "Any cover needs a distinct vertex for each of the 7 disjoint matched edges, so OPT >= 7, and the returned cover shows OPT <= 14."
+  },
+  {
+   "topic": "Approximation algorithms",
+   "difficulty": "hard",
+   "question": "Why can no polynomial-time algorithm guarantee a constant-factor approximation for general TSP (no triangle inequality), unless P = NP?",
+   "options": [
+    "A constant-factor approximation could decide Hamiltonian cycle by giving non-edges a huge weight",
+    "Because TSP has no feasible solutions without the triangle inequality",
+    "Because the MST no longer gives a lower bound on the tour",
+    "Because general TSP is undecidable"
+   ],
+   "answer": 0,
+   "explanation": "Give graph edges weight 1 and non-edges weight rho*V + 1; a rho-approximation returns cost V exactly when a Hamiltonian cycle exists."
+  },
+  {
+   "topic": "Approximation algorithms",
+   "difficulty": "hard",
+   "question": "Which NP-hard optimization problem has a fully polynomial-time approximation scheme (FPTAS)?",
+   "options": [
+    "Metric TSP",
+    "Graph colouring",
+    "0/1 knapsack",
+    "Maximum clique"
+   ],
+   "answer": 2,
+   "explanation": "Scaling and rounding the values lets the O(n * V) value-based DP run in time polynomial in n and 1/epsilon."
+  },
+  {
+   "topic": "Dynamic programming",
+   "difficulty": "hard",
+   "question": "Adding memoization to merge sort gives no speed-up. Why?",
+   "options": [
+    "Merge sort already runs in O(n), so it cannot be improved",
+    "Memoization only works for problems on strings",
+    "The merge step is not recursive",
+    "Its subproblems (different subarrays) do not overlap, so no result is ever reused"
+   ],
+   "answer": 3,
+   "explanation": "DP helps only with overlapping subproblems; divide-and-conquer algorithms like merge sort split into disjoint pieces."
+  },
+  {
+   "topic": "Dynamic programming",
+   "difficulty": "hard",
+   "question": "A robot moves only right or down on a 4x4 grid of cells, from the top-left cell (0,0) to the bottom-right cell (3,3). Cell (1,1) is blocked. How many paths are there?",
+   "options": [
+    "20",
+    "8",
+    "12",
+    "6"
+   ],
+   "answer": 1,
+   "explanation": "Without the block there are C(6,3) = 20 paths; those through (1,1) number C(2,1) * C(4,2) = 2 * 6 = 12, leaving 8."
+  },
+  {
+   "topic": "Edit distance",
+   "difficulty": "hard",
+   "question": "An edit distance uses cost 1 for insert and delete, but cost 2 for substitution. What is the distance from \"ABCDE\" to \"ACEF\"?",
+   "options": [
+    "3",
+    "2",
+    "4",
+    "5"
+   ],
+   "answer": 0,
+   "explanation": "With substitution costing 2, the distance is m + n - 2*LCS = 5 + 4 - 2*3 = 3 (delete B, delete D, insert F)."
+  },
+  {
+   "topic": "0/1 knapsack",
+   "difficulty": "hard",
+   "question": "A knapsack holds 8 kg. Items: A (5 kg, value 40), B (4 kg, value 28), C (4 kg, value 28). Greedy by value per kg takes items whole. What do greedy and the optimum give?",
+   "options": [
+    "Greedy 56, optimum 56",
+    "Greedy 40, optimum 68",
+    "Greedy 40, optimum 56",
+    "Greedy 28, optimum 56"
+   ],
+   "answer": 2,
+   "explanation": "Greedy takes A (ratio 8) and then neither B nor C fits in 3 kg; B + C fills 8 kg for 56."
+  },
+  {
+   "topic": "Shortest paths",
+   "difficulty": "hard",
+   "question": "Bellman-Ford finishes a pass in which no distance changes. What can it safely do?",
+   "options": [
+    "Stop early, since all later passes would also change nothing and no reachable negative cycle exists",
+    "Nothing; it must always run exactly V - 1 passes",
+    "Restart from a different source",
+    "Conclude that the graph has a negative cycle"
+   ],
+   "answer": 0,
+   "explanation": "Each pass depends only on the current distances; if they did not change, they are a fixed point and satisfy every edge's constraint."
+  },
+  {
+   "topic": "Graph traversal",
+   "difficulty": "hard",
+   "question": "This code detects cycles in an undirected graph:\ndef dfs(u):\n    seen.add(u)\n    for v in adj[u]:\n        if v in seen:\n            return True\n        if dfs(v):\n            return True\n    return False\nWhat goes wrong?",
+   "options": [
+    "It never finds any cycle",
+    "It only fails on disconnected graphs",
+    "It works correctly for all undirected graphs",
+    "It reports a cycle on any graph with an edge, because it treats the edge back to the parent as a cycle"
+   ],
+   "answer": 3,
+   "explanation": "In an undirected graph v's list contains its parent u, which is already seen; the check must skip the parent."
+  },
+  {
+   "topic": "Shortest paths",
+   "difficulty": "hard",
+   "question": "A graph has V = 10,000 vertices and about V^2/2 = 5 * 10^7 edges. Which Dijkstra implementation is faster?",
+   "options": [
+    "The binary-heap version, since O(E log V) is always smaller",
+    "Both are the same, since E log V = V^2 for any graph",
+    "The O(V^2) array version, about 10^8 steps compared with about 7 * 10^8 for the binary heap",
+    "Neither; Floyd-Warshall is fastest for a single source"
+   ],
+   "answer": 2,
+   "explanation": "E log V is about 5 * 10^7 * 14 = 7 * 10^8, while V^2 = 10^8; on dense graphs the simple array wins."
+  },
+  {
+   "topic": "Shortest paths",
+   "difficulty": "hard",
+   "question": "Dijkstra's algorithm runs from S on directed edges S->A 4, S->B 1, B->A 2, A->C 1, B->C 6, A->D 5, C->D 2. In what order are vertices finalized?",
+   "options": [
+    "S, B, C, A, D",
+    "S, B, A, C, D",
+    "S, A, B, C, D",
+    "S, B, A, D, C"
+   ],
+   "answer": 1,
+   "explanation": "Distances: B = 1, A = min(4, 1 + 2) = 3, C = min(7, 3 + 1) = 4, D = min(3 + 5, 4 + 2) = 6, so the order follows 0, 1, 3, 4, 6."
+  },
+  {
+   "topic": "Minimum spanning tree",
+   "difficulty": "hard",
+   "question": "Edges: A-B 6, A-C 3, B-C 4, B-D 2, C-D 5, C-E 7, D-E 8, D-F 4, E-F 1. What is the MST weight, and which edge does Prim from A add fourth?",
+   "options": [
+    "14; B-C",
+    "15; D-F",
+    "13; E-F",
+    "14; D-F"
+   ],
+   "answer": 3,
+   "explanation": "Kruskal takes E-F 1, B-D 2, A-C 3, B-C 4, D-F 4 = 14. Prim from A adds A-C, C-B, B-D, then D-F, then F-E."
+  },
+  {
+   "topic": "Minimum spanning tree",
+   "difficulty": "hard",
+   "question": "A graph has the 4-cycle A-B, B-C, C-D, D-A, each edge of weight 2, plus the diagonal A-C of weight 5. How many minimum spanning trees are there, and what do they weigh?",
+   "options": [
+    "1 tree of weight 6",
+    "4 trees, each of weight 6",
+    "4 trees, each of weight 9",
+    "3 trees, each of weight 6"
+   ],
+   "answer": 1,
+   "explanation": "Any 3 of the 4 cycle edges form a spanning tree of weight 6; there are 4 ways to drop one, and the weight-5 diagonal is never used."
+  },
+  {
+   "topic": "Reductions",
+   "difficulty": "hard",
+   "question": "A proposed reduction from 3-SAT to problem X builds, for a formula with n variables, a graph with 2^n vertices. Why does it fail to prove X NP-hard?",
+   "options": [
+    "The reduction is not polynomial-time, because the output size grows exponentially with the input",
+    "Reductions must go from X to 3-SAT, not the other way",
+    "3-SAT is not NP-complete",
+    "Graphs cannot be produced by reductions from logic problems"
+   ],
+   "answer": 0,
+   "explanation": "A polynomial reduction can only produce output of polynomial size; with 2^n vertices, a fast algorithm for X would not give a fast one for 3-SAT."
+  },
+  {
+   "topic": "Topological sort",
+   "difficulty": "hard",
+   "question": "Tasks with durations A(3), B(2), C(4), D(2), E(3) have dependencies A->C, B->C, B->D, C->E, D->E. With unlimited workers, what is the earliest time all tasks finish?",
+   "options": [
+    "14",
+    "9",
+    "10",
+    "12"
+   ],
+   "answer": 2,
+   "explanation": "C starts at max(3, 2) = 3 and ends at 7; D ends at 4; E starts at max(7, 4) = 7 and ends at 10. The critical path is A-C-E."
+  },
+  {
+   "topic": "Shortest paths",
+   "difficulty": "hard",
+   "question": "A student writes Floyd-Warshall with loops in the order for i, for j, for k: d[i][j] = min(d[i][j], d[i][k] + d[k][j]). What is wrong?",
+   "options": [
+    "With k innermost, d[i][j] is finalized before the needed d[i][k] and d[k][j] values are improved, so some shortest paths are missed",
+    "Nothing; the loop order does not matter",
+    "It now runs in O(V^4) time",
+    "It fails only when the graph has negative edges"
+   ],
+   "answer": 0,
+   "explanation": "The DP is correct only when k is the outermost loop, so all pairs are updated for intermediate set {1..k} before k + 1 is allowed."
+  },
+  {
+   "topic": "Matrix chain multiplication",
+   "difficulty": "hard",
+   "question": "Matrices A1 (10x2), A2 (2x10), A3 (10x3), A4 (3x40) are multiplied. A greedy rule repeatedly multiplies the adjacent pair that is cheapest right now. What do greedy and the DP optimum cost?",
+   "options": [
+    "Greedy 1100, optimum 1100",
+    "Greedy 1320, optimum 1100",
+    "Greedy 1320, optimum 1260",
+    "Greedy 1500, optimum 1320"
+   ],
+   "answer": 1,
+   "explanation": "Greedy does A2A3 (60), then A1 with it (60), then x A4 (10*3*40 = 1200): 1320. The optimum A1((A2A3)A4) costs 60 + 240 + 800 = 1100."
+  }
+ ]
+}

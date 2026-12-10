@@ -1,0 +1,655 @@
+{
+ "section": "analysis-of-algorithms",
+ "questions": [
+  {
+   "topic": "Longest common subsequence",
+   "difficulty": "medium",
+   "question": "What is the length of the longest common subsequence of \"LAHORE\" and \"HOLLAR\"?",
+   "options": [
+    "4",
+    "2",
+    "5",
+    "3"
+   ],
+   "answer": 3,
+   "explanation": "Common subsequences such as \"HOR\" and \"LAR\" have length 3, and no 4-letter subsequence of LAHORE appears in order in HOLLAR."
+  },
+  {
+   "topic": "Longest common subsequence",
+   "difficulty": "medium",
+   "question": "Which string is a longest common subsequence of X = \"BACDB\" and Y = \"BDCB\"?",
+   "options": [
+    "BDCB",
+    "BACB",
+    "BCB",
+    "DCB"
+   ],
+   "answer": 2,
+   "explanation": "BCB appears in order in both strings and the LCS length is 3; BDCB and DCB are not subsequences of X, and BACB is not a subsequence of Y."
+  },
+  {
+   "topic": "0/1 knapsack",
+   "difficulty": "medium",
+   "question": "A 0/1 knapsack has capacity 5 and items (weight, value): (1, 1), (2, 6), (3, 10), (4, 12). What is the maximum total value?",
+   "options": [
+    "16",
+    "13",
+    "12",
+    "17"
+   ],
+   "answer": 0,
+   "explanation": "Items of weight 2 and 3 fill the capacity exactly with value 6 + 10 = 16; the next best, weights 1 and 4, give only 13."
+  },
+  {
+   "topic": "0/1 knapsack",
+   "difficulty": "medium",
+   "question": "A 0/1 knapsack has capacity 9 and items (weight, value): (2, 3), (3, 4), (4, 5), (5, 6). What is the maximum total value?",
+   "options": [
+    "11",
+    "12",
+    "13",
+    "15"
+   ],
+   "answer": 1,
+   "explanation": "Weights 2 + 3 + 4 = 9 give 3 + 4 + 5 = 12; any set including the weight-5 item fits at most one other heavy item and reaches only 11."
+  },
+  {
+   "topic": "Matrix chain multiplication",
+   "difficulty": "medium",
+   "question": "Matrices A1 (4x10), A2 (10x3), A3 (3x12) and A4 (12x20) are multiplied. What is the minimum number of scalar multiplications?",
+   "options": [
+    "1224",
+    "1080",
+    "1320",
+    "2120"
+   ],
+   "answer": 1,
+   "explanation": "(A1A2)(A3A4) costs 4*10*3 + 3*12*20 + 4*3*20 = 120 + 720 + 240 = 1080, lower than the other split points."
+  },
+  {
+   "topic": "Matrix chain multiplication",
+   "difficulty": "medium",
+   "question": "How many different ways are there to fully parenthesize a product of 4 matrices?",
+   "options": [
+    "4",
+    "6",
+    "5",
+    "24"
+   ],
+   "answer": 2,
+   "explanation": "The count is the Catalan number C(3) = 5: ((AB)C)D, (A(BC))D, (AB)(CD), A((BC)D) and A(B(CD))."
+  },
+  {
+   "topic": "Edit distance",
+   "difficulty": "medium",
+   "question": "What is the edit distance between \"QUETTA\" and \"QUOTA\" using unit-cost insert, delete and substitute?",
+   "options": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ],
+   "answer": 0,
+   "explanation": "Substitute E with O and delete one T. One operation is not enough because a single deletion from QUETTA cannot produce the letter O."
+  },
+  {
+   "topic": "Longest increasing subsequence",
+   "difficulty": "medium",
+   "question": "What is the length of the longest strictly increasing subsequence of [3, 10, 2, 1, 20, 4, 6, 7]?",
+   "options": [
+    "3",
+    "5",
+    "6",
+    "4"
+   ],
+   "answer": 3,
+   "explanation": "1, 4, 6, 7 (or 3, 4, 6, 7) has length 4; no 5-element increasing subsequence exists."
+  },
+  {
+   "topic": "Longest increasing subsequence",
+   "difficulty": "medium",
+   "question": "The O(n log n) LIS method keeps tails[k] = smallest tail of an increasing subsequence of length k+1, replacing the first tail >= x (or appending). What is the tails array after processing [4, 2, 6, 3, 8, 5]?",
+   "options": [
+    "[4, 6, 8]",
+    "[2, 3, 5]",
+    "[2, 3, 8]",
+    "[2, 6, 8]"
+   ],
+   "answer": 1,
+   "explanation": "4 -> [4]; 2 -> [2]; 6 -> [2,6]; 3 -> [2,3]; 8 -> [2,3,8]; 5 replaces 8 -> [2,3,5]."
+  },
+  {
+   "topic": "Coin change",
+   "difficulty": "medium",
+   "question": "Coins of value 2, 3 and 5 are available in unlimited supply. How many different combinations (order ignored) make 10?",
+   "options": [
+    "3",
+    "5",
+    "6",
+    "4"
+   ],
+   "answer": 3,
+   "explanation": "The combinations are 5+5, 5+3+2, 3+3+2+2 and 2+2+2+2+2."
+  },
+  {
+   "topic": "Coin change",
+   "difficulty": "medium",
+   "question": "What does this Python code print?\ndp = [1, 0, 0, 0, 0]\nfor a in range(1, 5):\n    for c in [1, 2]:\n        if c <= a:\n            dp[a] += dp[a - c]\nprint(dp[4])",
+   "options": [
+    "5",
+    "3",
+    "4",
+    "8"
+   ],
+   "answer": 0,
+   "explanation": "With the amount in the outer loop, different orders are counted separately: dp = 1, 1, 2, 3, 5, the number of ordered sequences of 1s and 2s summing to 4."
+  },
+  {
+   "topic": "Rod cutting",
+   "difficulty": "medium",
+   "question": "A rod of length 4 is sold in pieces with prices p1 = 2, p2 = 5, p3 = 7, p4 = 8. What is the maximum revenue?",
+   "options": [
+    "8",
+    "9",
+    "10",
+    "11"
+   ],
+   "answer": 2,
+   "explanation": "Two pieces of length 2 earn 5 + 5 = 10, beating 3+1 (9), uncut (8) and four 1s (8)."
+  },
+  {
+   "topic": "Dynamic programming",
+   "difficulty": "medium",
+   "question": "Fibonacci is computed with a memoized recursive function. How much time does fib(n) take, counting O(1) per addition?",
+   "options": [
+    "O(log n)",
+    "O(n^2)",
+    "O(2^n)",
+    "O(n)"
+   ],
+   "answer": 3,
+   "explanation": "Each of the n + 1 values fib(0)...fib(n) is computed once; later requests are answered from the memo table."
+  },
+  {
+   "topic": "N-queens",
+   "difficulty": "medium",
+   "question": "A backtracking solver places one queen per row of a 4x4 board, trying columns 1 to 4 in order. Which solution (column per row, top to bottom) does it find first?",
+   "options": [
+    "3, 1, 4, 2",
+    "2, 4, 1, 3",
+    "1, 3, 2, 4",
+    "2, 4, 3, 1"
+   ],
+   "answer": 1,
+   "explanation": "Column 1 in the first row leads to dead ends, so row 1 moves to column 2 and the search reaches 2, 4, 1, 3 before 3, 1, 4, 2."
+  },
+  {
+   "topic": "Subset sum",
+   "difficulty": "medium",
+   "question": "How many subsets of {2, 3, 5, 7, 8} have a sum of exactly 10?",
+   "options": [
+    "3",
+    "2",
+    "4",
+    "5"
+   ],
+   "answer": 0,
+   "explanation": "They are {2, 8}, {3, 7} and {2, 3, 5}; any 4-element subset already sums to at least 17."
+  },
+  {
+   "topic": "Branch and bound",
+   "difficulty": "medium",
+   "question": "Branch and bound solves a 0/1 knapsack of capacity 12 with items sorted by value/weight: (weight 4, value 40), (6, 42), (5, 25), (3, 12). Using the fractional-knapsack bound, what is the upper bound at the root?",
+   "options": [
+    "82",
+    "94",
+    "92",
+    "107"
+   ],
+   "answer": 2,
+   "explanation": "Take items 1 and 2 fully (weight 10, value 82), then 2 kg of item 3 at 5 per kg adds 10, giving 92."
+  },
+  {
+   "topic": "Graph traversal",
+   "difficulty": "medium",
+   "question": "BFS starts at vertex 1 of an undirected graph with edges 1-2, 1-3, 2-4, 3-4, 4-5, 3-6, 6-7. Which vertices are at distance exactly 2 from vertex 1?",
+   "options": [
+    "4 and 6",
+    "4 and 5",
+    "5 and 7",
+    "2, 3 and 4"
+   ],
+   "answer": 0,
+   "explanation": "Level 1 is {2, 3}; their new neighbours are 4 (from 2 or 3) and 6 (from 3); 5 and 7 are at level 3."
+  },
+  {
+   "topic": "Graph traversal",
+   "difficulty": "medium",
+   "question": "DFS starts at A in a directed graph with adjacency lists A: B, C; B: D; C: E; D: (none); E: D. Neighbours are taken in the listed order. In what order do vertices finish?",
+   "options": [
+    "D, E, C, B, A",
+    "A, B, D, C, E",
+    "B, D, E, C, A",
+    "D, B, E, C, A"
+   ],
+   "answer": 3,
+   "explanation": "A -> B -> D finishes D then B; then C -> E (D already visited) finishes E, C and finally A."
+  },
+  {
+   "topic": "Topological sort",
+   "difficulty": "medium",
+   "question": "A DAG has vertices 1, 2, 3, 4 and only the edges 1 -> 2 and 1 -> 3. How many valid topological orders exist?",
+   "options": [
+    "4",
+    "6",
+    "8",
+    "12"
+   ],
+   "answer": 2,
+   "explanation": "1, 2, 3 can be ordered in 2 ways (1 first), and vertex 4 can be inserted in any of 4 positions: 2 x 4 = 8."
+  },
+  {
+   "topic": "Topological sort",
+   "difficulty": "medium",
+   "question": "A university's course-prerequisite graph accidentally contains a cycle. What happens when Kahn's algorithm is run on it?",
+   "options": [
+    "It outputs all V vertices in an arbitrary order",
+    "It stops with fewer than V vertices output, because the vertices on the cycle never reach in-degree 0",
+    "It loops forever repeatedly outputting the cycle",
+    "It outputs the cycle's vertices first and then the rest"
+   ],
+   "answer": 1,
+   "explanation": "Every vertex on a cycle keeps an incoming edge from another cycle vertex, so the queue empties early; this is how Kahn detects cycles."
+  },
+  {
+   "topic": "Strongly connected components",
+   "difficulty": "medium",
+   "question": "A directed graph has edges 1->2, 2->3, 3->1, 3->4, 4->5, 5->6, 6->4, 6->7. How many strongly connected components does it have?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "7"
+   ],
+   "answer": 1,
+   "explanation": "{1, 2, 3} and {4, 5, 6} are cycles, and 7 can reach nothing, so it is a component on its own."
+  },
+  {
+   "topic": "Strongly connected components",
+   "difficulty": "medium",
+   "question": "If every strongly connected component of a directed graph is contracted into a single vertex, what kind of graph results?",
+   "options": [
+    "Always a strongly connected graph",
+    "Always a tree",
+    "Always a complete graph",
+    "Always a directed acyclic graph"
+   ],
+   "answer": 3,
+   "explanation": "If two components lay on a cycle, they could reach each other and would have been one component."
+  },
+  {
+   "topic": "Shortest paths",
+   "difficulty": "medium",
+   "question": "Dijkstra's algorithm runs from S on an undirected graph with edges S-A 7, S-B 2, B-A 3, B-C 8, A-C 1, C-D 2, A-D 6. What is the shortest distance from S to D?",
+   "options": [
+    "9",
+    "10",
+    "8",
+    "11"
+   ],
+   "answer": 2,
+   "explanation": "B = 2, A = 2 + 3 = 5, C = 5 + 1 = 6, D = min(5 + 6, 6 + 2) = 8."
+  },
+  {
+   "topic": "Shortest paths",
+   "difficulty": "medium",
+   "question": "Dijkstra's algorithm is run from S on directed edges S->A (2), S->B (5), B->A (-4). What distance does it report for A, and what is the true shortest distance?",
+   "options": [
+    "Reports 2, but the true distance is 1",
+    "Reports 1, which is correct",
+    "Reports 2, which is correct",
+    "Reports -4, but the true distance is 1"
+   ],
+   "answer": 0,
+   "explanation": "A is finalized with distance 2 before B is processed; the later path S->B->A = 5 - 4 = 1 is never applied."
+  },
+  {
+   "topic": "Shortest paths",
+   "difficulty": "medium",
+   "question": "Bellman-Ford runs from S, relaxing edges in the order (B->C, 1), (A->B, 2), (S->A, 3) in each pass. After the first pass, which vertices have finite distances?",
+   "options": [
+    "Only S and A",
+    "S, A, B and C",
+    "S, A and B",
+    "Only S"
+   ],
+   "answer": 0,
+   "explanation": "B->C and A->B are relaxed while A and B are still infinite; only S->A succeeds, so B and C need passes 2 and 3."
+  },
+  {
+   "topic": "Shortest paths",
+   "difficulty": "medium",
+   "question": "Floyd-Warshall runs on directed edges 1->2 (4), 2->3 (1), 3->1 (2), 1->3 (10). After the iteration with k = 1 (vertex 1 allowed as an intermediate), which entry changes?",
+   "options": [
+    "d[1][3] becomes 5",
+    "d[2][1] becomes 3",
+    "d[2][3] becomes 0",
+    "d[3][2] becomes 6"
+   ],
+   "answer": 3,
+   "explanation": "Only paths of the form i -> 1 -> j are new; 3 -> 1 -> 2 costs 2 + 4 = 6. The improvement 1 -> 2 -> 3 = 5 needs k = 2."
+  },
+  {
+   "topic": "Minimum spanning tree",
+   "difficulty": "medium",
+   "question": "Prim's algorithm starts at A on the graph with edges A-B 4, A-C 1, B-C 2, B-D 5, C-D 8, D-E 3, C-E 9. Which edge is added third?",
+   "options": [
+    "D-E (3)",
+    "B-D (5)",
+    "A-B (4)",
+    "C-D (8)"
+   ],
+   "answer": 1,
+   "explanation": "A-C (1) then C-B (2); now the cheapest edge leaving {A, B, C} to a new vertex is B-D (5). D-E is reachable only after D joins."
+  },
+  {
+   "topic": "Minimum spanning tree",
+   "difficulty": "medium",
+   "question": "What is the total weight of a minimum spanning tree of the graph with edges A-B 4, A-C 1, B-C 2, B-D 5, C-D 8, D-E 3, C-E 9?",
+   "options": [
+    "10",
+    "12",
+    "11",
+    "14"
+   ],
+   "answer": 2,
+   "explanation": "Kruskal takes A-C 1, B-C 2, D-E 3, skips A-B 4 (cycle), then B-D 5: 1 + 2 + 3 + 5 = 11."
+  },
+  {
+   "topic": "Union-find",
+   "difficulty": "medium",
+   "question": "Elements 1 to 7 start in separate sets. After union(1,2), union(3,4), union(2,4), union(5,6), how many disjoint sets remain?",
+   "options": [
+    "4",
+    "2",
+    "5",
+    "3"
+   ],
+   "answer": 3,
+   "explanation": "The sets are {1, 2, 3, 4}, {5, 6} and {7}."
+  },
+  {
+   "topic": "Network flow",
+   "difficulty": "medium",
+   "question": "A network has edges s->a 8, s->b 7, a->b 3, a->t 4, b->t 9. What is the maximum flow from s to t?",
+   "options": [
+    "14",
+    "15",
+    "13",
+    "12"
+   ],
+   "answer": 2,
+   "explanation": "The cut around {s, a, b} has capacity 4 + 9 = 13, and 13 is reachable: s->a 6, a->t 4, a->b 2, s->b 7, b->t 9."
+  },
+  {
+   "topic": "Network flow",
+   "difficulty": "medium",
+   "question": "An edge u->v has capacity 10 and currently carries flow 6. Which edges does it contribute to the residual graph?",
+   "options": [
+    "u->v with capacity 4 and v->u with capacity 6",
+    "Only u->v with capacity 4",
+    "u->v with capacity 10 and v->u with capacity 6",
+    "u->v with capacity 6 and v->u with capacity 4"
+   ],
+   "answer": 0,
+   "explanation": "Forward residual capacity is 10 - 6 = 4, and the backward edge of capacity 6 allows that flow to be cancelled."
+  },
+  {
+   "topic": "String matching",
+   "difficulty": "medium",
+   "question": "What is the KMP prefix function for the pattern \"AABAAAB\"?",
+   "options": [
+    "[0, 1, 0, 1, 2, 3, 3]",
+    "[0, 1, 0, 1, 2, 2, 3]",
+    "[0, 1, 0, 1, 2, 0, 1]",
+    "[0, 0, 0, 1, 2, 2, 3]"
+   ],
+   "answer": 1,
+   "explanation": "At index 5 the border 'AA' cannot extend with B, falls back to 'A' and extends to 'AA' (2); index 6 then extends 'AA' with B to give 3."
+  },
+  {
+   "topic": "String matching",
+   "difficulty": "medium",
+   "question": "The naive string matcher checks a pattern of length 4 against a text of length 12. How many shifts (alignments) does it try?",
+   "options": [
+    "8",
+    "12",
+    "48",
+    "9"
+   ],
+   "answer": 3,
+   "explanation": "Valid shifts are 0 to n - m = 8, which is n - m + 1 = 9 alignments."
+  },
+  {
+   "topic": "String matching",
+   "difficulty": "medium",
+   "question": "Rabin-Karp uses base 10 and modulus 13 on digit strings. The window \"314\" has hash 2. Using the rolling update, what is the hash of the next window \"141\"?",
+   "options": [
+    "2",
+    "11",
+    "9",
+    "5"
+   ],
+   "answer": 1,
+   "explanation": "(10 * (2 - 3 * (100 mod 13)) + 1) mod 13 = (10 * (2 - 27) + 1) mod 13 = -249 mod 13 = 11, which matches 141 mod 13."
+  },
+  {
+   "topic": "Reductions",
+   "difficulty": "medium",
+   "question": "A student gives a polynomial-time reduction from a new decision problem X to SAT. What does this prove about X?",
+   "options": [
+    "X is NP-hard",
+    "X is NP-complete",
+    "X is in NP (it is no harder than SAT), but it says nothing about X being NP-hard",
+    "X cannot be solved in polynomial time"
+   ],
+   "answer": 2,
+   "explanation": "X <=p SAT puts an upper bound on X's difficulty; NP-hardness needs a reduction from a known NP-hard problem to X."
+  },
+  {
+   "topic": "Approximation algorithms",
+   "difficulty": "medium",
+   "question": "The matching-based 2-approximation for vertex cover runs on the path a-b-c-d and picks edges (a, b) and then (c, d). How does its cover compare with the optimum?",
+   "options": [
+    "It returns 4 vertices, while the optimum {b, c} has 2",
+    "It returns 2 vertices, which is optimal",
+    "It returns 3 vertices, while the optimum has 2",
+    "It returns 4 vertices, while the optimum has 3"
+   ],
+   "answer": 0,
+   "explanation": "Both endpoints of each picked edge are added, giving {a, b, c, d}; {b, c} already covers all three edges, so the ratio 2 is reached."
+  },
+  {
+   "topic": "Approximation algorithms",
+   "difficulty": "medium",
+   "question": "For a TSP instance obeying the triangle inequality, the minimum spanning tree weighs 40. What does the MST-based (tree-doubling) algorithm guarantee?",
+   "options": [
+    "A tour of cost at most 40, which is optimal",
+    "A tour of cost at most 60, using matching",
+    "A tour of cost exactly 80 in all cases",
+    "A tour of cost at most 80, and the optimal tour costs at least 40"
+   ],
+   "answer": 3,
+   "explanation": "Removing an edge from the optimal tour gives a spanning tree, so OPT >= 40; walking the doubled tree with shortcuts costs at most 2 * 40."
+  },
+  {
+   "topic": "Approximation algorithms",
+   "difficulty": "medium",
+   "question": "A telecom company must choose the fewest tower sites so every village is covered, where each site covers a known set of villages. What does the greedy 'pick the site covering most uncovered villages' algorithm guarantee?",
+   "options": [
+    "A solution at most about ln(n) times the optimum, where n is the number of villages",
+    "Always the optimal number of sites",
+    "At most twice the optimal number of sites",
+    "At most one more site than optimal"
+   ],
+   "answer": 0,
+   "explanation": "This is set cover, and the greedy algorithm is an H(n) ~ ln n approximation; better constant factors are not possible unless P = NP."
+  },
+  {
+   "topic": "Shortest paths",
+   "difficulty": "medium",
+   "question": "A city map with 1 million intersections has roads that all take the same time to drive. What is the most efficient way to find the fewest-road route between two intersections?",
+   "options": [
+    "Bellman-Ford, in O(VE) time",
+    "Breadth-first search, in O(V + E) time",
+    "Floyd-Warshall, in O(V^3) time",
+    "Dijkstra with a Fibonacci heap, which is required for correctness"
+   ],
+   "answer": 1,
+   "explanation": "With equal weights, minimum time equals minimum number of edges, which BFS finds without any priority queue."
+  },
+  {
+   "topic": "Shortest paths",
+   "difficulty": "medium",
+   "question": "Which method finds single-source shortest paths in a directed acyclic graph that has some negative edge weights, in O(V + E) time?",
+   "options": [
+    "Run Dijkstra's algorithm with a binary heap",
+    "Run BFS and ignore the weights",
+    "Relax the outgoing edges of each vertex in topological order",
+    "Run Floyd-Warshall and read one row"
+   ],
+   "answer": 2,
+   "explanation": "In topological order, every predecessor of a vertex is final before its edges are used, so negative weights cause no problem and each edge is relaxed once."
+  },
+  {
+   "topic": "Shortest paths",
+   "difficulty": "medium",
+   "question": "A bank converts currencies with exchange rates r(u, v) and sets edge weights to -log r(u, v). What does a negative-weight cycle found by Bellman-Ford indicate?",
+   "options": [
+    "That some currency cannot be reached from the base currency",
+    "That all exchange rates are equal to 1",
+    "An arbitrage opportunity, where converting around the cycle ends with more money than at the start",
+    "That the shortest conversion path has V - 1 edges"
+   ],
+   "answer": 2,
+   "explanation": "A cycle with sum of -log r < 0 means the product of rates around it exceeds 1."
+  },
+  {
+   "topic": "Minimum spanning tree",
+   "difficulty": "medium",
+   "question": "What is the overall running time of Kruskal's algorithm on E edges using union-find with union by rank and path compression?",
+   "options": [
+    "O(E log E), dominated by sorting the edges",
+    "O(E alpha(V)), dominated by the find operations",
+    "O(V^2), dominated by scanning the adjacency matrix",
+    "O(VE), dominated by cycle checks"
+   ],
+   "answer": 0,
+   "explanation": "The union-find work is nearly linear, so sorting the E edges is the bottleneck."
+  },
+  {
+   "topic": "Graph traversal",
+   "difficulty": "medium",
+   "question": "Which of these graphs is bipartite?",
+   "options": [
+    "A cycle on 5 vertices",
+    "A cycle on 6 vertices",
+    "The complete graph K4",
+    "A triangle with one extra pendant vertex"
+   ],
+   "answer": 1,
+   "explanation": "An even cycle can be 2-coloured alternately; the others all contain an odd cycle."
+  },
+  {
+   "topic": "Topological sort",
+   "difficulty": "medium",
+   "question": "DFS on a DAG gives finish times A = 10, B = 6, C = 9, D = 3, E = 5. Which order is the topological sort produced by this DFS?",
+   "options": [
+    "D, E, B, C, A",
+    "A, B, C, D, E",
+    "C, A, B, E, D",
+    "A, C, B, E, D"
+   ],
+   "answer": 3,
+   "explanation": "Listing vertices by decreasing finish time gives 10, 9, 6, 5, 3: A, C, B, E, D."
+  },
+  {
+   "topic": "Network flow",
+   "difficulty": "medium",
+   "question": "A network has edges s->a 1000, s->b 1000, a->b 1, a->t 1000, b->t 1000. If Ford-Fulkerson keeps choosing augmenting paths that use the edge a->b (forward or backward), how many augmentations can it take?",
+   "options": [
+    "2",
+    "1000",
+    "4000",
+    "2000"
+   ],
+   "answer": 3,
+   "explanation": "Each such path pushes only 1 unit and the max flow is 2000, so 2000 augmentations may be needed; Edmonds-Karp would use just 2."
+  },
+  {
+   "topic": "Reductions",
+   "difficulty": "medium",
+   "question": "Problem X is NP-hard and X <=p Y. What can we conclude about Y?",
+   "options": [
+    "Y is NP-hard",
+    "Y is in P",
+    "Y is in NP",
+    "Y is easier than X"
+   ],
+   "answer": 0,
+   "explanation": "Every NP problem reduces to X, and X reduces to Y; composing polynomial reductions shows every NP problem reduces to Y."
+  },
+  {
+   "topic": "Complexity classes",
+   "difficulty": "medium",
+   "question": "Which version of the travelling salesman problem belongs to NP?",
+   "options": [
+    "Given cities and distances, output the shortest tour",
+    "Given cities, distances and a number k, is there a tour of total length at most k?",
+    "Given cities and distances, count all tours of minimum length",
+    "Given a tour, decide whether no shorter tour exists"
+   ],
+   "answer": 1,
+   "explanation": "The decision version has a short certificate (the tour) that can be checked in polynomial time; the others are not decision problems in NP."
+  },
+  {
+   "topic": "0/1 knapsack",
+   "difficulty": "medium",
+   "question": "What problem does this Python code solve?\ndp = [0] * (W + 1)\nfor w, v in items:\n    for c in range(w, W + 1):\n        dp[c] = max(dp[c], dp[c - w] + v)",
+   "options": [
+    "0/1 knapsack, because each item is processed once",
+    "Fractional knapsack, because dp stores fractions",
+    "Unbounded knapsack, because each item can be reused while c increases",
+    "Subset sum, because values are ignored"
+   ],
+   "answer": 2,
+   "explanation": "Looping c upward lets dp[c - w] already include the current item, so it may be taken many times; 0/1 knapsack needs c to go downward."
+  },
+  {
+   "topic": "Dynamic programming",
+   "difficulty": "medium",
+   "question": "A memoized recursive LCS function is called on strings of lengths m and n. What are its time and space costs?",
+   "options": [
+    "O(2^(m+n)) time and O(m + n) space",
+    "O(m + n) time and O(mn) space",
+    "O(mn) time and O(mn) space for the memo table",
+    "O(mn) time and O(1) space"
+   ],
+   "answer": 2,
+   "explanation": "There are (m+1)(n+1) distinct (i, j) states, each computed once in O(1) time and stored."
+  },
+  {
+   "topic": "Union-find",
+   "difficulty": "medium",
+   "question": "A union-find structure on elements 0 to 4 has parent = [0, 0, 1, 2, 3], forming the chain 4 -> 3 -> 2 -> 1 -> 0. What is the parent array after find(4) with full path compression?",
+   "options": [
+    "[0, 0, 1, 2, 0]",
+    "[0, 0, 0, 0, 0]",
+    "[0, 0, 1, 2, 3]",
+    "[4, 0, 1, 2, 3]"
+   ],
+   "answer": 1,
+   "explanation": "find(4) walks to the root 0 and then points every node on the path (4, 3, 2, 1) directly at 0."
+  }
+ ]
+}

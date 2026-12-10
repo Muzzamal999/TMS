@@ -1,0 +1,655 @@
+{
+ "section": "software-engineering",
+ "questions": [
+  {
+   "topic": "Scrum metrics",
+   "difficulty": "medium",
+   "question": "A Scrum team completed 22, 18, 25 and 23 story points in its last four Sprints. Using average velocity, how many Sprints are needed for a remaining backlog of 150 points?",
+   "options": [
+    "7 Sprints",
+    "6 Sprints",
+    "8 Sprints",
+    "9 Sprints"
+   ],
+   "answer": 0,
+   "explanation": "Average velocity = 88/4 = 22; 150/22 = 6.8, which rounds up to 7 Sprints."
+  },
+  {
+   "topic": "Scrum metrics",
+   "difficulty": "medium",
+   "question": "A 10-day Sprint starts with 80 story points of work. On the ideal burndown line, how much work should remain at the end of day 4?",
+   "options": [
+    "32 points",
+    "48 points",
+    "40 points",
+    "56 points"
+   ],
+   "answer": 1,
+   "explanation": "The ideal rate is 80/10 = 8 points per day; after 4 days 80 - 32 = 48 points remain."
+  },
+  {
+   "topic": "Scrum metrics",
+   "difficulty": "medium",
+   "question": "Midway through a Sprint, the actual line on the burndown chart is well above the ideal line. What does this most likely indicate?",
+   "options": [
+    "The team has finished all work early",
+    "The team is ahead of schedule",
+    "The team is behind and may not finish all planned work",
+    "The Sprint length was set too long"
+   ],
+   "answer": 2,
+   "explanation": "Above the ideal line means more work remains than planned for that day, so the team is behind."
+  },
+  {
+   "topic": "Scrum metrics",
+   "difficulty": "medium",
+   "question": "A team has 5 developers in a 10-working-day Sprint, each with 6 focus hours per day. One developer is on leave for 3 days. What is the team's capacity in hours?",
+   "options": [
+    "288 hours",
+    "300 hours",
+    "270 hours",
+    "282 hours"
+   ],
+   "answer": 3,
+   "explanation": "Available person-days = 5 x 10 - 3 = 47; 47 x 6 = 282 hours."
+  },
+  {
+   "topic": "Scrum metrics",
+   "difficulty": "medium",
+   "question": "A release has 120 story points and must ship after 5 Sprints. The team's stable velocity is 20 points. What is the minimum scope the Product Owner must remove to meet the date?",
+   "options": [
+    "20 points",
+    "40 points",
+    "24 points",
+    "0 points"
+   ],
+   "answer": 0,
+   "explanation": "Five Sprints at 20 points deliver 100 points, so 120 - 100 = 20 points must be descoped."
+  },
+  {
+   "topic": "Scrum",
+   "difficulty": "medium",
+   "question": "During a Sprint, a department head asks a developer directly to add a new report feature. What should happen according to Scrum?",
+   "options": [
+    "The developer adds it to the current Sprint immediately",
+    "The request goes to the Product Owner, who decides whether and where it goes in the Product Backlog",
+    "The Scrum Master cancels the Sprint to include it",
+    "The developer builds it secretly outside the Sprint Backlog"
+   ],
+   "answer": 1,
+   "explanation": "Only the Product Owner orders the Product Backlog; new requests are routed to them rather than injected into the Sprint."
+  },
+  {
+   "topic": "Scrum",
+   "difficulty": "medium",
+   "question": "In Sprint Planning, who decides how many Product Backlog items can be selected for the Sprint?",
+   "options": [
+    "The Scrum Master",
+    "The Product Owner alone",
+    "The Developers",
+    "The project sponsor"
+   ],
+   "answer": 2,
+   "explanation": "The Developers forecast how much they can complete, based on past performance and capacity."
+  },
+  {
+   "topic": "Scrum",
+   "difficulty": "medium",
+   "question": "Market conditions change so that the current Sprint Goal is no longer useful. Who has the authority to cancel the Sprint?",
+   "options": [
+    "The stakeholders by majority vote",
+    "The Scrum Master",
+    "Any Developer",
+    "The Product Owner"
+   ],
+   "answer": 3,
+   "explanation": "Only the Product Owner can cancel a Sprint, and it is done when the Sprint Goal becomes obsolete."
+  },
+  {
+   "topic": "Scrum",
+   "difficulty": "medium",
+   "question": "A Scrum Master runs the Daily Scrum by asking each developer to report task status to him. What is the main problem?",
+   "options": [
+    "The Daily Scrum is for Developers to plan their own work, not a status report to a manager",
+    "The Daily Scrum should be held only once a week",
+    "Only the Product Owner may speak in the Daily Scrum",
+    "Status must be reported in writing instead"
+   ],
+   "answer": 0,
+   "explanation": "The Daily Scrum belongs to the Developers for inspecting progress toward the Sprint Goal and adapting their plan."
+  },
+  {
+   "topic": "Model selection",
+   "difficulty": "medium",
+   "question": "A provincial government payroll system has stable, well-understood requirements, a fixed contract and strict documentation needs for audit. Which model is most suitable?",
+   "options": [
+    "Throwaway prototyping",
+    "Waterfall",
+    "Kanban",
+    "Extreme Programming"
+   ],
+   "answer": 1,
+   "explanation": "Stable requirements and heavy documentation needs suit the sequential, document-driven waterfall model."
+  },
+  {
+   "topic": "Model selection",
+   "difficulty": "medium",
+   "question": "Software for an infusion pump must show that every requirement and design level has matching, pre-planned tests for regulators. Which model fits best?",
+   "options": [
+    "Code-and-fix",
+    "RAD",
+    "V-model",
+    "Evolutionary prototyping"
+   ],
+   "answer": 2,
+   "explanation": "The V-model pairs each development phase with a test level, giving strong verification and traceability for safety-critical systems."
+  },
+  {
+   "topic": "Model selection",
+   "difficulty": "medium",
+   "question": "A bank wants its core account module live within three months, with loans and cards modules added in later releases. Which model fits best?",
+   "options": [
+    "Big-bang model",
+    "Classic waterfall model",
+    "Throwaway prototyping",
+    "Incremental model"
+   ],
+   "answer": 3,
+   "explanation": "The incremental model delivers a usable core first and adds functionality in later increments."
+  },
+  {
+   "topic": "Model selection",
+   "difficulty": "medium",
+   "question": "A company needs a CRM application in 75 days. The system is easily split into modules, the team is skilled with reusable components, and users can join workshops daily. Which model fits best?",
+   "options": [
+    "RAD",
+    "Spiral",
+    "V-model",
+    "Classic waterfall"
+   ],
+   "answer": 0,
+   "explanation": "RAD suits modular business systems with time pressure, reusable components and strong user involvement."
+  },
+  {
+   "topic": "XP",
+   "difficulty": "medium",
+   "question": "Developers on a team often spend days fixing merge conflicts when they combine their branches at the end of each month. Which XP practice addresses this most directly?",
+   "options": [
+    "Planning game",
+    "Continuous integration",
+    "System metaphor",
+    "On-site customer"
+   ],
+   "answer": 1,
+   "explanation": "Integrating several times a day keeps changes small, so conflicts are found and fixed early."
+  },
+  {
+   "topic": "XP",
+   "difficulty": "medium",
+   "question": "Only one developer understands the payments module, and work stops whenever she is on leave. Which XP practices best reduce this risk?",
+   "options": [
+    "Coding standards and a system metaphor",
+    "Small releases and a 40-hour week",
+    "Pair programming with rotating pairs and collective code ownership",
+    "On-site customer and planning game"
+   ],
+   "answer": 2,
+   "explanation": "Rotating pairs and shared ownership spread knowledge of every module across the team."
+  },
+  {
+   "topic": "XP",
+   "difficulty": "medium",
+   "question": "What is the correct order of the TDD cycle?",
+   "options": [
+    "Write code, write a passing test, then deploy",
+    "Write code, refactor, then write tests",
+    "Refactor, write a test, then write code",
+    "Write a failing test, make it pass with minimal code, then refactor"
+   ],
+   "answer": 3,
+   "explanation": "TDD follows Red-Green-Refactor: failing test, minimal passing code, then clean-up."
+  },
+  {
+   "topic": "Kanban",
+   "difficulty": "medium",
+   "question": "A Kanban team has on average 12 items in progress and completes 4 items per week. Using Little's Law, what is the average lead time?",
+   "options": [
+    "3 weeks",
+    "48 weeks",
+    "0.33 weeks",
+    "8 weeks"
+   ],
+   "answer": 0,
+   "explanation": "Little's Law: lead time = WIP / throughput = 12 / 4 = 3 weeks."
+  },
+  {
+   "topic": "Kanban",
+   "difficulty": "medium",
+   "question": "A ticket is requested on day 2, work starts on it on day 5, and it is delivered on day 12. What are its lead time and cycle time?",
+   "options": [
+    "Lead time 7 days, cycle time 10 days",
+    "Lead time 10 days, cycle time 7 days",
+    "Lead time 10 days, cycle time 3 days",
+    "Lead time 12 days, cycle time 7 days"
+   ],
+   "answer": 1,
+   "explanation": "Lead time runs from request to delivery (12 - 2 = 10); cycle time runs from start of work to delivery (12 - 5 = 7)."
+  },
+  {
+   "topic": "Kanban",
+   "difficulty": "medium",
+   "question": "A developer finishes coding a card, but the Testing column is already at its WIP limit. What is the best Kanban response?",
+   "options": [
+    "Move the card into Testing anyway",
+    "Start coding a new card while waiting",
+    "Help clear items in Testing before pulling new work",
+    "Raise the Testing WIP limit permanently"
+   ],
+   "answer": 2,
+   "explanation": "WIP limits make the bottleneck visible; the team swarms on it instead of piling up more unfinished work."
+  },
+  {
+   "topic": "Requirements quality",
+   "difficulty": "medium",
+   "question": "Which requirement is NOT verifiable as written?",
+   "options": [
+    "The system shall support 5,000 concurrent users",
+    "The system shall lock an account after 3 failed logins",
+    "The system shall return search results within 2 seconds for 95% of queries",
+    "The system should be user-friendly"
+   ],
+   "answer": 3,
+   "explanation": "'User-friendly' has no measurable criterion, so no test can show it is met."
+  },
+  {
+   "topic": "Requirements quality",
+   "difficulty": "medium",
+   "question": "A draft SRS says 'The fee portal must be fast'. Which rewrite is the best requirement?",
+   "options": [
+    "The fee portal shall display the challan page within 3 seconds for 95% of requests at 2,000 concurrent users",
+    "The fee portal must be very fast and responsive",
+    "The fee portal should be as fast as possible on all devices",
+    "The fee portal shall use the fastest available server"
+   ],
+   "answer": 0,
+   "explanation": "A good non-functional requirement states a measurable target and the conditions under which it applies."
+  },
+  {
+   "topic": "Requirements elicitation",
+   "difficulty": "medium",
+   "question": "A telecom company wants opinions on a new app feature from about 5,000 customers spread across Pakistan, within one week. Which elicitation technique fits best?",
+   "options": [
+    "One-to-one interviews",
+    "Online questionnaire or survey",
+    "Ethnographic observation",
+    "Joint application design workshop"
+   ],
+   "answer": 1,
+   "explanation": "Questionnaires reach many dispersed users cheaply and quickly, though with less depth than interviews."
+  },
+  {
+   "topic": "Requirements elicitation",
+   "difficulty": "medium",
+   "question": "Loan officers follow many unwritten shortcuts they cannot clearly explain in interviews. Which technique best uncovers this tacit knowledge?",
+   "options": [
+    "Reading the bank's official policy manual only",
+    "Sending them a closed-ended questionnaire",
+    "Observing the officers as they process real loan files",
+    "Asking the IT manager to describe their work"
+   ],
+   "answer": 2,
+   "explanation": "Observation reveals what people actually do, including tacit steps they do not mention."
+  },
+  {
+   "topic": "Requirements elicitation",
+   "difficulty": "medium",
+   "question": "Which technique brings users, developers and managers together in facilitated workshops to define requirements jointly and quickly?",
+   "options": [
+    "Reverse engineering",
+    "Document analysis",
+    "Questionnaires",
+    "Joint Application Development (JAD)"
+   ],
+   "answer": 3,
+   "explanation": "JAD uses structured, facilitated group sessions to reach agreement on requirements faster."
+  },
+  {
+   "topic": "Requirements analysis",
+   "difficulty": "medium",
+   "question": "Marketing wants unlimited login attempts to avoid frustrating customers, while security wants lockout after 3 failures. In which RE activity is this resolved?",
+   "options": [
+    "Requirements analysis and negotiation",
+    "Requirements elicitation",
+    "Requirements tracing",
+    "Acceptance testing"
+   ],
+   "answer": 0,
+   "explanation": "Analysis and negotiation detect conflicting requirements and reach a compromise among stakeholders."
+  },
+  {
+   "topic": "User stories",
+   "difficulty": "medium",
+   "question": "For the story 'As a customer, I want to reset my password so that I can regain access', which is the best acceptance criterion?",
+   "options": [
+    "The reset feature should work well for customers",
+    "Given a registered email, when I request a reset, then a reset link valid for 30 minutes is emailed to me",
+    "Password reset must be implemented using good coding practices",
+    "The developer has tested the reset feature"
+   ],
+   "answer": 1,
+   "explanation": "A good acceptance criterion is specific and testable, with a clear precondition, action and outcome."
+  },
+  {
+   "topic": "User stories",
+   "difficulty": "medium",
+   "question": "The story 'As a user, I want a complete online shopping system' fails mainly which INVEST criterion?",
+   "options": [
+    "Valuable",
+    "Negotiable",
+    "Small",
+    "Independent"
+   ],
+   "answer": 2,
+   "explanation": "It is far too large to finish in one Sprint and should be treated as an epic and split."
+  },
+  {
+   "topic": "User stories",
+   "difficulty": "medium",
+   "question": "What is an epic in Agile requirements?",
+   "options": [
+    "A non-functional requirement for performance",
+    "A story that has been completed and accepted",
+    "A defect report raised by a customer",
+    "A large user story that must be split into smaller stories before implementation"
+   ],
+   "answer": 3,
+   "explanation": "Epics are big bodies of work that are broken into stories small enough for a Sprint."
+  },
+  {
+   "topic": "UML use case",
+   "difficulty": "medium",
+   "question": "In an e-commerce use case diagram, 'Apply Discount Coupon' happens only sometimes during 'Checkout'. How should this be modelled?",
+   "options": [
+    "Apply Discount Coupon <<extend>>s Checkout",
+    "Checkout <<include>>s Apply Discount Coupon",
+    "Apply Discount Coupon is a generalization of Checkout",
+    "Apply Discount Coupon is an actor associated with Checkout"
+   ],
+   "answer": 0,
+   "explanation": "Optional behaviour that is inserted into a base use case under a condition is modelled with extend."
+  },
+  {
+   "topic": "UML use case",
+   "difficulty": "medium",
+   "question": "In an ATM model, both 'Withdraw Cash' and 'Check Balance' always require the user to be authenticated first. How is 'Authenticate' best modelled?",
+   "options": [
+    "As a use case that extends both",
+    "As a use case included by both",
+    "As an actor linked to both",
+    "As a generalization of both"
+   ],
+   "answer": 1,
+   "explanation": "Mandatory behaviour shared by several use cases is factored out with include."
+  },
+  {
+   "topic": "UML class",
+   "difficulty": "medium",
+   "question": "Each Student registers for 3 to 6 Courses per semester, and each Course has 10 to 50 Students. What multiplicity appears at the Course end of the Student-Course association?",
+   "options": [
+    "1..*",
+    "10..50",
+    "3..6",
+    "0..*"
+   ],
+   "answer": 2,
+   "explanation": "The multiplicity next to Course tells how many Courses one Student is linked to: 3..6."
+  },
+  {
+   "topic": "UML class",
+   "difficulty": "medium",
+   "question": "A Professor belongs to a Department but continues to exist if the Department is closed. Which relationship fits best?",
+   "options": [
+    "Realization from Department to Professor",
+    "Composition, filled diamond at Department",
+    "Generalization from Professor to Department",
+    "Aggregation, hollow diamond at Department"
+   ],
+   "answer": 3,
+   "explanation": "Aggregation is a whole-part link where the part can outlive the whole; composition would destroy the part with the whole."
+  },
+  {
+   "topic": "UML class",
+   "difficulty": "medium",
+   "question": "Class ReportPrinter has no fields of type Report, but has the method void print(Report r). What is the most appropriate UML relationship from ReportPrinter to Report?",
+   "options": [
+    "Dependency (dashed arrow)",
+    "Composition (filled diamond)",
+    "Generalization (hollow triangle)",
+    "Association with multiplicity 1"
+   ],
+   "answer": 0,
+   "explanation": "A class that only uses another as a parameter has a dependency, not a structural association."
+  },
+  {
+   "topic": "UML class",
+   "difficulty": "medium",
+   "question": "Class SmsSender implements the interface Notifier. How is this drawn in a UML class diagram?",
+   "options": [
+    "Solid line with a hollow triangle pointing to Notifier",
+    "Dashed line with a hollow triangle pointing to Notifier",
+    "Solid line with a filled diamond at Notifier",
+    "Dashed line with an open arrow pointing to SmsSender"
+   ],
+   "answer": 1,
+   "explanation": "Interface realization uses a dashed line with a hollow triangular arrowhead at the interface."
+  },
+  {
+   "topic": "UML sequence",
+   "difficulty": "medium",
+   "question": "In a UML sequence diagram, how is a synchronous call usually drawn compared with its reply?",
+   "options": [
+    "Both drawn as dashed lines with open arrowheads",
+    "Dashed line for the call; solid line with filled arrowhead for the reply",
+    "Solid line with filled arrowhead for the call; dashed line for the reply",
+    "Both drawn as thick bars on the lifeline"
+   ],
+   "answer": 2,
+   "explanation": "Synchronous messages have a solid line and filled arrowhead; return messages are dashed."
+  },
+  {
+   "topic": "UML sequence",
+   "difficulty": "medium",
+   "question": "Which combined fragment in a sequence diagram models an if-else choice between two alternative message sequences?",
+   "options": [
+    "par",
+    "opt",
+    "loop",
+    "alt"
+   ],
+   "answer": 3,
+   "explanation": "alt has several guarded operands of which one executes; opt has only a single optional operand."
+  },
+  {
+   "topic": "UML activity",
+   "difficulty": "medium",
+   "question": "In a loan workflow activity diagram, 'Verify CNIC' and 'Check Credit History' run in parallel, and 'Approve Loan' must wait until both are complete. What node goes before 'Approve Loan'?",
+   "options": [
+    "Join node",
+    "Merge node",
+    "Decision node",
+    "Final flow node"
+   ],
+   "answer": 0,
+   "explanation": "A join synchronizes concurrent flows and continues only when all incoming flows have arrived."
+  },
+  {
+   "topic": "UML state",
+   "difficulty": "medium",
+   "question": "A transition is labelled 'withdraw(amount) [balance >= amount] / debit(amount)'. Which part is the guard condition?",
+   "options": [
+    "withdraw(amount)",
+    "balance >= amount",
+    "debit(amount)",
+    "amount"
+   ],
+   "answer": 1,
+   "explanation": "The label syntax is event [guard] / action, so the guard is the bracketed condition."
+  },
+  {
+   "topic": "UML deployment",
+   "difficulty": "medium",
+   "question": "In a deployment diagram, the file payroll.war that is installed on an application server is represented as:",
+   "options": [
+    "An actor",
+    "A node",
+    "An artifact",
+    "A component interface"
+   ],
+   "answer": 2,
+   "explanation": "Physical files such as executables, jars and wars are artifacts deployed on nodes."
+  },
+  {
+   "topic": "UML component",
+   "difficulty": "medium",
+   "question": "A Checkout component requires an IPayment interface that the PaymentGateway component provides. How is this connection usually shown?",
+   "options": [
+    "An include relationship between them",
+    "A generalization arrow from Checkout",
+    "A composition diamond on PaymentGateway",
+    "A ball-and-socket assembly connector"
+   ],
+   "answer": 3,
+   "explanation": "The socket (required) of Checkout plugs into the ball (provided) of PaymentGateway."
+  },
+  {
+   "topic": "Process models",
+   "difficulty": "medium",
+   "question": "In RUP, in which phase is the architecture baselined and most major technical risks addressed?",
+   "options": [
+    "Elaboration",
+    "Inception",
+    "Construction",
+    "Transition"
+   ],
+   "answer": 0,
+   "explanation": "Elaboration analyses the problem domain, establishes the architecture and removes the highest risks."
+  },
+  {
+   "topic": "Process models",
+   "difficulty": "medium",
+   "question": "In Boehm's spiral model diagram, what does the radial distance from the centre represent?",
+   "options": [
+    "The number of developers on the project",
+    "The cumulative cost incurred so far",
+    "The number of defects found",
+    "The size of the user base"
+   ],
+   "answer": 1,
+   "explanation": "The spiral grows outward as more cost is spent; each loop is one cycle of the process."
+  },
+  {
+   "topic": "Process models",
+   "difficulty": "medium",
+   "question": "A team built a quick prototype using hard-coded data and no error handling. The client is so pleased that they want it shipped as the final product. What is the best response?",
+   "options": [
+    "Add a few comments and then ship it",
+    "Ship it immediately to satisfy the client",
+    "Explain that it is a throwaway prototype and the real system must be built properly",
+    "Switch to the waterfall model and ship the prototype"
+   ],
+   "answer": 2,
+   "explanation": "Throwaway prototypes lack quality attributes such as robustness and maintainability, so they should not become production code."
+  },
+  {
+   "topic": "Software characteristics",
+   "difficulty": "medium",
+   "question": "For software that receives frequent changes, what does the 'actual' failure-rate curve typically look like?",
+   "options": [
+    "A steady downward line that reaches zero",
+    "A bathtub curve that rises sharply as components wear out",
+    "A flat line that never changes after release",
+    "Spikes after each change, with the minimum failure rate gradually rising"
+   ],
+   "answer": 3,
+   "explanation": "Each change can introduce defects (spikes), and accumulating side effects push the failure rate up over time."
+  },
+  {
+   "topic": "SDLC",
+   "difficulty": "medium",
+   "question": "Fixing a requirements defect costs Rs 1,000 during the requirements phase. If the cost grows 5 times at each later phase (design, coding, testing), what does it cost if found in testing?",
+   "options": [
+    "Rs 125,000",
+    "Rs 25,000",
+    "Rs 20,000",
+    "Rs 625,000"
+   ],
+   "answer": 0,
+   "explanation": "Testing is three phases later: 1,000 x 5 x 5 x 5 = 125,000."
+  },
+  {
+   "topic": "Requirements prioritization",
+   "difficulty": "medium",
+   "question": "A university admission portal opens in two months. Without online fee payment, the release would be useless. Under MoSCoW, online fee payment is:",
+   "options": [
+    "Should have",
+    "Must have",
+    "Could have",
+    "Won't have this time"
+   ],
+   "answer": 1,
+   "explanation": "A requirement without which the release fails is a Must have."
+  },
+  {
+   "topic": "Requirements management",
+   "difficulty": "medium",
+   "question": "Requirement R7 for fee calculation changes. The traceability matrix shows R7 linked to design D3, class FeeCalculator and test cases TC12 to TC14. This use of the matrix is called:",
+   "options": [
+    "Code obfuscation",
+    "Requirements elicitation",
+    "Change impact analysis",
+    "Regression estimation"
+   ],
+   "answer": 2,
+   "explanation": "Traceability links quickly show which artifacts are affected by a change, supporting impact analysis."
+  },
+  {
+   "topic": "Scrum",
+   "difficulty": "medium",
+   "question": "How does a Definition of Done differ from acceptance criteria?",
+   "options": [
+    "They are identical terms for the same checklist",
+    "The DoD is written by customers, while acceptance criteria are written by testers",
+    "The DoD is optional, while acceptance criteria are mandatory in Scrum",
+    "The DoD applies to every backlog item, while acceptance criteria are specific to one story"
+   ],
+   "answer": 3,
+   "explanation": "The DoD is a shared quality standard for all work; acceptance criteria define when a particular story meets its intent."
+  },
+  {
+   "topic": "XP",
+   "difficulty": "medium",
+   "question": "Developers cannot estimate a story because they have never used the new SMS gateway API. In XP, what is the usual approach?",
+   "options": [
+    "Run a short time-boxed spike to explore the API, then estimate",
+    "Give the story the maximum estimate and start it",
+    "Remove the story from the backlog permanently",
+    "Write the whole feature first and estimate afterwards"
+   ],
+   "answer": 0,
+   "explanation": "A spike is a small experiment to reduce uncertainty so that a story can be estimated."
+  },
+  {
+   "topic": "Agile estimation",
+   "difficulty": "medium",
+   "question": "In Planning Poker, why do all estimators reveal their cards at the same time?",
+   "options": [
+    "To finish the meeting more quickly",
+    "To avoid anchoring on the first or most senior person's estimate",
+    "So the Scrum Master can pick the average",
+    "Because the Product Owner must vote last"
+   ],
+   "answer": 1,
+   "explanation": "Simultaneous reveal gives independent estimates, and differences start a useful discussion."
+  }
+ ]
+}

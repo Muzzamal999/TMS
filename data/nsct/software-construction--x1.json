@@ -1,0 +1,447 @@
+{
+ "section": "software-construction",
+ "questions": [
+  {
+   "topic": "Naming conventions",
+   "difficulty": "easy",
+   "question": "Following common Java naming conventions, which identifier is best for a constant holding the maximum number of login retries?",
+   "options": [
+    "MAX_LOGIN_RETRIES",
+    "maxLoginRetries",
+    "max-login-retries",
+    "LoginRetryLimit"
+   ],
+   "answer": 0,
+   "explanation": "Java constants (static final fields) are written in UPPER_SNAKE_CASE; camelCase is for variables and methods, PascalCase for classes, and hyphens are not legal in identifiers."
+  },
+  {
+   "topic": "Naming conventions",
+   "difficulty": "easy",
+   "question": "PEP 8, the Python style guide, recommends which style for function names?",
+   "options": [
+    "UPPER_CASE, e.g. CALCULATE_GPA",
+    "camelCase, e.g. calculateGpa",
+    "PascalCase, e.g. CalculateGpa",
+    "snake_case, e.g. calculate_gpa"
+   ],
+   "answer": 3,
+   "explanation": "PEP 8 uses lowercase words separated by underscores for functions and variables; PascalCase is reserved for classes."
+  },
+  {
+   "topic": "Clean code",
+   "difficulty": "easy",
+   "question": "According to clean-code guidelines, what is the ideal scope of a single function?",
+   "options": [
+    "It should accept as many parameters as possible for flexibility",
+    "It should contain all logic of its class",
+    "It should do one thing and do it well",
+    "It should handle several related tasks to reduce call overhead"
+   ],
+   "answer": 2,
+   "explanation": "Small functions with a single responsibility are easier to name, read, test and reuse."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "easy",
+   "question": "A method createStudent(name, fatherName, cnic, phone, email, city, program, batch, section) takes nine arguments. Which refactoring most directly addresses this smell?",
+   "options": [
+    "Inline Method",
+    "Introduce Parameter Object",
+    "Pull Up Field",
+    "Replace Exception with Test"
+   ],
+   "answer": 1,
+   "explanation": "A Long Parameter List is fixed by grouping related values into an object, such as a StudentInfo class, and passing that instead."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "easy",
+   "question": "The line if (status == 3) { ... } appears in several places, where 3 means 'shipped'. What is the smell and its usual fix?",
+   "options": [
+    "Dead code; delete the condition",
+    "Magic number; replace it with a named constant or enum such as OrderStatus.SHIPPED",
+    "Speculative generality; remove unused parameters",
+    "Feature envy; move the method to another class"
+   ],
+   "answer": 1,
+   "explanation": "Unexplained literal values are magic numbers; a named constant or enum documents meaning and keeps the value in one place."
+  },
+  {
+   "topic": "Clean code",
+   "difficulty": "easy",
+   "question": "What does the DRY principle stand for?",
+   "options": [
+    "Document Results Yourself",
+    "Design, Review, Yield",
+    "Don't Repeat Yourself",
+    "Do Refactor Yearly"
+   ],
+   "answer": 2,
+   "explanation": "DRY says every piece of knowledge should have a single authoritative representation in the system, avoiding duplicated logic."
+  },
+  {
+   "topic": "Clean code",
+   "difficulty": "easy",
+   "question": "In well-written code, comments should mainly explain:",
+   "options": [
+    "Why the code does something, such as intent or a non-obvious decision",
+    "Code that has been commented out for later",
+    "Who wrote each line and when",
+    "What each line does, restating the code in English"
+   ],
+   "answer": 0,
+   "explanation": "Readable code shows what it does; comments add value by recording intent, reasons and constraints that the code cannot express."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "easy",
+   "question": "Which git command shows which files are modified, staged, or untracked in the working directory?",
+   "options": [
+    "git log",
+    "git show",
+    "git fetch",
+    "git status"
+   ],
+   "answer": 3,
+   "explanation": "git status reports the state of the working tree and the staging area; git log lists commit history."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "easy",
+   "question": "What does git clone <url> do?",
+   "options": [
+    "Copies a remote repository, including its full history, to a new local directory",
+    "Merges the remote main branch into the current branch",
+    "Creates a new empty branch on the remote",
+    "Uploads local commits to the remote repository"
+   ],
+   "answer": 0,
+   "explanation": "git clone creates a local copy of the repository with all commits and sets up 'origin' as the remote."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "easy",
+   "question": "A developer has uncommitted changes but must urgently switch branches to fix a bug. Which command temporarily shelves the changes so they can be restored later?",
+   "options": [
+    "git clean -f",
+    "git rm --cached",
+    "git stash",
+    "git reset --hard"
+   ],
+   "answer": 2,
+   "explanation": "git stash saves uncommitted changes to a stack and restores a clean working tree; git stash pop brings them back."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "easy",
+   "question": "When does a git merge conflict occur?",
+   "options": [
+    "When a commit message exceeds 72 characters",
+    "Whenever two branches have different numbers of commits",
+    "Whenever a branch is merged twice",
+    "When both branches changed the same lines of the same file in different ways"
+   ],
+   "answer": 3,
+   "explanation": "Git merges non-overlapping changes automatically; it stops for manual resolution only when the same region was edited differently on both sides."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "easy",
+   "question": "What is the purpose of a .gitignore file?",
+   "options": [
+    "To list contributors who cannot push",
+    "To list files and patterns git should not track, such as build output and secrets",
+    "To disable hooks for specific commits",
+    "To store ignored merge conflicts"
+   ],
+   "answer": 1,
+   "explanation": "Files matching .gitignore patterns (e.g. target/, node_modules/, .env) are not shown as untracked and are not added by git add."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "medium",
+   "question": "On main with commits A-B, a developer runs: git checkout -b feat, commits C, git checkout main, commits D, then git merge feat (no conflicts). How many commits are reachable from main afterwards, including any merge commit?",
+   "options": [
+    "5",
+    "6",
+    "3",
+    "4"
+   ],
+   "answer": 0,
+   "explanation": "Because both branches advanced, git creates a merge commit M; main then reaches A, B, C, D and M."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "medium",
+   "question": "Branch main points to commit B. Branch feature was created from B and has commits C and D; main has not changed. What does git merge feature do when run on main with default settings?",
+   "options": [
+    "Rebases C and D onto B with new hashes",
+    "Creates a merge commit with parents B and D",
+    "Fast-forwards main to D without creating a merge commit",
+    "Refuses to merge until feature is rebased"
+   ],
+   "answer": 2,
+   "explanation": "Since main is an ancestor of feature, git simply moves the main pointer forward to D."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "medium",
+   "question": "A commit that introduced a bug has already been pushed to the shared main branch. What is the safest way to undo it?",
+   "options": [
+    "Delete the branch and recreate it from a backup",
+    "git commit --amend on the latest commit",
+    "git reset --hard <commit>~1 followed by a force push",
+    "git revert <commit>, which adds a new commit that reverses the changes"
+   ],
+   "answer": 3,
+   "explanation": "Revert preserves shared history, so teammates' clones stay consistent; rewriting pushed history breaks others' work."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "medium",
+   "question": "You edited app.py and staged it with git add, then edited it again. What does running git diff with no arguments show?",
+   "options": [
+    "Nothing, because the file is staged",
+    "Only the second, unstaged edits (working tree vs staging area)",
+    "Only the staged edits",
+    "Both edits compared with the last commit"
+   ],
+   "answer": 1,
+   "explanation": "Plain git diff compares the working tree with the index; git diff --staged compares the index with HEAD."
+  },
+  {
+   "topic": "Dependency management",
+   "difficulty": "medium",
+   "question": "A package.json lists \"axios\": \"^1.4.2\". Which version may npm install when resolving this range?",
+   "options": [
+    "1.4.1",
+    "0.27.2",
+    "1.9.0",
+    "2.0.0"
+   ],
+   "answer": 2,
+   "explanation": "The caret allows any version >=1.4.2 and <2.0.0, i.e. compatible minor and patch updates within major version 1."
+  },
+  {
+   "topic": "Refactoring",
+   "difficulty": "medium",
+   "question": "Which refactoring best simplifies this Python code?\ndef fee(s):\n    if s is not None:\n        if s.enrolled:\n            if not s.scholarship:\n                return 50000\n            else:\n                return 0\n    return None",
+   "options": [
+    "Extract Superclass",
+    "Introduce Null Object for every class",
+    "Replace Inheritance with Delegation",
+    "Replace Nested Conditional with Guard Clauses"
+   ],
+   "answer": 3,
+   "explanation": "Returning early for None and unenrolled students flattens the arrow-shaped nesting into simple sequential checks."
+  },
+  {
+   "topic": "Refactoring",
+   "difficulty": "medium",
+   "question": "A 250-line processOrder() method has blocks separated by comments such as '// validate', '// compute tax' and '// send email'. Which refactoring should be applied first?",
+   "options": [
+    "Inline Method",
+    "Extract Method for each commented block, naming the method after the comment",
+    "Rename the method to processOrderLong",
+    "Convert local variables to global variables"
+   ],
+   "answer": 1,
+   "explanation": "Comment-labelled blocks are natural method boundaries; extracting them makes processOrder() read like a summary."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "medium",
+   "question": "PaymentService.charge() calls a real bank gateway over the network. How should a unit test for charge() handle the gateway?",
+   "options": [
+    "Inject a test double for the gateway through the constructor so the test runs fast and deterministically",
+    "Copy the gateway code into the test class",
+    "Skip testing charge() because it is external",
+    "Call the real gateway with a small amount, such as Rs. 1"
+   ],
+   "answer": 0,
+   "explanation": "Dependency injection lets the test substitute a stub or mock, isolating the unit from slow and unreliable external systems."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "medium",
+   "question": "A test for registerUser() must verify that emailService.sendWelcome() was called exactly once with the new user's address. Which kind of test double is designed for this?",
+   "options": [
+    "A stub that only returns canned values",
+    "A dummy object that is never used",
+    "A mock that records and verifies interactions",
+    "A fake in-memory database"
+   ],
+   "answer": 2,
+   "explanation": "Mocks verify behaviour (calls and arguments); stubs only supply answers and are used for state-based checks."
+  },
+  {
+   "topic": "Error handling",
+   "difficulty": "medium",
+   "question": "What does this Python code print?\ndef f():\n    try:\n        return 1\n    finally:\n        print('F')\nprint(f())",
+   "options": [
+    "Only 1",
+    "Only F",
+    "1, then F",
+    "F, then 1"
+   ],
+   "answer": 3,
+   "explanation": "The finally block runs before the function actually returns, so 'F' is printed first, then the caller prints the returned 1."
+  },
+  {
+   "topic": "Error handling",
+   "difficulty": "medium",
+   "question": "What is printed by this Java code?\ntry {\n  int[] a = new int[2];\n  a[2] = 5;\n  System.out.print(\"A\");\n} catch (ArrayIndexOutOfBoundsException e) {\n  System.out.print(\"B\");\n} finally {\n  System.out.print(\"C\");\n}\nSystem.out.print(\"D\");",
+   "options": [
+    "BCD",
+    "BC",
+    "ACD",
+    "ABCD"
+   ],
+   "answer": 0,
+   "explanation": "a[2] is out of bounds for length 2, so 'A' is skipped, the catch prints B, finally prints C, and execution continues to print D."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "hard",
+   "question": "Feature branch has commits C1 and C2 created on top of B. Meanwhile main moved to A-B-D-E. After running git rebase main on the feature branch with no conflicts, which statement is true?",
+   "options": [
+    "Main is moved to point at C2",
+    "Feature becomes A-B-D-E-C1'-C2', where C1' and C2' are new commits with new hashes",
+    "A merge commit joining E and C2 is created",
+    "Feature becomes A-B-C1-C2-D-E with the original hashes"
+   ],
+   "answer": 1,
+   "explanation": "Rebase replays C1 and C2 on top of E; replayed commits have new parents and therefore new hashes, while main is unchanged."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "hard",
+   "question": "During git rebase main, git stops with a conflict in fees.py. After editing the file to resolve the conflict, which steps correctly continue the rebase?",
+   "options": [
+    "git commit -m 'fix', then git push --force",
+    "git merge --continue, then git add fees.py",
+    "git rebase --abort, then git add fees.py",
+    "git add fees.py, then git rebase --continue"
+   ],
+   "answer": 3,
+   "explanation": "Staging the resolved file marks the conflict as resolved; rebase --continue then applies the remaining commits. --abort would discard the rebase."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "hard",
+   "question": "A local branch has commits A-B-C-D with HEAD at D, and nothing has been pushed. What is the effect of git reset --hard HEAD~2?",
+   "options": [
+    "The branch points to B and C and D's changes remain staged",
+    "The branch points to B and the changes from C and D are removed from the index and working tree, though still recoverable via reflog for a while",
+    "Two new commits are created that undo C and D",
+    "The branch points to C and D's changes stay in the working tree"
+   ],
+   "answer": 1,
+   "explanation": "--hard moves the branch and resets index and working tree; the old commits are unreferenced but reflog can still find them. --soft would keep them staged."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "hard",
+   "question": "A security fix was committed on the develop branch, which also contains several unfinished features. The fix must go to release-2.3 without those features. What is the best approach?",
+   "options": [
+    "git cherry-pick <fix-commit> on release-2.3",
+    "git rebase release-2.3 onto develop",
+    "git merge develop into release-2.3",
+    "git reset release-2.3 to develop"
+   ],
+   "answer": 0,
+   "explanation": "Cherry-pick applies just the chosen commit's changes; merging or resetting would also bring in the unfinished work."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "hard",
+   "question": "A bug exists in the latest commit but not in a release made 64 commits earlier. Using git bisect, at most how many commits must be tested to identify the first bad commit?",
+   "options": [
+    "8",
+    "32",
+    "6",
+    "64"
+   ],
+   "answer": 2,
+   "explanation": "Bisect halves the range each step, so 64 candidates need at most log2(64) = 6 tests."
+  },
+  {
+   "topic": "Dependency management",
+   "difficulty": "hard",
+   "question": "A Maven project declares LibA first and LibB second. LibA directly depends on guava 20.0 and LibB directly depends on guava 31.1. The project itself does not declare guava. Which guava version does Maven put on the classpath?",
+   "options": [
+    "Neither; the build fails with a version conflict error",
+    "Both versions, loaded side by side",
+    "31.1, because Maven always chooses the newest version",
+    "20.0, because both are at the same depth and the first declared path wins"
+   ],
+   "answer": 3,
+   "explanation": "Maven uses 'nearest wins'; when depths tie, the first declaration wins. Teams usually pin the version in dependencyManagement and test compatibility."
+  },
+  {
+   "topic": "CI/CD",
+   "difficulty": "hard",
+   "question": "A bank wants zero-downtime releases with an instant rollback: a complete second production environment runs the new version, and the router switches all traffic at once. Which strategy is this?",
+   "options": [
+    "Rolling update one server at a time",
+    "Blue-green deployment",
+    "Feature branching",
+    "Canary release"
+   ],
+   "answer": 1,
+   "explanation": "Blue-green keeps two identical environments and flips traffic between them, so rollback means switching back. Canary moves only a small share of traffic."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "hard",
+   "question": "A test that checks 'late fee applied after due date' passes on most days but fails near midnight and on the last day of the month. What is the best fix?",
+   "options": [
+    "Inject a clock (time provider) so the test controls the current date instead of calling the system time",
+    "Increase the test's timeout",
+    "Mark the test as ignored permanently",
+    "Rerun the test until it passes"
+   ],
+   "answer": 0,
+   "explanation": "The flakiness comes from hidden dependence on real time; making time an injectable dependency makes the test deterministic."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "hard",
+   "question": "A team's unit tests mock almost every internal class. After a pure refactoring that did not change behaviour, 120 tests fail. What does this most likely indicate?",
+   "options": [
+    "The refactoring must have introduced 120 bugs",
+    "The tests need longer timeouts",
+    "The tests are coupled to implementation details; mocks should mainly be used at system boundaries",
+    "Mocking frameworks are unreliable and should be removed"
+   ],
+   "answer": 2,
+   "explanation": "Over-mocking makes tests check how code is structured rather than what it does, so they break on harmless refactorings."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "hard",
+   "question": "A Java class HttpRequest has 2 required and 10 optional settings, and the team has written many overloaded constructors. Which pattern best fixes this?",
+   "options": [
+    "Observer, to notify each field",
+    "Builder, with chained setters for optional fields and a build() method",
+    "Template Method, to define constructor steps",
+    "Singleton, to share one request"
+   ],
+   "answer": 1,
+   "explanation": "Builder avoids the telescoping-constructor problem and produces readable, valid immutable objects."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "hard",
+   "question": "A file stream may need any combination of logging, compression and encryption. Using subclasses would need a class for each combination. How many combination subclasses does Decorator avoid, and why does it work?",
+   "options": [
+    "3 combinations; decorators replace inheritance with static methods",
+    "6 combinations; decorators are created by a factory",
+    "8 combinations; decorators wrap the stream at run time and can be stacked in any order",
+    "4 combinations; decorators merge features into one class"
+   ],
+   "answer": 2,
+   "explanation": "Three optional features give 2^3 = 8 combinations; with Decorator you write only 3 wrapper classes and compose them at run time."
+  }
+ ]
+}

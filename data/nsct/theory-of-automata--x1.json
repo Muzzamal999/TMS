@@ -1,0 +1,460 @@
+{
+ "section": "theory-of-automata",
+ "questions": [
+  {
+   "topic": "Finite automata",
+   "difficulty": "easy",
+   "question": "Which of the following is NOT one of the five components in the formal definition of a DFA?",
+   "options": [
+    "A finite set of states Q",
+    "A transition function δ",
+    "A stack alphabet Γ",
+    "A set of accept states F"
+   ],
+   "answer": 2,
+   "explanation": "A DFA is the 5-tuple (Q, Σ, δ, q0, F); a stack alphabet belongs to the definition of a pushdown automaton."
+  },
+  {
+   "topic": "Regular expressions",
+   "difficulty": "easy",
+   "question": "Which string belongs to the language of the regular expression (ab)*?",
+   "options": [
+    "aba",
+    "ba",
+    "abab",
+    "abb"
+   ],
+   "answer": 2,
+   "explanation": "(ab)* matches zero or more repetitions of the block \"ab\", so \"abab\" (two blocks) is in the language."
+  },
+  {
+   "topic": "NFA",
+   "difficulty": "easy",
+   "question": "In an ε-NFA, what does an ε-transition allow the machine to do?",
+   "options": [
+    "Reject the input immediately",
+    "Change state without consuming any input symbol",
+    "Read two symbols in one step",
+    "Push a symbol onto a stack"
+   ],
+   "answer": 1,
+   "explanation": "An ε-move lets the automaton move between states without reading input, which adds convenience but not extra power."
+  },
+  {
+   "topic": "Regular languages",
+   "difficulty": "easy",
+   "question": "For any language L, the Kleene star L* always contains which string?",
+   "options": [
+    "The empty string ε",
+    "The longest string of L",
+    "Every string over the alphabet",
+    "Only strings of even length"
+   ],
+   "answer": 0,
+   "explanation": "L* is the union of L^0, L^1, L^2, ..., and L^0 = {ε}, so ε is always in L*."
+  },
+  {
+   "topic": "Chomsky hierarchy",
+   "difficulty": "easy",
+   "question": "Type 3 grammars in the Chomsky hierarchy generate which class of languages?",
+   "options": [
+    "Regular languages",
+    "Context-free languages",
+    "Context-sensitive languages",
+    "Recursively enumerable languages"
+   ],
+   "answer": 0,
+   "explanation": "Type 3 (right- or left-linear) grammars generate exactly the regular languages."
+  },
+  {
+   "topic": "Chomsky hierarchy",
+   "difficulty": "easy",
+   "question": "Which machine model accepts exactly the context-sensitive (Type 1) languages?",
+   "options": [
+    "Deterministic finite automaton",
+    "Pushdown automaton",
+    "Linear bounded automaton",
+    "Mealy machine"
+   ],
+   "answer": 2,
+   "explanation": "A linear bounded automaton is a Turing machine whose tape is limited to the input length; it recognizes the Type 1 languages."
+  },
+  {
+   "topic": "Ambiguity",
+   "difficulty": "easy",
+   "question": "A context-free grammar is called ambiguous when:",
+   "options": [
+    "It contains ε-productions",
+    "It has more than one start symbol",
+    "It generates an infinite language",
+    "Some string has two or more different leftmost derivations"
+   ],
+   "answer": 3,
+   "explanation": "Ambiguity means at least one string has more than one parse tree, equivalently more than one leftmost derivation."
+  },
+  {
+   "topic": "Normal forms",
+   "difficulty": "easy",
+   "question": "In Chomsky Normal Form (CNF), every production (other than S → ε) has which form?",
+   "options": [
+    "A → aBC only",
+    "A → Ba or A → ε",
+    "A → BC or A → a",
+    "A → α for any string α"
+   ],
+   "answer": 2,
+   "explanation": "CNF allows exactly two variables or a single terminal on the right-hand side."
+  },
+  {
+   "topic": "Normal forms",
+   "difficulty": "easy",
+   "question": "In Greibach Normal Form (GNF), every production has which form?",
+   "options": [
+    "A → BC, where B and C are variables",
+    "A → αa, where α is a string of terminals",
+    "A → aα, where a is a terminal and α is a string of variables",
+    "A → B, where B is a single variable"
+   ],
+   "answer": 2,
+   "explanation": "GNF requires each right-hand side to start with exactly one terminal followed by zero or more variables."
+  },
+  {
+   "topic": "Pushdown automata",
+   "difficulty": "easy",
+   "question": "A pushdown automaton can accept its input in which two standard ways?",
+   "options": [
+    "By full stack or by halting",
+    "By reading a blank or by looping",
+    "By rejecting state or by full tape",
+    "By final state or by empty stack"
+   ],
+   "answer": 3,
+   "explanation": "PDAs accept by entering a final state or by emptying the stack; both modes define the same class of languages."
+  },
+  {
+   "topic": "Closure properties",
+   "difficulty": "easy",
+   "question": "Context-free languages are NOT closed under which operation?",
+   "options": [
+    "Intersection",
+    "Union",
+    "Concatenation",
+    "Kleene star"
+   ],
+   "answer": 0,
+   "explanation": "The intersection of two CFLs can be non-context-free, for example {a^n b^n c^m} ∩ {a^m b^n c^n}."
+  },
+  {
+   "topic": "Pumping lemma",
+   "difficulty": "easy",
+   "question": "What is the pumping lemma for regular languages mainly used for?",
+   "options": [
+    "Converting an NFA into a DFA",
+    "Minimizing the states of a DFA",
+    "Proving that a language is regular",
+    "Proving that a given language is not regular"
+   ],
+   "answer": 3,
+   "explanation": "Every regular language satisfies the pumping property, so showing a language violates it proves the language is not regular."
+  },
+  {
+   "topic": "DFA tracing",
+   "difficulty": "medium",
+   "question": "A DFA over {0, 1} has start state q0 and accept state q2 with transitions: q0: 0→q0, 1→q1; q1: 0→q2, 1→q1; q2: 0→q0, 1→q1. Which input is REJECTED?",
+   "options": [
+    "1010",
+    "1001",
+    "0110",
+    "110"
+   ],
+   "answer": 1,
+   "explanation": "1001 goes q1, q2, q0, q1 and ends in a non-accepting state; the others end in q2 because they end in \"10\"."
+  },
+  {
+   "topic": "DFA design",
+   "difficulty": "medium",
+   "question": "What is the minimum number of states of a DFA over {a, b} that accepts all strings containing the substring \"abb\"?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "answer": 1,
+   "explanation": "States track the longest matched prefix of abb (none, a, ab) plus one accepting state for \"found\", giving 4."
+  },
+  {
+   "topic": "DFA design",
+   "difficulty": "medium",
+   "question": "A DFA reads binary numbers most significant bit first and accepts those divisible by 5. What is the minimum number of states?",
+   "options": [
+    "3",
+    "6",
+    "5",
+    "10"
+   ],
+   "answer": 2,
+   "explanation": "The state stores the value mod 5 (new = 2·old + bit mod 5); all 5 remainders are distinguishable."
+  },
+  {
+   "topic": "Regular expressions",
+   "difficulty": "medium",
+   "question": "Which string is NOT in the language of the regular expression (a|ba)*b*?",
+   "options": [
+    "abab",
+    "baab",
+    "bbb",
+    "abba"
+   ],
+   "answer": 3,
+   "explanation": "Since abba ends in a, the whole string must come from (a|ba)*, but after the first a the substring bb can't be built from a and ba blocks."
+  },
+  {
+   "topic": "Context-free grammars",
+   "difficulty": "medium",
+   "question": "Which string can NOT be derived from S → aSa | bSb | a | b | ε?",
+   "options": [
+    "abba",
+    "abab",
+    "aba",
+    "bab"
+   ],
+   "answer": 1,
+   "explanation": "The grammar generates exactly the palindromes over {a, b}, and abab is not a palindrome."
+  },
+  {
+   "topic": "Context-free grammars",
+   "difficulty": "medium",
+   "question": "Which grammar generates L = {a^n b^(2n) | n ≥ 0}?",
+   "options": [
+    "S → aaSb | ε",
+    "S → aSb | bb",
+    "S → aSbb | ε",
+    "S → abSb | ε"
+   ],
+   "answer": 2,
+   "explanation": "Each use of S → aSbb adds one a and two matching b's around the centre."
+  },
+  {
+   "topic": "Derivations",
+   "difficulty": "medium",
+   "question": "Using S → AB, A → aA | a, B → b, how many derivation steps does a leftmost derivation of \"aab\" take?",
+   "options": [
+    "4",
+    "3",
+    "5",
+    "6"
+   ],
+   "answer": 0,
+   "explanation": "S ⇒ AB ⇒ aAB ⇒ aaB ⇒ aab uses four production applications."
+  },
+  {
+   "topic": "Normal forms",
+   "difficulty": "medium",
+   "question": "For a grammar in Chomsky Normal Form, how many steps does a derivation of a string of length n (n ≥ 1) take?",
+   "options": [
+    "n",
+    "2n",
+    "n²",
+    "2n − 1"
+   ],
+   "answer": 3,
+   "explanation": "It needs n − 1 applications of A → BC to create n variables and n applications of A → a to make terminals."
+  },
+  {
+   "topic": "NFA to DFA",
+   "difficulty": "medium",
+   "question": "An NFA over {a, b} accepts strings ending in \"ab\": q0 on a → {q0, q1}, q0 on b → {q0}, q1 on b → {q2}, q2 is accepting. How many reachable states does the subset construction produce?",
+   "options": [
+    "3",
+    "2",
+    "4",
+    "8"
+   ],
+   "answer": 0,
+   "explanation": "Starting at {q0}, the reachable subsets are {q0}, {q0, q1} and {q0, q2}; no other subset is reached."
+  },
+  {
+   "topic": "Closure properties",
+   "difficulty": "medium",
+   "question": "If L is a regular language, which language is ALWAYS regular as well?",
+   "options": [
+    "{ww | w ∈ L}",
+    "{w ∈ L | |w| is prime}",
+    "L ∩ {a^n b^n | n ≥ 0}",
+    "The reversal L^R"
+   ],
+   "answer": 3,
+   "explanation": "Regular languages are closed under reversal: reverse all edges of an automaton and swap start/accept roles."
+  },
+  {
+   "topic": "Closure properties",
+   "difficulty": "medium",
+   "question": "L1 is context-free and L2 is regular. What can be said about L1 ∩ L2?",
+   "options": [
+    "It is always regular",
+    "It is always context-free",
+    "It may not be context-free",
+    "It is always finite"
+   ],
+   "answer": 1,
+   "explanation": "Run a PDA for L1 and a DFA for L2 in parallel (product construction); the result is a PDA."
+  },
+  {
+   "topic": "Pushdown automata",
+   "difficulty": "medium",
+   "question": "A PDA for {a^n b^n | n ≥ 1} pushes one symbol for each a. What should it do while reading the b's?",
+   "options": [
+    "Push one more symbol for each b",
+    "Ignore the stack and just count b's in states",
+    "Pop one symbol for each b and accept when the stack returns to its bottom marker at the end",
+    "Pop all symbols on the first b"
+   ],
+   "answer": 2,
+   "explanation": "Matching each b with one popped symbol checks that the counts are equal."
+  },
+  {
+   "topic": "Pumping lemma",
+   "difficulty": "hard",
+   "question": "To show L = {a^n b^n c^n} is not context-free, we pump s = a^p b^p c^p written as uvxyz with |vxy| ≤ p and |vy| ≥ 1. Why does every split fail?",
+   "options": [
+    "vxy can touch at most two of the three blocks, so pumping changes at most two of the counts and breaks equality",
+    "v and y must both be empty, which is not allowed",
+    "vxy must lie entirely inside the block of c's",
+    "Pumping always produces a string with letters out of order"
+   ],
+   "answer": 0,
+   "explanation": "Because |vxy| ≤ p, it can't span a's, b's and c's together; uv²xy²z then has unequal counts (or wrong order), so it is not in L."
+  },
+  {
+   "topic": "Language classes",
+   "difficulty": "hard",
+   "question": "Which language is context-free but NOT regular?",
+   "options": [
+    "{a^n b^n c^n | n ≥ 0}",
+    "{ww^R | w ∈ {a, b}*}",
+    "{ww | w ∈ {a, b}*}",
+    "{a^n b^m | n, m ≥ 0}"
+   ],
+   "answer": 1,
+   "explanation": "Even-length palindromes need a stack to match the reversed half; a^n b^m is regular and the other two are not context-free."
+  },
+  {
+   "topic": "Language classes",
+   "difficulty": "hard",
+   "question": "Which language over {a, b} is regular?",
+   "options": [
+    "{w | w has equal numbers of a's and b's}",
+    "{w | the number of occurrences of \"ab\" equals the number of occurrences of \"ba\"}",
+    "{a^n b^n | n ≥ 0}",
+    "{a^(n²) | n ≥ 0}"
+   ],
+   "answer": 1,
+   "explanation": "The counts of ab and ba differ by at most one and are equal exactly when the first and last symbols are the same, which a DFA checks easily."
+  },
+  {
+   "topic": "DFA design",
+   "difficulty": "hard",
+   "question": "What is the minimum number of states of a DFA over {a, b} accepting strings where the number of a's is even AND the number of b's is divisible by 3?",
+   "options": [
+    "5",
+    "4",
+    "8",
+    "6"
+   ],
+   "answer": 3,
+   "explanation": "The product of a mod-2 counter and a mod-3 counter gives 2 × 3 = 6 states, all pairwise distinguishable."
+  },
+  {
+   "topic": "DFA minimization",
+   "difficulty": "hard",
+   "question": "A DFA over {0, 1} has start A and only accept state D, with A: 0→B, 1→C; B: 0→B, 1→D; C: 0→B, 1→C; D: 0→B, 1→C. After minimization, how many states remain?",
+   "options": [
+    "2, because A, B and C are equivalent",
+    "3, because A and C are equivalent",
+    "4, because no states are equivalent",
+    "3, because B and C are equivalent"
+   ],
+   "answer": 1,
+   "explanation": "A and C are both non-accepting with identical transitions (0→B, 1→C), so they merge; B is distinguished from A by input 1, and D is the only accepting state."
+  },
+  {
+   "topic": "NFA to DFA",
+   "difficulty": "hard",
+   "question": "An NFA with 4 states accepts strings over {a, b} whose third symbol from the end is a. How many states does the MINIMAL equivalent DFA have?",
+   "options": [
+    "4",
+    "8",
+    "16",
+    "6"
+   ],
+   "answer": 1,
+   "explanation": "The DFA must remember the last three symbols, giving 2^3 = 8 distinguishable states, an exponential blow-up over the NFA."
+  },
+  {
+   "topic": "Rice's theorem",
+   "difficulty": "hard",
+   "question": "For an arbitrary Turing machine M, which question is decidable?",
+   "options": [
+    "Does M have more than 10 states?",
+    "Is L(M) empty?",
+    "Is L(M) regular?",
+    "Does M halt on every input?"
+   ],
+   "answer": 0,
+   "explanation": "Counting states is a syntactic property of the machine's description; the others are non-trivial properties of the language or behaviour and are undecidable."
+  },
+  {
+   "topic": "Halting problem",
+   "difficulty": "hard",
+   "question": "Suppose H decides halting. Build D(⟨M⟩): run H on (M, ⟨M⟩); if H says halts, loop forever, else halt. What happens when D runs on ⟨D⟩?",
+   "options": [
+    "D always halts, so H is correct",
+    "D loops forever, which is consistent with H",
+    "D halts exactly when it does not halt, a contradiction, so H can't exist",
+    "D rejects ⟨D⟩, which proves the language is regular"
+   ],
+   "answer": 2,
+   "explanation": "If H says D halts on ⟨D⟩, D loops; if H says it loops, D halts. Either way H is wrong."
+  },
+  {
+   "topic": "Reductions",
+   "difficulty": "hard",
+   "question": "Language A is mapping-reducible to language B (A ≤m B) and A is known to be undecidable. What can we conclude?",
+   "options": [
+    "B is undecidable",
+    "B is decidable",
+    "A becomes decidable",
+    "Nothing about B can be concluded"
+   ],
+   "answer": 0,
+   "explanation": "If B were decidable, the reduction plus B's decider would decide A, which is impossible."
+  },
+  {
+   "topic": "Decidability",
+   "difficulty": "hard",
+   "question": "A_TM = {⟨M, w⟩ | M accepts w} is recursively enumerable but not decidable. What follows about its complement?",
+   "options": [
+    "It is decidable",
+    "It is regular",
+    "It is recursively enumerable but not decidable",
+    "It is not recursively enumerable"
+   ],
+   "answer": 3,
+   "explanation": "If both a language and its complement were RE, the language would be decidable; so the complement of A_TM is not RE."
+  },
+  {
+   "topic": "Deterministic PDAs",
+   "difficulty": "hard",
+   "question": "Which language can be accepted by a deterministic PDA?",
+   "options": [
+    "{wcw^R | w ∈ {a, b}*}",
+    "{ww^R | w ∈ {a, b}*}",
+    "{a^n b^n} ∪ {a^n b^(2n)}",
+    "{a^n b^n c^n | n ≥ 0}"
+   ],
+   "answer": 0,
+   "explanation": "The marker c tells the machine exactly when to switch from pushing to popping; the even palindromes need a nondeterministic guess of the middle."
+  }
+ ]
+}

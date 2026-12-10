@@ -1,0 +1,460 @@
+{
+ "section": "parallel-distributed-computing",
+ "questions": [
+  {
+   "topic": "Flynn's taxonomy",
+   "difficulty": "easy",
+   "question": "A traditional single-core processor executing one instruction stream on one data stream belongs to which Flynn category?",
+   "options": [
+    "SIMD",
+    "MISD",
+    "MIMD",
+    "SISD"
+   ],
+   "answer": 3,
+   "explanation": "Single Instruction, Single Data describes a classic sequential uniprocessor."
+  },
+  {
+   "topic": "Flynn's taxonomy",
+   "difficulty": "easy",
+   "question": "A multicore CPU where each core runs a different thread on different data is an example of:",
+   "options": [
+    "SISD",
+    "SIMD",
+    "MISD",
+    "MIMD"
+   ],
+   "answer": 3,
+   "explanation": "Multiple Instruction, Multiple Data: each core has its own instruction stream and data."
+  },
+  {
+   "topic": "Memory architectures",
+   "difficulty": "easy",
+   "question": "In a shared-memory parallel system:",
+   "options": [
+    "All processors access a common address space",
+    "Each processor can only access its own private memory",
+    "Processors communicate only by sending messages",
+    "There is no cache in any processor"
+   ],
+   "answer": 0,
+   "explanation": "Threads communicate by reading and writing shared variables, as in OpenMP programs."
+  },
+  {
+   "topic": "Memory architectures",
+   "difficulty": "easy",
+   "question": "In a distributed-memory system such as a cluster, how do processes normally exchange data?",
+   "options": [
+    "By explicit message passing over a network",
+    "By writing to a single shared address space",
+    "By sharing one register file",
+    "By using the same program counter"
+   ],
+   "answer": 0,
+   "explanation": "Each node has its own memory, so data moves through messages, for example with MPI."
+  },
+  {
+   "topic": "Performance metrics",
+   "difficulty": "easy",
+   "question": "How is the speedup of a parallel program on p processors defined?",
+   "options": [
+    "Serial execution time divided by parallel execution time",
+    "Parallel time divided by serial time",
+    "Number of processors divided by parallel time",
+    "Serial time multiplied by the number of processors"
+   ],
+   "answer": 0,
+   "explanation": "S(p) = T1 / Tp; a larger value means a faster parallel run."
+  },
+  {
+   "topic": "Performance metrics",
+   "difficulty": "easy",
+   "question": "How is parallel efficiency defined?",
+   "options": [
+    "Speedup divided by the number of processors",
+    "Number of processors divided by speedup",
+    "Serial time minus parallel time",
+    "Speedup multiplied by the number of processors"
+   ],
+   "answer": 0,
+   "explanation": "E = S / p, which is 1 (100%) for ideal linear speedup."
+  },
+  {
+   "topic": "OpenMP",
+   "difficulty": "easy",
+   "question": "What does #pragma omp critical guarantee for the block that follows it?",
+   "options": [
+    "The block runs only on the master thread",
+    "Only one thread at a time executes the block",
+    "The block is skipped by all threads",
+    "Every thread runs the block twice"
+   ],
+   "answer": 1,
+   "explanation": "A critical section provides mutual exclusion among the threads of the team."
+  },
+  {
+   "topic": "OpenMP",
+   "difficulty": "easy",
+   "question": "Which OpenMP function returns the calling thread's ID within its team?",
+   "options": [
+    "omp_get_thread_num()",
+    "omp_get_num_threads()",
+    "omp_get_max_threads()",
+    "omp_set_num_threads()"
+   ],
+   "answer": 0,
+   "explanation": "omp_get_thread_num() returns 0 to n−1; omp_get_num_threads() returns the team size."
+  },
+  {
+   "topic": "MPI",
+   "difficulty": "easy",
+   "question": "What does MPI_Comm_rank return?",
+   "options": [
+    "The total number of processes",
+    "The calling process's rank within the communicator",
+    "The size of the message buffer",
+    "The ID of the network card"
+   ],
+   "answer": 1,
+   "explanation": "Ranks run from 0 to size − 1 and are often used to divide work."
+  },
+  {
+   "topic": "MPI",
+   "difficulty": "easy",
+   "question": "What does MPI_Bcast do?",
+   "options": [
+    "Collects data from all processes to the root",
+    "Sends a message to exactly one process",
+    "Sends the same data from a root process to all processes in the communicator",
+    "Combines values from all processes using an operation"
+   ],
+   "answer": 2,
+   "explanation": "Broadcast is a one-to-all collective."
+  },
+  {
+   "topic": "MPI",
+   "difficulty": "easy",
+   "question": "What does MPI_Reduce do?",
+   "options": [
+    "Copies the root's data to every process",
+    "Combines a value from every process using an operation such as sum and puts the result on the root",
+    "Splits an array into equal parts for each process",
+    "Blocks until all processes reach the same point"
+   ],
+   "answer": 1,
+   "explanation": "Reduce is an all-to-one collective that applies an operation like MPI_SUM or MPI_MAX."
+  },
+  {
+   "topic": "Synchronization",
+   "difficulty": "easy",
+   "question": "What is the main purpose of a mutex lock?",
+   "options": [
+    "To make threads run faster",
+    "To ensure mutual exclusion on a shared resource",
+    "To send messages between nodes",
+    "To divide loop iterations among threads"
+   ],
+   "answer": 1,
+   "explanation": "Only the thread holding the mutex can enter the protected critical section."
+  },
+  {
+   "topic": "Performance metrics",
+   "difficulty": "medium",
+   "question": "A job takes 120 s on one processor and 20 s on 8 processors. What are the speedup and efficiency?",
+   "options": [
+    "Speedup 6, efficiency 75%",
+    "Speedup 8, efficiency 100%",
+    "Speedup 6, efficiency 60%",
+    "Speedup 0.17, efficiency 2%"
+   ],
+   "answer": 0,
+   "explanation": "S = 120 / 20 = 6 and E = 6 / 8 = 0.75."
+  },
+  {
+   "topic": "Amdahl's law",
+   "difficulty": "medium",
+   "question": "95% of a program is perfectly parallelizable. What speedup does Amdahl's law predict on 16 processors?",
+   "options": [
+    "About 15.2",
+    "16",
+    "About 9.1",
+    "About 12.3"
+   ],
+   "answer": 2,
+   "explanation": "S = 1 / (0.05 + 0.95/16) = 1 / 0.109 ≈ 9.14."
+  },
+  {
+   "topic": "Gustafson's law",
+   "difficulty": "medium",
+   "question": "The serial fraction of a scaled workload is 0.2. What scaled speedup does Gustafson's law give on 16 processors?",
+   "options": [
+    "4.0",
+    "13",
+    "16",
+    "12.8"
+   ],
+   "answer": 1,
+   "explanation": "S = p − s(p − 1) = 16 − 0.2 × 15 = 13."
+  },
+  {
+   "topic": "Logical clocks",
+   "difficulty": "medium",
+   "question": "A process's Lamport clock is 4. It receives a message timestamped 7. What is its clock after the receive event?",
+   "options": [
+    "5",
+    "7",
+    "11",
+    "8"
+   ],
+   "answer": 3,
+   "explanation": "On receive, L = max(local, received) + 1 = max(4, 7) + 1 = 8."
+  },
+  {
+   "topic": "Vector clocks",
+   "difficulty": "medium",
+   "question": "Two events have vector timestamps [2, 3, 1] and [3, 1, 2]. How are they related?",
+   "options": [
+    "They are concurrent",
+    "The first happened before the second",
+    "The second happened before the first",
+    "They are the same event"
+   ],
+   "answer": 0,
+   "explanation": "Neither vector is ≤ the other in every component (3 > 1 but 2 < 3), so neither causally precedes the other."
+  },
+  {
+   "topic": "Vector clocks",
+   "difficulty": "medium",
+   "question": "Process P2 (second component) has vector clock [1, 2, 0] and receives a message stamped [3, 0, 1]. What is its clock after the receive?",
+   "options": [
+    "[3, 2, 1]",
+    "[3, 3, 1]",
+    "[4, 3, 1]",
+    "[3, 3, 2]"
+   ],
+   "answer": 1,
+   "explanation": "Take the component-wise max [3, 2, 1], then increment P2's own entry to get [3, 3, 1]."
+  },
+  {
+   "topic": "OpenMP",
+   "difficulty": "medium",
+   "question": "How many lines does this code print?\n#pragma omp parallel num_threads(4)\n{\n  printf(\"hi\\n\");\n}",
+   "options": [
+    "1",
+    "4",
+    "2",
+    "It depends on the number of CPU cores only"
+   ],
+   "answer": 1,
+   "explanation": "Each of the 4 team threads runs the parallel block once."
+  },
+  {
+   "topic": "OpenMP scheduling",
+   "difficulty": "medium",
+   "question": "A loop of 16 iterations (0 to 15) uses #pragma omp parallel for schedule(static, 2) with 4 threads. Which iterations does thread 1 run?",
+   "options": [
+    "4, 5, 6, 7",
+    "1, 5, 9, 13",
+    "2, 3, 4, 5",
+    "2, 3, 10, 11"
+   ],
+   "answer": 3,
+   "explanation": "Chunks of 2 are dealt round-robin: thread 1 gets chunk 1 (2, 3) and chunk 5 (10, 11)."
+  },
+  {
+   "topic": "MPI",
+   "difficulty": "medium",
+   "question": "Four processes each call MPI_Reduce with their value equal to rank + 1 and operation MPI_SUM to root 0. What does the root receive?",
+   "options": [
+    "4",
+    "6",
+    "10",
+    "24"
+   ],
+   "answer": 2,
+   "explanation": "1 + 2 + 3 + 4 = 10."
+  },
+  {
+   "topic": "MPI",
+   "difficulty": "medium",
+   "question": "Root has an array of 12 integers and calls MPI_Scatter with 4 processes, sending equal parts. How many integers does each process receive?",
+   "options": [
+    "12",
+    "4",
+    "48",
+    "3"
+   ],
+   "answer": 3,
+   "explanation": "Scatter splits the root's buffer into 12 / 4 = 3 elements per process, including the root."
+  },
+  {
+   "topic": "Race conditions",
+   "difficulty": "medium",
+   "question": "Shared x = 0. Two threads each run x = x + 1 once with no synchronization. Which final values of x are possible?",
+   "options": [
+    "Only 2",
+    "0, 1 or 2",
+    "Only 1",
+    "1 or 2"
+   ],
+   "answer": 3,
+   "explanation": "If both read 0 before either writes, one update is lost and x = 1; otherwise x = 2."
+  },
+  {
+   "topic": "Replication",
+   "difficulty": "medium",
+   "question": "A key-value store keeps N = 5 replicas. Which read/write quorum setting guarantees every read sees the latest write?",
+   "options": [
+    "W = 2, R = 3",
+    "W = 1, R = 1",
+    "W = 3, R = 3",
+    "W = 2, R = 2"
+   ],
+   "answer": 2,
+   "explanation": "Quorums overlap when R + W > N; only 3 + 3 = 6 exceeds 5."
+  },
+  {
+   "topic": "Amdahl's law",
+   "difficulty": "hard",
+   "question": "What fraction of a program must be parallelizable to reach a speedup of 10 on 20 processors under Amdahl's law?",
+   "options": [
+    "About 90.0%",
+    "About 99.0%",
+    "About 94.7%",
+    "About 50.0%"
+   ],
+   "answer": 2,
+   "explanation": "1 / (s + (1 − s)/20) = 10 gives 19s = 1, so s ≈ 5.26% serial and 94.7% parallel."
+  },
+  {
+   "topic": "Gustafson's law",
+   "difficulty": "hard",
+   "question": "A research group at a university runs larger climate grids as they get more nodes, keeping runtime about constant. Why is Gustafson's law a better model than Amdahl's here?",
+   "options": [
+    "Gustafson's law ignores the serial part completely",
+    "Amdahl's law only applies to GPUs",
+    "Amdahl assumes a fixed problem size, while Gustafson assumes the parallel work grows with the processor count",
+    "Gustafson's law always predicts lower speedup"
+   ],
+   "answer": 2,
+   "explanation": "With scaled workloads the serial share of total work shrinks, so speedup can grow nearly linearly."
+  },
+  {
+   "topic": "Performance metrics",
+   "difficulty": "hard",
+   "question": "A task takes 100 s serially. On p processors it takes 100/p + 2·log2(p) seconds. What is the efficiency on 16 processors?",
+   "options": [
+    "About 0.86",
+    "About 0.70",
+    "About 0.44",
+    "About 0.25"
+   ],
+   "answer": 2,
+   "explanation": "Tp = 6.25 + 8 = 14.25 s, speedup ≈ 7.02, and efficiency ≈ 7.02 / 16 ≈ 0.44."
+  },
+  {
+   "topic": "Vector clocks",
+   "difficulty": "hard",
+   "question": "Events have vector timestamps e1 = [1,0,0], e2 = [2,1,0], e3 = [0,0,1], e4 = [2,1,2]. Which pair is concurrent?",
+   "options": [
+    "e1 and e4",
+    "e2 and e3",
+    "e3 and e4",
+    "e1 and e2"
+   ],
+   "answer": 1,
+   "explanation": "e2 has a larger first entry and e3 a larger third entry, so neither precedes the other; all other pairs are ordered."
+  },
+  {
+   "topic": "Logical clocks",
+   "difficulty": "hard",
+   "question": "Clocks start at 0 and increase by 1 before each event. P1 has events a, b, then sends m. P2 has event x, then receives m, then event y. What is y's Lamport timestamp?",
+   "options": [
+    "3",
+    "4",
+    "6",
+    "5"
+   ],
+   "answer": 3,
+   "explanation": "The send is 3, x is 1, the receive is max(1, 3) + 1 = 4, so y is 5."
+  },
+  {
+   "topic": "Consensus",
+   "difficulty": "hard",
+   "question": "In Paxos phase 1, a proposer gets promises from a majority, and some acceptors report values they already accepted. What must the proposer do in phase 2?",
+   "options": [
+    "Propose its own original value regardless",
+    "Propose the value reported by most acceptors",
+    "Propose the value with the highest proposal number among those reported",
+    "Restart phase 1 with a lower number"
+   ],
+   "answer": 2,
+   "explanation": "Adopting the highest-numbered accepted value ensures a value that may already be chosen is not changed."
+  },
+  {
+   "topic": "Consensus",
+   "difficulty": "hard",
+   "question": "In Raft, why can a server with a stale log never become leader?",
+   "options": [
+    "Voters refuse candidates whose log is less up to date than their own, and a majority holds every committed entry",
+    "Stale servers are removed from the cluster permanently",
+    "The leader is always the server with the lowest ID",
+    "Candidates must contact every server, not just a majority"
+   ],
+   "answer": 0,
+   "explanation": "Any majority overlaps the majority that stored each committed entry, so a stale candidate can't collect enough votes."
+  },
+  {
+   "topic": "Consensus",
+   "difficulty": "hard",
+   "question": "A team grows its Raft cluster from 5 to 6 servers to improve fault tolerance. What is the effect?",
+   "options": [
+    "It now tolerates 3 failures",
+    "It now tolerates only 1 failure",
+    "No gain: both tolerate 2 failures, and 6 needs a larger majority of 4",
+    "Leader election no longer needs a majority"
+   ],
+   "answer": 2,
+   "explanation": "Majority of 6 is 4, so it tolerates 6 − 4 = 2 failures, the same as 5 servers; odd sizes are preferred."
+  },
+  {
+   "topic": "Replication",
+   "difficulty": "hard",
+   "question": "A replicated store has N = 7 replicas and uses write quorum W = 5. What is the smallest read quorum R that guarantees reads see the latest write?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "explanation": "Strong reads need R + W > N, so R > 2, giving R = 3."
+  },
+  {
+   "topic": "CAP theorem",
+   "difficulty": "hard",
+   "question": "Which application is the most reasonable choice for an AP (available, eventually consistent) design during network partitions?",
+   "options": [
+    "Airline seat booking that must never overbook",
+    "Cash withdrawals from a bank account",
+    "Issuing unique national ID numbers",
+    "Like counts on a social media feed"
+   ],
+   "answer": 3,
+   "explanation": "A briefly stale like count is harmless, while the others need strong consistency to avoid serious errors."
+  },
+  {
+   "topic": "OpenMP",
+   "difficulty": "hard",
+   "question": "What is wrong with this loop?\n#pragma omp parallel for\nfor (int i = 1; i < n; i++)\n  a[i] = a[i-1] + b[i];",
+   "options": [
+    "Each iteration depends on the previous one, so parallel threads read values not yet computed",
+    "The loop variable i must be declared shared",
+    "OpenMP can't parallelize loops that start at 1",
+    "b[i] causes a race because it is read by many threads"
+   ],
+   "answer": 0,
+   "explanation": "This loop-carried dependence (a prefix sum) makes results wrong when iterations run out of order; it needs a scan algorithm instead."
+  }
+ ]
+}

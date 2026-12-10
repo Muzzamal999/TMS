@@ -1,0 +1,655 @@
+{
+ "section": "artificial-intelligence",
+ "questions": [
+  {
+   "topic": "Foundations of AI",
+   "difficulty": "easy",
+   "question": "Who proposed the 'Imitation Game', now known as the Turing Test, in his 1950 paper 'Computing Machinery and Intelligence'?",
+   "options": [
+    "Alan Turing",
+    "John McCarthy",
+    "Marvin Minsky",
+    "Herbert Simon"
+   ],
+   "answer": 0,
+   "explanation": "Alan Turing described the Imitation Game in 1950 as an operational test of machine intelligence."
+  },
+  {
+   "topic": "Foundations of AI",
+   "difficulty": "easy",
+   "question": "The term 'Artificial Intelligence' was coined for the 1956 Dartmouth workshop by which researcher?",
+   "options": [
+    "Alan Turing",
+    "John McCarthy",
+    "Claude Shannon",
+    "Allen Newell"
+   ],
+   "answer": 1,
+   "explanation": "John McCarthy used the term in the 1955 proposal for the Dartmouth summer workshop held in 1956."
+  },
+  {
+   "topic": "Foundations of AI",
+   "difficulty": "easy",
+   "question": "Among the four classic approaches to defining AI, the Turing Test belongs to which one?",
+   "options": [
+    "Thinking humanly",
+    "Thinking rationally",
+    "Acting humanly",
+    "Acting rationally"
+   ],
+   "answer": 2,
+   "explanation": "The Turing Test judges whether a machine's behaviour is indistinguishable from a human's, which is the 'acting humanly' approach."
+  },
+  {
+   "topic": "Foundations of AI",
+   "difficulty": "easy",
+   "question": "Compared with the standard Turing Test, the 'Total Turing Test' additionally requires which capabilities?",
+   "options": [
+    "Natural language processing and knowledge representation",
+    "Automated reasoning and machine learning",
+    "Speech synthesis and translation",
+    "Computer vision and robotics"
+   ],
+   "answer": 3,
+   "explanation": "The Total Turing Test includes a video signal and the passing of physical objects, so the machine needs vision to perceive and robotics to manipulate."
+  },
+  {
+   "topic": "Foundations of AI",
+   "difficulty": "easy",
+   "question": "John Searle's 'Chinese Room' thought experiment is mainly an argument against which claim?",
+   "options": [
+    "That correct symbol manipulation alone amounts to genuine understanding",
+    "That computers can follow formal rules for symbol manipulation",
+    "That human language can be translated by machines",
+    "That a machine can pass a written exam in Chinese"
+   ],
+   "answer": 0,
+   "explanation": "Searle argues that a person following rules to manipulate Chinese symbols produces correct answers without understanding Chinese, so behaviour alone does not prove understanding."
+  },
+  {
+   "topic": "Foundations of AI",
+   "difficulty": "easy",
+   "question": "What does the 'strong AI' hypothesis claim?",
+   "options": [
+    "A machine can only simulate intelligent behaviour",
+    "A suitably programmed machine would actually have a mind and think",
+    "AI systems must be stronger than humans at chess",
+    "AI programs must run on very powerful hardware"
+   ],
+   "answer": 1,
+   "explanation": "Strong AI claims machines can really think; weak AI claims only that they can act as if they were intelligent."
+  },
+  {
+   "topic": "Intelligent Agents",
+   "difficulty": "easy",
+   "question": "An agent perceives its environment through ______ and acts upon it through ______.",
+   "options": [
+    "actuators; sensors",
+    "percepts; goals",
+    "sensors; actuators",
+    "rules; utilities"
+   ],
+   "answer": 2,
+   "explanation": "By definition an agent receives percepts via sensors and affects the environment via actuators."
+  },
+  {
+   "topic": "Intelligent Agents",
+   "difficulty": "easy",
+   "question": "Mathematically, an agent function maps what to what?",
+   "options": [
+    "Every action to a percept",
+    "Every state to a utility value",
+    "Every goal to a plan",
+    "Every possible percept sequence to an action"
+   ],
+   "answer": 3,
+   "explanation": "The agent function specifies which action the agent takes for any percept sequence it has seen so far."
+  },
+  {
+   "topic": "Intelligent Agents",
+   "difficulty": "easy",
+   "question": "A simple reflex agent chooses its action based on:",
+   "options": [
+    "Only the current percept, using condition-action rules",
+    "The full percept history stored in memory",
+    "A model of how the world evolves",
+    "A utility function over future states"
+   ],
+   "answer": 0,
+   "explanation": "Simple reflex agents ignore past percepts and react to the current percept with if-then rules."
+  },
+  {
+   "topic": "Intelligent Agents",
+   "difficulty": "easy",
+   "question": "What distinguishes a model-based reflex agent from a simple reflex agent?",
+   "options": [
+    "It uses a utility function to compare outcomes",
+    "It keeps an internal state that tracks parts of the world it cannot currently see",
+    "It learns new rules from a critic",
+    "It plans whole action sequences using search"
+   ],
+   "answer": 1,
+   "explanation": "The internal state, updated using a model of how the world works, lets it handle partially observable environments."
+  },
+  {
+   "topic": "Intelligent Agents",
+   "difficulty": "easy",
+   "question": "Several routes lead a delivery robot to its goal, and it must prefer the one that is fastest and safest. Which agent type is designed for this?",
+   "options": [
+    "Simple reflex agent",
+    "Goal-based agent",
+    "Utility-based agent",
+    "Table-driven agent"
+   ],
+   "answer": 2,
+   "explanation": "A utility function measures how desirable each outcome is, letting the agent choose among several goal-reaching options."
+  },
+  {
+   "topic": "Intelligent Agents",
+   "difficulty": "easy",
+   "question": "In a learning agent, which component suggests exploratory actions that may lead to new and informative experiences?",
+   "options": [
+    "Performance element",
+    "Critic",
+    "Learning element",
+    "Problem generator"
+   ],
+   "answer": 3,
+   "explanation": "The problem generator proposes exploratory actions; the critic gives feedback and the learning element makes improvements."
+  },
+  {
+   "topic": "Intelligent Agents",
+   "difficulty": "easy",
+   "question": "In the PEAS description of an automated taxi in Lahore, which item belongs to the Actuators category?",
+   "options": [
+    "Steering, accelerator and brakes",
+    "Cameras, GPS and speedometer",
+    "Safe, fast and legal trip",
+    "Roads, traffic and pedestrians"
+   ],
+   "answer": 0,
+   "explanation": "Actuators are how the agent acts on the world; steering, accelerator and brakes do that, while cameras are sensors."
+  },
+  {
+   "topic": "Intelligent Agents",
+   "difficulty": "easy",
+   "question": "For a medical diagnosis agent, which of the following is the Performance measure in its PEAS description?",
+   "options": [
+    "Patients, hospital and staff",
+    "Healthy patient and minimized costs",
+    "Keyboard entry of symptoms and findings",
+    "Display of tests, diagnoses and treatments"
+   ],
+   "answer": 1,
+   "explanation": "The performance measure states what counts as success; the others are environment, sensors and actuators respectively."
+  },
+  {
+   "topic": "Intelligent Agents",
+   "difficulty": "easy",
+   "question": "For an email spam-filtering agent, which item is best described as its Sensors?",
+   "options": [
+    "Moving messages to the spam folder",
+    "Percentage of spam correctly blocked",
+    "The text and headers of incoming email messages",
+    "The user's mailbox and mail server"
+   ],
+   "answer": 2,
+   "explanation": "The agent perceives its environment by reading incoming messages; moving mail is an actuator and blocking rate is the performance measure."
+  },
+  {
+   "topic": "Environment Types",
+   "difficulty": "easy",
+   "question": "In a card game the agent cannot see the cards held by its opponents. The environment is therefore:",
+   "options": [
+    "Fully observable",
+    "Episodic",
+    "Static",
+    "Partially observable"
+   ],
+   "answer": 3,
+   "explanation": "Hidden opponent cards mean the sensors do not give the complete state of the environment."
+  },
+  {
+   "topic": "Environment Types",
+   "difficulty": "easy",
+   "question": "In backgammon the next position depends on the roll of dice as well as the player's move. The environment is:",
+   "options": [
+    "Stochastic",
+    "Deterministic",
+    "Static",
+    "Single-agent"
+   ],
+   "answer": 0,
+   "explanation": "Because dice introduce randomness, the next state is not fully determined by the current state and action."
+  },
+  {
+   "topic": "Environment Types",
+   "difficulty": "easy",
+   "question": "A vision system inspects bottles on a factory line; each decision is independent of earlier bottles. This environment is:",
+   "options": [
+    "Sequential",
+    "Episodic",
+    "Dynamic",
+    "Continuous"
+   ],
+   "answer": 1,
+   "explanation": "In an episodic environment each episode (one bottle) is independent, and current decisions do not affect future ones."
+  },
+  {
+   "topic": "Environment Types",
+   "difficulty": "easy",
+   "question": "While a taxi-driving agent decides what to do, other cars keep moving. The environment is therefore:",
+   "options": [
+    "Static",
+    "Discrete",
+    "Dynamic",
+    "Episodic"
+   ],
+   "answer": 2,
+   "explanation": "A dynamic environment can change while the agent is deliberating."
+  },
+  {
+   "topic": "Environment Types",
+   "difficulty": "easy",
+   "question": "Chess played with a clock is classified as which kind of environment with respect to time?",
+   "options": [
+    "Static",
+    "Fully dynamic",
+    "Continuous",
+    "Semidynamic"
+   ],
+   "answer": 3,
+   "explanation": "The board does not change while a player thinks, but the clock does, so the performance score changes over time: that is semidynamic."
+  },
+  {
+   "topic": "Environment Types",
+   "difficulty": "easy",
+   "question": "Which of the following task environments is continuous rather than discrete?",
+   "options": [
+    "A robot arm controlling its joint angles",
+    "Playing chess",
+    "Solving a crossword puzzle",
+    "Playing tic-tac-toe"
+   ],
+   "answer": 0,
+   "explanation": "Joint angles and positions take real values that vary smoothly, while the games have a finite number of distinct states."
+  },
+  {
+   "topic": "Problem Formulation",
+   "difficulty": "easy",
+   "question": "Which of these is NOT one of the components of a well-defined search problem?",
+   "options": [
+    "The initial state",
+    "The heuristic function",
+    "The transition model",
+    "The path cost function"
+   ],
+   "answer": 1,
+   "explanation": "A problem is defined by initial state, actions, transition model, goal test and path cost; a heuristic is extra knowledge used by informed search."
+  },
+  {
+   "topic": "Problem Formulation",
+   "difficulty": "easy",
+   "question": "In problem formulation, the transition model describes:",
+   "options": [
+    "The cost of the cheapest path to the goal",
+    "Which states are goal states",
+    "The state that results from doing a given action in a given state",
+    "The order in which nodes are expanded"
+   ],
+   "answer": 2,
+   "explanation": "The transition model RESULT(s, a) returns the successor state produced by action a in state s."
+  },
+  {
+   "topic": "Problem Formulation",
+   "difficulty": "easy",
+   "question": "The goal test in a search problem is used to:",
+   "options": [
+    "Estimate the distance to the goal",
+    "Compute the cost of a path",
+    "Generate the successors of a state",
+    "Decide whether a given state is a goal state"
+   ],
+   "answer": 3,
+   "explanation": "The goal test checks a state against the goal condition."
+  },
+  {
+   "topic": "Problem Formulation",
+   "difficulty": "easy",
+   "question": "When formulating route-finding from Lahore to Islamabad, the designer ignores the weather and the radio station playing in the car. This is an example of:",
+   "options": [
+    "Abstraction",
+    "Heuristic search",
+    "Backtracking",
+    "Pruning"
+   ],
+   "answer": 0,
+   "explanation": "Abstraction removes details that are irrelevant to solving the problem, keeping the state space small."
+  },
+  {
+   "topic": "Problem Formulation",
+   "difficulty": "easy",
+   "question": "In a search problem, the path cost is normally defined as:",
+   "options": [
+    "The number of states in the entire state space",
+    "The sum of the step costs of the actions along the path",
+    "The heuristic value of the last state",
+    "The maximum step cost on the path"
+   ],
+   "answer": 1,
+   "explanation": "Path cost is additive: each action has a step cost and the costs are summed."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "easy",
+   "question": "Which data structure is used for the frontier in Breadth-First Search?",
+   "options": [
+    "A LIFO stack",
+    "A priority queue ordered by h(n)",
+    "A FIFO queue",
+    "A hash set only"
+   ],
+   "answer": 2,
+   "explanation": "BFS expands the shallowest unexpanded node first, which a first-in first-out queue provides."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "easy",
+   "question": "What is the main practical drawback of Breadth-First Search on large problems?",
+   "options": [
+    "It is not complete for finite branching factors",
+    "It never finds the shallowest goal",
+    "It requires a heuristic function",
+    "Its memory use grows exponentially with depth, O(b^d)"
+   ],
+   "answer": 3,
+   "explanation": "BFS must keep every node of the frontier in memory, and the frontier grows as b^d."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "easy",
+   "question": "With branching factor b and shallowest goal at depth d, the time complexity of Breadth-First Search is:",
+   "options": [
+    "O(b^d)",
+    "O(b·d)",
+    "O(d^b)",
+    "O(b + d)"
+   ],
+   "answer": 0,
+   "explanation": "BFS may generate all nodes up to depth d, which is 1 + b + b^2 + ... + b^d = O(b^d)."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "easy",
+   "question": "With branching factor b and maximum depth m, what is the space complexity of Depth-First (tree) Search?",
+   "options": [
+    "O(b^m)",
+    "O(b·m)",
+    "O(m^b)",
+    "O(b^(m/2))"
+   ],
+   "answer": 1,
+   "explanation": "DFS stores only the current path plus the unexpanded siblings of each node on it, about b·m nodes."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "easy",
+   "question": "What is the main weakness of Depth-First Search in an infinite state space?",
+   "options": [
+    "It uses exponential memory",
+    "It always returns the longest path",
+    "It may follow an infinitely deep path and never find a solution",
+    "It needs a heuristic to work"
+   ],
+   "answer": 2,
+   "explanation": "DFS keeps going deeper along one branch, so in an infinite space it can descend forever and is incomplete."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "easy",
+   "question": "Depth-limited search with limit l is incomplete when:",
+   "options": [
+    "The shallowest goal lies at depth less than l",
+    "The branching factor is finite",
+    "All step costs are equal",
+    "The shallowest goal lies deeper than l"
+   ],
+   "answer": 3,
+   "explanation": "Nodes at depth l are treated as having no successors, so a goal below the limit is never reached."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "easy",
+   "question": "Iterative Deepening Search works by:",
+   "options": [
+    "Running depth-limited search with limits 0, 1, 2, ... until a goal is found",
+    "Running BFS and DFS at the same time",
+    "Expanding nodes in order of path cost",
+    "Searching forward from the start and backward from the goal"
+   ],
+   "answer": 0,
+   "explanation": "IDS repeats depth-limited DFS with an increasing limit, combining DFS memory use with BFS completeness."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "easy",
+   "question": "Bidirectional search runs two simultaneous searches. Why can it be much faster than a single BFS?",
+   "options": [
+    "It never needs to store any nodes",
+    "Two searches of depth d/2 cost about 2·b^(d/2), far less than b^d",
+    "It always uses an admissible heuristic",
+    "It halves the branching factor"
+   ],
+   "answer": 1,
+   "explanation": "Meeting in the middle means each search only reaches depth d/2, and b^(d/2) + b^(d/2) is much smaller than b^d."
+  },
+  {
+   "topic": "Informed Search",
+   "difficulty": "easy",
+   "question": "In informed search, the heuristic function h(n) estimates:",
+   "options": [
+    "The cost of the path from the start to node n",
+    "The number of children of node n",
+    "The cost of the cheapest path from node n to a goal",
+    "The depth of node n in the tree"
+   ],
+   "answer": 2,
+   "explanation": "h(n) is an estimate of the remaining cost to reach a goal from n; g(n) is the cost already paid."
+  },
+  {
+   "topic": "Informed Search",
+   "difficulty": "easy",
+   "question": "Which statement about greedy best-first search is true?",
+   "options": [
+    "It always finds the optimal path",
+    "It ignores the heuristic function",
+    "It expands nodes in order of g(n) only",
+    "It is not guaranteed to find the lowest-cost path"
+   ],
+   "answer": 3,
+   "explanation": "Greedy search follows whichever node looks closest to the goal by h(n) and ignores the cost so far, so it can return costly paths."
+  },
+  {
+   "topic": "Heuristics",
+   "difficulty": "easy",
+   "question": "A heuristic is consistent (monotone) if, for every node n and every successor n' reached by action a:",
+   "options": [
+    "h(n) ≤ c(n, a, n') + h(n')",
+    "h(n) ≥ c(n, a, n') + h(n')",
+    "h(n) = h(n') for all n'",
+    "h(n) ≤ h(n') − c(n, a, n')"
+   ],
+   "answer": 0,
+   "explanation": "Consistency is a triangle inequality: the estimate from n cannot exceed the step cost plus the estimate from its successor."
+  },
+  {
+   "topic": "Informed Search",
+   "difficulty": "easy",
+   "question": "For A* graph search that never re-opens explored nodes to be guaranteed optimal, the heuristic should be:",
+   "options": [
+    "Merely non-negative",
+    "Consistent",
+    "Greater than the true cost",
+    "Equal to zero only at the start"
+   ],
+   "answer": 1,
+   "explanation": "With a consistent heuristic, f-values along any path never decrease, so the first time a node is expanded its optimal path has been found."
+  },
+  {
+   "topic": "Informed Search",
+   "difficulty": "easy",
+   "question": "If A* search is run with h(n) = 0 for every node, it behaves exactly like:",
+   "options": [
+    "Depth-First Search",
+    "Greedy best-first search",
+    "Uniform-Cost Search",
+    "Hill climbing"
+   ],
+   "answer": 2,
+   "explanation": "With h = 0, f(n) = g(n), so nodes are expanded in order of path cost, which is UCS."
+  },
+  {
+   "topic": "Local Search",
+   "difficulty": "easy",
+   "question": "Hill climbing is often described as:",
+   "options": [
+    "A complete and optimal tree search",
+    "A search that keeps the whole frontier in memory",
+    "A method that backtracks on failure",
+    "Greedy local search that moves to a better neighbouring state"
+   ],
+   "answer": 3,
+   "explanation": "Hill climbing keeps only the current state and repeatedly moves to the best neighbour, without looking ahead."
+  },
+  {
+   "topic": "Local Search",
+   "difficulty": "easy",
+   "question": "In the hill-climbing landscape, a flat region where all neighbouring states have the same value is called a:",
+   "options": [
+    "Plateau",
+    "Ridge",
+    "Global maximum",
+    "Local minimum"
+   ],
+   "answer": 0,
+   "explanation": "On a plateau there is no uphill direction, so hill climbing can wander or stop."
+  },
+  {
+   "topic": "Local Search",
+   "difficulty": "easy",
+   "question": "In simulated annealing, as the temperature T decreases, the probability of accepting a worse move:",
+   "options": [
+    "Increases",
+    "Decreases",
+    "Stays the same",
+    "Becomes exactly 1"
+   ],
+   "answer": 1,
+   "explanation": "The acceptance probability e^(ΔE/T) shrinks as T falls, so the search becomes more like hill climbing."
+  },
+  {
+   "topic": "Local Search",
+   "difficulty": "easy",
+   "question": "In a genetic algorithm, which operator randomly changes a gene of an offspring to keep diversity in the population?",
+   "options": [
+    "Crossover",
+    "Selection",
+    "Mutation",
+    "Elitism"
+   ],
+   "answer": 2,
+   "explanation": "Mutation flips or alters individual genes with a small probability, introducing new genetic material."
+  },
+  {
+   "topic": "Constraint Satisfaction",
+   "difficulty": "easy",
+   "question": "Backtracking search for a CSP is best described as:",
+   "options": [
+    "Breadth-first search over complete assignments",
+    "Hill climbing over random full assignments",
+    "Uniform-cost search on constraint weights",
+    "Depth-first search that assigns one variable at a time and backs up when a variable has no legal value"
+   ],
+   "answer": 3,
+   "explanation": "Backtracking extends a partial assignment variable by variable and undoes the last choice when a constraint cannot be satisfied."
+  },
+  {
+   "topic": "Constraint Satisfaction",
+   "difficulty": "easy",
+   "question": "Variable X is arc consistent with respect to variable Y when:",
+   "options": [
+    "For every value in X's domain there is some value in Y's domain satisfying the constraint",
+    "X and Y have identical domains",
+    "X has already been assigned a value",
+    "Y's domain contains exactly one value"
+   ],
+   "answer": 0,
+   "explanation": "Arc consistency requires every value of X to have a supporting value in Y."
+  },
+  {
+   "topic": "Constraint Satisfaction",
+   "difficulty": "easy",
+   "question": "The Least-Constraining-Value heuristic in CSP search chooses:",
+   "options": [
+    "The variable with the fewest legal values",
+    "The value that rules out the fewest choices for neighbouring variables",
+    "The variable involved in the most constraints",
+    "The smallest numerical value first"
+   ],
+   "answer": 1,
+   "explanation": "LCV orders values, preferring those that leave maximum flexibility for the remaining variables."
+  },
+  {
+   "topic": "Constraint Satisfaction",
+   "difficulty": "easy",
+   "question": "The degree heuristic, often used to break ties in MRV, selects the variable that:",
+   "options": [
+    "Has the largest domain",
+    "Was assigned most recently",
+    "Is involved in the largest number of constraints on other unassigned variables",
+    "Has the smallest numerical values"
+   ],
+   "answer": 2,
+   "explanation": "Choosing the most constrained-on-others variable reduces the branching factor of later choices."
+  },
+  {
+   "topic": "Game Playing",
+   "difficulty": "easy",
+   "question": "The minimax algorithm assumes that the opponent:",
+   "options": [
+    "Chooses moves randomly",
+    "Always makes the same move",
+    "Cooperates with MAX",
+    "Plays optimally to minimize MAX's utility"
+   ],
+   "answer": 3,
+   "explanation": "Minimax backs up the minimum at MIN nodes, which models a perfect adversary."
+  },
+  {
+   "topic": "Alpha-Beta Pruning",
+   "difficulty": "easy",
+   "question": "In alpha-beta pruning, alpha represents:",
+   "options": [
+    "The best (highest) value found so far for MAX along the path to the root",
+    "The best (lowest) value found so far for MIN",
+    "The number of nodes pruned so far",
+    "The depth limit of the search"
+   ],
+   "answer": 0,
+   "explanation": "Alpha is MAX's guaranteed lower bound; beta is MIN's guaranteed upper bound."
+  },
+  {
+   "topic": "Expectimax",
+   "difficulty": "easy",
+   "question": "In an expectimax tree, the value of a chance node is computed as:",
+   "options": [
+    "The maximum of its children's values",
+    "The probability-weighted average of its children's values",
+    "The minimum of its children's values",
+    "The value of its first child"
+   ],
+   "answer": 1,
+   "explanation": "Chance nodes represent random events, so their value is the expected value over outcomes."
+  }
+ ]
+}

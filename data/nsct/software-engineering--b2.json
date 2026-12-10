@@ -1,0 +1,655 @@
+{
+ "section": "software-engineering",
+ "questions": [
+  {
+   "topic": "Cyclomatic complexity",
+   "difficulty": "medium",
+   "question": "What is the cyclomatic complexity of this Java method?\nvoid count(int[] x, int n) {\n  for (int i = 0; i < n; i++) {\n    if (x[i] < 0) neg++;\n    else if (x[i] == 0) zero++;\n    else pos++;\n  }\n}",
+   "options": [
+    "4",
+    "3",
+    "5",
+    "2"
+   ],
+   "answer": 0,
+   "explanation": "There are three decision points (the for condition, the if and the else-if), so V(G) = 3 + 1 = 4."
+  },
+  {
+   "topic": "Cyclomatic complexity",
+   "difficulty": "medium",
+   "question": "A planar control flow graph of a function divides the plane into 5 regions, counting the outer region. What is its cyclomatic complexity?",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "3"
+   ],
+   "answer": 1,
+   "explanation": "For a planar flow graph, V(G) equals the number of regions, including the outer one."
+  },
+  {
+   "topic": "Cyclomatic complexity",
+   "difficulty": "medium",
+   "question": "Counting each simple condition in a compound predicate as a separate decision, what is the cyclomatic complexity of this code?\nif (a > 0 && b > 0)\n  x = 1;\nelse\n  x = 2;",
+   "options": [
+    "2",
+    "4",
+    "3",
+    "1"
+   ],
+   "answer": 2,
+   "explanation": "The && is short-circuit, so 'a > 0' and 'b > 0' are two separate decisions in the flow graph. V(G) = 2 + 1 = 3."
+  },
+  {
+   "topic": "Boundary value analysis",
+   "difficulty": "medium",
+   "question": "Using standard boundary value analysis (min, min+, nominal, max-, max for one variable while the others stay nominal), how many test cases are needed for a function with 3 independent input variables?",
+   "options": [
+    "15",
+    "9",
+    "125",
+    "13"
+   ],
+   "answer": 3,
+   "explanation": "Standard BVA gives 4n + 1 test cases. For n = 3 that is 4 x 3 + 1 = 13."
+  },
+  {
+   "topic": "Equivalence partitioning",
+   "difficulty": "medium",
+   "question": "A billing system takes monthly units consumed as an integer. Negative values are invalid. Slab rates apply to 0-100, 101-300 and above 300 units. Using equivalence partitioning with one test per partition, how many test cases are needed?",
+   "options": [
+    "4",
+    "3",
+    "6",
+    "2"
+   ],
+   "answer": 0,
+   "explanation": "There are three valid slabs and one invalid partition (negative values), so 4 test cases."
+  },
+  {
+   "topic": "Coverage",
+   "difficulty": "medium",
+   "question": "For the code below, a single test with x = 15 is run. What coverage does it achieve?\nif (x > 10)\n  y = 1;\nz = y + 2;",
+   "options": [
+    "100% statement coverage, 100% branch coverage",
+    "100% statement coverage, 50% branch coverage",
+    "50% statement coverage, 50% branch coverage",
+    "66% statement coverage, 100% branch coverage"
+   ],
+   "answer": 1,
+   "explanation": "x = 15 executes every statement but only the true outcome of the if. The false branch is never taken."
+  },
+  {
+   "topic": "Coverage",
+   "difficulty": "medium",
+   "question": "Counting only the four labelled statements S1-S4, what statement coverage does the single test fee(10, false) achieve?\nint fee(int cr, boolean sch) {\n  int f = cr * 5000;      // S1\n  if (sch) f = f / 2;     // S2\n  if (cr > 18) f += 10000; // S3\n  return f;               // S4\n}",
+   "options": [
+    "25%",
+    "75%",
+    "50%",
+    "100%"
+   ],
+   "answer": 2,
+   "explanation": "With sch = false and cr = 10, both if bodies are skipped, so only S1 and S4 run: 2 of 4 = 50%."
+  },
+  {
+   "topic": "Function points",
+   "difficulty": "medium",
+   "question": "A system has 5 average external inputs (weight 4), 4 average external outputs (weight 5), 3 average external inquiries (weight 4), 2 average internal logical files (weight 10) and 1 average external interface file (weight 7). What is the unadjusted function point count?",
+   "options": [
+    "72",
+    "84",
+    "68",
+    "79"
+   ],
+   "answer": 3,
+   "explanation": "UFP = 5x4 + 4x5 + 3x4 + 2x10 + 1x7 = 20 + 20 + 12 + 20 + 7 = 79."
+  },
+  {
+   "topic": "Function points",
+   "difficulty": "medium",
+   "question": "A project has 120 unadjusted function points and 138 adjusted function points. Using VAF = 0.65 + 0.01 x TDI, what is the total degree of influence (TDI) of the 14 general system characteristics?",
+   "options": [
+    "50",
+    "38",
+    "65",
+    "115"
+   ],
+   "answer": 0,
+   "explanation": "VAF = 138/120 = 1.15, so 0.01 x TDI = 1.15 - 0.65 = 0.50 and TDI = 50."
+  },
+  {
+   "topic": "COCOMO",
+   "difficulty": "medium",
+   "question": "Using Basic COCOMO for a semi-detached project (Effort = 3.0 x KLOC^1.12 person-months), what is the approximate effort for a 10 KLOC system?",
+   "options": [
+    "30 person-months",
+    "39.5 person-months",
+    "33.6 person-months",
+    "52.4 person-months"
+   ],
+   "answer": 1,
+   "explanation": "10^1.12 is about 13.18, and 3.0 x 13.18 is about 39.5 person-months."
+  },
+  {
+   "topic": "COCOMO",
+   "difficulty": "medium",
+   "question": "For an organic project, Basic COCOMO gives development time TDEV = 2.5 x E^0.38 months. If effort E = 100 person-months, what is TDEV?",
+   "options": [
+    "About 9.5 months",
+    "About 25 months",
+    "About 14.4 months",
+    "About 38 months"
+   ],
+   "answer": 2,
+   "explanation": "100^0.38 = 10^0.76, which is about 5.75. Then 2.5 x 5.75 is about 14.4 months."
+  },
+  {
+   "topic": "PERT",
+   "difficulty": "medium",
+   "question": "A project's critical path has a PERT expected duration of 30 days and a standard deviation of 3 days. Assuming a normal distribution, what is the approximate probability of finishing within 33 days?",
+   "options": [
+    "50%",
+    "68%",
+    "97.7%",
+    "84%"
+   ],
+   "answer": 3,
+   "explanation": "z = (33 - 30)/3 = 1, and P(Z <= 1) is about 0.84."
+  },
+  {
+   "topic": "Project scheduling",
+   "difficulty": "medium",
+   "question": "Activities (days): A = 2; B = 4 after A; C = 3 after A; D = 2 after both B and C. Which is the critical path, and what is the project duration?",
+   "options": [
+    "A-B-D, 8 days",
+    "A-C-D, 7 days",
+    "A-B-C-D, 11 days",
+    "A-B-D, 6 days"
+   ],
+   "answer": 0,
+   "explanation": "Path A-B-D = 2 + 4 + 2 = 8 and path A-C-D = 2 + 3 + 2 = 7. The longest path, A-B-D, is critical."
+  },
+  {
+   "topic": "Earned value",
+   "difficulty": "medium",
+   "question": "A project has BAC = Rs 200,000. At the review date it was planned to be 50% complete but is 40% complete, and Rs 90,000 has been spent. What are SV and CV?",
+   "options": [
+    "SV = -10,000 and CV = -20,000",
+    "SV = -20,000 and CV = -10,000",
+    "SV = +20,000 and CV = -10,000",
+    "SV = -20,000 and CV = +10,000"
+   ],
+   "answer": 1,
+   "explanation": "EV = 0.4 x 200k = 80k and PV = 100k. SV = EV - PV = -20k. CV = EV - AC = 80k - 90k = -10k."
+  },
+  {
+   "topic": "Earned value",
+   "difficulty": "medium",
+   "question": "A project reports EV = 60, PV = 50 and AC = 75 (in Rs lakh). Which statement is correct?",
+   "options": [
+    "SPI = 0.8 and CPI = 1.2: behind schedule but under budget",
+    "SPI = 1.2 and CPI = 1.25: ahead of schedule and under budget",
+    "SPI = 1.2 and CPI = 0.8: ahead of schedule but over budget",
+    "SPI = 0.83 and CPI = 0.8: behind schedule and over budget"
+   ],
+   "answer": 2,
+   "explanation": "SPI = EV/PV = 60/50 = 1.2 and CPI = EV/AC = 60/75 = 0.8."
+  },
+  {
+   "topic": "Earned value",
+   "difficulty": "medium",
+   "question": "A 12-month project has a stable SPI of 0.8. Using the simple estimate planned duration / SPI, how long is the project now expected to take?",
+   "options": [
+    "9.6 months",
+    "14 months",
+    "12.8 months",
+    "15 months"
+   ],
+   "answer": 3,
+   "explanation": "Estimated duration = 12 / 0.8 = 15 months."
+  },
+  {
+   "topic": "Risk management",
+   "difficulty": "medium",
+   "question": "Three risks are identified. Risk A: probability 0.2, loss Rs 5 million. Risk B: probability 0.6, loss Rs 1.5 million. Risk C: probability 0.5, loss Rs 1.8 million. Ranked by risk exposure, which should be handled first?",
+   "options": [
+    "Risk A",
+    "Risk B",
+    "Risk C",
+    "B and C are tied above A"
+   ],
+   "answer": 0,
+   "explanation": "RE(A) = 1.0M, RE(B) = 0.9M, RE(C) = 0.9M, so Risk A has the highest exposure."
+  },
+  {
+   "topic": "Design patterns",
+   "difficulty": "medium",
+   "question": "A bank's new mobile app expects a PaymentProcessor interface, but the legacy core-banking library exposes a different method signature that cannot be modified. Which pattern fits best?",
+   "options": [
+    "Singleton",
+    "Adapter",
+    "Observer",
+    "Builder"
+   ],
+   "answer": 1,
+   "explanation": "An Adapter wraps the legacy class and translates calls into the interface the app expects."
+  },
+  {
+   "topic": "Design patterns",
+   "difficulty": "medium",
+   "question": "A text editor must support undo and redo for typing, deleting and formatting actions. Which pattern best supports this?",
+   "options": [
+    "Facade",
+    "Prototype",
+    "Command",
+    "Bridge"
+   ],
+   "answer": 2,
+   "explanation": "Command turns each action into an object that can be stored in a history and reversed with an undo operation."
+  },
+  {
+   "topic": "Design patterns",
+   "difficulty": "medium",
+   "question": "An online order behaves differently depending on whether it is Pending, Paid, Shipped or Cancelled, and the code is full of large switch statements on the status. Which pattern removes these conditionals?",
+   "options": [
+    "Strategy",
+    "Adapter",
+    "Composite",
+    "State"
+   ],
+   "answer": 3,
+   "explanation": "State puts each status's behaviour in its own class, and the order delegates to its current state object."
+  },
+  {
+   "topic": "Design patterns",
+   "difficulty": "medium",
+   "question": "A UI toolkit must create matching families of widgets (buttons, menus, dialogs) for a Light theme and a Dark theme without mixing widgets from different themes. Which pattern fits best?",
+   "options": [
+    "Abstract Factory",
+    "Factory Method",
+    "Decorator",
+    "Iterator"
+   ],
+   "answer": 0,
+   "explanation": "Abstract Factory provides an interface for creating whole families of related objects that must be used together."
+  },
+  {
+   "topic": "Design patterns",
+   "difficulty": "medium",
+   "question": "A photo-gallery page shows placeholders and loads each high-resolution image from the server only when the user scrolls to it. Which pattern describes the placeholder object?",
+   "options": [
+    "Facade",
+    "Virtual Proxy",
+    "Flyweight",
+    "Memento"
+   ],
+   "answer": 1,
+   "explanation": "A virtual proxy stands in for an expensive object and creates or loads it only on first real use."
+  },
+  {
+   "topic": "Design patterns",
+   "difficulty": "medium",
+   "question": "A telecom complaint is first handled by a Level-1 agent. If that agent cannot resolve it, it goes to Level-2, then to a supervisor. Each handler decides whether to handle the request or pass it on. Which pattern is this?",
+   "options": [
+    "Mediator",
+    "Observer",
+    "Chain of Responsibility",
+    "Command"
+   ],
+   "answer": 2,
+   "explanation": "Chain of Responsibility passes a request along a chain of handlers until one of them handles it."
+  },
+  {
+   "topic": "Design patterns",
+   "difficulty": "medium",
+   "question": "Every report must follow the steps loadData, formatHeader, formatBody, formatFooter in a fixed order, but PDF and Excel reports implement some steps differently. Which pattern fits best?",
+   "options": [
+    "Strategy",
+    "Builder",
+    "Visitor",
+    "Template Method"
+   ],
+   "answer": 3,
+   "explanation": "Template Method defines the algorithm skeleton in a base class and lets subclasses override specific steps."
+  },
+  {
+   "topic": "Design patterns",
+   "difficulty": "medium",
+   "question": "In a flight-booking UI, many widgets (date picker, seat map, price box, confirm button) must react to each other. Direct references between them are becoming a tangled web. Which pattern centralizes these interactions?",
+   "options": [
+    "Mediator",
+    "Composite",
+    "Proxy",
+    "Singleton"
+   ],
+   "answer": 0,
+   "explanation": "A Mediator encapsulates how a set of objects interact, so they communicate through it and not directly."
+  },
+  {
+   "topic": "Architectural styles",
+   "difficulty": "medium",
+   "question": "A data-migration job reads citizen records, cleans names, validates CNIC formats, converts dates and writes the result to a new database. Each step is independent and passes its output to the next. Which architectural style fits?",
+   "options": [
+    "Model-View-Controller",
+    "Pipe-and-filter",
+    "Client-server",
+    "Peer-to-peer"
+   ],
+   "answer": 1,
+   "explanation": "Independent transformation steps connected in sequence are filters connected by pipes."
+  },
+  {
+   "topic": "Architectural styles",
+   "difficulty": "medium",
+   "question": "An e-commerce company needs its checkout to scale separately during sales, wants separate teams to release catalog, payment and delivery features independently, and accepts extra operational complexity. Which style suits best?",
+   "options": [
+    "Monolithic layered",
+    "Pipe-and-filter",
+    "Microservices",
+    "Shared-database client-server"
+   ],
+   "answer": 2,
+   "explanation": "Microservices allow independent deployment and scaling of each business capability."
+  },
+  {
+   "topic": "Architectural styles",
+   "difficulty": "medium",
+   "question": "A smart-meter system must notify billing, alerting and analytics components whenever a meter reports a reading, and new consumers may be added later without changing the meters. Which style fits best?",
+   "options": [
+    "Strict layered",
+    "Pipe-and-filter",
+    "Batch sequential",
+    "Event-driven (publish-subscribe)"
+   ],
+   "answer": 3,
+   "explanation": "Publish-subscribe lets new subscribers react to reading events without changing the publishers."
+  },
+  {
+   "topic": "Architectural styles",
+   "difficulty": "medium",
+   "question": "In an MVC web application, a developer writes SQL queries directly inside the HTML view templates. What is the main problem?",
+   "options": [
+    "It breaks separation of concerns, mixing data access into the presentation layer",
+    "It makes the controller handle too few requests",
+    "It is required, because views must own the data",
+    "It only affects the speed of CSS loading"
+   ],
+   "answer": 0,
+   "explanation": "In MVC, data access belongs in the model. Putting it in views couples presentation to the database."
+  },
+  {
+   "topic": "Coupling",
+   "difficulty": "medium",
+   "question": "Modules Enrollment, Fees and Results all read and update a global variable currentSemester. What type of coupling is this?",
+   "options": [
+    "Data coupling",
+    "Common coupling",
+    "Stamp coupling",
+    "Control coupling"
+   ],
+   "answer": 1,
+   "explanation": "Sharing global data creates common coupling, so a change by one module can silently affect the others."
+  },
+  {
+   "topic": "Coupling",
+   "difficulty": "medium",
+   "question": "A function calculateScholarship(Student s) receives the whole Student record but uses only s.cgpa. What type of coupling is this?",
+   "options": [
+    "Data coupling",
+    "Content coupling",
+    "Stamp coupling",
+    "Common coupling"
+   ],
+   "answer": 2,
+   "explanation": "Passing a whole data structure when only part of it is needed is stamp coupling. Passing just the cgpa would give data coupling."
+  },
+  {
+   "topic": "Cohesion",
+   "difficulty": "medium",
+   "question": "A module reads a transaction, then validates it, then posts it to the ledger, where the output of each step is the input of the next. What type of cohesion does it have?",
+   "options": [
+    "Temporal cohesion",
+    "Logical cohesion",
+    "Coincidental cohesion",
+    "Sequential cohesion"
+   ],
+   "answer": 3,
+   "explanation": "When the output of one element is the input of the next, the module has sequential cohesion."
+  },
+  {
+   "topic": "Cohesion",
+   "difficulty": "medium",
+   "question": "A module computes the total, prints the invoice and saves an archive copy, all using the same Invoice record but not in a data-flow chain. What type of cohesion is this?",
+   "options": [
+    "Communicational cohesion",
+    "Functional cohesion",
+    "Procedural cohesion",
+    "Coincidental cohesion"
+   ],
+   "answer": 0,
+   "explanation": "Elements that operate on the same data are communicationally cohesive."
+  },
+  {
+   "topic": "SOLID",
+   "difficulty": "medium",
+   "question": "A ResultCard class calculates the GPA, formats the card as HTML and emails it to the student. Which principle does it most clearly violate?",
+   "options": [
+    "Liskov Substitution Principle",
+    "Single Responsibility Principle",
+    "Interface Segregation Principle",
+    "Dependency Inversion Principle"
+   ],
+   "answer": 1,
+   "explanation": "The class has three different reasons to change (grading rules, layout and email delivery)."
+  },
+  {
+   "topic": "SOLID",
+   "difficulty": "medium",
+   "question": "An interface IMachine declares print(), scan() and fax(). A BasicPrinter class implements it and throws UnsupportedOperationException in scan() and fax(). Which principle is violated?",
+   "options": [
+    "Single Responsibility Principle",
+    "Open/Closed Principle",
+    "Interface Segregation Principle",
+    "DRY principle"
+   ],
+   "answer": 2,
+   "explanation": "Clients are forced to depend on methods they cannot use. Smaller interfaces such as IPrinter and IScanner fix this."
+  },
+  {
+   "topic": "SOLID",
+   "difficulty": "medium",
+   "question": "Which principle does this code violate most directly?\nclass OrderService {\n  private MySqlOrderRepo repo = new MySqlOrderRepo();\n  void place(Order o) { repo.save(o); }\n}",
+   "options": [
+    "Interface Segregation Principle",
+    "Liskov Substitution Principle",
+    "Law of Demeter",
+    "Dependency Inversion Principle"
+   ],
+   "answer": 3,
+   "explanation": "The high-level OrderService depends on a concrete low-level class. It should depend on an OrderRepository interface that is injected."
+  },
+  {
+   "topic": "Design principles",
+   "difficulty": "medium",
+   "question": "The 17% sales-tax rate is hard-coded in 12 different methods across the billing system. When the rate changes, some places are missed. Which principle was violated?",
+   "options": [
+    "DRY (Don't Repeat Yourself)",
+    "Liskov Substitution",
+    "Interface Segregation",
+    "YAGNI"
+   ],
+   "answer": 0,
+   "explanation": "The same knowledge is duplicated in many places. A single named constant or configuration value would fix this."
+  },
+  {
+   "topic": "Testing types",
+   "difficulty": "medium",
+   "question": "After the VAT calculation is changed, the team reruns the previously passing invoice, refund and report tests to make sure they still pass. What is this testing called?",
+   "options": [
+    "Smoke testing",
+    "Regression testing",
+    "Acceptance testing",
+    "Alpha testing"
+   ],
+   "answer": 1,
+   "explanation": "Regression testing checks that changes have not broken functionality that worked before."
+  },
+  {
+   "topic": "TDD",
+   "difficulty": "medium",
+   "question": "Following TDD, a developer has just written a test for a new discount rule, and the test fails. What should the developer do next?",
+   "options": [
+    "Refactor the whole module before writing any code",
+    "Delete the test and write the code first",
+    "Write the simplest production code that makes the test pass",
+    "Write ten more failing tests before any code"
+   ],
+   "answer": 2,
+   "explanation": "After the red step comes green: write just enough code to pass the test, then refactor."
+  },
+  {
+   "topic": "Verification and validation",
+   "difficulty": "medium",
+   "question": "Which pair is classified correctly?",
+   "options": [
+    "Code review: validation. User acceptance testing: verification",
+    "Both are verification",
+    "Both are validation",
+    "Code review: verification. User acceptance testing: validation"
+   ],
+   "answer": 3,
+   "explanation": "Reviews check conformance to specifications (verification). UAT checks fitness for user needs (validation)."
+  },
+  {
+   "topic": "Maintenance",
+   "difficulty": "medium",
+   "question": "A telecom regulator requires all operators to switch to a new SMS gateway API, so the company updates its app to use the new API without adding features. Which type of maintenance is this?",
+   "options": [
+    "Adaptive",
+    "Corrective",
+    "Perfective",
+    "Preventive"
+   ],
+   "answer": 0,
+   "explanation": "Changing software to keep it working in a changed external environment is adaptive maintenance."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "medium",
+   "question": "A faulty commit has already been pushed to the shared main branch and teammates have pulled it. What is the safest way to undo it in Git?",
+   "options": [
+    "git reset --hard to an earlier commit, then force-push",
+    "git revert <commit> to create a new commit that undoes it",
+    "Delete the .git folder and re-clone",
+    "Edit the commit with git commit --amend and force-push"
+   ],
+   "answer": 1,
+   "explanation": "Revert adds a new commit and does not rewrite shared history, so teammates' clones stay consistent."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "medium",
+   "question": "A library at version 2.4.7 (semantic versioning) adds a new backward-compatible feature. What should the next version be?",
+   "options": [
+    "3.0.0",
+    "2.4.8",
+    "2.5.0",
+    "2.5.7"
+   ],
+   "answer": 2,
+   "explanation": "In MAJOR.MINOR.PATCH, a backward-compatible feature bumps MINOR and resets PATCH to 0."
+  },
+  {
+   "topic": "Quality metrics",
+   "difficulty": "medium",
+   "question": "A module of 15 KLOC has 45 defects found in testing. What is its defect density?",
+   "options": [
+    "0.33 defects per KLOC",
+    "30 defects per KLOC",
+    "675 defects per KLOC",
+    "3 defects per KLOC"
+   ],
+   "answer": 3,
+   "explanation": "Defect density = 45 / 15 = 3 defects per KLOC."
+  },
+  {
+   "topic": "Quality metrics",
+   "difficulty": "medium",
+   "question": "Before release, 90 defects were found. After release, users reported 10 more. What is the defect removal efficiency (DRE)?",
+   "options": [
+    "90%",
+    "10%",
+    "80%",
+    "100%"
+   ],
+   "answer": 0,
+   "explanation": "DRE = 90 / (90 + 10) = 0.90, which is 90%."
+  },
+  {
+   "topic": "Quality metrics",
+   "difficulty": "medium",
+   "question": "A server has MTBF = 98 hours and MTTR = 2 hours. What is its availability?",
+   "options": [
+    "96%",
+    "98%",
+    "99%",
+    "2%"
+   ],
+   "answer": 1,
+   "explanation": "Availability = MTBF / (MTBF + MTTR) = 98/100 = 98%."
+  },
+  {
+   "topic": "Testing levels",
+   "difficulty": "medium",
+   "question": "Testers check that the Enrollment module correctly passes course data to the Fee module and that the fee voucher is generated. Both modules already passed their unit tests. Which level of testing is this?",
+   "options": [
+    "Unit testing",
+    "Acceptance testing",
+    "Integration testing",
+    "Static testing"
+   ],
+   "answer": 2,
+   "explanation": "Testing the interfaces and interactions between already-tested modules is integration testing."
+  },
+  {
+   "topic": "Integration testing",
+   "difficulty": "medium",
+   "question": "In bottom-up integration testing, which test components must be written to exercise the low-level modules?",
+   "options": [
+    "Stubs that replace called modules",
+    "Mock users that click the UI",
+    "Baselines that freeze the code",
+    "Drivers that call the modules"
+   ],
+   "answer": 3,
+   "explanation": "In bottom-up testing the higher-level callers do not exist yet, so drivers are written to invoke the lower modules."
+  },
+  {
+   "topic": "Testing techniques",
+   "difficulty": "medium",
+   "question": "A loan-approval rule depends on three Boolean conditions: salaried, existing customer and good credit score. How many rules does a full (unreduced) decision table have?",
+   "options": [
+    "8",
+    "6",
+    "3",
+    "9"
+   ],
+   "answer": 0,
+   "explanation": "Three binary conditions give 2^3 = 8 combinations."
+  },
+  {
+   "topic": "Design metrics",
+   "difficulty": "medium",
+   "question": "A utility module DateUtils is called by 6 other modules and itself calls 2 modules. What are its fan-in and fan-out?",
+   "options": [
+    "Fan-in 2, fan-out 6",
+    "Fan-in 6, fan-out 2",
+    "Fan-in 8, fan-out 0",
+    "Fan-in 6, fan-out 8"
+   ],
+   "answer": 1,
+   "explanation": "Fan-in counts the modules that call it (6). Fan-out counts the modules it calls (2)."
+  }
+ ]
+}

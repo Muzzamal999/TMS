@@ -1,0 +1,655 @@
+{
+ "section": "artificial-intelligence",
+ "questions": [
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "medium",
+   "question": "An undirected graph has edges S–A, S–B, A–C, A–D, B–D, B–E, C–G, D–G and E–G. Breadth-First Search starts at S with goal G. Neighbours are added in alphabetical order, a node already expanded or already in the frontier is not added again, and the goal test is applied when a node is expanded. In what order are nodes expanded?",
+   "options": [
+    "S, A, B, C, D, E, G",
+    "S, A, C, G",
+    "S, A, B, C, G",
+    "S, B, A, E, D, C, G"
+   ],
+   "answer": 0,
+   "explanation": "The queue evolves S → A, B → B, C, D → C, D, E → D, E, G, so all depth-2 nodes C, D, E are expanded before G."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "medium",
+   "question": "An undirected graph has edges S–A, S–B, A–C, A–D, B–D, B–E, C–G, D–G and E–G. Depth-First Search starts at S, always visits the alphabetically first unvisited neighbour, and stops when it reaches G. Which path does it return?",
+   "options": [
+    "S–B–E–G",
+    "S–A–C–G",
+    "S–A–D–G",
+    "S–B–D–G"
+   ],
+   "answer": 1,
+   "explanation": "From S it goes to A (first alphabetically), from A to C, and C is adjacent to G, giving S–A–C–G."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "medium",
+   "question": "A directed graph has edges S→A (1), S→B (5), A→B (2), A→C (6), B→C (2), B→G (6), C→G (1). Uniform-Cost Search runs from S to G with the goal test on expansion. Which path does it return?",
+   "options": [
+    "S–B–G with cost 11",
+    "S–A–C–G with cost 8",
+    "S–A–B–C–G with cost 6",
+    "S–B–C–G with cost 8"
+   ],
+   "answer": 2,
+   "explanation": "UCS expands S(0), A(1), B(3), C(5) and then G(6); the path through A, B and C costs 1+2+2+1 = 6, the cheapest."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "medium",
+   "question": "Iterative Deepening Search runs on a complete binary tree. A node is counted every time it is visited, in every iteration. The only goal is the last node visited at depth 2. How many node visits happen in total?",
+   "options": [
+    "7",
+    "10",
+    "15",
+    "11"
+   ],
+   "answer": 3,
+   "explanation": "Limit 0 visits 1 node, limit 1 visits 3, and limit 2 visits all 7 before reaching the goal: 1 + 3 + 7 = 11."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "medium",
+   "question": "For a uniform tree with branching factor b = 10 and the goal at depth d = 5 (worst case), how many nodes does Iterative Deepening Search generate, not counting the root?",
+   "options": [
+    "123,450",
+    "111,110",
+    "1,111,110",
+    "100,000"
+   ],
+   "answer": 0,
+   "explanation": "IDS generates d·b + (d−1)·b^2 + ... + 1·b^d = 50 + 400 + 3,000 + 20,000 + 100,000 = 123,450."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "medium",
+   "question": "Depth-limited search with limit l = 3 is used on a problem whose shallowest goal is at depth 4. What is the outcome?",
+   "options": [
+    "It finds the goal at depth 4",
+    "It returns cutoff (failure) without finding a solution",
+    "It runs forever",
+    "It finds a goal at depth 3 by default"
+   ],
+   "answer": 1,
+   "explanation": "Nodes at depth 3 are treated as leaves, so a goal at depth 4 is never generated."
+  },
+  {
+   "topic": "Informed Search",
+   "difficulty": "medium",
+   "question": "A directed graph has edges S→A (2), S→B (3), A→G (9), B→C (2), C→G (2). The heuristic is h(S)=6, h(A)=2, h(B)=4, h(C)=1, h(G)=0. Which path does greedy best-first search return, and at what cost?",
+   "options": [
+    "S–B–C–G with cost 7",
+    "S–B–C–G with cost 11",
+    "S–A–G with cost 11",
+    "S–A–G with cost 9"
+   ],
+   "answer": 2,
+   "explanation": "Greedy picks A (h=2) over B (h=4), then G (h=0) is generated and expanded, giving S–A–G at cost 2 + 9 = 11 instead of the optimal 7."
+  },
+  {
+   "topic": "A* Search",
+   "difficulty": "medium",
+   "question": "A directed graph has edges S→A (2), S→B (3), A→G (9), B→C (2), C→G (2). The heuristic is h(S)=6, h(A)=2, h(B)=4, h(C)=1, h(G)=0. In what order does A* expand nodes?",
+   "options": [
+    "S, B, C, G",
+    "S, A, G",
+    "S, A, B, G",
+    "S, A, B, C, G"
+   ],
+   "answer": 3,
+   "explanation": "f(A)=4 and f(B)=7, so A is expanded first and adds G with f=11; then B (7), C (f=5+1=6) and G with improved f=7 are expanded."
+  },
+  {
+   "topic": "Heuristics",
+   "difficulty": "medium",
+   "question": "The true cheapest costs to the goal are h*(A)=8, h*(B)=5, h*(C)=3. Which candidate heuristic is admissible?",
+   "options": [
+    "h(A)=7, h(B)=5, h(C)=2",
+    "h(A)=9, h(B)=4, h(C)=2",
+    "h(A)=6, h(B)=6, h(C)=1",
+    "h(A)=8, h(B)=5, h(C)=4"
+   ],
+   "answer": 0,
+   "explanation": "Admissibility requires h(n) ≤ h*(n) for every node; only the first option never overestimates."
+  },
+  {
+   "topic": "Heuristics",
+   "difficulty": "medium",
+   "question": "An edge A→B has cost 3, with h(A)=7 and h(B)=3. The true cheapest cost from A to the goal is 9. Which statement is correct?",
+   "options": [
+    "h is consistent and admissible on this edge",
+    "h is admissible at A but violates consistency on edge A→B",
+    "h is inadmissible at A",
+    "h is consistent but not admissible at A"
+   ],
+   "answer": 1,
+   "explanation": "7 ≤ 9, so A is not overestimated, but consistency needs h(A) ≤ 3 + h(B) = 6, and 7 > 6."
+  },
+  {
+   "topic": "Heuristics",
+   "difficulty": "medium",
+   "question": "h1 and h2 are both admissible heuristics for the same problem. Which combination is guaranteed admissible and at least as informed as each of them?",
+   "options": [
+    "h1 + h2",
+    "2 · max(h1, h2)",
+    "max(h1, h2)",
+    "h1 · h2"
+   ],
+   "answer": 2,
+   "explanation": "The maximum of two underestimates is still an underestimate and is never smaller than either one; sums and multiples may overestimate."
+  },
+  {
+   "topic": "Local Search",
+   "difficulty": "medium",
+   "question": "Integer states x = 0..6 have values 2, 4, 7, 5, 6, 9, 3 respectively. Steepest-ascent hill climbing starts at x = 0, neighbours are x−1 and x+1, and it moves only to a strictly better neighbour. Where does it stop?",
+   "options": [
+    "x = 5 with value 9",
+    "x = 4 with value 6",
+    "x = 1 with value 4",
+    "x = 2 with value 7"
+   ],
+   "answer": 3,
+   "explanation": "It climbs 0 (2) → 1 (4) → 2 (7); both neighbours of x=2 (4 and 5) are worse, so it stops at this local maximum, missing 9 at x = 5."
+  },
+  {
+   "topic": "Local Search",
+   "difficulty": "medium",
+   "question": "Simulated annealing is maximizing a value. A random neighbour is worse by 4 (ΔE = −4) and the temperature is T = 2. What is the probability of accepting this move?",
+   "options": [
+    "e^(−2) ≈ 0.135",
+    "e^(−4) ≈ 0.018",
+    "e^(−1) ≈ 0.368",
+    "0.5"
+   ],
+   "answer": 0,
+   "explanation": "The acceptance probability is e^(ΔE/T) = e^(−4/2) = e^(−2) ≈ 0.135."
+  },
+  {
+   "topic": "Local Search",
+   "difficulty": "medium",
+   "question": "In a genetic algorithm, parents 11001010 and 00110111 undergo single-point crossover after the 3rd bit. What is the child that takes its first part from the first parent?",
+   "options": [
+    "00101010",
+    "11010111",
+    "11001111",
+    "11010101"
+   ],
+   "answer": 1,
+   "explanation": "Take 110 from the first parent and the last five bits 10111 from the second parent, giving 11010111."
+  },
+  {
+   "topic": "Local Search",
+   "difficulty": "medium",
+   "question": "Four individuals have fitness values 10, 20, 30 and 40. With fitness-proportionate (roulette-wheel) selection, what is the probability that the third individual is chosen in one spin?",
+   "options": [
+    "25%",
+    "40%",
+    "30%",
+    "33%"
+   ],
+   "answer": 2,
+   "explanation": "Probability equals fitness / total fitness = 30 / 100 = 0.3."
+  },
+  {
+   "topic": "Local Search",
+   "difficulty": "medium",
+   "question": "In a genetic algorithm for 8-queens, fitness is the number of non-attacking pairs of queens. What is the fitness of a correct solution?",
+   "options": [
+    "8",
+    "56",
+    "64",
+    "28"
+   ],
+   "answer": 3,
+   "explanation": "There are C(8,2) = 28 pairs of queens, and in a solution none of them attack each other."
+  },
+  {
+   "topic": "Constraint Satisfaction",
+   "difficulty": "medium",
+   "question": "Variables W, X, Y, Z have domain {Red, Green, Blue} and constraints W≠X, W≠Y, X≠Y, Y≠Z. After assigning W = Red and then X = Green, forward checking is applied. What are the domains of Y and Z?",
+   "options": [
+    "Y = {Blue}, Z = {Red, Green, Blue}",
+    "Y = {Blue}, Z = {Red, Green}",
+    "Y = {Green, Blue}, Z = {Red, Green, Blue}",
+    "Y = {Blue}, Z = {}"
+   ],
+   "answer": 0,
+   "explanation": "Forward checking removes Red and Green from Y, a neighbour of the assigned variables; Z is not a neighbour of W or X, so it is untouched."
+  },
+  {
+   "topic": "Constraint Satisfaction",
+   "difficulty": "medium",
+   "question": "During backtracking search, the unassigned variables are P {1,2,3} with 2 unassigned neighbours, R {1,3} with 3, T {2,4} with 1, and U {1,2,3,4} with 4. Using MRV with the degree heuristic as tie-breaker, which variable is chosen next?",
+   "options": [
+    "T",
+    "R",
+    "U",
+    "P"
+   ],
+   "answer": 1,
+   "explanation": "R and T tie on MRV with 2 values each; the degree heuristic prefers R, which constrains 3 unassigned variables."
+  },
+  {
+   "topic": "Constraint Satisfaction",
+   "difficulty": "medium",
+   "question": "Variable X can take value a or b. Choosing a leaves 3 total legal values in its neighbours' domains, while choosing b leaves 5. Which value does the Least-Constraining-Value heuristic try first?",
+   "options": [
+    "a, because it prunes the search space more",
+    "a, because values are always tried alphabetically",
+    "b, because it leaves more options for the neighbours",
+    "Either, since LCV only orders variables"
+   ],
+   "answer": 2,
+   "explanation": "LCV prefers the value that rules out the fewest choices, so b, which keeps 5 values available, is tried first."
+  },
+  {
+   "topic": "Constraint Satisfaction",
+   "difficulty": "medium",
+   "question": "Variables X and Y both have domain {1, 2, 3, 4} and the constraint is Y = X + 2. What are the domains after enforcing arc consistency?",
+   "options": [
+    "X = {1, 2, 3, 4}, Y = {3, 4}",
+    "X = {1, 2}, Y = {1, 2, 3, 4}",
+    "X = {2}, Y = {4}",
+    "X = {1, 2}, Y = {3, 4}"
+   ],
+   "answer": 3,
+   "explanation": "X = 3 or 4 would need Y = 5 or 6, and Y = 1 or 2 would need X = −1 or 0, so those values have no support and are removed."
+  },
+  {
+   "topic": "Constraint Satisfaction",
+   "difficulty": "medium",
+   "question": "Variables A, B, C have domain {1, 2, 3} and constraints A > B and B > C. Backtracking assigns A, then B, then C, trying values in ascending order, with no inference. What is the first solution found?",
+   "options": [
+    "A=3, B=2, C=1, after A=1 and A=2 have failed",
+    "A=1, B=2, C=3, on the first attempt",
+    "A=2, B=1, C=1, after A=1 has failed",
+    "No solution exists"
+   ],
+   "answer": 0,
+   "explanation": "A=1 leaves no B; A=2 allows only B=1 and then no C; A=3, B=1 fails for C, and A=3, B=2, C=1 succeeds."
+  },
+  {
+   "topic": "Game Playing",
+   "difficulty": "medium",
+   "question": "A MAX root has two MIN children L and R. L has two MAX children with leaves (4, 7) and (2, 9); R has two MAX children with leaves (1, 3) and (8, 6). What is the minimax value of the root?",
+   "options": [
+    "3",
+    "7",
+    "9",
+    "8"
+   ],
+   "answer": 1,
+   "explanation": "The MAX nodes give 7, 9, 3, 8; L = min(7, 9) = 7 and R = min(3, 8) = 3; the root takes max(7, 3) = 7."
+  },
+  {
+   "topic": "Alpha-Beta Pruning",
+   "difficulty": "medium",
+   "question": "A MAX root has three MIN children searched left to right with alpha-beta pruning. Their leaves are A: (5, 8, 6), B: (3, 4, 9), C: (7, 4, 9). How many leaves are pruned?",
+   "options": [
+    "2",
+    "4",
+    "3",
+    "1"
+   ],
+   "answer": 2,
+   "explanation": "A gives α = 5. In B the first leaf 3 ≤ 5 prunes 4 and 9. In C, 7 then 4 ≤ 5 prunes the last 9. Total 3 leaves."
+  },
+  {
+   "topic": "Expectimax",
+   "difficulty": "medium",
+   "question": "MAX chooses between two moves. Move 1 leads to a chance node: 0.5 → 10, 0.5 → 2. Move 2 leads to a chance node: 0.8 → 5, 0.2 → 9. Which move does expectimax choose?",
+   "options": [
+    "Move 2, with expected value 5.8",
+    "Move 2, because its worst outcome is 5",
+    "Move 1, with expected value 10",
+    "Move 1, with expected value 6"
+   ],
+   "answer": 3,
+   "explanation": "Move 1: 0.5·10 + 0.5·2 = 6. Move 2: 0.8·5 + 0.2·9 = 5.8. Expectimax picks the higher expected value, 6."
+  },
+  {
+   "topic": "Environment Types",
+   "difficulty": "medium",
+   "question": "An automated stock-trading agent on the Pakistan Stock Exchange is best classified as:",
+   "options": [
+    "Partially observable, stochastic, sequential, dynamic, continuous, multiagent",
+    "Fully observable, deterministic, episodic, static, discrete, single-agent",
+    "Partially observable, deterministic, episodic, static, continuous, multiagent",
+    "Fully observable, stochastic, sequential, static, discrete, single-agent"
+   ],
+   "answer": 0,
+   "explanation": "Other traders' intentions are hidden, prices move randomly and keep changing, past trades affect the future, and many agents interact."
+  },
+  {
+   "topic": "Intelligent Agents",
+   "difficulty": "medium",
+   "question": "An online tutoring agent's PEAS description is being drafted. Which entry is placed in the WRONG category?",
+   "options": [
+    "Performance: student's improvement on tests",
+    "Actuators: the student's quiz scores",
+    "Environment: students and course material",
+    "Sensors: typed answers from the student"
+   ],
+   "answer": 1,
+   "explanation": "Quiz scores are something the agent perceives or uses to measure success, not a means of acting; actuators would be displaying exercises and hints."
+  },
+  {
+   "topic": "Intelligent Agents",
+   "difficulty": "medium",
+   "question": "A vacuum robot cannot see the whole flat, so it remembers which rooms it has already cleaned and uses that memory with rules to decide where to go. Which agent type is this?",
+   "options": [
+    "Simple reflex agent",
+    "Utility-based agent",
+    "Model-based reflex agent",
+    "Table-driven agent"
+   ],
+   "answer": 2,
+   "explanation": "Keeping internal state about unobserved parts of the world while still acting by condition-action rules is a model-based reflex agent."
+  },
+  {
+   "topic": "Problem Formulation",
+   "difficulty": "medium",
+   "question": "In the naive incremental formulation of 8-queens, a queen may be added to any empty square, one at a time. About how many sequences of 8 placements must be considered?",
+   "options": [
+    "About 4.4 × 10^9",
+    "Exactly 2,057",
+    "Exactly 92",
+    "About 1.8 × 10^14"
+   ],
+   "answer": 3,
+   "explanation": "The count is 64 × 63 × ... × 57 ≈ 1.8 × 10^14; 92 is the number of solutions and 2,057 comes from a smarter formulation."
+  },
+  {
+   "topic": "Problem Formulation",
+   "difficulty": "medium",
+   "question": "In the water-jug problem, a state (x, y) gives the litres in a 4-litre jug and a 3-litre jug. From state (4, 0), the action 'pour the 4-litre jug into the 3-litre jug' produces which state?",
+   "options": [
+    "(1, 3)",
+    "(0, 3)",
+    "(1, 0)",
+    "(4, 3)"
+   ],
+   "answer": 0,
+   "explanation": "Only 3 litres fit into the empty 3-litre jug, so 1 litre stays in the 4-litre jug, giving (1, 3)."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "medium",
+   "question": "Breadth-First Search runs on a tree with branching factor b = 3 and the goal at depth 4. In the worst case, how many nodes are generated at depths 1 to 4?",
+   "options": [
+    "81",
+    "120",
+    "243",
+    "360"
+   ],
+   "answer": 1,
+   "explanation": "3 + 9 + 27 + 81 = 120 nodes are generated below the root up to depth 4."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "medium",
+   "question": "A graph has a direct edge S→G with cost 10, and edges S→A (2) and A→G (3). Which paths do BFS and Uniform-Cost Search return from S to G?",
+   "options": [
+    "Both return S–G (cost 10)",
+    "Both return S–A–G (cost 5)",
+    "BFS returns S–G (cost 10); UCS returns S–A–G (cost 5)",
+    "BFS returns S–A–G (cost 5); UCS returns S–G (cost 10)"
+   ],
+   "answer": 2,
+   "explanation": "BFS minimizes the number of edges, so it takes the 1-edge path; UCS minimizes cost, so it takes the 5-cost path."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "medium",
+   "question": "An undirected graph has edges S–A, S–B, A–C, A–D, B–D, B–E, C–G, D–G and E–G. Iterative Deepening Search runs from S. At which depth limit is G first found?",
+   "options": [
+    "2",
+    "4",
+    "1",
+    "3"
+   ],
+   "answer": 3,
+   "explanation": "Every path from S to G has three edges, for example S–A–C–G, so G first appears when the limit reaches 3."
+  },
+  {
+   "topic": "Informed Search",
+   "difficulty": "medium",
+   "question": "A ride-hailing company in Karachi needs guaranteed shortest driving routes on a large road map, and the straight-line distance to the destination is available for every junction. Which algorithm is the best choice?",
+   "options": [
+    "A* with straight-line distance as the heuristic",
+    "Greedy best-first search with straight-line distance",
+    "Depth-first search",
+    "Breadth-first search counting road segments"
+   ],
+   "answer": 0,
+   "explanation": "Straight-line distance never overestimates road distance, so A* is optimal, and it uses the heuristic to expand far fewer nodes than uninformed search."
+  },
+  {
+   "topic": "Alpha-Beta Pruning",
+   "difficulty": "medium",
+   "question": "During alpha-beta search, a MIN node is called with α = 6 and β = 10. Its first child returns the value 4. What happens next?",
+   "options": [
+    "The MIN node updates α to 4 and continues",
+    "The remaining children of the MIN node are pruned",
+    "All children must still be examined",
+    "The search restarts with a wider window"
+   ],
+   "answer": 1,
+   "explanation": "MIN can now guarantee at most 4, but MAX already has 6 elsewhere, so MAX will never allow this node; since 4 ≤ α, the rest is pruned."
+  },
+  {
+   "topic": "Game Playing",
+   "difficulty": "medium",
+   "question": "MAX uses minimax to choose a move, but the real opponent sometimes plays sub-optimally. What can be said about the outcome MAX actually obtains?",
+   "options": [
+    "It is always lower than the minimax value",
+    "It is exactly the minimax value in every game",
+    "It is at least the minimax value of the root",
+    "It cannot be predicted at all"
+   ],
+   "answer": 2,
+   "explanation": "Minimax guarantees the root value against a perfect opponent; a weaker opponent can only give MAX the same or better result."
+  },
+  {
+   "topic": "Local Search",
+   "difficulty": "medium",
+   "question": "In simulated annealing, what does the algorithm behave like when the temperature T is close to 0?",
+   "options": [
+    "A pure random walk",
+    "Breadth-first search",
+    "A genetic algorithm",
+    "Hill climbing that accepts only improving moves"
+   ],
+   "answer": 3,
+   "explanation": "As T → 0, e^(ΔE/T) → 0 for any worse move, so only better moves are accepted."
+  },
+  {
+   "topic": "Local Search",
+   "difficulty": "medium",
+   "question": "How does local beam search with k states differ from running k independent random-restart hill climbs?",
+   "options": [
+    "It pools the successors of all k states and keeps the best k overall",
+    "It keeps only one state at each step",
+    "It accepts worse moves with a temperature schedule",
+    "It applies crossover between pairs of states"
+   ],
+   "answer": 0,
+   "explanation": "Information is shared: good states produce more of the next k states, while weak lines of search are dropped."
+  },
+  {
+   "topic": "Local Search",
+   "difficulty": "medium",
+   "question": "In a genetic algorithm, the chromosome 10110 undergoes mutation that flips the 2nd bit from the left. What is the result?",
+   "options": [
+    "10010",
+    "11110",
+    "00110",
+    "10111"
+   ],
+   "answer": 1,
+   "explanation": "The second bit 0 becomes 1, so 10110 becomes 11110."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "medium",
+   "question": "A search tree has root A with children B, C, D (left to right); B has children E, F; C has child G; D has children H, I; F has child J. Depth-First Search explores children left to right and stops when it reaches H. In what order are nodes visited?",
+   "options": [
+    "A, B, C, D, E, F, G, H",
+    "A, D, H",
+    "A, B, E, F, J, C, G, D, H",
+    "A, B, E, F, C, G, D, H"
+   ],
+   "answer": 2,
+   "explanation": "DFS fully explores B's subtree (E, F and F's child J) and C's subtree (G) before moving to D and its first child H."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "medium",
+   "question": "A search tree has root A with children B, C, D (left to right); B has children E, F; C has child G; D has children H, I; F has child J. Breadth-First Search explores children left to right with the goal test on expansion. How many nodes are expanded, including the goal H?",
+   "options": [
+    "9",
+    "4",
+    "10",
+    "8"
+   ],
+   "answer": 3,
+   "explanation": "BFS expands level by level: A; B, C, D; E, F, G, H. H is the 8th node."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "medium",
+   "question": "A search tree has root A with children B, C, D (left to right); B has children E, F; C has child G; D has children H, I; F has child J. Iterative Deepening Search (children left to right) looks for J at depth 3. Counting every visit in every iteration, how many node visits occur?",
+   "options": [
+    "19",
+    "10",
+    "5",
+    "23"
+   ],
+   "answer": 0,
+   "explanation": "Limit 0: 1 visit; limit 1: 4; limit 2: 9 (A, B, E, F, C, G, D, H, I); limit 3: A, B, E, F, J = 5. Total 19."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "medium",
+   "question": "DFS graph search on a finite graph returns the path S–A–C–G of length 3, although the path S–B–G of length 2 exists. What does this illustrate?",
+   "options": [
+    "DFS is optimal but not complete",
+    "DFS is complete on finite graphs but not optimal",
+    "DFS has failed and should have returned nothing",
+    "The graph must contain a cycle"
+   ],
+   "answer": 1,
+   "explanation": "DFS returns the first goal it meets along a deep branch, not the shallowest or cheapest one."
+  },
+  {
+   "topic": "Heuristics",
+   "difficulty": "medium",
+   "question": "Which statement about admissible and consistent heuristics is true?",
+   "options": [
+    "Every admissible heuristic is consistent",
+    "Admissibility and consistency are the same property",
+    "Every consistent heuristic with h(goal) = 0 is admissible, but not every admissible heuristic is consistent",
+    "A consistent heuristic may overestimate the true cost"
+   ],
+   "answer": 2,
+   "explanation": "Summing the consistency inequality along an optimal path shows h(n) ≤ h*(n); the reverse implication fails."
+  },
+  {
+   "topic": "Local Search",
+   "difficulty": "medium",
+   "question": "Simulated annealing is maximizing a value. A neighbour is better by 5 (ΔE = +5) and T = 0.1. What is the probability that the move is accepted?",
+   "options": [
+    "e^(−50)",
+    "e^(50) capped at 0.5",
+    "0.1",
+    "1"
+   ],
+   "answer": 3,
+   "explanation": "Simulated annealing always accepts moves that improve the value; the probability formula is only used for worse moves."
+  },
+  {
+   "topic": "Local Search",
+   "difficulty": "medium",
+   "question": "In the complete-state formulation of 8-queens, there is one queen per column and a move shifts one queen to another square in its own column. How many successors does each state have?",
+   "options": [
+    "56",
+    "64",
+    "28",
+    "8"
+   ],
+   "answer": 0,
+   "explanation": "Each of the 8 queens can move to 7 other rows: 8 × 7 = 56."
+  },
+  {
+   "topic": "Game Playing",
+   "difficulty": "medium",
+   "question": "A MIN root has two MAX children. The first MAX child has leaves 3 and 8; the second has leaves 5 and 4. What is the minimax value of the root?",
+   "options": [
+    "3",
+    "5",
+    "8",
+    "4"
+   ],
+   "answer": 1,
+   "explanation": "The MAX children are worth 8 and 5; MIN chooses the smaller, 5."
+  },
+  {
+   "topic": "Intelligent Agents",
+   "difficulty": "medium",
+   "question": "A vacuum agent has 4 possible percepts and a lifetime of 3 time steps. How many entries does a complete table-driven agent need, one for every possible percept sequence?",
+   "options": [
+    "64",
+    "12",
+    "84",
+    "81"
+   ],
+   "answer": 2,
+   "explanation": "Sequences of length 1, 2 and 3 give 4 + 16 + 64 = 84 entries."
+  },
+  {
+   "topic": "Intelligent Agents",
+   "difficulty": "medium",
+   "question": "A cleaning robot is rewarded with 'amount of dirt picked up per hour'. Engineers notice it dumps dirt and picks it up again. What is the better performance measure?",
+   "options": [
+    "Reward the number of moves made per hour",
+    "Reward the amount of dirt picked up per minute",
+    "Reward the time spent with the suction motor on",
+    "Reward the number of clean squares at each time step"
+   ],
+   "answer": 3,
+   "explanation": "Performance measures should describe the desired state of the environment, not the agent's behaviour, which can be gamed."
+  },
+  {
+   "topic": "Problem Formulation",
+   "difficulty": "medium",
+   "question": "In the 8-puzzle, actions are described as moving the blank Left, Right, Up or Down. When the blank is in a corner square, how many actions are applicable?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "1"
+   ],
+   "answer": 0,
+   "explanation": "A corner square has only two neighbouring squares the blank can move into."
+  },
+  {
+   "topic": "Heuristics",
+   "difficulty": "medium",
+   "question": "In the 8-puzzle, the goal rows are (1 2 3 / 4 5 6 / 7 8 _). For the state with rows (1 2 3 / 4 _ 6 / 7 5 8), what is the misplaced-tiles heuristic, not counting the blank?",
+   "options": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ],
+   "answer": 1,
+   "explanation": "Only tiles 5 and 8 are out of place; the blank is not counted."
+  }
+ ]
+}

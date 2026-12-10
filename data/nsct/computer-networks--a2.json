@@ -1,0 +1,655 @@
+{
+ "section": "computer-networks",
+ "questions": [
+  {
+   "topic": "Topologies",
+   "difficulty": "medium",
+   "question": "A bank wants to connect its 8 regional data centres in a full mesh using point-to-point links. How many links are needed, and how many ports does each data centre router need for them?",
+   "options": [
+    "28 links, 8 ports each",
+    "28 links, 7 ports each",
+    "64 links, 7 ports each",
+    "56 links, 8 ports each"
+   ],
+   "answer": 1,
+   "explanation": "A full mesh needs n(n-1)/2 = 8 x 7 / 2 = 28 links, and each node connects to the other 7."
+  },
+  {
+   "topic": "Collision and broadcast domains",
+   "difficulty": "medium",
+   "question": "A router has 3 interfaces, each connected to its own layer 2 switch (no VLANs). Each switch has 4 hosts attached. How many collision domains and broadcast domains are there?",
+   "options": [
+    "12 collision domains, 3 broadcast domains",
+    "3 collision domains, 3 broadcast domains",
+    "15 collision domains, 1 broadcast domain",
+    "15 collision domains, 3 broadcast domains"
+   ],
+   "answer": 3,
+   "explanation": "Every switch port is its own collision domain: per switch 4 host links + 1 router uplink = 5, so 15 total; each router interface is one broadcast domain."
+  },
+  {
+   "topic": "Collision and broadcast domains",
+   "difficulty": "medium",
+   "question": "Twelve PCs in a university lab are connected to one 16-port hub with no other devices. How many collision domains and broadcast domains does this lab have?",
+   "options": [
+    "16 collision domains, 1 broadcast domain",
+    "1 collision domain, 1 broadcast domain",
+    "12 collision domains, 12 broadcast domains",
+    "12 collision domains, 1 broadcast domain"
+   ],
+   "answer": 1,
+   "explanation": "A hub neither splits collision domains nor broadcast domains, so all twelve PCs share one of each."
+  },
+  {
+   "topic": "Delays",
+   "difficulty": "medium",
+   "question": "How long does it take to transmit (put on the wire) a 1518-byte Ethernet frame on a 1 Gbps link?",
+   "options": [
+    "12.144 microseconds",
+    "121.44 microseconds",
+    "1.518 microseconds",
+    "12.144 milliseconds"
+   ],
+   "answer": 0,
+   "explanation": "1518 x 8 = 12,144 bits; 12,144 / 10^9 s = 12.144 microseconds."
+  },
+  {
+   "topic": "Delays",
+   "difficulty": "medium",
+   "question": "A student uploads a 2 MB assignment (1 MB = 10^6 bytes) over an 8 Mbps link. Ignoring propagation and protocol overhead, how long does the transmission take?",
+   "options": [
+    "16 seconds",
+    "4 seconds",
+    "0.25 seconds",
+    "2 seconds"
+   ],
+   "answer": 3,
+   "explanation": "2 MB = 16 x 10^6 bits, and 16 x 10^6 / 8 x 10^6 bps = 2 s."
+  },
+  {
+   "topic": "Delays",
+   "difficulty": "medium",
+   "question": "A 10,000-bit packet is sent over a 10 Mbps link that is 3000 km long, with signal speed 2 x 10^8 m/s. Ignoring queuing and processing, what is the total delay until the last bit arrives?",
+   "options": [
+    "16 ms",
+    "31 ms",
+    "15 ms",
+    "1 ms"
+   ],
+   "answer": 0,
+   "explanation": "Transmission = 10^4 / 10^7 = 1 ms; propagation = 3 x 10^6 / 2 x 10^8 = 15 ms; total 16 ms."
+  },
+  {
+   "topic": "Bandwidth-delay product",
+   "difficulty": "medium",
+   "question": "A 50 Mbps link has a one-way propagation delay of 20 ms. What is its bandwidth-delay product (bits in flight in one direction)?",
+   "options": [
+    "1,000,000 bytes",
+    "100,000 bits",
+    "1,000,000 bits (125,000 bytes)",
+    "2,500 bits"
+   ],
+   "answer": 2,
+   "explanation": "50 x 10^6 bps x 0.02 s = 10^6 bits, which is 125,000 bytes that can be on the link at once."
+  },
+  {
+   "topic": "Throughput",
+   "difficulty": "medium",
+   "question": "A user downloads a 10 MB file (1 MB = 10^6 bytes) in 20 seconds on a link advertised as 20 Mbps. What is the actual throughput?",
+   "options": [
+    "20 Mbps",
+    "4 Mbps",
+    "2 Mbps",
+    "0.5 Mbps"
+   ],
+   "answer": 1,
+   "explanation": "10 MB = 80 x 10^6 bits; 80 x 10^6 / 20 s = 4 Mbps, well below the 20 Mbps bandwidth."
+  },
+  {
+   "topic": "Channel capacity",
+   "difficulty": "medium",
+   "question": "A noiseless channel has a bandwidth of 4 kHz and uses 8 signal levels. What is its maximum bit rate according to Nyquist?",
+   "options": [
+    "64 kbps",
+    "12 kbps",
+    "24 kbps",
+    "32 kbps"
+   ],
+   "answer": 2,
+   "explanation": "C = 2B log2 L = 2 x 4000 x 3 = 24,000 bps."
+  },
+  {
+   "topic": "Channel capacity",
+   "difficulty": "medium",
+   "question": "A channel has a bandwidth of 1 MHz and a signal-to-noise ratio of 63. What is its Shannon capacity?",
+   "options": [
+    "2 Mbps",
+    "12 Mbps",
+    "6 Mbps",
+    "63 Mbps"
+   ],
+   "answer": 2,
+   "explanation": "C = B log2(1 + SNR) = 10^6 x log2(64) = 6 x 10^6 bps."
+  },
+  {
+   "topic": "Channel capacity",
+   "difficulty": "medium",
+   "question": "A link datasheet gives SNR = 30 dB. What is the SNR as a plain power ratio?",
+   "options": [
+    "10^30",
+    "300",
+    "1000",
+    "30"
+   ],
+   "answer": 2,
+   "explanation": "SNR(dB) = 10 log10(ratio), so 30 dB means a ratio of 10^3 = 1000."
+  },
+  {
+   "topic": "Channel capacity",
+   "difficulty": "medium",
+   "question": "A noiseless 1 MHz channel must carry 8 Mbps. By Nyquist's formula, how many signal levels are required?",
+   "options": [
+    "4",
+    "256",
+    "16",
+    "8"
+   ],
+   "answer": 2,
+   "explanation": "8 x 10^6 = 2 x 10^6 x log2 L gives log2 L = 4, so L = 16."
+  },
+  {
+   "topic": "Modulation",
+   "difficulty": "medium",
+   "question": "A modem uses 16-QAM at 2000 baud. What is its bit rate?",
+   "options": [
+    "32,000 bps",
+    "4000 bps",
+    "8000 bps",
+    "2000 bps"
+   ],
+   "answer": 2,
+   "explanation": "16-QAM carries log2 16 = 4 bits per symbol, so 2000 x 4 = 8000 bps."
+  },
+  {
+   "topic": "Line encoding",
+   "difficulty": "medium",
+   "question": "Classic 10 Mbps Ethernet uses Manchester encoding. What signal (baud) rate does it require on the wire?",
+   "options": [
+    "20 Mbaud",
+    "5 Mbaud",
+    "12.5 Mbaud",
+    "10 Mbaud"
+   ],
+   "answer": 0,
+   "explanation": "Manchester uses two signal elements per bit, so the baud rate is twice the bit rate."
+  },
+  {
+   "topic": "Line encoding",
+   "difficulty": "medium",
+   "question": "Fast Ethernet (100BASE-TX) uses 4B/5B block coding. What is the line rate needed to carry 100 Mbps of data?",
+   "options": [
+    "125 Mbaud",
+    "100 Mbaud",
+    "80 Mbaud",
+    "200 Mbaud"
+   ],
+   "answer": 0,
+   "explanation": "Every 4 data bits become 5 code bits, so 100 x 5/4 = 125 Mbaud."
+  },
+  {
+   "topic": "Multiplexing",
+   "difficulty": "medium",
+   "question": "Four sources, each at 250 kbps, are combined using synchronous TDM with one bit per source in each frame and no framing bits. What is the duration of one TDM frame?",
+   "options": [
+    "4 microseconds",
+    "1 microsecond",
+    "16 microseconds",
+    "0.25 microseconds"
+   ],
+   "answer": 0,
+   "explanation": "Each source sends one bit every 1/250,000 s = 4 microseconds, and each frame carries one bit from each source, so a frame lasts 4 microseconds."
+  },
+  {
+   "topic": "Multiplexing",
+   "difficulty": "medium",
+   "question": "Five voice channels, each needing 100 kHz, are combined using FDM with a 10 kHz guard band between adjacent channels. What is the minimum total bandwidth?",
+   "options": [
+    "550 kHz",
+    "600 kHz",
+    "540 kHz",
+    "500 kHz"
+   ],
+   "answer": 2,
+   "explanation": "5 x 100 kHz plus 4 guard bands of 10 kHz = 500 + 40 = 540 kHz."
+  },
+  {
+   "topic": "Error detection",
+   "difficulty": "medium",
+   "question": "A receiver uses even parity. It receives 11010110, where the last bit is the parity bit. What should it conclude?",
+   "options": [
+    "No error, because the number of 1s is even",
+    "An error is detected because the number of 1s is odd",
+    "An error is detected and bit 3 is corrected",
+    "No error, because parity only checks the last bit"
+   ],
+   "answer": 1,
+   "explanation": "The byte has five 1s, an odd count, which violates even parity; parity can detect but not locate the error."
+  },
+  {
+   "topic": "Line encoding",
+   "difficulty": "medium",
+   "question": "The bits 10110 are sent with NRZ-I, where a 1 causes a level change and a 0 keeps the level. How many signal transitions occur?",
+   "options": [
+    "3",
+    "5",
+    "4",
+    "2"
+   ],
+   "answer": 0,
+   "explanation": "In NRZ-I only 1 bits cause transitions, and 10110 contains three 1s."
+  },
+  {
+   "topic": "Checksum",
+   "difficulty": "medium",
+   "question": "Using the Internet checksum method, what is the checksum for the two 16-bit words 0x4500 and 0x0030?",
+   "options": [
+    "0xBAD0",
+    "0x4530",
+    "0x4531",
+    "0xBACF"
+   ],
+   "answer": 3,
+   "explanation": "0x4500 + 0x0030 = 0x4530 with no carry; its one's complement is 0xFFFF - 0x4530 = 0xBACF."
+  },
+  {
+   "topic": "Checksum",
+   "difficulty": "medium",
+   "question": "Using one's complement addition, the 16-bit words 0xFFFF and 0x0002 are summed for an Internet checksum. What is the checksum?",
+   "options": [
+    "0x0002",
+    "0x0001",
+    "0xFFFD",
+    "0xFFFE"
+   ],
+   "answer": 2,
+   "explanation": "0xFFFF + 0x0002 = 0x10001; wrapping the carry gives 0x0002, and its complement is 0xFFFD."
+  },
+  {
+   "topic": "CRC",
+   "difficulty": "medium",
+   "question": "A CRC uses the generator polynomial x^4 + x + 1. How many check bits are appended to each data block?",
+   "options": [
+    "4",
+    "2",
+    "3",
+    "5"
+   ],
+   "answer": 0,
+   "explanation": "The number of CRC bits equals the degree of the generator, which is 4 here (divisor 10011 has 5 bits)."
+  },
+  {
+   "topic": "CRC",
+   "difficulty": "medium",
+   "question": "Data 1001 is protected with CRC using generator 101 (x^2 + 1). What codeword is transmitted?",
+   "options": [
+    "100110",
+    "100111",
+    "100100",
+    "100101"
+   ],
+   "answer": 1,
+   "explanation": "Dividing 100100 by 101 in modulo-2 leaves remainder 11, which is appended to give 100111."
+  },
+  {
+   "topic": "Hamming code",
+   "difficulty": "medium",
+   "question": "How many Hamming parity bits are required to provide single-bit error correction for 8 data bits?",
+   "options": [
+    "8",
+    "3",
+    "5",
+    "4"
+   ],
+   "answer": 3,
+   "explanation": "We need 2^r >= m + r + 1; with m = 8, r = 3 gives 8 < 12 but r = 4 gives 16 >= 13."
+  },
+  {
+   "topic": "Hamming distance",
+   "difficulty": "medium",
+   "question": "What is the Hamming distance between 10101100 and 11100101?",
+   "options": [
+    "4",
+    "2",
+    "5",
+    "3"
+   ],
+   "answer": 3,
+   "explanation": "XOR gives 01001001, which has three 1s."
+  },
+  {
+   "topic": "Hamming distance",
+   "difficulty": "medium",
+   "question": "A block code has a minimum Hamming distance of 5. How many bit errors per codeword can it guarantee to correct?",
+   "options": [
+    "4",
+    "1",
+    "2",
+    "5"
+   ],
+   "answer": 2,
+   "explanation": "To correct t errors you need dmin >= 2t + 1, so dmin = 5 corrects t = 2."
+  },
+  {
+   "topic": "Framing",
+   "difficulty": "medium",
+   "question": "Using HDLC bit stuffing, what is transmitted for the data bits 01111110?",
+   "options": [
+    "0111111010",
+    "011111010",
+    "011111100",
+    "001111110"
+   ],
+   "answer": 1,
+   "explanation": "After the first five consecutive 1s a 0 is stuffed: 0 11111 0 1 0, giving 011111010."
+  },
+  {
+   "topic": "Framing",
+   "difficulty": "medium",
+   "question": "A byte-stuffing protocol uses FLAG as the delimiter and ESC as the escape byte. The payload is A FLAG B ESC C. What payload bytes are actually sent?",
+   "options": [
+    "A ESC FLAG B ESC ESC C",
+    "A FLAG FLAG B ESC C",
+    "A FLAG B ESC ESC C",
+    "A ESC FLAG B ESC C"
+   ],
+   "answer": 0,
+   "explanation": "Every FLAG and every ESC in the data is preceded by an extra ESC so the receiver does not misinterpret them."
+  },
+  {
+   "topic": "Flow control",
+   "difficulty": "medium",
+   "question": "In stop-and-wait, the frame transmission time is 1 ms and the one-way propagation delay is 2 ms. Ignoring ACK size and processing, what is the link utilization?",
+   "options": [
+    "33.3%",
+    "66.7%",
+    "20%",
+    "50%"
+   ],
+   "answer": 2,
+   "explanation": "Utilization = Tt / (Tt + 2Tp) = 1 / (1 + 4) = 0.2."
+  },
+  {
+   "topic": "Flow control",
+   "difficulty": "medium",
+   "question": "A Go-Back-N protocol uses a 3-bit sequence number field. What is the maximum sender window size?",
+   "options": [
+    "4",
+    "7",
+    "8",
+    "3"
+   ],
+   "answer": 1,
+   "explanation": "Go-Back-N allows a window of at most 2^m - 1 = 7 so old and new frames are not confused."
+  },
+  {
+   "topic": "Flow control",
+   "difficulty": "medium",
+   "question": "A Selective Repeat protocol uses a 4-bit sequence number field. What is the maximum window size?",
+   "options": [
+    "16",
+    "8",
+    "15",
+    "7"
+   ],
+   "answer": 1,
+   "explanation": "Selective Repeat allows a window of at most 2^(m-1) = 8 to avoid ambiguity between old and new frames."
+  },
+  {
+   "topic": "Flow control",
+   "difficulty": "medium",
+   "question": "Using Selective Repeat, a sender transmits frames 0 to 7 once. Frames 2 and 5 are lost and everything else, including all ACKs, arrives. How many frame transmissions occur in total?",
+   "options": [
+    "10",
+    "14",
+    "12",
+    "8"
+   ],
+   "answer": 0,
+   "explanation": "Only the two lost frames are resent, so 8 + 2 = 10 transmissions."
+  },
+  {
+   "topic": "Flow control",
+   "difficulty": "medium",
+   "question": "A sliding-window protocol has window size 4 frames. Each frame takes 2 ms to transmit and the one-way propagation delay is 9 ms. Ignoring ACK size, what is the utilization?",
+   "options": [
+    "80%",
+    "10%",
+    "100%",
+    "40%"
+   ],
+   "answer": 3,
+   "explanation": "Cycle = Tt + 2Tp = 20 ms; useful time = 4 x 2 = 8 ms, so 8/20 = 40%."
+  },
+  {
+   "topic": "MAC protocols",
+   "difficulty": "medium",
+   "question": "In a pure ALOHA network, each frame takes 5 ms to transmit. What is the vulnerable period for a frame?",
+   "options": [
+    "20 ms",
+    "10 ms",
+    "5 ms",
+    "2.5 ms"
+   ],
+   "answer": 1,
+   "explanation": "In pure ALOHA a frame collides with any frame starting within one frame time before or after it, so the vulnerable time is 2 x 5 ms."
+  },
+  {
+   "topic": "MAC protocols",
+   "difficulty": "medium",
+   "question": "A 100 kbps slotted ALOHA channel carries 1000-bit frames. What is the maximum number of successful frames per second?",
+   "options": [
+    "About 50",
+    "About 100",
+    "About 18",
+    "About 37"
+   ],
+   "answer": 3,
+   "explanation": "The channel can carry 100 frames/s, and slotted ALOHA's best efficiency is 0.368, giving about 37 frames/s."
+  },
+  {
+   "topic": "CSMA/CD",
+   "difficulty": "medium",
+   "question": "With Ethernet binary exponential backoff, a station has just suffered its 3rd collision on the same frame. From what range is K chosen (wait = K x slot time)?",
+   "options": [
+    "0 to 7",
+    "0 to 15",
+    "1 to 8",
+    "0 to 3"
+   ],
+   "answer": 0,
+   "explanation": "After the nth collision K is random in 0 to 2^n - 1, so after the 3rd collision it is 0 to 7."
+  },
+  {
+   "topic": "CSMA/CD",
+   "difficulty": "medium",
+   "question": "On 10 Mbps Ethernet the slot time is 51.2 microseconds. After its 2nd collision, what is the longest time a station may wait before retrying?",
+   "options": [
+    "153.6 microseconds",
+    "102.4 microseconds",
+    "204.8 microseconds",
+    "51.2 microseconds"
+   ],
+   "answer": 0,
+   "explanation": "After 2 collisions K is in 0 to 3, so the maximum wait is 3 x 51.2 = 153.6 microseconds."
+  },
+  {
+   "topic": "CSMA/CA",
+   "difficulty": "medium",
+   "question": "Why do Wi-Fi networks use CSMA/CA rather than CSMA/CD?",
+   "options": [
+    "Wireless links are full duplex, so collisions never happen",
+    "CSMA/CA gives higher raw bit rates than CSMA/CD",
+    "CSMA/CD only works with fibre optic cables",
+    "A wireless station cannot reliably detect collisions while transmitting, and hidden stations may not hear each other"
+   ],
+   "answer": 3,
+   "explanation": "A radio's own strong transmission drowns out others and hidden terminals exist, so Wi-Fi tries to avoid collisions instead of detecting them."
+  },
+  {
+   "topic": "Ethernet",
+   "difficulty": "medium",
+   "question": "An Ethernet frame has a 14-byte header and a 4-byte FCS, and the minimum frame size is 64 bytes. What is the minimum payload size?",
+   "options": [
+    "42 bytes",
+    "46 bytes",
+    "50 bytes",
+    "64 bytes"
+   ],
+   "answer": 1,
+   "explanation": "64 - 14 - 4 = 46 bytes; smaller payloads are padded up to this size."
+  },
+  {
+   "topic": "Ethernet",
+   "difficulty": "medium",
+   "question": "A sensor sends only 20 bytes of data in a single Ethernet frame. How many padding bytes must be added?",
+   "options": [
+    "6",
+    "44",
+    "26",
+    "0"
+   ],
+   "answer": 2,
+   "explanation": "The minimum Ethernet payload is 46 bytes, so 46 - 20 = 26 bytes of padding are needed."
+  },
+  {
+   "topic": "MAC addresses",
+   "difficulty": "medium",
+   "question": "Which of the following destination MAC addresses is a multicast address?",
+   "options": [
+    "02:00:5E:00:00:FB",
+    "01:00:5E:00:00:FB",
+    "00:1A:2B:3C:4D:5E",
+    "3C:5A:B4:11:22:33"
+   ],
+   "answer": 1,
+   "explanation": "A MAC address is multicast when the least significant bit of the first byte is 1; 0x01 has it set, while 0x00, 0x02 and 0x3C do not."
+  },
+  {
+   "topic": "Switching",
+   "difficulty": "medium",
+   "question": "A switch has just booted and its MAC table is empty. Host A on port 1 sends a unicast frame to host B on port 4. What does the switch do?",
+   "options": [
+    "Sends the frame back out of port 1 only",
+    "Learns B on port 4 and sends the frame only to port 4",
+    "Learns A on port 1 and floods the frame out all ports except port 1",
+    "Drops the frame because B is unknown"
+   ],
+   "answer": 2,
+   "explanation": "Switches learn source MACs and flood frames whose destination is unknown, excluding the arrival port."
+  },
+  {
+   "topic": "Switching",
+   "difficulty": "medium",
+   "question": "A switch's MAC table shows host X and host Y both on port 3 (they are behind a hub). X sends a frame to Y and it arrives on port 3. What does the switch do?",
+   "options": [
+    "Forwards the frame to the default gateway",
+    "Filters (discards) the frame because the destination is on the same port",
+    "Sends the frame back out of port 3",
+    "Floods the frame out all ports"
+   ],
+   "answer": 1,
+   "explanation": "When source and destination are on the same port, the frame has already reached Y via the hub, so the switch does not forward it."
+  },
+  {
+   "topic": "VLANs",
+   "difficulty": "medium",
+   "question": "In a university, a switch puts faculty PCs in VLAN 10 and student PCs in VLAN 20. A faculty PC needs to reach a student lab server. What is required?",
+   "options": [
+    "Nothing, since they share the same physical switch",
+    "A hub connecting both VLANs",
+    "Changing all hosts to the same MAC address range",
+    "A router or layer 3 switch to route between the VLANs"
+   ],
+   "answer": 3,
+   "explanation": "VLANs are separate broadcast domains and IP subnets, so traffic between them must be routed at layer 3."
+  },
+  {
+   "topic": "VLANs",
+   "difficulty": "medium",
+   "question": "The 802.1Q VLAN ID field is 12 bits long. How many usable VLAN IDs does this provide?",
+   "options": [
+    "4095",
+    "1024",
+    "4096",
+    "4094"
+   ],
+   "answer": 3,
+   "explanation": "12 bits give 4096 values, but IDs 0 and 4095 are reserved, leaving 4094 usable VLANs."
+  },
+  {
+   "topic": "VLANs",
+   "difficulty": "medium",
+   "question": "On an 802.1Q trunk link, how are frames belonging to the native VLAN sent?",
+   "options": [
+    "Untagged",
+    "With a double tag",
+    "Encrypted with the VLAN key",
+    "With a 12-byte tag"
+   ],
+   "answer": 0,
+   "explanation": "The native VLAN's frames travel without an 802.1Q tag; all other VLANs are tagged."
+  },
+  {
+   "topic": "STP",
+   "difficulty": "medium",
+   "question": "Three switches run STP: SW1 has priority 32768 and MAC 00-1A-00-00-00-01, SW2 has priority 4096 and MAC FF-00-00-00-00-09, SW3 has priority 32768 and MAC 00-0A-00-00-00-02. Which becomes the root bridge?",
+   "options": [
+    "SW3",
+    "SW1",
+    "No root is elected because priorities differ",
+    "SW2"
+   ],
+   "answer": 3,
+   "explanation": "The lowest bridge ID wins and priority is compared before MAC, so SW2 with priority 4096 is root."
+  },
+  {
+   "topic": "STP",
+   "difficulty": "medium",
+   "question": "What does a switch port in the STP blocking state do?",
+   "options": [
+    "Forwards user frames but does not send BPDUs",
+    "Receives BPDUs but does not forward user frames or learn MAC addresses",
+    "Shuts down electrically and receives nothing",
+    "Learns MAC addresses and forwards frames normally"
+   ],
+   "answer": 1,
+   "explanation": "A blocking port stays listening for BPDUs so it can take over if the topology changes, but it forwards no data."
+  },
+  {
+   "topic": "Encapsulation",
+   "difficulty": "medium",
+   "question": "An HTTP request carries 500 bytes of application data. TCP adds a 20-byte header, IP adds 20 bytes, and Ethernet adds an 18-byte header plus trailer. What is the size of the resulting Ethernet frame?",
+   "options": [
+    "576 bytes",
+    "520 bytes",
+    "540 bytes",
+    "558 bytes"
+   ],
+   "answer": 3,
+   "explanation": "500 + 20 + 20 + 18 = 558 bytes; each layer adds its own overhead during encapsulation."
+  },
+  {
+   "topic": "Data communication",
+   "difficulty": "medium",
+   "question": "Voice with a maximum frequency of 4 kHz is digitized with PCM at the Nyquist sampling rate using 8 bits per sample. What is the resulting bit rate?",
+   "options": [
+    "64 kbps",
+    "128 kbps",
+    "32 kbps",
+    "8 kbps"
+   ],
+   "answer": 0,
+   "explanation": "Nyquist sampling is 2 x 4 kHz = 8000 samples/s, and 8000 x 8 bits = 64 kbps."
+  }
+ ]
+}

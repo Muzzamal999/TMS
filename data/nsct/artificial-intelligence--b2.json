@@ -1,0 +1,655 @@
+{
+ "section": "artificial-intelligence",
+ "questions": [
+  {
+   "topic": "Truth Tables",
+   "difficulty": "medium",
+   "question": "With P = true, Q = false and R = true, which sentence evaluates to true?",
+   "options": [
+    "(P ∧ ¬Q) → R",
+    "¬P ∨ (Q ∧ R)",
+    "P ↔ Q",
+    "(P → Q) ∧ R"
+   ],
+   "answer": 0,
+   "explanation": "P ∧ ¬Q is true and R is true, so the implication is true; the other three each evaluate to false."
+  },
+  {
+   "topic": "Truth Tables",
+   "difficulty": "medium",
+   "question": "Over the 8 truth assignments to P, Q and R, how many satisfy (P ∨ Q) ∧ ¬R?",
+   "options": [
+    "4",
+    "3",
+    "6",
+    "2"
+   ],
+   "answer": 1,
+   "explanation": "¬R forces R = false, leaving 4 assignments of P and Q, of which 3 make P ∨ Q true."
+  },
+  {
+   "topic": "CNF",
+   "difficulty": "medium",
+   "question": "What is the CNF form of P → (Q ∧ R)?",
+   "options": [
+    "(¬P ∧ Q) ∨ (¬P ∧ R)",
+    "(P ∨ Q) ∧ (P ∨ R)",
+    "(¬P ∨ Q) ∧ (¬P ∨ R)",
+    "¬P ∨ Q ∨ R"
+   ],
+   "answer": 2,
+   "explanation": "P → (Q ∧ R) becomes ¬P ∨ (Q ∧ R), and distributing OR over AND gives (¬P ∨ Q) ∧ (¬P ∨ R)."
+  },
+  {
+   "topic": "Propositional Logic",
+   "difficulty": "medium",
+   "question": "Which sentence is logically equivalent to ¬(P ∧ ¬Q)?",
+   "options": [
+    "¬P ∧ Q",
+    "P ∨ ¬Q",
+    "¬P ∨ ¬Q",
+    "¬P ∨ Q"
+   ],
+   "answer": 3,
+   "explanation": "By De Morgan's law ¬(P ∧ ¬Q) = ¬P ∨ ¬¬Q = ¬P ∨ Q, which is also P → Q."
+  },
+  {
+   "topic": "Resolution",
+   "difficulty": "medium",
+   "question": "What clause results from resolving (A ∨ B ∨ ¬C) with (C ∨ D)?",
+   "options": [
+    "A ∨ B ∨ D",
+    "A ∨ B ∨ C ∨ D",
+    "A ∨ B",
+    "¬C ∨ D"
+   ],
+   "answer": 0,
+   "explanation": "The complementary literals ¬C and C cancel, and the remaining literals are combined."
+  },
+  {
+   "topic": "Resolution",
+   "difficulty": "medium",
+   "question": "To prove KB ⊨ α using resolution refutation, the procedure is to:",
+   "options": [
+    "Add α to the KB and try to derive the empty clause",
+    "Add ¬α to the KB in CNF and try to derive the empty clause",
+    "Convert α to DNF and check every term against the KB",
+    "Delete clauses from the KB until α remains"
+   ],
+   "answer": 1,
+   "explanation": "If KB ∧ ¬α is unsatisfiable, the empty clause appears, which proves α is entailed."
+  },
+  {
+   "topic": "Horn Clauses",
+   "difficulty": "medium",
+   "question": "Which of the following clauses is a Horn clause?",
+   "options": [
+    "A ∨ B ∨ ¬C",
+    "A ∨ B",
+    "¬A ∨ ¬B ∨ C",
+    "A ∨ B ∨ C"
+   ],
+   "answer": 2,
+   "explanation": "A Horn clause has at most one positive literal; ¬A ∨ ¬B ∨ C has only C, i.e., (A ∧ B) → C."
+  },
+  {
+   "topic": "Propositional Logic",
+   "difficulty": "medium",
+   "question": "Which of these sentences is valid (a tautology)?",
+   "options": [
+    "(P → Q) → (Q → P)",
+    "(P ∨ Q) → P",
+    "P ∧ ¬P",
+    "(P → Q) ∨ (Q → P)"
+   ],
+   "answer": 3,
+   "explanation": "If Q is true the first disjunct holds; if Q is false then Q → P holds, so it is true in every model."
+  },
+  {
+   "topic": "First-Order Logic",
+   "difficulty": "medium",
+   "question": "Which first-order sentence correctly expresses 'Some student likes AI'?",
+   "options": [
+    "∃x (Student(x) ∧ Likes(x, AI))",
+    "∃x (Student(x) → Likes(x, AI))",
+    "∀x (Student(x) ∧ Likes(x, AI))",
+    "∀x (Student(x) → Likes(x, AI))"
+   ],
+   "answer": 0,
+   "explanation": "The existential quantifier pairs naturally with ∧; using → would be true whenever any non-student exists."
+  },
+  {
+   "topic": "First-Order Logic",
+   "difficulty": "medium",
+   "question": "Which sentence says 'Every person has a mother'?",
+   "options": [
+    "∃y ∀x (Person(x) → Mother(y, x))",
+    "∀x (Person(x) → ∃y Mother(y, x))",
+    "∀x ∀y (Person(x) → Mother(y, x))",
+    "∃x ∃y (Person(x) ∧ Mother(y, x))"
+   ],
+   "answer": 1,
+   "explanation": "For each person there exists some mother; putting ∃y first would wrongly claim one mother of everyone."
+  },
+  {
+   "topic": "Unification",
+   "difficulty": "medium",
+   "question": "Which pair of atomic sentences can NOT be unified?",
+   "options": [
+    "P(x, b) and P(a, y)",
+    "Q(f(x)) and Q(f(a))",
+    "P(x, x) and P(a, b)",
+    "R(x, g(y)) and R(c, z)"
+   ],
+   "answer": 2,
+   "explanation": "x would have to equal both a and b, which are different constants, so no unifier exists."
+  },
+  {
+   "topic": "Forward Chaining",
+   "difficulty": "medium",
+   "question": "Rules: A ∧ B → C, C → D, D ∧ E → F, B → E. Known facts: A and B. Which new facts does forward chaining eventually derive?",
+   "options": [
+    "C and D only",
+    "C and E only",
+    "C, D and E only",
+    "C, D, E and F"
+   ],
+   "answer": 3,
+   "explanation": "A,B give C; B gives E; C gives D; then D and E give F."
+  },
+  {
+   "topic": "Backward Chaining",
+   "difficulty": "medium",
+   "question": "Rules: X ∧ Y → G, Z → X, W → Y. Facts: Z and W. When backward chaining tries to prove G, which subgoals does it set up first?",
+   "options": [
+    "X and Y",
+    "Z and W",
+    "G only",
+    "X, Y, Z and W at once"
+   ],
+   "answer": 0,
+   "explanation": "The rule concluding G has premises X and Y, so those become the first subgoals; Z and W come later."
+  },
+  {
+   "topic": "Frames",
+   "difficulty": "medium",
+   "question": "A Bird frame has the default slot CanFly = yes. A Penguin frame IS-A Bird and sets CanFly = no. Pingu is an instance of Penguin. What does the frame system return for Pingu's CanFly?",
+   "options": [
+    "yes, because Bird is the parent frame",
+    "no, because the more specific Penguin value overrides the inherited default",
+    "unknown, because the two values conflict",
+    "both yes and no"
+   ],
+   "answer": 1,
+   "explanation": "Inheritance takes the value from the most specific frame, so the Penguin slot overrides the Bird default."
+  },
+  {
+   "topic": "Bayes Rule",
+   "difficulty": "medium",
+   "question": "P(Rain) = 0.2, P(Cloudy | Rain) = 0.9 and P(Cloudy) = 0.4. What is P(Rain | Cloudy)?",
+   "options": [
+    "0.18",
+    "0.90",
+    "0.45",
+    "0.36"
+   ],
+   "answer": 2,
+   "explanation": "P(Rain|Cloudy) = 0.9 × 0.2 / 0.4 = 0.18 / 0.4 = 0.45."
+  },
+  {
+   "topic": "Probability",
+   "difficulty": "medium",
+   "question": "A company's Lahore plant makes 60% of its bulbs with a 2% defect rate, and its Karachi plant makes 40% with a 5% defect rate. What fraction of all bulbs is defective?",
+   "options": [
+    "3.5%",
+    "7.0%",
+    "2.6%",
+    "3.2%"
+   ],
+   "answer": 3,
+   "explanation": "By total probability: 0.6 × 0.02 + 0.4 × 0.05 = 0.012 + 0.020 = 0.032."
+  },
+  {
+   "topic": "Probability",
+   "difficulty": "medium",
+   "question": "P(A) = 0.5 and P(B | A) = 0.4. What is P(A ∧ B)?",
+   "options": [
+    "0.2",
+    "0.9",
+    "0.1",
+    "0.8"
+   ],
+   "answer": 0,
+   "explanation": "By the product rule P(A ∧ B) = P(B|A) · P(A) = 0.4 × 0.5 = 0.2."
+  },
+  {
+   "topic": "Probability",
+   "difficulty": "medium",
+   "question": "In a clinic's records, P(Fever ∧ Flu) = 0.06 and P(Fever) = 0.15. What is P(Flu | Fever)?",
+   "options": [
+    "0.09",
+    "0.40",
+    "0.06",
+    "0.25"
+   ],
+   "answer": 1,
+   "explanation": "P(Flu|Fever) = P(Fever ∧ Flu) / P(Fever) = 0.06 / 0.15 = 0.40."
+  },
+  {
+   "topic": "Naive Bayes",
+   "difficulty": "medium",
+   "question": "A training set has 40 spam and 60 ham emails. The word 'offer' appears in 20 spam and 6 ham emails. Using only this word, what does Naive Bayes conclude for a new email containing 'offer'?",
+   "options": [
+    "Ham, because ham emails are more common",
+    "Spam, with posterior probability exactly 0.50",
+    "Spam, with posterior probability about 0.77",
+    "Spam, with posterior probability about 0.20"
+   ],
+   "answer": 2,
+   "explanation": "Spam: 0.4 × 0.5 = 0.20; Ham: 0.6 × 0.1 = 0.06. Normalizing gives 0.20 / 0.26 ≈ 0.77."
+  },
+  {
+   "topic": "Naive Bayes",
+   "difficulty": "medium",
+   "question": "In a Naive Bayes text classifier, the word 'lottery' never appeared in any ham training email. Without smoothing, what happens when a new ham email contains 'lottery'?",
+   "options": [
+    "The word is ignored automatically, so there is no effect",
+    "The ham score becomes infinite",
+    "The classifier assigns equal probability to both classes",
+    "P(lottery | ham) = 0 makes the whole ham score zero, so the email cannot be classified as ham"
+   ],
+   "answer": 3,
+   "explanation": "One zero factor zeroes the product; Laplace (add-one) smoothing avoids this."
+  },
+  {
+   "topic": "Bayesian Networks",
+   "difficulty": "medium",
+   "question": "A Bayesian network has edges A → B and A → C and no other edges. How does the joint P(A, B, C) factorize?",
+   "options": [
+    "P(A) · P(B | A) · P(C | A)",
+    "P(A) · P(B) · P(C)",
+    "P(A | B, C) · P(B) · P(C)",
+    "P(A) · P(B | A) · P(C | B)"
+   ],
+   "answer": 0,
+   "explanation": "Each node is conditioned only on its parents; B and C both have the single parent A."
+  },
+  {
+   "topic": "Bayesian Networks",
+   "difficulty": "medium",
+   "question": "A Boolean node in a Bayesian network has 3 Boolean parents. How many independent probabilities does its CPT need?",
+   "options": [
+    "16",
+    "8",
+    "3",
+    "6"
+   ],
+   "answer": 1,
+   "explanation": "There are 2^3 = 8 parent combinations, and each needs one number P(X = true | parents)."
+  },
+  {
+   "topic": "Bayesian Networks",
+   "difficulty": "medium",
+   "question": "In the network Rain → WetGrass, P(Rain) = 0.3, P(WetGrass | Rain) = 0.9 and P(WetGrass | ¬Rain) = 0.2. What is P(WetGrass)?",
+   "options": [
+    "0.27",
+    "0.55",
+    "0.41",
+    "0.62"
+   ],
+   "answer": 2,
+   "explanation": "Summing over Rain: 0.3 × 0.9 + 0.7 × 0.2 = 0.27 + 0.14 = 0.41."
+  },
+  {
+   "topic": "Linear Regression",
+   "difficulty": "medium",
+   "question": "A regression model predicts [3, 5, 7] for three houses whose actual values are [2, 5, 9]. What is the mean squared error?",
+   "options": [
+    "1.00",
+    "5.00",
+    "About 2.24",
+    "About 1.67"
+   ],
+   "answer": 3,
+   "explanation": "Errors are 1, 0 and −2; squared they give 1, 0 and 4; the mean is 5/3 ≈ 1.67."
+  },
+  {
+   "topic": "Linear Regression",
+   "difficulty": "medium",
+   "question": "What least-squares line fits the points (1, 1), (2, 3) and (3, 5)?",
+   "options": [
+    "y = 2x − 1",
+    "y = 2x + 1",
+    "y = x + 1",
+    "y = 1.5x"
+   ],
+   "answer": 0,
+   "explanation": "The points are exactly collinear with slope (3−1)/(2−1) = 2 and intercept 1 − 2 = −1."
+  },
+  {
+   "topic": "Logistic Regression",
+   "difficulty": "medium",
+   "question": "A logistic regression model has w = [1.5, −2], b = 0.5. For input x = [2, 2], with a 0.5 threshold, what are the score z, the probability and the class?",
+   "options": [
+    "z = 0.5, probability ≈ 0.62, class 1",
+    "z = −0.5, probability ≈ 0.38, class 0",
+    "z = −0.5, probability ≈ 0.62, class 1",
+    "z = −1.5, probability ≈ 0.18, class 0"
+   ],
+   "answer": 1,
+   "explanation": "z = 3 − 4 + 0.5 = −0.5 and σ(−0.5) ≈ 0.378 < 0.5, so the prediction is class 0."
+  },
+  {
+   "topic": "k-Nearest Neighbours",
+   "difficulty": "medium",
+   "question": "Training points: A(0,0) label X, B(4,4) label Y, C(3,7) label X, D(5,5) label Y. Using Euclidean distance with k = 3, how is the test point (3,4) classified?",
+   "options": [
+    "X, by 2 votes to 1",
+    "X, because A is the nearest point",
+    "Y, by 2 votes to 1",
+    "It is a tie and cannot be decided"
+   ],
+   "answer": 2,
+   "explanation": "Distances: B = 1, D ≈ 2.24, C = 3, A = 5. The three nearest are B(Y), D(Y), C(X)."
+  },
+  {
+   "topic": "k-Nearest Neighbours",
+   "difficulty": "medium",
+   "question": "A bank uses k-NN on two features: monthly salary (PKR 50,000 to 500,000) and age (20 to 60 years). What should be done before computing distances?",
+   "options": [
+    "Nothing, because k-NN is unaffected by feature ranges",
+    "Remove the age feature because its values are small",
+    "Increase k until both features matter equally",
+    "Scale the features (e.g., min-max or z-score) so salary does not dominate the distance"
+   ],
+   "answer": 3,
+   "explanation": "Raw Euclidean distance is dominated by the feature with the largest range, so normalization is needed."
+  },
+  {
+   "topic": "Decision Trees",
+   "difficulty": "medium",
+   "question": "A parent node has 5 positive and 5 negative examples. A split gives a left child with 4 positive, 0 negative and a right child with 1 positive, 5 negative. What is the information gain (base-2 entropy)?",
+   "options": [
+    "About 0.61",
+    "About 0.39",
+    "About 0.65",
+    "1.00"
+   ],
+   "answer": 0,
+   "explanation": "Parent entropy is 1. Right child entropy ≈ 0.650, weighted by 6/10 gives 0.390, so the gain is 1 − 0.390 ≈ 0.61."
+  },
+  {
+   "topic": "Decision Trees",
+   "difficulty": "medium",
+   "question": "What is the Gini impurity of a node containing 3 examples of class A and 1 of class B?",
+   "options": [
+    "0.25",
+    "0.375",
+    "0.50",
+    "0.811"
+   ],
+   "answer": 1,
+   "explanation": "Gini = 1 − (0.75² + 0.25²) = 1 − (0.5625 + 0.0625) = 0.375."
+  },
+  {
+   "topic": "k-Means",
+   "difficulty": "medium",
+   "question": "One-dimensional points 1, 2, 3, 8, 9, 10 are clustered with k-means (k = 2), starting with centroids 1 and 4. After the first assignment and update step, what are the new centroids?",
+   "options": [
+    "2 and 9",
+    "1 and 7.5",
+    "1.5 and 7.5",
+    "1.5 and 9"
+   ],
+   "answer": 2,
+   "explanation": "1 and 2 are closer to 1; 3, 8, 9, 10 are closer to 4. The means are (1+2)/2 = 1.5 and (3+8+9+10)/4 = 7.5."
+  },
+  {
+   "topic": "k-Means",
+   "difficulty": "medium",
+   "question": "When using the elbow method to choose k for k-means, you plot:",
+   "options": [
+    "Accuracy against k, and pick the k with highest accuracy",
+    "Number of iterations against k, and pick the smallest",
+    "Training time against k, and pick the largest",
+    "Within-cluster sum of squared distances against k, and pick k where the drop levels off"
+   ],
+   "answer": 3,
+   "explanation": "Within-cluster SSE always falls as k grows; the bend where improvement slows suggests a good k."
+  },
+  {
+   "topic": "Train/Validation/Test",
+   "difficulty": "medium",
+   "question": "A student tries 40 hyperparameter settings and keeps the one with the best accuracy on the test set, then reports that accuracy. What is wrong?",
+   "options": [
+    "The test set was used for model selection, so the reported accuracy is optimistically biased",
+    "Nothing, this is the standard procedure",
+    "The model will underfit because the test set is small",
+    "Hyperparameters cannot affect accuracy"
+   ],
+   "answer": 0,
+   "explanation": "Choosing on the test set leaks information; a separate validation set or cross-validation should be used for tuning."
+  },
+  {
+   "topic": "Cross-Validation",
+   "difficulty": "medium",
+   "question": "In 5-fold cross-validation on 1,000 examples, each of the five models is:",
+   "options": [
+    "Trained on 200 examples and evaluated on 800",
+    "Trained on 800 examples and evaluated on the remaining 200",
+    "Trained and evaluated on all 1,000 examples",
+    "Trained on 500 examples and evaluated on 500"
+   ],
+   "answer": 1,
+   "explanation": "Each fold of 200 is held out once while the other four folds (800 examples) are used for training."
+  },
+  {
+   "topic": "Overfitting",
+   "difficulty": "medium",
+   "question": "A model overfits its training data. Which action is most likely to reduce the overfitting?",
+   "options": [
+    "Adding many more input features",
+    "Training for many more epochs",
+    "Adding L2 regularization or collecting more training data",
+    "Removing the validation set"
+   ],
+   "answer": 2,
+   "explanation": "Regularization penalizes large weights and more data makes memorization harder; the other options tend to increase overfitting."
+  },
+  {
+   "topic": "Evaluation Metrics",
+   "difficulty": "medium",
+   "question": "A classifier gives TP = 30, FP = 20, FN = 10, TN = 40. What is its F1 score?",
+   "options": [
+    "0.70",
+    "0.75",
+    "0.60",
+    "About 0.67"
+   ],
+   "answer": 3,
+   "explanation": "Precision = 30/50 = 0.6, recall = 30/40 = 0.75, F1 = 2(0.6)(0.75)/(1.35) ≈ 0.667."
+  },
+  {
+   "topic": "Evaluation Metrics",
+   "difficulty": "medium",
+   "question": "A disease test gives TN = 90 and FP = 10 on healthy people. What is its specificity?",
+   "options": [
+    "0.90",
+    "0.10",
+    "0.11",
+    "0.81"
+   ],
+   "answer": 0,
+   "explanation": "Specificity = TN / (TN + FP) = 90 / 100 = 0.90."
+  },
+  {
+   "topic": "Evaluation Metrics",
+   "difficulty": "medium",
+   "question": "In a dataset where 95% of loan applications are legitimate, a model labels every application as legitimate. If 'fraud' is the positive class, what are its accuracy and recall?",
+   "options": [
+    "Accuracy 95%, recall 95%",
+    "Accuracy 95%, recall 0%",
+    "Accuracy 5%, recall 100%",
+    "Accuracy 50%, recall 50%"
+   ],
+   "answer": 1,
+   "explanation": "It is right on all legitimate cases (95%) but catches no fraud, so TP = 0 and recall = 0."
+  },
+  {
+   "topic": "Confusion Matrix",
+   "difficulty": "medium",
+   "question": "A 3-class confusion matrix for 80 test images has diagonal entries 20, 15 and 25. What is the accuracy?",
+   "options": [
+    "0.60",
+    "0.80",
+    "0.75",
+    "0.25"
+   ],
+   "answer": 2,
+   "explanation": "Correct predictions are on the diagonal: (20 + 15 + 25) / 80 = 60 / 80 = 0.75."
+  },
+  {
+   "topic": "Perceptron",
+   "difficulty": "medium",
+   "question": "A perceptron has w = [0.5, −0.5], b = 0, learning rate 0.1 and a step output (1 if net ≥ 0, else 0). For x = [1, 2] with target 1, what are the weights and bias after one update?",
+   "options": [
+    "w = [0.4, −0.7], b = −0.1",
+    "w = [0.6, −0.4], b = 0.1",
+    "w = [0.5, −0.5], b = 0",
+    "w = [0.6, −0.3], b = 0.1"
+   ],
+   "answer": 3,
+   "explanation": "net = 0.5 − 1 = −0.5, output 0, error 1. w += 0.1·1·[1,2] = [0.6, −0.3] and b += 0.1."
+  },
+  {
+   "topic": "Neural Networks",
+   "difficulty": "medium",
+   "question": "A neuron has inputs [2, −1, 3], weights [0.5, 2, −1], bias 1 and ReLU activation. What is its output?",
+   "options": [
+    "0",
+    "−3",
+    "3",
+    "1"
+   ],
+   "answer": 0,
+   "explanation": "Net = 1 − 2 − 3 + 1 = −3, and ReLU(−3) = 0."
+  },
+  {
+   "topic": "Neural Networks",
+   "difficulty": "medium",
+   "question": "A fully connected network has 4 inputs, one hidden layer of 5 neurons and 3 output neurons, with biases. How many trainable parameters does it have?",
+   "options": [
+    "35",
+    "43",
+    "32",
+    "60"
+   ],
+   "answer": 1,
+   "explanation": "Input→hidden: 4×5 + 5 = 25. Hidden→output: 5×3 + 3 = 18. Total 43."
+  },
+  {
+   "topic": "Neural Networks",
+   "difficulty": "medium",
+   "question": "The output layer produces logits [2, 1, 0] and applies softmax. What is the probability of the first class, approximately?",
+   "options": [
+    "0.50",
+    "0.33",
+    "0.67",
+    "0.24"
+   ],
+   "answer": 2,
+   "explanation": "e² ≈ 7.39, e¹ ≈ 2.72, e⁰ = 1; 7.39 / 11.11 ≈ 0.665."
+  },
+  {
+   "topic": "Neural Networks",
+   "difficulty": "medium",
+   "question": "A 20-layer network with sigmoid activations in every hidden layer trains very slowly in its early layers. What is the most likely cause and fix?",
+   "options": [
+    "Exploding learning rate; set the learning rate to zero",
+    "Too few output neurons; add more output classes",
+    "Overfitting; remove the training data",
+    "Vanishing gradients, since sigmoid's derivative is at most 0.25; switch to ReLU-type activations"
+   ],
+   "answer": 3,
+   "explanation": "Multiplying many small sigmoid derivatives shrinks gradients toward zero; ReLU keeps a derivative of 1 for positive inputs."
+  },
+  {
+   "topic": "NLP Basics",
+   "difficulty": "medium",
+   "question": "A term appears 3 times in a 100-word document. The corpus has 1,000 documents and the term appears in 10 of them. Using TF = count/length and IDF = log10(N/df), what is its TF-IDF?",
+   "options": [
+    "0.06",
+    "0.03",
+    "0.30",
+    "6.0"
+   ],
+   "answer": 0,
+   "explanation": "TF = 0.03 and IDF = log10(1000/10) = 2, so TF-IDF = 0.06."
+  },
+  {
+   "topic": "NLP Basics",
+   "difficulty": "medium",
+   "question": "With the vocabulary [cricket, match, rain, won], what is the bag-of-words count vector for 'rain stopped the match and the match was won'?",
+   "options": [
+    "[1, 1, 1, 1]",
+    "[0, 2, 1, 1]",
+    "[0, 1, 1, 1]",
+    "[0, 2, 1, 0]"
+   ],
+   "answer": 1,
+   "explanation": "cricket 0, match 2, rain 1, won 1; words outside the vocabulary are ignored."
+  },
+  {
+   "topic": "NLP Basics",
+   "difficulty": "medium",
+   "question": "What is the cosine similarity between the vectors [1, 0, 1] and [1, 1, 0]?",
+   "options": [
+    "1.0",
+    "0",
+    "0.5",
+    "0.71"
+   ],
+   "answer": 2,
+   "explanation": "Dot product = 1 and each length is √2, so 1 / (√2·√2) = 0.5."
+  },
+  {
+   "topic": "Generative AI",
+   "difficulty": "medium",
+   "question": "A bank's customer-support chatbot built on an LLM must give consistent, factual answers about fees. How should the sampling temperature be set?",
+   "options": [
+    "High (above 1.5), to make answers more creative",
+    "Exactly 1.0, because temperature cannot change outputs",
+    "It does not matter, temperature only affects speed",
+    "Low (near 0), to make outputs more deterministic"
+   ],
+   "answer": 3,
+   "explanation": "Low temperature sharpens the token distribution so the model picks the most likely tokens consistently."
+  },
+  {
+   "topic": "Generative AI",
+   "difficulty": "medium",
+   "question": "A university chatbot built on an LLM gives outdated answers about this semester's fee policy, which changed after the model was trained. What is the most practical fix?",
+   "options": [
+    "Retrieval-augmented generation: fetch the current policy documents and include them in the prompt",
+    "Increase the temperature so the model explores more answers",
+    "Shorten the prompt so the model uses its own memory",
+    "Retrain the model from scratch every day"
+   ],
+   "answer": 0,
+   "explanation": "RAG grounds answers in up-to-date retrieved text without retraining the model."
+  },
+  {
+   "topic": "AI Ethics",
+   "difficulty": "medium",
+   "question": "A loan-approval model does not use ethnicity as an input, but it uses home district, and approval rates differ sharply across ethnic groups. What is the most likely issue?",
+   "options": [
+    "The model is unbiased because ethnicity was removed",
+    "District acts as a proxy variable that encodes the protected attribute",
+    "The model has too few parameters",
+    "The issue is caused by the choice of programming language"
+   ],
+   "answer": 1,
+   "explanation": "Removing a sensitive attribute is not enough when correlated features let the model reconstruct it."
+  }
+ ]
+}

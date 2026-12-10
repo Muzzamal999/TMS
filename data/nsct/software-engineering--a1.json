@@ -1,0 +1,655 @@
+{
+ "section": "software-engineering",
+ "questions": [
+  {
+   "topic": "Software characteristics",
+   "difficulty": "easy",
+   "question": "Software does not wear out like hardware. Why does software quality still tend to deteriorate over a long service life?",
+   "options": [
+    "Changes made during maintenance introduce new defects and erode the structure",
+    "Its source code physically degrades on storage media over time",
+    "Compilers become less accurate as a program gets older",
+    "Users run it on faster hardware that exposes timing faults"
+   ],
+   "answer": 0,
+   "explanation": "Software does not wear out physically, but each change can add side-effect defects and weaken the design, so it deteriorates."
+  },
+  {
+   "topic": "Software crisis",
+   "difficulty": "easy",
+   "question": "The term 'software crisis' that emerged in the late 1960s mainly described which situation?",
+   "options": [
+    "Computers were too slow to run any large program",
+    "Projects were routinely late, over budget and delivered unreliable software",
+    "There were not enough programming languages available",
+    "Hardware prices rose faster than software prices"
+   ],
+   "answer": 1,
+   "explanation": "The software crisis referred to chronic schedule overruns, cost overruns and poor quality as software grew in size and complexity."
+  },
+  {
+   "topic": "Software crisis",
+   "difficulty": "easy",
+   "question": "The phrase 'software engineering' was popularized as a response to the software crisis at which event?",
+   "options": [
+    "The release of the first UML specification",
+    "The 2001 meeting that produced the Agile Manifesto",
+    "The 1968 NATO Software Engineering Conference",
+    "The founding of the IEEE Computer Society"
+   ],
+   "answer": 2,
+   "explanation": "The 1968 NATO conference in Garmisch used 'software engineering' to call for disciplined, engineering-style development."
+  },
+  {
+   "topic": "Software characteristics",
+   "difficulty": "easy",
+   "question": "Which statement best describes a key characteristic of software compared with manufactured hardware?",
+   "options": [
+    "Software is usually assembled entirely from standard catalogue parts",
+    "Most software cost is in copying it onto media",
+    "Software has a bathtub-shaped wear-out failure curve",
+    "Software is developed or engineered, not manufactured in the classical sense"
+   ],
+   "answer": 3,
+   "explanation": "Software costs are concentrated in engineering effort; replication is nearly free, unlike hardware manufacturing."
+  },
+  {
+   "topic": "SDLC",
+   "difficulty": "easy",
+   "question": "In a typical Software Development Life Cycle, which activity comes immediately before system design?",
+   "options": [
+    "Requirements analysis and specification",
+    "Unit testing",
+    "Deployment and installation",
+    "Corrective maintenance"
+   ],
+   "answer": 0,
+   "explanation": "Design turns specified requirements into an architecture, so requirements analysis must come before it."
+  },
+  {
+   "topic": "SDLC",
+   "difficulty": "easy",
+   "question": "A feasibility study that checks whether the expected benefits of a new system outweigh its development and running costs is called:",
+   "options": [
+    "Technical feasibility",
+    "Economic feasibility",
+    "Schedule feasibility",
+    "Operational feasibility"
+   ],
+   "answer": 1,
+   "explanation": "Economic feasibility is a cost-benefit analysis of the proposed system."
+  },
+  {
+   "topic": "Process models",
+   "difficulty": "easy",
+   "question": "In the V-model, acceptance testing is planned from the work products of which development phase?",
+   "options": [
+    "Coding",
+    "Detailed (module) design",
+    "Requirements analysis",
+    "Architectural design"
+   ],
+   "answer": 2,
+   "explanation": "The V-model pairs acceptance testing with user requirements, because acceptance checks that the system meets those needs."
+  },
+  {
+   "topic": "Process models",
+   "difficulty": "easy",
+   "question": "In the V-model, unit testing is paired with which development phase?",
+   "options": [
+    "System requirements specification",
+    "Requirements analysis",
+    "Feasibility study",
+    "Detailed (module) design"
+   ],
+   "answer": 3,
+   "explanation": "Unit tests verify individual modules against their detailed design, which sits at the bottom of the left side of the V."
+  },
+  {
+   "topic": "Process models",
+   "difficulty": "easy",
+   "question": "Which process model delivers the system as a series of releases, each adding new working functionality to the previous one?",
+   "options": [
+    "Incremental model",
+    "Classic waterfall model",
+    "Big-bang model",
+    "Throwaway prototyping"
+   ],
+   "answer": 0,
+   "explanation": "The incremental model builds and delivers the product in increments, each one usable and adding features."
+  },
+  {
+   "topic": "Process models",
+   "difficulty": "easy",
+   "question": "Which process model emphasizes very short development cycles (often 60 to 90 days) using reusable components, code generators and intense user involvement?",
+   "options": [
+    "V-model",
+    "Rapid Application Development (RAD)",
+    "Spiral model",
+    "Classic waterfall model"
+   ],
+   "answer": 1,
+   "explanation": "RAD relies on time-boxing, component reuse and tools to deliver working systems very quickly."
+  },
+  {
+   "topic": "Process models",
+   "difficulty": "easy",
+   "question": "Which of the following is NOT one of the four phases of the Rational Unified Process (RUP)?",
+   "options": [
+    "Elaboration",
+    "Inception",
+    "Verification",
+    "Transition"
+   ],
+   "answer": 2,
+   "explanation": "RUP phases are Inception, Elaboration, Construction and Transition; verification is not a phase."
+  },
+  {
+   "topic": "Process models",
+   "difficulty": "easy",
+   "question": "In throwaway prototyping, what happens to the prototype once requirements are understood?",
+   "options": [
+    "It becomes the formal SRS document",
+    "It is polished and shipped as the final product",
+    "It is converted into the test plan",
+    "It is discarded and the real system is built with proper design"
+   ],
+   "answer": 3,
+   "explanation": "A throwaway prototype is only a learning tool for clarifying requirements; production code is written separately."
+  },
+  {
+   "topic": "Agile manifesto",
+   "difficulty": "easy",
+   "question": "According to the Agile Manifesto, 'individuals and interactions' are valued over:",
+   "options": [
+    "Processes and tools",
+    "Comprehensive documentation",
+    "Contract negotiation",
+    "Following a plan"
+   ],
+   "answer": 0,
+   "explanation": "The first value is 'Individuals and interactions over processes and tools'."
+  },
+  {
+   "topic": "Agile manifesto",
+   "difficulty": "easy",
+   "question": "According to the Agile Manifesto, 'customer collaboration' is valued over:",
+   "options": [
+    "Processes and tools",
+    "Contract negotiation",
+    "Following a plan",
+    "Working software"
+   ],
+   "answer": 1,
+   "explanation": "The third value states 'Customer collaboration over contract negotiation'."
+  },
+  {
+   "topic": "Agile manifesto",
+   "difficulty": "easy",
+   "question": "Which value from the Agile Manifesto supports accepting requirement changes even late in development?",
+   "options": [
+    "Comprehensive documentation over working software",
+    "Processes and tools over individuals",
+    "Responding to change over following a plan",
+    "Contract negotiation over collaboration"
+   ],
+   "answer": 2,
+   "explanation": "'Responding to change over following a plan' is the value that welcomes changing requirements."
+  },
+  {
+   "topic": "Agile manifesto",
+   "difficulty": "easy",
+   "question": "According to the principles behind the Agile Manifesto, what is the primary measure of progress?",
+   "options": [
+    "Percentage of the plan completed",
+    "Number of documents approved",
+    "Lines of code written",
+    "Working software"
+   ],
+   "answer": 3,
+   "explanation": "An Agile principle states that working software is the primary measure of progress."
+  },
+  {
+   "topic": "Scrum",
+   "difficulty": "easy",
+   "question": "Which Scrum role is responsible for helping the team understand Scrum and for removing impediments to its progress?",
+   "options": [
+    "Scrum Master",
+    "Product Owner",
+    "Project Sponsor",
+    "Business Analyst"
+   ],
+   "answer": 0,
+   "explanation": "The Scrum Master is a servant-leader who coaches the team on Scrum and causes impediments to be removed."
+  },
+  {
+   "topic": "Scrum",
+   "difficulty": "easy",
+   "question": "What is the maximum time-box for the Daily Scrum?",
+   "options": [
+    "30 minutes",
+    "15 minutes",
+    "5 minutes",
+    "1 hour"
+   ],
+   "answer": 1,
+   "explanation": "The Daily Scrum is a 15-minute event for the Developers to inspect progress toward the Sprint Goal."
+  },
+  {
+   "topic": "Scrum",
+   "difficulty": "easy",
+   "question": "Which of the following is a Scrum event rather than a Scrum artifact?",
+   "options": [
+    "Sprint Backlog",
+    "Product Backlog",
+    "Sprint Retrospective",
+    "Increment"
+   ],
+   "answer": 2,
+   "explanation": "The three artifacts are Product Backlog, Sprint Backlog and Increment; the Retrospective is an event."
+  },
+  {
+   "topic": "Scrum",
+   "difficulty": "easy",
+   "question": "What is the main purpose of the Sprint Retrospective?",
+   "options": [
+    "To report individual task status to the manager",
+    "To demonstrate the Increment to stakeholders for feedback",
+    "To select backlog items for the next Sprint",
+    "To inspect how the last Sprint went and plan improvements to the way of working"
+   ],
+   "answer": 3,
+   "explanation": "The Retrospective focuses on people, process and tools, and produces improvements for the next Sprint."
+  },
+  {
+   "topic": "Scrum",
+   "difficulty": "easy",
+   "question": "In which Scrum event does the team present the Increment to stakeholders and adapt the Product Backlog based on feedback?",
+   "options": [
+    "Sprint Review",
+    "Sprint Planning",
+    "Daily Scrum",
+    "Sprint Retrospective"
+   ],
+   "answer": 0,
+   "explanation": "The Sprint Review inspects the outcome of the Sprint with stakeholders and updates the Product Backlog."
+  },
+  {
+   "topic": "Scrum",
+   "difficulty": "easy",
+   "question": "In the 2020 Scrum Guide, which commitment is associated with the Increment?",
+   "options": [
+    "Sprint Goal",
+    "Definition of Done",
+    "Product Goal",
+    "Velocity target"
+   ],
+   "answer": 1,
+   "explanation": "Each artifact has a commitment: Product Backlog to the Product Goal, Sprint Backlog to the Sprint Goal and Increment to the Definition of Done."
+  },
+  {
+   "topic": "Scrum metrics",
+   "difficulty": "easy",
+   "question": "In Scrum teams, the term 'velocity' usually means:",
+   "options": [
+    "The number of defects fixed per release",
+    "The number of hours each developer works per day",
+    "The amount of work, often in story points, completed per Sprint",
+    "The speed at which builds run in the CI server"
+   ],
+   "answer": 2,
+   "explanation": "Velocity is the completed work per Sprint and is used to forecast how much can be done in future Sprints."
+  },
+  {
+   "topic": "Scrum metrics",
+   "difficulty": "easy",
+   "question": "What does a Sprint burndown chart plot?",
+   "options": [
+    "Budget spent against project scope",
+    "Completed work against team size",
+    "Defects found against test cases run",
+    "Remaining work against time in the Sprint"
+   ],
+   "answer": 3,
+   "explanation": "A burndown chart shows how much work remains on each day so the team can see whether it will finish."
+  },
+  {
+   "topic": "XP",
+   "difficulty": "easy",
+   "question": "In Extreme Programming's pair programming, what are the two roles usually called?",
+   "options": [
+    "Driver and navigator",
+    "Owner and reviewer",
+    "Coder and tester",
+    "Leader and follower"
+   ],
+   "answer": 0,
+   "explanation": "The driver types the code while the navigator reviews, thinks ahead and suggests improvements; they swap often."
+  },
+  {
+   "topic": "XP",
+   "difficulty": "easy",
+   "question": "In test-driven development (TDD), what does a developer write first?",
+   "options": [
+    "The full production code for the feature",
+    "A failing automated test for the new behaviour",
+    "The user manual for the feature",
+    "The database schema for the feature"
+   ],
+   "answer": 1,
+   "explanation": "TDD starts by writing a test that fails, then writes just enough code to pass it, then refactors."
+  },
+  {
+   "topic": "XP",
+   "difficulty": "easy",
+   "question": "The XP practice that allows any developer to change any part of the code base is called:",
+   "options": [
+    "Module ownership",
+    "Code freeze",
+    "Collective code ownership",
+    "Gatekeeper review"
+   ],
+   "answer": 2,
+   "explanation": "Collective ownership spreads knowledge and lets anyone improve any code, supported by tests."
+  },
+  {
+   "topic": "XP",
+   "difficulty": "easy",
+   "question": "Which XP practice requires developers to merge and build their code with the main line several times a day?",
+   "options": [
+    "Planning game",
+    "Small releases",
+    "Metaphor",
+    "Continuous integration"
+   ],
+   "answer": 3,
+   "explanation": "Continuous integration merges and tests changes frequently so integration problems are found early."
+  },
+  {
+   "topic": "Kanban",
+   "difficulty": "easy",
+   "question": "On a Kanban board, what do the columns primarily represent?",
+   "options": [
+    "The stages of the team's workflow",
+    "The members of the team",
+    "The Sprints of the release",
+    "The priority levels of defects"
+   ],
+   "answer": 0,
+   "explanation": "Kanban visualizes the workflow; each column is a stage such as To Do, In Progress, Testing and Done."
+  },
+  {
+   "topic": "Kanban",
+   "difficulty": "easy",
+   "question": "In Kanban, a rule that no more than 3 cards may be in the 'In Progress' column at once is called a:",
+   "options": [
+    "Sprint capacity",
+    "Work-in-progress (WIP) limit",
+    "Definition of Ready",
+    "Velocity cap"
+   ],
+   "answer": 1,
+   "explanation": "WIP limits cap the number of items in a stage, which exposes bottlenecks and improves flow."
+  },
+  {
+   "topic": "Kanban",
+   "difficulty": "easy",
+   "question": "Which statement correctly distinguishes Kanban from Scrum?",
+   "options": [
+    "Kanban forbids limiting work in progress",
+    "Kanban requires a Scrum Master and two-week Sprints",
+    "Kanban does not prescribe fixed-length iterations or specific roles",
+    "Kanban requires all work to be estimated in story points"
+   ],
+   "answer": 2,
+   "explanation": "Kanban is a continuous-flow method that starts from the current process and does not mandate Sprints or roles."
+  },
+  {
+   "topic": "Requirements elicitation",
+   "difficulty": "easy",
+   "question": "Watching bank tellers at work in their branch to understand how they actually process transactions is which elicitation technique?",
+   "options": [
+    "Brainstorming",
+    "Questionnaire",
+    "Document analysis",
+    "Observation (ethnography)"
+   ],
+   "answer": 3,
+   "explanation": "Observation captures tacit knowledge and real work practices that people may not describe in interviews."
+  },
+  {
+   "topic": "Requirements validation",
+   "difficulty": "easy",
+   "question": "Which requirements engineering activity checks that the documented requirements are complete, consistent and truly reflect what stakeholders need?",
+   "options": [
+    "Requirements validation",
+    "Requirements elicitation",
+    "Requirements tracing to code",
+    "Requirements estimation"
+   ],
+   "answer": 0,
+   "explanation": "Validation confirms that the specified requirements are the right ones, before design and coding."
+  },
+  {
+   "topic": "Requirements specification",
+   "difficulty": "easy",
+   "question": "Which classic IEEE standard gives recommended practice for writing a Software Requirements Specification (SRS)?",
+   "options": [
+    "IEEE 802.11",
+    "IEEE 830",
+    "IEEE 754",
+    "IEEE 1394"
+   ],
+   "answer": 1,
+   "explanation": "IEEE 830 describes SRS content and qualities; it has been superseded by ISO/IEC/IEEE 29148."
+  },
+  {
+   "topic": "Requirements types",
+   "difficulty": "easy",
+   "question": "Which of the following is a functional requirement for a university portal?",
+   "options": [
+    "The system shall load each page within 2 seconds",
+    "The system shall be available 99.5% of the time",
+    "The system shall allow a student to register for offered courses",
+    "The system shall be written in Java"
+   ],
+   "answer": 2,
+   "explanation": "A functional requirement describes a service or behaviour the system provides, such as course registration."
+  },
+  {
+   "topic": "Requirements types",
+   "difficulty": "easy",
+   "question": "The requirement 'The online banking system shall be available 99.9% of the time' belongs to which category?",
+   "options": [
+    "Domain requirement: accounting rules",
+    "Functional: transaction processing",
+    "Non-functional: portability",
+    "Non-functional: availability"
+   ],
+   "answer": 3,
+   "explanation": "It constrains how dependable the service must be rather than what it does, so it is an availability requirement."
+  },
+  {
+   "topic": "User stories",
+   "difficulty": "easy",
+   "question": "Which is the standard template for writing a user story?",
+   "options": [
+    "As a <role>, I want <goal> so that <benefit>",
+    "The system shall <function> within <time>",
+    "Given <input>, the module returns <output>",
+    "If <condition> then <action> else <action>"
+   ],
+   "answer": 0,
+   "explanation": "User stories name the user role, what they want and why, keeping focus on value."
+  },
+  {
+   "topic": "User stories",
+   "difficulty": "easy",
+   "question": "In the INVEST criteria for good user stories, what does the letter 'I' stand for?",
+   "options": [
+    "Incremental",
+    "Independent",
+    "Iterative",
+    "Implemented"
+   ],
+   "answer": 1,
+   "explanation": "INVEST stands for Independent, Negotiable, Valuable, Estimable, Small and Testable."
+  },
+  {
+   "topic": "User stories",
+   "difficulty": "easy",
+   "question": "The 'Given ... When ... Then ...' format is most commonly used to write:",
+   "options": [
+    "Database schemas",
+    "UML sequence diagrams",
+    "Acceptance criteria for a user story",
+    "Project budgets"
+   ],
+   "answer": 2,
+   "explanation": "Given-When-Then describes a precondition, an action and the expected outcome, making acceptance criteria testable."
+  },
+  {
+   "topic": "Requirements prioritization",
+   "difficulty": "easy",
+   "question": "In MoSCoW prioritization, what do the four letters M, S, C and W stand for?",
+   "options": [
+    "Major, Small, Complex, Weak",
+    "Main, Secondary, Critical, Waived",
+    "Mandatory, Standard, Custom, Withdrawn",
+    "Must have, Should have, Could have, Won't have this time"
+   ],
+   "answer": 3,
+   "explanation": "MoSCoW sorts requirements into Must, Should, Could and Won't (this time)."
+  },
+  {
+   "topic": "UML use case",
+   "difficulty": "easy",
+   "question": "In a UML use case diagram, what is an actor?",
+   "options": [
+    "A role played by a user or external system that interacts with the system",
+    "A class inside the system that implements a use case",
+    "A database table used by the system",
+    "A step inside a use case scenario"
+   ],
+   "answer": 0,
+   "explanation": "Actors are outside the system boundary and represent roles, people or other systems that interact with it."
+  },
+  {
+   "topic": "UML use case",
+   "difficulty": "easy",
+   "question": "What does an <<include>> relationship between two use cases mean?",
+   "options": [
+    "The included use case runs only under an optional condition",
+    "The base use case always incorporates the behaviour of the included use case",
+    "The two use cases are alternatives to each other",
+    "The included use case inherits from the base use case"
+   ],
+   "answer": 1,
+   "explanation": "Include factors out mandatory shared behaviour that the base use case always performs."
+  },
+  {
+   "topic": "UML class",
+   "difficulty": "easy",
+   "question": "In a UML class diagram, what visibility does the '#' symbol before an attribute indicate?",
+   "options": [
+    "Public",
+    "Private",
+    "Protected",
+    "Package"
+   ],
+   "answer": 2,
+   "explanation": "UML uses + for public, - for private, # for protected and ~ for package visibility."
+  },
+  {
+   "topic": "UML class",
+   "difficulty": "easy",
+   "question": "What does the multiplicity '0..1' on an association end mean?",
+   "options": [
+    "Zero or more instances",
+    "Exactly one instance",
+    "One or more instances",
+    "Zero or one instance"
+   ],
+   "answer": 3,
+   "explanation": "0..1 means the association is optional and there can be at most one linked object."
+  },
+  {
+   "topic": "UML class",
+   "difficulty": "easy",
+   "question": "In a UML class diagram, which notation represents generalization (inheritance)?",
+   "options": [
+    "A solid line with a hollow triangle pointing to the parent class",
+    "A dashed line with an open arrow pointing to the child class",
+    "A solid line with a filled diamond at the parent class",
+    "A dashed line with a hollow diamond at the child class"
+   ],
+   "answer": 0,
+   "explanation": "Generalization is drawn as a solid line with a hollow triangular arrowhead at the superclass."
+  },
+  {
+   "topic": "UML activity",
+   "difficulty": "easy",
+   "question": "In a UML activity diagram, what does a fork node (a thick bar with one incoming and several outgoing flows) represent?",
+   "options": [
+    "A decision with guarded alternative paths",
+    "The start of concurrent flows that run in parallel",
+    "The end of the whole activity",
+    "A loop that repeats an action"
+   ],
+   "answer": 1,
+   "explanation": "A fork splits one flow into several concurrent flows; a join later synchronizes them."
+  },
+  {
+   "topic": "UML state",
+   "difficulty": "easy",
+   "question": "What does a UML state machine diagram mainly model?",
+   "options": [
+    "The messages between objects ordered by time",
+    "The physical servers on which software is deployed",
+    "The states of an object and the events that cause transitions between them",
+    "The static attributes and operations of classes"
+   ],
+   "answer": 2,
+   "explanation": "State machine diagrams describe the life cycle of an object in terms of states, events and transitions."
+  },
+  {
+   "topic": "UML deployment",
+   "difficulty": "easy",
+   "question": "Which UML diagram shows hardware nodes and the software artifacts deployed on them?",
+   "options": [
+    "Use case diagram",
+    "Component diagram",
+    "Activity diagram",
+    "Deployment diagram"
+   ],
+   "answer": 3,
+   "explanation": "Deployment diagrams model the physical runtime architecture: nodes, communication paths and deployed artifacts."
+  },
+  {
+   "topic": "UML component",
+   "difficulty": "easy",
+   "question": "In a UML component diagram, the 'lollipop' (small circle on a line) symbol represents:",
+   "options": [
+    "A provided interface",
+    "A required interface",
+    "A deployment node",
+    "An initial state"
+   ],
+   "answer": 0,
+   "explanation": "The ball (lollipop) is a provided interface; the socket (half circle) is a required interface."
+  },
+  {
+   "topic": "Requirements management",
+   "difficulty": "easy",
+   "question": "What is the main purpose of a requirements traceability matrix?",
+   "options": [
+    "To list the salaries of team members per requirement",
+    "To link each requirement to its design elements, code and test cases",
+    "To rank requirements by the number of words",
+    "To replace the SRS document entirely"
+   ],
+   "answer": 1,
+   "explanation": "Traceability links show where each requirement is realized and tested, supporting coverage checks and impact analysis."
+  }
+ ]
+}

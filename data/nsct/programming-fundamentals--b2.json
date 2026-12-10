@@ -1,0 +1,655 @@
+{
+"section": "programming-fundamentals",
+"questions": [
+{
+"topic": "Parameter passing",
+"difficulty": "medium",
+"question": "What is printed by this C++ code?\nvoid swp(int a, int &b) { int t = a; a = b; b = t; }\nint main() {\n    int x = 1, y = 2;\n    swp(x, y);\n    cout << x << \" \" << y;\n}",
+"options": [
+"1 1",
+"2 1",
+"1 2",
+"2 2"
+],
+"answer": 0,
+"explanation": "a is a copy of x, so x stays 1; b aliases y and receives t = 1, so y becomes 1."
+},
+{
+"topic": "Static variables",
+"difficulty": "medium",
+"question": "What is printed by this C++ code?\nint f() {\n    static int s = 0;\n    int t = 0;\n    s++; t++;\n    return s + t;\n}\nint main() { cout << f(); cout << f(); cout << f(); }",
+"options": [
+"222",
+"234",
+"123",
+"246"
+],
+"answer": 1,
+"explanation": "s keeps its value across calls (1, 2, 3) while t is re-created as 0 each time and becomes 1, giving 2, 3 and 4."
+},
+{
+"topic": "Scope and lifetime",
+"difficulty": "medium",
+"question": "What is printed by this C++ code?\nint x = 10;\nint main() {\n    int x = 20;\n    { int x = 30; cout << x << \" \"; }\n    cout << x << \" \" << ::x;\n}",
+"options": [
+"30 30 30",
+"10 20 30",
+"30 20 10",
+"30 20 20"
+],
+"answer": 2,
+"explanation": "Each inner x shadows the outer one within its block, and ::x explicitly names the global x, which is 10."
+},
+{
+"topic": "Recursion tracing",
+"difficulty": "medium",
+"question": "What does s(5072) return?\nint s(int n) {\n    if (n == 0) return 0;\n    return n % 10 + s(n / 10);\n}",
+"options": [
+"5072",
+"13",
+"7",
+"14"
+],
+"answer": 3,
+"explanation": "The function adds the decimal digits: 2 + 7 + 0 + 5 = 14."
+},
+{
+"topic": "Recursion tracing",
+"difficulty": "medium",
+"question": "How many times in total is pw called (including the first call) when evaluating pw(3, 4)?\nint pw(int b, int e) {\n    if (e == 0) return 1;\n    return b * pw(b, e - 1);\n}",
+"options": [
+"5",
+"4",
+"3",
+"81"
+],
+"answer": 0,
+"explanation": "Calls are made with e = 4, 3, 2, 1 and 0, which is 5 calls; the returned value is 81."
+},
+{
+"topic": "Recursion tracing",
+"difficulty": "medium",
+"question": "What does r(6) print?\nvoid r(int n) {\n    if (n == 0) return;\n    r(n / 2);\n    cout << n % 2;\n}",
+"options": [
+"011",
+"110",
+"101",
+"0110"
+],
+"answer": 1,
+"explanation": "The recursive call happens before printing, so the remainders print from the most significant bit: r(1) prints 1, r(3) prints 1, r(6) prints 0, giving 110 (binary of 6)."
+},
+{
+"topic": "Array algorithms",
+"difficulty": "medium",
+"question": "What is printed by this C++ code?\nint a[5] = {2, 4, 6, 8, 10};\nint s = 0;\nfor (int i = 1; i < 5; i++) s += a[i];\ncout << s;",
+"options": [
+"30",
+"20",
+"28",
+"26"
+],
+"answer": 2,
+"explanation": "The loop starts at index 1, skipping a[0] = 2, so s = 4 + 6 + 8 + 10 = 28."
+},
+{
+"topic": "Array algorithms",
+"difficulty": "medium",
+"question": "What is printed by this C++ code?\nint a[] = {1, 2, 3, 4, 5};\nfor (int i = 0; i < 5 / 2; i++) {\n    int t = a[i]; a[i] = a[4 - i]; a[4 - i] = t;\n}\ncout << a[0] << a[1];",
+"options": [
+"12",
+"45",
+"21",
+"54"
+],
+"answer": 3,
+"explanation": "5 / 2 is 2, so pairs (0,4) and (1,3) are swapped, giving {5, 4, 3, 2, 1}; a[0]a[1] prints 54."
+},
+{
+"topic": "Array algorithms",
+"difficulty": "medium",
+"question": "What does find(a, 4, 3) return for int a[] = {7, 3, 9, 3}?\nint find(int a[], int n, int k) {\n    for (int i = 0; i < n; i++)\n        if (a[i] == k) return i;\n    return -1;\n}",
+"options": [
+"1",
+"3",
+"2",
+"-1"
+],
+"answer": 0,
+"explanation": "Linear search returns at the first match, which is index 1."
+},
+{
+"topic": "Array algorithms",
+"difficulty": "medium",
+"question": "Binary search (mid = (low + high) / 2, 0-based) looks for 23 in the sorted array {2, 5, 8, 12, 16, 23, 38, 56, 72, 91}. How many elements are compared with 23 before it is found?",
+"options": [
+"2",
+"3",
+"4",
+"6"
+],
+"answer": 1,
+"explanation": "mid = 4 (16 < 23, low = 5), then mid = 7 (56 > 23, high = 6), then mid = 5 finds 23: three probes."
+},
+{
+"topic": "2D arrays",
+"difficulty": "medium",
+"question": "What is printed by this C++ code?\nint m[3][3] = {{1,2,3},{4,5,6},{7,8,9}};\nint s = 0;\nfor (int i = 0; i < 3; i++)\n    for (int j = 0; j < 3; j++)\n        if (i > j) s += m[i][j];\ncout << s;",
+"options": [
+"15",
+"11",
+"19",
+"45"
+],
+"answer": 2,
+"explanation": "i > j selects the elements below the main diagonal: 4 + 7 + 8 = 19."
+},
+{
+"topic": "2D arrays",
+"difficulty": "medium",
+"question": "Which C++ function header correctly accepts a 2D int array declared as int marks[30][4]; together with its row count?",
+"options": [
+"void show(int m[][], int rows)",
+"void show(int **m, int rows)",
+"void show(int m[30][], int rows)",
+"void show(int m[][4], int rows)"
+],
+"answer": 3,
+"explanation": "For a built-in 2D array parameter, every dimension except the first must be specified so the compiler can compute row offsets."
+},
+{
+"topic": "Strings and C-strings",
+"difficulty": "medium",
+"question": "What is printed by this C++ code?\nchar s[20] = \"Quetta\";\ncout << sizeof(s) << \" \" << strlen(s);",
+"options": [
+"20 6",
+"7 6",
+"20 7",
+"6 6"
+],
+"answer": 0,
+"explanation": "sizeof gives the declared array size (20 bytes), while strlen counts characters before '\\0' (6)."
+},
+{
+"topic": "Strings and C-strings",
+"difficulty": "medium",
+"question": "What is printed by this C++ code?\nchar s[] = \"mississippi\";\nint c = 0;\nfor (int i = 0; s[i] != '\\0'; i++)\n    if (s[i] == 's') c++;\ncout << c;",
+"options": [
+"3",
+"4",
+"2",
+"5"
+],
+"answer": 1,
+"explanation": "\"mississippi\" contains the letter s at positions 2, 3, 5 and 6, so c = 4."
+},
+{
+"topic": "Strings",
+"difficulty": "medium",
+"question": "What is printed by this C++ code?\nstring s = \"Karachi\";\ncout << s.substr(2, 3);",
+"options": [
+"ara",
+"arac",
+"rac",
+"ach"
+],
+"answer": 2,
+"explanation": "substr(pos, len) takes 3 characters starting at index 2: 'r', 'a', 'c'."
+},
+{
+"topic": "Strings",
+"difficulty": "medium",
+"question": "What does this Python code print?\ns = 'Islamabad'\nprint(s[2:5])",
+"options": [
+"slam",
+"sla",
+"lama",
+"lam"
+],
+"answer": 3,
+"explanation": "The slice includes indices 2, 3 and 4 ('l', 'a', 'm') and excludes index 5."
+},
+{
+"topic": "Pointer arithmetic",
+"difficulty": "medium",
+"question": "What is printed by this C++ code?\nint a[] = {5, 10, 15, 20, 25};\nint *p = a + 4, *q = a + 1;\ncout << p - q << \" \" << *p - *q;",
+"options": [
+"3 15",
+"12 15",
+"3 20",
+"4 15"
+],
+"answer": 0,
+"explanation": "Subtracting pointers into the same array gives the element distance (4 - 1 = 3); the values are 25 - 10 = 15."
+},
+{
+"topic": "Pointer arithmetic",
+"difficulty": "medium",
+"question": "What is printed by this C++ code?\nint a[] = {1, 2, 3};\nint *p = a;\nint x = *p++;\ncout << x << \" \" << *p;",
+"options": [
+"2 2",
+"1 2",
+"2 3",
+"1 1"
+],
+"answer": 1,
+"explanation": "Postfix ++ binds to p, so *p++ reads a[0] (1) and then advances p to a[1] (2)."
+},
+{
+"topic": "Pointer arithmetic",
+"difficulty": "medium",
+"question": "What is printed by this C++ code?\nint a[] = {4, 7, 9};\nint *p = a + 1;\n++*p;\np++;\ncout << a[1] << \" \" << *p;",
+"options": [
+"7 9",
+"8 8",
+"8 9",
+"7 10"
+],
+"answer": 2,
+"explanation": "++*p increments the pointed-to value a[1] from 7 to 8; then p moves to a[2], which is 9."
+},
+{
+"topic": "Pointers",
+"difficulty": "medium",
+"question": "A 64-bit C++ program (8-byte pointers, 1-byte char) evaluates sizeof(char) and sizeof(char*). What are the two results?",
+"options": [
+"1 and 1",
+"8 and 1",
+"1 and 4",
+"1 and 8"
+],
+"answer": 3,
+"explanation": "A char is always 1 byte, while any data pointer on a typical 64-bit platform is 8 bytes regardless of what it points to."
+},
+{
+"topic": "References",
+"difficulty": "medium",
+"question": "What is printed by this C++ code?\nint a = 10;\nint &r = a;\nint b = 20;\nr = b;\nb = 30;\ncout << a;",
+"options": [
+"20",
+"10",
+"30",
+"Compilation error"
+],
+"answer": 0,
+"explanation": "r = b copies the value 20 into a (references cannot be re-bound); the later change to b does not affect a."
+},
+{
+"topic": "References",
+"difficulty": "medium",
+"question": "What is printed by this C++ code?\nint& bigger(int &x, int &y) { return x > y ? x : y; }\nint main() {\n    int a = 3, b = 7;\n    bigger(a, b) = 0;\n    cout << a << \" \" << b;\n}",
+"options": [
+"0 7",
+"3 0",
+"3 7",
+"0 0"
+],
+"answer": 1,
+"explanation": "The function returns a reference to b (the larger), so assigning 0 to the call result sets b to 0."
+},
+{
+"topic": "Parameter passing",
+"difficulty": "medium",
+"question": "A function receives a long std::string that it only needs to read. Which parameter declaration is the best choice?",
+"options": [
+"void check(string s)",
+"void check(string *s)",
+"void check(const string &s)",
+"void check(string &s)"
+],
+"answer": 2,
+"explanation": "A const reference avoids copying the string and also prevents the function from modifying the caller's object."
+},
+{
+"topic": "Dynamic memory",
+"difficulty": "medium",
+"question": "Consider:\nint *p = new int(5);\nint *q = p;\ndelete p;\nWhich pointer(s) are dangling after these statements?",
+"options": [
+"Only p",
+"Only q",
+"Neither, because delete resets them",
+"Both p and q"
+],
+"answer": 3,
+"explanation": "delete frees the object but does not change any pointer; both still hold the address of freed memory."
+},
+{
+"topic": "Dynamic memory",
+"difficulty": "medium",
+"question": "With 4-byte int, how many bytes of heap memory are leaked after this loop runs?\nfor (int i = 0; i < 1000; i++) {\n    int *p = new int[10];\n    p[0] = i;\n}",
+"options": [
+"40000",
+"4000",
+"10000",
+"40"
+],
+"answer": 0,
+"explanation": "Each iteration allocates 10 x 4 = 40 bytes and never frees them, so 1000 x 40 = 40000 bytes leak."
+},
+{
+"topic": "Dynamic memory",
+"difficulty": "medium",
+"question": "Which C statement correctly allocates space for n double values on the heap?",
+"options": [
+"double *d = malloc(n);",
+"double *d = (double*)malloc(n * sizeof(double));",
+"double *d = (double*)malloc(sizeof(n));",
+"double *d = (double*)malloc(n * sizeof(double*));"
+],
+"answer": 1,
+"explanation": "malloc takes a byte count, so it must be n multiplied by the size of one double."
+},
+{
+"topic": "Dynamic memory",
+"difficulty": "medium",
+"question": "What is the key difference between calloc(n, sizeof(int)) and malloc(n * sizeof(int)) in C?",
+"options": [
+"calloc allocates on the stack",
+"malloc can only allocate arrays",
+"calloc sets all the allocated bytes to zero",
+"calloc memory does not need to be freed"
+],
+"answer": 2,
+"explanation": "Both allocate heap memory freed with free(), but calloc also zero-initializes the block."
+},
+{
+"topic": "Dynamic memory",
+"difficulty": "medium",
+"question": "A C program calls q = realloc(p, 200); successfully to grow a block. What must the program do afterwards?",
+"options": [
+"Continue using p, since realloc always resizes in place",
+"Call free(p) and then use q",
+"Copy the data from p to q manually",
+"Use q from now on, because the block may have moved and p may be invalid"
+],
+"answer": 3,
+"explanation": "realloc may move the block, copy the data and free the old one, so only the returned pointer is valid."
+},
+{
+"topic": "Dynamic memory",
+"difficulty": "medium",
+"question": "A program allocates int *p = new int[10]; and later releases it with delete p; (without brackets). What is the result?",
+"options": [
+"Undefined behaviour, because new[] must be paired with delete[]",
+"Only the first element is freed, the rest leak safely",
+"The whole array is freed correctly",
+"A guaranteed compile-time error"
+],
+"answer": 0,
+"explanation": "Mismatching new[] with scalar delete is undefined behaviour, even though it compiles."
+},
+{
+"topic": "Structs",
+"difficulty": "medium",
+"question": "What is printed by this C++ code?\nstruct Point { int x, y; };\nPoint a = {1, 2};\nPoint b = a;\nb.x = 9;\ncout << a.x;",
+"options": [
+"9",
+"1",
+"2",
+"0"
+],
+"answer": 1,
+"explanation": "Struct assignment copies all members, so a and b are independent; changing b.x does not affect a.x."
+},
+{
+"topic": "Structs",
+"difficulty": "medium",
+"question": "What is printed by this C++ code?\nstruct S { string name; int marks; };\nS st[3] = {{\"Ali\", 72}, {\"Sara\", 85}, {\"Omar\", 64}};\nint best = 0;\nfor (int i = 1; i < 3; i++)\n    if (st[i].marks > st[best].marks) best = i;\ncout << st[best].name;",
+"options": [
+"Ali",
+"Omar",
+"Sara",
+"85"
+],
+"answer": 2,
+"explanation": "best moves to index 1 because 85 > 72, and 64 does not beat 85, so the name printed is Sara."
+},
+{
+"topic": "Structs",
+"difficulty": "medium",
+"question": "Given struct Point { int x, y; }; Point a; Point *ptr = &a; which expression is exactly equivalent to ptr->y?",
+"options": [
+"*ptr.y",
+"&ptr.y",
+"ptr.y",
+"(*ptr).y"
+],
+"answer": 3,
+"explanation": "The arrow operator dereferences the pointer and then selects the member; the parentheses are needed because . binds tighter than *."
+},
+{
+"topic": "File I/O",
+"difficulty": "medium",
+"question": "After ifstream fin(\"marks.txt\"); which test correctly detects that the file failed to open?",
+"options": [
+"if (!fin)",
+"if (fin == NULL)",
+"if (fin.eof())",
+"if (fin.size() == 0)"
+],
+"answer": 0,
+"explanation": "A stream converts to false when its fail state is set, which happens if opening fails; fin.is_open() can also be used."
+},
+{
+"topic": "File I/O",
+"difficulty": "medium",
+"question": "students.txt contains the two lines \"Ali 21\" and \"Sara 22\". What is count after this C++ code?\nifstream fin(\"students.txt\");\nstring name; int age, count = 0;\nwhile (fin >> name >> age) count++;",
+"options": [
+"4",
+"2",
+"1",
+"3"
+],
+"answer": 1,
+"explanation": "Each successful extraction reads one name and one age; the third attempt fails at end of file and ends the loop, so count is 2."
+},
+{
+"topic": "File I/O",
+"difficulty": "medium",
+"question": "A C++ program runs cin >> age; and then getline(cin, name); The user types 20, presses Enter, and the program never waits for the name. Why?",
+"options": [
+"getline cannot read from cin",
+"age was read as a string",
+"The newline left in the buffer by >> is read by getline as an empty line",
+"getline needs the file to be opened first"
+],
+"answer": 2,
+"explanation": ">> stops before the newline, so getline immediately reads an empty line; cin.ignore() before getline fixes this."
+},
+{
+"topic": "File I/O",
+"difficulty": "medium",
+"question": "A text file contains \"a\\nb\\nc\" (no newline after c). In Python, what is len(f.readlines()) for this file?",
+"options": [
+"2",
+"1",
+"4",
+"3"
+],
+"answer": 3,
+"explanation": "readlines splits after each newline, giving 'a\\n', 'b\\n' and 'c', so three lines."
+},
+{
+"topic": "File I/O",
+"difficulty": "medium",
+"question": "Which C++ statement opens log.txt so that new output is added after the existing contents?",
+"options": [
+"ofstream out(\"log.txt\", ios::app);",
+"ofstream out(\"log.txt\", ios::trunc);",
+"ifstream out(\"log.txt\", ios::app);",
+"ofstream out(\"log.txt\", ios::in);"
+],
+"answer": 0,
+"explanation": "ios::app sets the write position to the end of the file before every output operation."
+},
+{
+"topic": "Debugging",
+"difficulty": "medium",
+"question": "A student wants to print the numbers 1 to 10 but writes for (int i = 1; i < 10; i++) cout << i << \" \"; How many numbers are printed?",
+"options": [
+"10",
+"9",
+"11",
+"0"
+],
+"answer": 1,
+"explanation": "The loop stops when i reaches 10, so only 1 to 9 are printed: a classic off-by-one error (i <= 10 is needed)."
+},
+{
+"topic": "Debugging",
+"difficulty": "medium",
+"question": "What is wrong with this C++ code?\nint a[4] = {3, 6, 9, 12};\nint sum;\nfor (int i = 0; i < 4; i++) sum += a[i];\ncout << sum;",
+"options": [
+"The loop goes out of bounds",
+"sum should be a double",
+"sum is never initialized, so the result is unpredictable",
+"a cannot be initialized with braces"
+],
+"answer": 2,
+"explanation": "sum starts with an indeterminate value; it must be initialized to 0 before accumulating."
+},
+{
+"topic": "Strings and C-strings",
+"difficulty": "medium",
+"question": "A registration form runs this C++ code and the user types the name Ahmad:\nchar name[5];\ncin >> name;\nWhat goes wrong?",
+"options": [
+"cin stops reading after 4 characters automatically",
+"The name is stored as \"Ahma\" without any problem",
+"A compile-time error, because cin cannot read into char arrays",
+"\"Ahmad\" needs 6 bytes including '\\0', so cin writes past the end of name (buffer overflow)"
+],
+"answer": 3,
+"explanation": "cin >> into a char array does not know its size; reading into a std::string avoids the overflow."
+},
+{
+"topic": "Debugging",
+"difficulty": "medium",
+"question": "What does this Python code print?\na = [4, 6, 8]\ntotal = 0\nfor i in range(1, len(a)):\n    total += a[i]\nprint(total)",
+"options": [
+"14",
+"18",
+"8",
+"10"
+],
+"answer": 0,
+"explanation": "range(1, 3) gives indices 1 and 2 only, so a[0] is skipped and total = 6 + 8 = 14: an off-by-one error."
+},
+{
+"topic": "References",
+"difficulty": "medium",
+"question": "What is printed by this C++ code?\nint a[] = {1, 2, 3};\nfor (int &x : a) x *= 2;\ncout << a[0] + a[1] + a[2];",
+"options": [
+"6",
+"12",
+"9",
+"24"
+],
+"answer": 1,
+"explanation": "x is a reference to each element, so the array becomes {2, 4, 6}, whose sum is 12."
+},
+{
+"topic": "Functions",
+"difficulty": "medium",
+"question": "What does this Python code print?\ndef add(x, items=[]):\n    items.append(x)\n    return items\nadd(1)\nprint(add(2))",
+"options": [
+"[2]",
+"[1]",
+"[1, 2]",
+"[]"
+],
+"answer": 2,
+"explanation": "A default argument is evaluated once when the function is defined, so the same list is shared between calls."
+},
+{
+"topic": "Scope and lifetime",
+"difficulty": "medium",
+"question": "What does this Python code print?\nx = 5\ndef f():\n    x = 10\nf()\nprint(x)",
+"options": [
+"10",
+"None",
+"UnboundLocalError",
+"5"
+],
+"answer": 3,
+"explanation": "Assigning x inside f creates a new local variable; the global x is unchanged unless declared global."
+},
+{
+"topic": "Recursion tracing",
+"difficulty": "medium",
+"question": "How many calls to gcd are made in total (including the first) when evaluating gcd(48, 18)?\nint gcd(int a, int b) {\n    if (b == 0) return a;\n    return gcd(b, a % b);\n}",
+"options": [
+"4",
+"3",
+"5",
+"6"
+],
+"answer": 0,
+"explanation": "The calls are gcd(48,18), gcd(18,12), gcd(12,6) and gcd(6,0), which returns 6: four calls."
+},
+{
+"topic": "Parameter passing",
+"difficulty": "medium",
+"question": "What is printed by this C++ code?\nvoid clear(int a[], int n) { for (int i = 0; i < n; i++) a[i] = 0; }\nint main() {\n    int arr[3] = {1, 2, 3};\n    clear(arr, 2);\n    cout << arr[1] + arr[2];\n}",
+"options": [
+"5",
+"3",
+"0",
+"2"
+],
+"answer": 1,
+"explanation": "An array argument decays to a pointer, so the function zeroes the caller's arr[0] and arr[1]; arr[1] + arr[2] = 0 + 3 = 3."
+},
+{
+"topic": "Static variables",
+"difficulty": "medium",
+"question": "What is the effect of declaring a global variable as static int counter = 0; in one .cpp file of a multi-file C++ project?",
+"options": [
+"counter is re-initialized each time a function uses it",
+"counter becomes a constant",
+"counter has internal linkage and cannot be accessed from other .cpp files",
+"counter is stored on the stack"
+],
+"answer": 2,
+"explanation": "At file scope, static gives internal linkage, hiding the variable from other translation units."
+},
+{
+"topic": "Recursion",
+"difficulty": "medium",
+"question": "A recursive function sums an array of n elements by calling itself on the first n-1 elements. What is its extra space usage due to the call stack?",
+"options": [
+"O(1)",
+"O(log n)",
+"O(n squared)",
+"O(n)"
+],
+"answer": 3,
+"explanation": "The recursion depth is n, and each level keeps a stack frame alive until the base case returns."
+},
+{
+"topic": "Strings",
+"difficulty": "medium",
+"question": "What does this Python code print?\nprint('pakistan'.count('a'))",
+"options": [
+"2",
+"3",
+"1",
+"4"
+],
+"answer": 0,
+"explanation": "The letter 'a' appears at index 1 and index 6 of 'pakistan', so count returns 2."
+},
+{
+"topic": "Structs",
+"difficulty": "medium",
+"question": "What is printed by this C++ code?\nstruct P { int x; };\nP arr[3] = {{5}, {8}, {11}};\nP *p = arr;\np++;\ncout << p->x + (p + 1)->x;",
+"options": [
+"13",
+"19",
+"16",
+"24"
+],
+"answer": 1,
+"explanation": "After p++, p points to arr[1] (x = 8) and p + 1 points to arr[2] (x = 11), so 8 + 11 = 19."
+}
+]
+}

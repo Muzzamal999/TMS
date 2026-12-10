@@ -1,0 +1,655 @@
+{
+ "section": "data-structures",
+ "questions": [
+  {
+   "topic": "Amortized Analysis",
+   "difficulty": "hard",
+   "question": "A dynamic array doubles when full. A designer also wants it to shrink to save memory. Which shrinking policy keeps both append and remove-last at amortized O(1)?",
+   "options": [
+    "Halve the capacity as soon as the size drops below half",
+    "Shrink the capacity by 1 after every removal",
+    "Halve the capacity when the size drops to one quarter of the capacity",
+    "Halve the capacity whenever the array is not full"
+   ],
+   "answer": 2,
+   "explanation": "Shrinking at half full lets alternating append/remove at the boundary trigger a resize every time. The quarter threshold leaves a gap that pays for each resize."
+  },
+  {
+   "topic": "Amortized Analysis",
+   "difficulty": "hard",
+   "question": "A dynamic array starts with capacity 1 and doubles when full, copying every existing element. How many element copies happen in total during 1025 appends?",
+   "options": [
+    "1024",
+    "1025",
+    "2048",
+    "2047"
+   ],
+   "answer": 3,
+   "explanation": "Resizes copy 1, 2, 4, ..., 1024 elements (at appends 2, 3, 5, ..., 1025), and 1 + 2 + ... + 1024 = 2047, which is under 2n."
+  },
+  {
+   "topic": "Dynamic Arrays",
+   "difficulty": "hard",
+   "question": "A dynamic array starts with capacity 1 and triples its capacity whenever it is full. How many resizes happen while appending 100 elements?",
+   "options": [
+    "5",
+    "4",
+    "6",
+    "7"
+   ],
+   "answer": 0,
+   "explanation": "The capacity goes 1, 3, 9, 27, 81, 243, with resizes at appends 2, 4, 10, 28 and 82. That is 5 resizes."
+  },
+  {
+   "topic": "Linked Lists",
+   "difficulty": "hard",
+   "question": "What list does g return for 1 -> 2 -> 3 -> 4 -> 5?\nNode* g(Node* h) {\n  if (!h || !h->next) return h;\n  Node* t = h->next;\n  h->next = g(t->next);\n  t->next = h;\n  return t;\n}",
+   "options": [
+    "5 -> 4 -> 3 -> 2 -> 1",
+    "2 -> 1 -> 4 -> 3 -> 5",
+    "2 -> 1 -> 3 -> 4 -> 5",
+    "1 -> 3 -> 2 -> 5 -> 4"
+   ],
+   "answer": 1,
+   "explanation": "g swaps adjacent pairs: (1,2) becomes 2,1 and (3,4) becomes 4,3. The odd node 5 is returned unchanged by the base case."
+  },
+  {
+   "topic": "Linked Lists",
+   "difficulty": "hard",
+   "question": "The list is A -> B -> C -> D. What is the list after this code runs?\nNode* p = head;\nNode* q = head->next;\np->next = q->next;\nq->next = p;\nhead = q;",
+   "options": [
+    "A -> C -> B -> D",
+    "B -> C -> A -> D",
+    "B -> A -> C -> D",
+    "B -> A -> D"
+   ],
+   "answer": 2,
+   "explanation": "A now points to C, B points to A, and head becomes B, so the first two nodes are swapped."
+  },
+  {
+   "topic": "Linked Lists",
+   "difficulty": "hard",
+   "question": "What goes wrong in this code that frees every node of a list?\nNode* p = head;\nwhile (p != NULL) {\n  delete p;\n  p = p->next;\n}",
+   "options": [
+    "Only the first node is deleted",
+    "The loop never runs because p starts at head",
+    "The last node is never deleted",
+    "p->next is read after p has been freed, which is undefined behaviour"
+   ],
+   "answer": 3,
+   "explanation": "The next pointer must be saved before deletion, for example Node* n = p->next; delete p; p = n;."
+  },
+  {
+   "topic": "Linked Lists",
+   "difficulty": "hard",
+   "question": "Floyd's algorithm has found that the slow and fast pointers meet inside a cycle of a singly linked list. How is the first node of the cycle then found?",
+   "options": [
+    "Move one pointer back to the head, then advance both one step at a time until they meet",
+    "Advance fast three steps at a time until it meets slow again",
+    "The meeting node is always the first node of the cycle",
+    "Count the cycle length and step that many nodes from the meeting point"
+   ],
+   "answer": 0,
+   "explanation": "The distance from the head to the cycle start equals the distance from the meeting point to the start (modulo the cycle length), so pointers moving at equal speed meet there."
+  },
+  {
+   "topic": "Doubly Linked Lists",
+   "difficulty": "hard",
+   "question": "Evaluate this code that inserts n after p in a doubly linked list:\nn->next = p->next;\np->next = n;\nn->prev = p;\nn->next->prev = n;",
+   "options": [
+    "It is always correct",
+    "It is correct for middle nodes but dereferences NULL when p is the last node",
+    "It loses every node after p",
+    "It sets n->prev to the wrong node"
+   ],
+   "answer": 1,
+   "explanation": "n->next still points to p's old successor, so the links are right. If p was the last node, n->next is NULL and n->next->prev crashes."
+  },
+  {
+   "topic": "Linked Lists",
+   "difficulty": "hard",
+   "question": "Two sorted singly linked lists of lengths m and n are merged into one sorted list by relinking nodes. What are the time and extra space costs?",
+   "options": [
+    "O(m x n) time and O(1) extra space",
+    "O(m + n) time and O(m + n) extra space",
+    "O(m + n) time and O(1) extra space",
+    "O((m + n) log(m + n)) time and O(1) extra space"
+   ],
+   "answer": 2,
+   "explanation": "Each comparison places one node, and the existing nodes are relinked, so no new storage is needed."
+  },
+  {
+   "topic": "Circular Linked Lists",
+   "difficulty": "hard",
+   "question": "What does this function return for a circular list with 5 nodes?\nint count(Node* head) {\n  int c = 0; Node* p = head;\n  while (p->next != head) { c++; p = p->next; }\n  return c;\n}",
+   "options": [
+    "5",
+    "6",
+    "It loops forever",
+    "4"
+   ],
+   "answer": 3,
+   "explanation": "The loop stops when p is the last node, before counting it, so it returns n - 1 = 4. It would also crash on an empty list."
+  },
+  {
+   "topic": "Expression Conversion",
+   "difficulty": "hard",
+   "question": "With ^ right-associative and highest precedence, then * and /, then + and -, what is the postfix form of A + B * C ^ D ^ E - F / G?",
+   "options": [
+    "A B C D E ^ ^ * + F G / -",
+    "A B C D ^ E ^ * + F G / -",
+    "A B C D E ^ ^ * F G / + -",
+    "A B + C D E ^ ^ * F G / -"
+   ],
+   "answer": 0,
+   "explanation": "C ^ (D ^ E) becomes C D E ^ ^, which is multiplied by B, added to A, and F / G is subtracted at the end."
+  },
+  {
+   "topic": "Expression Conversion",
+   "difficulty": "hard",
+   "question": "Infix A + B * (C - D) / E is converted to postfix with an operator stack, where '(' is also pushed. What is the maximum number of items on the stack at any moment?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "2"
+   ],
+   "answer": 1,
+   "explanation": "The stack becomes +, *, (, - (4 items) just before ')'. When '/' arrives, * is popped and / pushed, giving at most 2 items."
+  },
+  {
+   "topic": "Expression Conversion",
+   "difficulty": "hard",
+   "question": "What is the postfix form of the prefix expression * + A B - C D?",
+   "options": [
+    "A B C D + - *",
+    "+ A B - C D *",
+    "A B + C D - *",
+    "A B + - C D *"
+   ],
+   "answer": 2,
+   "explanation": "The prefix expression means (A + B) * (C - D), which in postfix is A B + C D - *."
+  },
+  {
+   "topic": "Expression Conversion",
+   "difficulty": "hard",
+   "question": "What is the fully parenthesised infix form of the postfix expression A B C * + D E - / ?",
+   "options": [
+    "((A + B) * C) / (D - E)",
+    "A + (B * C) / (D - E)",
+    "(A + B * C) - (D / E)",
+    "(A + (B * C)) / (D - E)"
+   ],
+   "answer": 3,
+   "explanation": "B C * makes B*C, + adds A, D E - makes D-E, and / divides the first result by the second."
+  },
+  {
+   "topic": "Postfix Evaluation",
+   "difficulty": "hard",
+   "question": "What is the value of the postfix expression 2 3 2 ^ ^ ?",
+   "options": [
+    "512",
+    "64",
+    "81",
+    "36"
+   ],
+   "answer": 0,
+   "explanation": "The first ^ computes 3^2 = 9, and the second computes 2^9 = 512. This matches the right-associative reading of 2^3^2."
+  },
+  {
+   "topic": "Postfix Evaluation",
+   "difficulty": "hard",
+   "question": "The postfix expression 5 1 2 + 4 * + 3 - is evaluated with a stack. What is the result, and what is the maximum stack depth?",
+   "options": [
+    "14, with maximum depth 4",
+    "14, with maximum depth 3",
+    "17, with maximum depth 3",
+    "12, with maximum depth 2"
+   ],
+   "answer": 1,
+   "explanation": "The stack holds at most 3 values ([5,1,2] and [5,3,4]). The result is 5 + 3 x 4 - 3 = 14."
+  },
+  {
+   "topic": "Postfix Evaluation",
+   "difficulty": "hard",
+   "question": "A buggy postfix evaluator pops a (the top) and then b, and computes a op b instead of b op a. What does it output for 10 2 8 * + 3 - ?",
+   "options": [
+    "23",
+    "-11",
+    "-23",
+    "29"
+   ],
+   "answer": 2,
+   "explanation": "* and + are commutative, giving 16 and then 26. For -, it computes top minus second, 3 - 26 = -23, instead of the correct 23."
+  },
+  {
+   "topic": "Balanced Parentheses",
+   "difficulty": "hard",
+   "question": "A bracket checker uses one integer counter. It adds 1 for any opener, subtracts 1 for any closer, rejects if the counter goes negative, and accepts if it ends at 0. Which input does it wrongly accept?",
+   "options": [
+    "(()",
+    "())(",
+    "{[]}",
+    "([)]"
+   ],
+   "answer": 3,
+   "explanation": "The counter ignores bracket type, so ([)] reaches 0 and is accepted although ) does not match [. A stack of openers catches this."
+  },
+  {
+   "topic": "Stacks",
+   "difficulty": "hard",
+   "question": "Two stacks share one array of size n. Stack 1 grows from index 0 upward and stack 2 grows from index n-1 downward. When does a push fail because of overflow?",
+   "options": [
+    "When top1 + 1 == top2, that is, no free slot is left between them",
+    "When top1 reaches n/2",
+    "When either top reaches the middle index",
+    "When top2 reaches index 0"
+   ],
+   "answer": 0,
+   "explanation": "Growing toward each other lets either stack use all free space, so overflow happens only when the array is completely full."
+  },
+  {
+   "topic": "Amortized Analysis",
+   "difficulty": "hard",
+   "question": "A queue is implemented with two stacks (inbox and outbox), and the outbox is refilled only when it is empty. Which statement about the cost of dequeue is correct?",
+   "options": [
+    "Always O(1) for every single dequeue",
+    "Worst case O(n) for one dequeue, but amortized O(1), because each element is moved at most once",
+    "Amortized O(n), because every dequeue moves all elements",
+    "Amortized O(log n), because the elements are moved in halves"
+   ],
+   "answer": 1,
+   "explanation": "An element is pushed, moved and popped at most once each, so n operations cost O(n) in total even though one refill can cost O(n)."
+  },
+  {
+   "topic": "Stacks",
+   "difficulty": "hard",
+   "question": "A stack is built from two queues so that pop is O(1). What must push do, and what does it cost?",
+   "options": [
+    "Enqueue into either queue: O(1)",
+    "Enqueue into both queues: O(1)",
+    "Enqueue the new item into the empty queue, move all items of the other queue behind it, then swap the queues: O(n)",
+    "Sort both queues after enqueueing: O(n log n)"
+   ],
+   "answer": 2,
+   "explanation": "Moving all older items behind the new one puts the newest item at the front of the queue, so pop is a simple dequeue."
+  },
+  {
+   "topic": "Circular Queues",
+   "difficulty": "hard",
+   "question": "A circular queue has capacity 7 and stores front and count. With front = 4 and count = 5, at which index does the next enqueue write?",
+   "options": [
+    "9",
+    "1",
+    "3",
+    "2"
+   ],
+   "answer": 3,
+   "explanation": "The next free index is (front + count) % capacity = (4 + 5) % 7 = 2."
+  },
+  {
+   "topic": "Circular Queues",
+   "difficulty": "hard",
+   "question": "A student's circular queue enqueue checks if (rear == size - 1) to report that the queue is full. What is wrong?",
+   "options": [
+    "It can report full while slots at the front, freed by dequeues, are empty",
+    "It allows more items than the capacity",
+    "It never reports the queue as full",
+    "It makes dequeue return items in LIFO order"
+   ],
+   "answer": 0,
+   "explanation": "In a circular queue rear wraps around, so the full test must compare rear and front modulo size, not rear with the last index."
+  },
+  {
+   "topic": "Circular Queues",
+   "difficulty": "hard",
+   "question": "Why does the classic array circular queue (front and rear indices only, no counter) leave one slot unused?",
+   "options": [
+    "To store the queue's size in that slot",
+    "Otherwise front == rear would mean both full and empty",
+    "To make the modulo operation faster",
+    "To make room for an overflow sentinel value"
+   ],
+   "answer": 1,
+   "explanation": "With one slot kept free, front == rear means empty and (rear + 1) % size == front means full. A counter variable is the alternative."
+  },
+  {
+   "topic": "Deques",
+   "difficulty": "hard",
+   "question": "The values 1, 2, 3, 4 arrive in that order at an output-restricted deque (insert at either end, delete only at the front). Which output sequence is impossible?",
+   "options": [
+    "4, 2, 1, 3",
+    "4, 3, 1, 2",
+    "4, 1, 3, 2",
+    "4, 1, 2, 3"
+   ],
+   "answer": 2,
+   "explanation": "For 4 to come out first, 1, 2, 3 must already be inside. Each new item goes to an end, so 3 is at the front or the rear, and the order 1, 3, 2 is impossible."
+  },
+  {
+   "topic": "Priority Queues",
+   "difficulty": "hard",
+   "question": "A hospital triage system handles about 100,000 patients a day. Arrivals and calls for the most critical patient are both very frequent. Which priority queue implementation is best?",
+   "options": [
+    "Sorted linked list, with O(n) insert and O(1) extract-max",
+    "Unsorted array, with O(1) insert and O(n) extract-max",
+    "Plain FIFO queue, with O(1) insert and O(1) removal",
+    "Binary max-heap, with O(log n) insert and O(log n) extract-max"
+   ],
+   "answer": 3,
+   "explanation": "With both operations frequent, a heap's O(log n) for each beats designs that make one operation O(n). A FIFO queue ignores priority."
+  },
+  {
+   "topic": "Priority Queues",
+   "difficulty": "hard",
+   "question": "How can a stack (LIFO) be simulated with a max-priority queue?",
+   "options": [
+    "Give each pushed item a priority equal to an increasing counter, and pop with extract-max",
+    "Give every item the same priority",
+    "Use the item's value as its priority",
+    "Give each item a decreasing counter as its priority, and pop with extract-max"
+   ],
+   "answer": 0,
+   "explanation": "The most recently pushed item has the largest counter, so extract-max returns it first."
+  },
+  {
+   "topic": "Recursion",
+   "difficulty": "hard",
+   "question": "What does f(6) return?\nint f(int n) {\n  if (n <= 2) return n;\n  return f(n - 1) + f(n - 3);\n}",
+   "options": [
+    "5",
+    "7",
+    "8",
+    "9"
+   ],
+   "answer": 1,
+   "explanation": "f(0) = 0, f(1) = 1 and f(2) = 2, so f(3) = 2, f(4) = 3, f(5) = 5, and f(6) = f(5) + f(3) = 7."
+  },
+  {
+   "topic": "Recursion",
+   "difficulty": "hard",
+   "question": "What does r(3) print?\nvoid r(int n) {\n  if (n == 0) return;\n  cout << n;\n  r(n - 1);\n  cout << n;\n}",
+   "options": [
+    "123321",
+    "321321",
+    "321123",
+    "32100123"
+   ],
+   "answer": 2,
+   "explanation": "Each call prints n on the way down and again on the way back up, giving 3 2 1 then 1 2 3."
+  },
+  {
+   "topic": "Recursion",
+   "difficulty": "hard",
+   "question": "For the functions below, what does o(7) return, and how many calls (o and e together) are made?\nbool e(int n) { return n == 0 ? true : o(n - 1); }\nbool o(int n) { return n == 0 ? false : e(n - 1); }",
+   "options": [
+    "false, with 8 calls",
+    "true, with 7 calls",
+    "false, with 7 calls",
+    "true, with 8 calls"
+   ],
+   "answer": 3,
+   "explanation": "The chain o(7), e(6), o(5), e(4), o(3), e(2), o(1), e(0) has 8 calls, and e(0) returns true, so 7 is odd."
+  },
+  {
+   "topic": "Recursion",
+   "difficulty": "hard",
+   "question": "A recursive function sums an array of 10 million integers with sum(a, i) = a[i] + sum(a, i + 1). It crashes. What is the best fix?",
+   "options": [
+    "Use a loop, or split the range in halves, so the recursion depth is O(log n) instead of O(n)",
+    "Make the return type long long",
+    "Mark the function inline",
+    "Pass the array by value instead of by pointer"
+   ],
+   "answer": 0,
+   "explanation": "Ten million nested frames overflow the call stack. A loop uses O(1) stack, and halving the range limits the depth to about 24."
+  },
+  {
+   "topic": "Recursion",
+   "difficulty": "hard",
+   "question": "Which factorial function is tail-recursive?",
+   "options": [
+    "int f(int n) { if (n <= 1) return 1; return n * f(n - 1); }",
+    "int f(int n, int acc) { if (n <= 1) return acc; return f(n - 1, n * acc); }",
+    "int f(int n) { if (n <= 1) return 1; return f(n - 1) * n; }",
+    "int f(int n) { return n <= 1 ? 1 : n * f(n - 1) + 0; }"
+   ],
+   "answer": 1,
+   "explanation": "Only the accumulator version returns the recursive call's result directly. The others still multiply after the call returns."
+  },
+  {
+   "topic": "Recursion",
+   "difficulty": "hard",
+   "question": "The Tower of Hanoi is solved recursively with T(n) = 2T(n - 1) + 1 moves and T(1) = 1. How many moves are needed for 6 disks?",
+   "options": [
+    "64",
+    "32",
+    "63",
+    "127"
+   ],
+   "answer": 2,
+   "explanation": "The recurrence solves to 2^n - 1, so 2^6 - 1 = 63."
+  },
+  {
+   "topic": "Hashing",
+   "difficulty": "hard",
+   "question": "A linear-probing table of size 10 uses h(k) = k mod 10. The keys 15, 25, 35 are stored in slots 5, 6, 7. Key 25 is deleted by simply marking slot 6 empty. What happens on a later search for 35?",
+   "options": [
+    "It finds 35 in slot 7 normally",
+    "It finds 35 in slot 5",
+    "The search loops forever",
+    "The search stops at empty slot 6 and wrongly reports 35 as absent"
+   ],
+   "answer": 3,
+   "explanation": "A normal empty slot ends the probe sequence. Deletions in open addressing must leave a tombstone (deleted marker)."
+  },
+  {
+   "topic": "Hashing",
+   "difficulty": "hard",
+   "question": "For linear probing, the expected number of probes in an unsuccessful search is about (1/2)(1 + 1/(1 - a)^2), where a is the load factor. What is it at a = 0.75?",
+   "options": [
+    "8.5",
+    "4",
+    "2.5",
+    "16"
+   ],
+   "answer": 0,
+   "explanation": "1/(1 - 0.75)^2 = 16, so the value is (1 + 16)/2 = 8.5. At a = 0.5 it is only 2.5, which shows how fast clustering hurts."
+  },
+  {
+   "topic": "Hashing",
+   "difficulty": "hard",
+   "question": "A university system expects many deletions, and the number of records may occasionally exceed the number of table slots. Which collision strategy fits best?",
+   "options": [
+    "Linear probing",
+    "Separate chaining",
+    "Quadratic probing",
+    "Double hashing"
+   ],
+   "answer": 1,
+   "explanation": "Chaining allows a load factor above 1 and handles deletion by removing a list node. Open addressing needs tombstones and a < 1."
+  },
+  {
+   "topic": "Hashing",
+   "difficulty": "hard",
+   "question": "A table has size 8 (not prime). It uses h(k) = k mod 8 with quadratic probing (h(k) + i^2) mod 8 for i = 0, 1, 2, ... How many distinct slots can the probe sequence of a key ever reach?",
+   "options": [
+    "8",
+    "4",
+    "3",
+    "5"
+   ],
+   "answer": 2,
+   "explanation": "i^2 mod 8 only takes the values 0, 1 and 4, so just 3 slots are ever examined. A prime size with a < 0.5 is needed."
+  },
+  {
+   "topic": "Hashing",
+   "difficulty": "hard",
+   "question": "A table has size 12 and uses double hashing (h1 + i*h2) mod 12. A key has h1 = 0 and h2 = 4. How many distinct slots does its probe sequence visit?",
+   "options": [
+    "12",
+    "4",
+    "6",
+    "3"
+   ],
+   "answer": 3,
+   "explanation": "The probes are 0, 4, 8, 0, ... Because gcd(4, 12) = 4, only 12/4 = 3 slots are reachable, so h2 must be coprime with m."
+  },
+  {
+   "topic": "Hashing",
+   "difficulty": "hard",
+   "question": "A table of size 5 uses h(k) = k mod size with linear probing. Right after any insertion that makes the load factor exceed 0.5, it is rehashed into a size-11 table, reinserting the keys in their original order. The keys 12, 7, 3 are inserted, then 23. Where is 23 stored?",
+   "options": [
+    "Slot 2",
+    "Slot 1",
+    "Slot 3",
+    "Slot 4"
+   ],
+   "answer": 0,
+   "explanation": "Inserting 3 makes the load factor 0.6, so the table is rehashed: 12 goes to 1, 7 to 7, 3 to 3. Key 23 hashes to 1, which is taken, so it goes to 2."
+  },
+  {
+   "topic": "Hashing",
+   "difficulty": "hard",
+   "question": "Student IDs such as 2021010, 2021020, 2021030, ... are all multiples of 10. They are hashed with h(k) = k mod 100. How many distinct slots can ever be used?",
+   "options": [
+    "100",
+    "10",
+    "1",
+    "50"
+   ],
+   "answer": 1,
+   "explanation": "A multiple of 10 mod 100 can only be 0, 10, ..., 90. A prime table size such as 97 would spread these keys."
+  },
+  {
+   "topic": "Stack Applications",
+   "difficulty": "hard",
+   "question": "A browser must support visiting new pages plus Back and Forward. Which design handles this best?",
+   "options": [
+    "One queue of visited pages",
+    "One hash table keyed by URL",
+    "Two stacks: Back pops from the back stack onto the forward stack, and a new visit clears the forward stack",
+    "A min-priority queue ordered by visit time"
+   ],
+   "answer": 2,
+   "explanation": "Back and Forward each return the most recent page in their direction, which is LIFO, and a new visit invalidates the forward history."
+  },
+  {
+   "topic": "Choosing Data Structures",
+   "difficulty": "hard",
+   "question": "An editor keeps only the last 100 actions for undo. New actions are added at one end, undo removes the newest, and the oldest is discarded when the limit is passed. Which structure fits best?",
+   "options": [
+    "Stack",
+    "Simple queue",
+    "Priority queue",
+    "Deque"
+   ],
+   "answer": 3,
+   "explanation": "Undo removes from the newest end and overflow drops from the oldest end, which needs deletion at both ends."
+  },
+  {
+   "topic": "Choosing Data Structures",
+   "difficulty": "hard",
+   "question": "For n sensor readings, the maximum of every window of k consecutive readings must be reported in O(n) total time. Which structure achieves this?",
+   "options": [
+    "A deque of indices kept in decreasing order of value",
+    "A stack of all readings",
+    "A min-heap of size n",
+    "A hash table keyed by reading value"
+   ],
+   "answer": 0,
+   "explanation": "Each index enters and leaves the monotonic deque at most once, and the front always holds the window maximum."
+  },
+  {
+   "topic": "Stack Applications",
+   "difficulty": "hard",
+   "question": "A stack-based next-greater-element algorithm runs on [13, 7, 6, 12]. What is the output, using -1 when there is none?",
+   "options": [
+    "-1, 12, 12, 12",
+    "-1, 12, 12, -1",
+    "7, 6, 12, -1",
+    "-1, 6, 12, -1"
+   ],
+   "answer": 1,
+   "explanation": "Nothing to the right of 13 is larger. Both 7 and 6 are first exceeded by 12, and 12 has nothing after it."
+  },
+  {
+   "topic": "Choosing Data Structures",
+   "difficulty": "hard",
+   "question": "An identity-record service appends records rarely but reads them by position millions of times a day. Which structure is the better choice, and why?",
+   "options": [
+    "A singly linked list, because appends are O(1)",
+    "A doubly linked list, because it can be traversed both ways",
+    "A dynamic array, because indexed reads are O(1) and appends are amortized O(1)",
+    "A circular linked list, because it has no NULL pointers"
+   ],
+   "answer": 2,
+   "explanation": "Lists need O(n) to reach position i. With reads far more common than appends, O(1) random access matters most."
+  },
+  {
+   "topic": "Linked Lists",
+   "difficulty": "hard",
+   "question": "An XOR linked list stores one link field per node, prev XOR next, instead of two pointers. What does this achieve?",
+   "options": [
+    "O(1) access by index",
+    "Automatic detection of cycles",
+    "Faster sorting of the list",
+    "Two-way traversal with the memory cost of one pointer per node"
+   ],
+   "answer": 3,
+   "explanation": "Knowing the previous node's address, you XOR it with the stored field to get the next address, and the same works in reverse."
+  },
+  {
+   "topic": "Recursion",
+   "difficulty": "hard",
+   "question": "What does pr print for the list 1 -> 2 -> 3, and what auxiliary space does it use?\nvoid pr(Node* p) {\n  if (!p) return;\n  pr(p->next);\n  cout << p->data;\n}",
+   "options": [
+    "321, using O(n) stack space",
+    "123, using O(1) space",
+    "321, using O(1) space",
+    "123, using O(n) stack space"
+   ],
+   "answer": 0,
+   "explanation": "Each node is printed after its successors, so the output is reversed, and n frames are on the stack at the deepest point."
+  },
+  {
+   "topic": "Amortized Analysis",
+   "difficulty": "hard",
+   "question": "A stack supports push, pop and multipop(k), which pops up to k items. Starting from empty, any sequence of n such operations is performed. What is the total cost?",
+   "options": [
+    "O(n^2), because one multipop can cost O(n)",
+    "O(n), so each operation is amortized O(1)",
+    "O(n log n)",
+    "O(nk)"
+   ],
+   "answer": 1,
+   "explanation": "Each item can be popped at most once after being pushed, so total pops never exceed total pushes, which is at most n."
+  },
+  {
+   "topic": "Arrays",
+   "difficulty": "hard",
+   "question": "Traversing 10 million integers is noticeably faster in an array than in a linked list, even though both are O(n). What is the main reason?",
+   "options": [
+    "Arrays use a faster O(log n) traversal",
+    "Linked list traversal is really O(n^2)",
+    "Contiguous storage gives better cache locality and needs no pointer chasing",
+    "Arrays are stored on the stack and lists on disk"
+   ],
+   "answer": 2,
+   "explanation": "Sequential array access uses whole cache lines and hardware prefetching, while list nodes are scattered and each step depends on the previous load."
+  },
+  {
+   "topic": "Hashing",
+   "difficulty": "hard",
+   "question": "Many keys hash to the same slot of a chained hash table, so lookups degrade toward O(n). Which change improves the worst-case lookup in that slot to O(log n)?",
+   "options": [
+    "Switch the chains to doubly linked lists",
+    "Insert new keys at the head of the chain",
+    "Raise the rehash threshold to a load factor of 2",
+    "Store each long chain as a balanced binary search tree"
+   ],
+   "answer": 3,
+   "explanation": "A balanced tree keeps chain search logarithmic. Java's HashMap does this for heavily collided buckets."
+  }
+ ]
+}

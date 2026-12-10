@@ -1,0 +1,460 @@
+{
+ "section": "computer-architecture",
+ "questions": [
+  {
+   "topic": "Memory hierarchy",
+   "difficulty": "easy",
+   "question": "A program reads array elements a[0], a[1], a[2] one after another. Which property does this mainly exploit?",
+   "options": [
+    "Temporal locality",
+    "Write locality",
+    "Spatial locality",
+    "Branch locality"
+   ],
+   "answer": 2,
+   "explanation": "Accessing addresses near recently used ones is spatial locality, which larger cache blocks exploit."
+  },
+  {
+   "topic": "Virtual memory",
+   "difficulty": "easy",
+   "question": "What is the purpose of a translation lookaside buffer (TLB)?",
+   "options": [
+    "To store recently used instructions",
+    "To cache recent virtual-to-physical page translations",
+    "To buffer data sent to I/O devices",
+    "To hold the branch history table"
+   ],
+   "answer": 1,
+   "explanation": "The TLB avoids a page-table memory access for most address translations."
+  },
+  {
+   "topic": "Virtual memory",
+   "difficulty": "easy",
+   "question": "A page fault occurs when:",
+   "options": [
+    "The referenced data is not in the L1 cache",
+    "The TLB holds the translation",
+    "Two processes share a page",
+    "The referenced page is not currently in main memory"
+   ],
+   "answer": 3,
+   "explanation": "The OS must load the page from secondary storage and update the page table."
+  },
+  {
+   "topic": "I/O",
+   "difficulty": "easy",
+   "question": "What does Direct Memory Access (DMA) allow?",
+   "options": [
+    "The CPU to access cache without tags",
+    "Programs to bypass virtual memory protection",
+    "A device controller to transfer blocks between I/O and memory without the CPU moving each word",
+    "Instructions to be fetched directly from disk"
+   ],
+   "answer": 2,
+   "explanation": "The CPU sets up the transfer and is interrupted only when the whole block is done."
+  },
+  {
+   "topic": "I/O",
+   "difficulty": "easy",
+   "question": "The CPU repeatedly reads a device status register to check whether the device is ready. This technique is called:",
+   "options": [
+    "DMA",
+    "Interrupt-driven I/O",
+    "Polling",
+    "Memory interleaving"
+   ],
+   "answer": 2,
+   "explanation": "Polling (busy waiting) keeps the CPU checking the status instead of waiting for an interrupt."
+  },
+  {
+   "topic": "Cache write policies",
+   "difficulty": "easy",
+   "question": "With a write-through cache, what happens on a write hit?",
+   "options": [
+    "The data is written to both the cache and the next memory level",
+    "The data is written only to the cache and marked dirty",
+    "The write is ignored until the block is evicted",
+    "The block is removed from the cache"
+   ],
+   "answer": 0,
+   "explanation": "Write-through keeps memory up to date on every write, usually with a write buffer."
+  },
+  {
+   "topic": "IEEE 754",
+   "difficulty": "easy",
+   "question": "How are the 32 bits of an IEEE 754 single-precision number divided?",
+   "options": [
+    "1 sign, 11 exponent, 20 fraction",
+    "1 sign, 8 exponent, 23 fraction",
+    "1 sign, 7 exponent, 24 fraction",
+    "2 sign, 8 exponent, 22 fraction"
+   ],
+   "answer": 1,
+   "explanation": "Single precision uses 1 + 8 + 23 bits; double precision uses 1 + 11 + 52."
+  },
+  {
+   "topic": "IEEE 754",
+   "difficulty": "easy",
+   "question": "What is the exponent bias in IEEE 754 single precision?",
+   "options": [
+    "127",
+    "128",
+    "255",
+    "1023"
+   ],
+   "answer": 0,
+   "explanation": "Stored exponent = true exponent + 127; 1023 is the bias for double precision."
+  },
+  {
+   "topic": "ISA types",
+   "difficulty": "easy",
+   "question": "Which is a typical characteristic of a CISC instruction set?",
+   "options": [
+    "Only load and store instructions access memory",
+    "All instructions are exactly 32 bits",
+    "A very small set of simple instructions",
+    "Variable-length instructions that can operate directly on memory"
+   ],
+   "answer": 3,
+   "explanation": "CISC ISAs such as x86 have complex, variable-length instructions with memory operands."
+  },
+  {
+   "topic": "Performance",
+   "difficulty": "easy",
+   "question": "A processor runs at 2 GHz. What is its clock cycle time?",
+   "options": [
+    "2 ns",
+    "0.2 ns",
+    "5 ns",
+    "0.5 ns"
+   ],
+   "answer": 3,
+   "explanation": "Cycle time = 1 / frequency = 1 / (2 × 10^9) s = 0.5 ns."
+  },
+  {
+   "topic": "Cache mapping",
+   "difficulty": "easy",
+   "question": "In a fully associative cache, where can a memory block be placed?",
+   "options": [
+    "Only in the line given by block number mod number of lines",
+    "Only in one fixed set of two lines",
+    "Only in the first free line of main memory",
+    "In any line of the cache"
+   ],
+   "answer": 3,
+   "explanation": "Fully associative placement allows any line, so all tags must be compared on a lookup."
+  },
+  {
+   "topic": "Buses",
+   "difficulty": "easy",
+   "question": "A byte-addressable system has a 32-bit address bus. How much memory can it address?",
+   "options": [
+    "32 MB",
+    "4 MB",
+    "4 GB",
+    "64 GB"
+   ],
+   "answer": 2,
+   "explanation": "2^32 bytes = 4 GB."
+  },
+  {
+   "topic": "TLB",
+   "difficulty": "medium",
+   "question": "TLB lookup takes 20 ns, a memory access takes 100 ns, and the TLB hit ratio is 80% with a single-level page table. What is the effective memory access time?",
+   "options": [
+    "120 ns",
+    "140 ns",
+    "130 ns",
+    "220 ns"
+   ],
+   "answer": 1,
+   "explanation": "Hit: 20 + 100 = 120 ns; miss: 20 + 100 + 100 = 220 ns; 0.8 × 120 + 0.2 × 220 = 140 ns."
+  },
+  {
+   "topic": "Addressing modes",
+   "difficulty": "medium",
+   "question": "Register R1 holds 1000. What is the effective address of the operand in LOAD R2, 24(R1) (displacement addressing)?",
+   "options": [
+    "1024",
+    "1000",
+    "24",
+    "Memory[1000] + 24"
+   ],
+   "answer": 0,
+   "explanation": "Displacement mode adds the constant to the register: 1000 + 24 = 1024."
+  },
+  {
+   "topic": "Instruction formats",
+   "difficulty": "medium",
+   "question": "A fixed 32-bit instruction has three register fields and the CPU has 64 registers. If all remaining bits hold the opcode, how many opcodes are possible?",
+   "options": [
+    "4096",
+    "256",
+    "65536",
+    "16384"
+   ],
+   "answer": 3,
+   "explanation": "Each register field needs 6 bits (18 total), leaving 14 bits, so 2^14 = 16384 opcodes."
+  },
+  {
+   "topic": "Pipeline hazards",
+   "difficulty": "medium",
+   "question": "What kind of dependence exists between these instructions?\nadd r1, r2, r3\nsub r2, r4, r5",
+   "options": [
+    "RAW (true dependence) on r1",
+    "WAW (output dependence) on r2",
+    "WAR (anti-dependence) on r2",
+    "No dependence"
+   ],
+   "answer": 2,
+   "explanation": "sub writes r2 after add reads it, so it is a write-after-read hazard if sub writes too early."
+  },
+  {
+   "topic": "Branch handling",
+   "difficulty": "medium",
+   "question": "In a 5-stage pipeline, branches are resolved at the end of the EX stage and the pipeline stalls until the outcome is known. How many bubbles does each branch cause?",
+   "options": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ],
+   "answer": 0,
+   "explanation": "The two instructions that would be fetched during the branch's ID and EX stages are lost."
+  },
+  {
+   "topic": "Buses",
+   "difficulty": "medium",
+   "question": "A 64-bit data bus runs at 200 MHz with one transfer per cycle. What is its peak bandwidth?",
+   "options": [
+    "1.6 GB/s",
+    "12.8 GB/s",
+    "200 MB/s",
+    "3.2 GB/s"
+   ],
+   "answer": 0,
+   "explanation": "8 bytes × 200 × 10^6 transfers/s = 1.6 × 10^9 bytes/s."
+  },
+  {
+   "topic": "Cache mapping",
+   "difficulty": "medium",
+   "question": "A direct-mapped cache has 4 blocks and starts empty. Block addresses 1, 5, 1, 5, 2 are accessed. How many hits occur?",
+   "options": [
+    "1",
+    "0",
+    "2",
+    "3"
+   ],
+   "answer": 1,
+   "explanation": "1 and 5 both map to line 1 (mod 4) and keep evicting each other; 2 is a cold miss."
+  },
+  {
+   "topic": "AMAT",
+   "difficulty": "medium",
+   "question": "Hit time is 2 ns and miss penalty is 60 ns. What hit ratio is needed for an AMAT of 5 ns?",
+   "options": [
+    "90%",
+    "95%",
+    "92%",
+    "97%"
+   ],
+   "answer": 1,
+   "explanation": "2 + m × 60 = 5 gives m = 0.05, so the hit ratio must be 95%."
+  },
+  {
+   "topic": "Number systems",
+   "difficulty": "medium",
+   "question": "The 8-bit two's complement value 0xF4 is sign-extended to 16 bits. What is the result?",
+   "options": [
+    "0x00F4",
+    "0xF400",
+    "0xFFF4",
+    "0xF4F4"
+   ],
+   "answer": 2,
+   "explanation": "0xF4 is negative (top bit 1), so the upper byte is filled with 1s, keeping the value −12."
+  },
+  {
+   "topic": "Number systems",
+   "difficulty": "medium",
+   "question": "What is the decimal fraction 0.625 in binary?",
+   "options": [
+    "0.011",
+    "0.110",
+    "0.1001",
+    "0.101"
+   ],
+   "answer": 3,
+   "explanation": "0.625 = 0.5 + 0.125 = 2^−1 + 2^−3."
+  },
+  {
+   "topic": "Memory organization",
+   "difficulty": "medium",
+   "question": "A byte-addressable memory module is 64 KB. How many address lines are needed to address every byte?",
+   "options": [
+    "16",
+    "14",
+    "64",
+    "20"
+   ],
+   "answer": 0,
+   "explanation": "64 KB = 2^16 bytes, so 16 address lines are required."
+  },
+  {
+   "topic": "IEEE 754",
+   "difficulty": "hard",
+   "question": "What is the smallest positive normalized number in IEEE 754 single precision?",
+   "options": [
+    "2^−127",
+    "2^−149",
+    "2^−126",
+    "2^−128"
+   ],
+   "answer": 2,
+   "explanation": "The smallest normalized exponent field is 1, giving 2^(1−127) = 2^−126 with fraction 0; 2^−149 is the smallest denormal."
+  },
+  {
+   "topic": "Pipelining",
+   "difficulty": "hard",
+   "question": "A non-pipelined datapath has stage delays 200, 300, 250, 150 and 200 ps. Pipelining it adds a 20 ps register delay per stage. What is the approximate speedup for a very long program?",
+   "options": [
+    "5.00",
+    "About 3.67",
+    "About 3.44",
+    "About 4.40"
+   ],
+   "answer": 2,
+   "explanation": "Pipelined cycle = 300 + 20 = 320 ps; non-pipelined time per instruction = 1100 ps; 1100 / 320 ≈ 3.44."
+  },
+  {
+   "topic": "TLB",
+   "difficulty": "hard",
+   "question": "TLB access is 10 ns, memory access is 100 ns, TLB hit ratio is 90%, and a TLB miss needs a two-level page table walk. What is the effective access time?",
+   "options": [
+    "120 ns",
+    "130 ns",
+    "140 ns",
+    "310 ns"
+   ],
+   "answer": 1,
+   "explanation": "Hit: 10 + 100 = 110 ns; miss: 10 + 200 + 100 = 310 ns; 0.9 × 110 + 0.1 × 310 = 130 ns."
+  },
+  {
+   "topic": "Virtual memory",
+   "difficulty": "hard",
+   "question": "A two-level page table splits a 32-bit address as 10 / 10 / 12 with 4-byte entries. A process touches only one page. How much page-table memory is needed, compared with 4 MB for a single-level table?",
+   "options": [
+    "4 KB",
+    "8 KB",
+    "4 MB",
+    "12 KB"
+   ],
+   "answer": 1,
+   "explanation": "It needs one 4 KB outer table and one 4 KB inner table; the unused inner tables are never allocated."
+  },
+  {
+   "topic": "Cache write policies",
+   "difficulty": "hard",
+   "question": "A tight loop writes the same variable 1000 times while its block stays in cache, and the block is later evicted once. How many writes reach main memory under write-through and write-back?",
+   "options": [
+    "1 with write-through, 1000 with write-back",
+    "1000 with write-through, 1 with write-back",
+    "1000 with both policies",
+    "1 with both policies"
+   ],
+   "answer": 1,
+   "explanation": "Write-through sends every write to memory; write-back only writes the dirty block when it is evicted."
+  },
+  {
+   "topic": "Replacement policies",
+   "difficulty": "hard",
+   "question": "A fully associative cache with 3 blocks starts empty. Blocks A, B, C, A, D, A, B are accessed. How many hits occur with LRU and with FIFO replacement?",
+   "options": [
+    "LRU 2, FIFO 1",
+    "LRU 1, FIFO 2",
+    "LRU 2, FIFO 2",
+    "LRU 3, FIFO 1"
+   ],
+   "answer": 0,
+   "explanation": "LRU: A hits, D evicts B, A hits, B misses (2 hits). FIFO: A hits, D evicts A, so the next A misses (1 hit)."
+  },
+  {
+   "topic": "I/O",
+   "difficulty": "hard",
+   "question": "A 1 GHz CPU polls a disk that transfers 16-byte chunks at 8 MB/s. Each poll costs 400 cycles and the CPU must poll once per chunk. What fraction of CPU time goes to polling?",
+   "options": [
+    "2%",
+    "20%",
+    "0.2%",
+    "40%"
+   ],
+   "answer": 1,
+   "explanation": "8 MB/s ÷ 16 B = 500,000 polls/s; × 400 cycles = 2 × 10^8 cycles/s, which is 20% of 10^9."
+  },
+  {
+   "topic": "Pipeline hazards",
+   "difficulty": "hard",
+   "question": "A 5-stage pipeline has one unified, single-ported memory for instructions and data. What happens when a load is in its MEM stage?",
+   "options": [
+    "Instruction fetch for a later instruction must stall that cycle, a structural hazard",
+    "Forwarding removes the conflict with no stall",
+    "The load skips its MEM stage",
+    "It causes a WAW hazard on the destination register"
+   ],
+   "answer": 0,
+   "explanation": "IF and MEM both need the single memory port, so one must wait; split I- and D-caches avoid this."
+  },
+  {
+   "topic": "Pipeline hazards",
+   "difficulty": "hard",
+   "question": "Why can WAR and WAW hazards not occur in the classic in-order 5-stage integer pipeline?",
+   "options": [
+    "Registers are read in ID before later instructions write, and all writes happen in order in WB",
+    "Forwarding paths remove WAR and WAW hazards",
+    "The compiler always renames registers",
+    "The pipeline has a separate register file per stage"
+   ],
+   "answer": 0,
+   "explanation": "Reads are early and writes are late and in program order, so a later write can't overtake an earlier read or write."
+  },
+  {
+   "topic": "Performance",
+   "difficulty": "hard",
+   "question": "M1 (1 GHz) has CPI 1, 2, 3 for classes A, B, C; M2 (1.5 GHz) has CPI 2, 2, 4. The mix is 50% A, 30% B, 20% C. Which machine is faster and by how much?",
+   "options": [
+    "M1, about 1.41 times faster",
+    "M1, about 1.06 times faster",
+    "They are equally fast",
+    "M2, about 1.06 times faster"
+   ],
+   "answer": 3,
+   "explanation": "M1 CPI = 1.7 so 1.7 ns per instruction; M2 CPI = 2.4 so 2.4 / 1.5 = 1.6 ns; 1.7 / 1.6 ≈ 1.06."
+  },
+  {
+   "topic": "Number systems",
+   "difficulty": "hard",
+   "question": "The 8-bit two's complement value 10110100 is shifted arithmetically right by 2. What is the result and its decimal value?",
+   "options": [
+    "00101101, which is 45",
+    "11101101, which is −18",
+    "11101101, which is −19",
+    "00101101, which is −19"
+   ],
+   "answer": 2,
+   "explanation": "10110100 = −76; an arithmetic shift copies the sign bit, giving 11101101 = −19 = −76 / 4."
+  },
+  {
+   "topic": "Superscalar",
+   "difficulty": "hard",
+   "question": "A 4-wide superscalar processor at 2 GHz achieves an average IPC of 2.5 on a program of 10^10 instructions. What is the execution time?",
+   "options": [
+    "1.25 s",
+    "5 s",
+    "0.8 s",
+    "2 s"
+   ],
+   "answer": 3,
+   "explanation": "Cycles = 10^10 / 2.5 = 4 × 10^9; time = 4 × 10^9 / (2 × 10^9) = 2 s."
+  }
+ ]
+}

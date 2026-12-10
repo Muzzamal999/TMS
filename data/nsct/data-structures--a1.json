@@ -1,0 +1,655 @@
+{
+ "section": "data-structures",
+ "questions": [
+  {
+   "topic": "Abstract Data Types",
+   "difficulty": "easy",
+   "question": "Which of the following is an ADT specification rather than an implementation?",
+   "options": [
+    "A Stack defined only by push, pop, peek and isEmpty and their behaviour",
+    "An int array of size 100 with a variable named top",
+    "A chain of nodes linked through next pointers",
+    "A C++ class that stores its items in a std::vector"
+   ],
+   "answer": 0,
+   "explanation": "An ADT states what operations do, not how data is stored. Arrays, node chains and vectors are concrete ways to implement it."
+  },
+  {
+   "topic": "Abstract Data Types",
+   "difficulty": "easy",
+   "question": "Keeping an ADT's interface separate from its implementation mainly supports which design principle?",
+   "options": [
+    "Operator overloading",
+    "Information hiding (encapsulation)",
+    "Dynamic memory allocation",
+    "Recursion"
+   ],
+   "answer": 1,
+   "explanation": "Users rely only on the published operations, so the internal representation can change without breaking client code."
+  },
+  {
+   "topic": "Arrays",
+   "difficulty": "easy",
+   "question": "A 1-D int array A starts at address 1000 and each int takes 4 bytes. With 0-based indexing, what is the address of A[5]?",
+   "options": [
+    "1016",
+    "1024",
+    "1020",
+    "1005"
+   ],
+   "answer": 2,
+   "explanation": "Address = base + index x size = 1000 + 5 x 4 = 1020."
+  },
+  {
+   "topic": "Arrays",
+   "difficulty": "easy",
+   "question": "An array holds n elements and has spare capacity. What is the worst-case time to insert a new element at index 0?",
+   "options": [
+    "O(1)",
+    "O(log n)",
+    "O(n log n)",
+    "O(n)"
+   ],
+   "answer": 3,
+   "explanation": "Every existing element must shift one position to the right to make room at the front."
+  },
+  {
+   "topic": "Arrays",
+   "difficulty": "easy",
+   "question": "What is the defining property of a static array?",
+   "options": [
+    "Its size is fixed when it is created and cannot grow",
+    "It can only store values of type static",
+    "Its elements are stored at scattered memory locations",
+    "Its size doubles automatically when it fills up"
+   ],
+   "answer": 0,
+   "explanation": "A static array reserves a fixed block of contiguous memory; growing requires a new array."
+  },
+  {
+   "topic": "Dynamic Arrays",
+   "difficulty": "easy",
+   "question": "A dynamic array such as std::vector or Java's ArrayList is full and a new element is appended. What typically happens?",
+   "options": [
+    "The new element is stored in a separate linked node",
+    "A larger block (often double) is allocated, old elements are copied, then the new one is added",
+    "The append fails with an overflow error",
+    "The oldest element is overwritten by the new one"
+   ],
+   "answer": 1,
+   "explanation": "Dynamic arrays grow by reallocating a bigger contiguous block and copying the existing items."
+  },
+  {
+   "topic": "Linked Lists",
+   "difficulty": "easy",
+   "question": "What is the main advantage of a linked list over an array?",
+   "options": [
+    "Any element can be accessed in O(1) by index",
+    "It uses less memory per element",
+    "Inserting or deleting at a known position needs no shifting of other elements",
+    "It has better cache locality when traversed"
+   ],
+   "answer": 2,
+   "explanation": "Only a few pointers change on insertion or deletion, while an array must shift elements."
+  },
+  {
+   "topic": "Linked Lists",
+   "difficulty": "easy",
+   "question": "What does each node of a singly linked list contain?",
+   "options": [
+    "A data field and pointers to the next and previous nodes",
+    "Only a pointer to the next node",
+    "A data field and the index of the node",
+    "A data field and a pointer to the next node"
+   ],
+   "answer": 3,
+   "explanation": "A singly linked node stores its value and one link to its successor."
+  },
+  {
+   "topic": "Doubly Linked Lists",
+   "difficulty": "easy",
+   "question": "What does each node of a doubly linked list contain?",
+   "options": [
+    "Data, a pointer to the previous node and a pointer to the next node",
+    "Data and two pointers to the next node",
+    "Data and a pointer to the head node",
+    "Two data fields and one pointer"
+   ],
+   "answer": 0,
+   "explanation": "The prev and next pointers allow traversal in both directions."
+  },
+  {
+   "topic": "Circular Linked Lists",
+   "difficulty": "easy",
+   "question": "In a circular singly linked list, where does the last node's next pointer point?",
+   "options": [
+    "To NULL",
+    "To the first node of the list",
+    "To itself",
+    "To the second-last node"
+   ],
+   "answer": 1,
+   "explanation": "Linking the last node back to the first closes the circle, so there is no NULL terminator."
+  },
+  {
+   "topic": "Linked Lists",
+   "difficulty": "easy",
+   "question": "What is the worst-case time to reach the k-th node of a singly linked list with n nodes, starting from the head?",
+   "options": [
+    "O(1)",
+    "O(log n)",
+    "O(n)",
+    "O(n^2)"
+   ],
+   "answer": 2,
+   "explanation": "There is no random access, so nodes must be followed one by one, up to n steps in the worst case."
+  },
+  {
+   "topic": "Linked Lists",
+   "difficulty": "easy",
+   "question": "Given only a head pointer, how is an empty singly linked list recognised?",
+   "options": [
+    "head->next is NULL",
+    "head->data is 0",
+    "head points to itself",
+    "head is NULL"
+   ],
+   "answer": 3,
+   "explanation": "An empty list has no first node, so head holds NULL. head->next being NULL means one node."
+  },
+  {
+   "topic": "Stacks",
+   "difficulty": "easy",
+   "question": "Which stack operation returns the top element without removing it?",
+   "options": [
+    "peek (top)",
+    "pop",
+    "push",
+    "dequeue"
+   ],
+   "answer": 0,
+   "explanation": "peek reads the top item and leaves the stack unchanged. pop removes it."
+  },
+  {
+   "topic": "Stacks",
+   "difficulty": "easy",
+   "question": "In an array-based stack, when does stack overflow occur?",
+   "options": [
+    "When pop is called on an empty stack",
+    "When push is called on a stack that is already full",
+    "When peek is called twice in a row",
+    "When the stack holds exactly one element"
+   ],
+   "answer": 1,
+   "explanation": "A fixed-size array cannot accept another push once top reaches its last index."
+  },
+  {
+   "topic": "Stacks",
+   "difficulty": "easy",
+   "question": "When does stack underflow occur?",
+   "options": [
+    "When push is called on a full stack",
+    "When the stack grows past half its capacity",
+    "When pop is called on an empty stack",
+    "When two stacks share one array"
+   ],
+   "answer": 2,
+   "explanation": "Underflow means trying to remove from a stack that has no elements."
+  },
+  {
+   "topic": "Stack Applications",
+   "difficulty": "easy",
+   "question": "Which of these tasks is NOT a natural use of a stack?",
+   "options": [
+    "Undo in a text editor",
+    "Managing function calls",
+    "Checking balanced brackets",
+    "Serving print jobs in the order they arrived"
+   ],
+   "answer": 3,
+   "explanation": "First-come-first-served printing needs FIFO order, which a queue provides. The others need LIFO."
+  },
+  {
+   "topic": "Expression Notation",
+   "difficulty": "easy",
+   "question": "What is another name for postfix notation?",
+   "options": [
+    "Reverse Polish notation",
+    "Polish notation",
+    "Infix notation",
+    "Prefix notation"
+   ],
+   "answer": 0,
+   "explanation": "Postfix places operators after operands and is called Reverse Polish notation. Prefix is Polish notation."
+  },
+  {
+   "topic": "Expression Notation",
+   "difficulty": "easy",
+   "question": "What is the prefix form of the infix expression A + B?",
+   "options": [
+    "A B +",
+    "+ A B",
+    "A + B",
+    "B A +"
+   ],
+   "answer": 1,
+   "explanation": "In prefix notation the operator comes before its two operands."
+  },
+  {
+   "topic": "Expression Conversion",
+   "difficulty": "easy",
+   "question": "What is the postfix form of (A + B) * C?",
+   "options": [
+    "A B C + *",
+    "A + B C *",
+    "A B + C *",
+    "* + A B C"
+   ],
+   "answer": 2,
+   "explanation": "The parentheses force A + B first giving A B +, which is then multiplied by C."
+  },
+  {
+   "topic": "Balanced Parentheses",
+   "difficulty": "easy",
+   "question": "Which data structure is normally used to check whether brackets in an expression are balanced?",
+   "options": [
+    "Queue",
+    "Hash table",
+    "Priority queue",
+    "Stack"
+   ],
+   "answer": 3,
+   "explanation": "Each closing bracket must match the most recent unmatched opening bracket, which is LIFO behaviour."
+  },
+  {
+   "topic": "Queues",
+   "difficulty": "easy",
+   "question": "Which real-life situation is best modelled by a queue?",
+   "options": [
+    "Customers served at a bank counter in arrival order",
+    "A pile of plates where the top plate is taken first",
+    "Browser back-button history",
+    "Undoing the last edit in a document"
+   ],
+   "answer": 0,
+   "explanation": "A queue is FIFO: the first customer to arrive is served first."
+  },
+  {
+   "topic": "Queues",
+   "difficulty": "easy",
+   "question": "In a simple (non-circular) array queue, what problem appears after many enqueues and dequeues?",
+   "options": [
+    "front moves ahead of rear permanently",
+    "rear reaches the end of the array while free slots remain at the front",
+    "Elements are returned in LIFO order",
+    "The array automatically shrinks"
+   ],
+   "answer": 1,
+   "explanation": "Dequeued slots at the front are never reused, so the queue reports full too early. A circular queue fixes this."
+  },
+  {
+   "topic": "Circular Queues",
+   "difficulty": "easy",
+   "question": "In an array-based circular queue of capacity size, how is rear advanced on enqueue?",
+   "options": [
+    "rear = rear + 1",
+    "rear = (rear - 1) % size",
+    "rear = (rear + 1) % size",
+    "rear = size - rear"
+   ],
+   "answer": 2,
+   "explanation": "The modulo wraps the index back to 0 after the last slot."
+  },
+  {
+   "topic": "Deques",
+   "difficulty": "easy",
+   "question": "What does a deque (double-ended queue) allow?",
+   "options": [
+    "Insertion only at the front and deletion only at the rear",
+    "Access to any element by priority",
+    "Deletion only from the middle",
+    "Insertion and deletion at both the front and the rear"
+   ],
+   "answer": 3,
+   "explanation": "A deque generalises both stacks and queues by allowing operations at both ends."
+  },
+  {
+   "topic": "Deques",
+   "difficulty": "easy",
+   "question": "What is an input-restricted deque?",
+   "options": [
+    "A deque that allows insertion at only one end but deletion at both ends",
+    "A deque that allows deletion at only one end but insertion at both ends",
+    "A deque with a fixed maximum size",
+    "A deque that rejects duplicate values"
+   ],
+   "answer": 0,
+   "explanation": "Input-restricted limits insertion. Output-restricted limits deletion."
+  },
+  {
+   "topic": "Priority Queues",
+   "difficulty": "easy",
+   "question": "In what order are elements removed from a priority queue?",
+   "options": [
+    "In the order they were inserted",
+    "By priority, the highest (or lowest) priority first",
+    "In reverse order of insertion",
+    "In random order"
+   ],
+   "answer": 1,
+   "explanation": "Removal is decided by each element's priority, not by its arrival time."
+  },
+  {
+   "topic": "Priority Queues",
+   "difficulty": "easy",
+   "question": "Which structure is most commonly used to implement a priority queue efficiently?",
+   "options": [
+    "Singly linked list",
+    "Circular queue",
+    "Binary heap",
+    "Stack"
+   ],
+   "answer": 2,
+   "explanation": "A binary heap supports insert and remove-top in O(log n) time."
+  },
+  {
+   "topic": "Recursion",
+   "difficulty": "easy",
+   "question": "What must every correctly terminating recursive function have?",
+   "options": [
+    "A global variable",
+    "At least two recursive calls",
+    "A loop inside the function",
+    "A base case that returns without a further recursive call"
+   ],
+   "answer": 3,
+   "explanation": "The base case stops the chain of calls. Without it recursion never ends."
+  },
+  {
+   "topic": "Recursion",
+   "difficulty": "easy",
+   "question": "What usually happens when a recursive function has no reachable base case?",
+   "options": [
+    "The program crashes with a stack overflow",
+    "The compiler rejects the code",
+    "The function returns 0",
+    "The function runs once and stops"
+   ],
+   "answer": 0,
+   "explanation": "Each call adds a stack frame, and endless calls eventually exhaust the call stack."
+  },
+  {
+   "topic": "Recursion",
+   "difficulty": "easy",
+   "question": "Which structure does the runtime system use to keep track of active recursive calls?",
+   "options": [
+    "A circular queue",
+    "The call stack",
+    "A hash table",
+    "The heap's free list"
+   ],
+   "answer": 1,
+   "explanation": "Each call pushes an activation record holding parameters, locals and the return address."
+  },
+  {
+   "topic": "Recursion",
+   "difficulty": "easy",
+   "question": "When is a recursive function called tail-recursive?",
+   "options": [
+    "When it calls itself exactly twice",
+    "When its base case is at the end of the function",
+    "When the recursive call is the last operation the function performs",
+    "When it recurses on the last element of an array"
+   ],
+   "answer": 2,
+   "explanation": "Nothing remains to do after a tail call, so compilers can reuse the current stack frame."
+  },
+  {
+   "topic": "Hashing",
+   "difficulty": "easy",
+   "question": "What is the role of a hash function in a hash table?",
+   "options": [
+    "To sort the keys in ascending order",
+    "To encrypt keys before storing them",
+    "To count the number of stored keys",
+    "To map a key to an index (slot) in the table"
+   ],
+   "answer": 3,
+   "explanation": "The hash function turns a key into a table position so lookup does not need to scan."
+  },
+  {
+   "topic": "Hashing",
+   "difficulty": "easy",
+   "question": "In separate chaining, what does each table slot hold?",
+   "options": [
+    "A linked list (chain) of all keys that hash to that slot",
+    "Exactly one key and nothing more",
+    "A pointer to the next empty slot",
+    "A second hash table"
+   ],
+   "answer": 0,
+   "explanation": "Colliding keys are kept together in the list attached to their home slot."
+  },
+  {
+   "topic": "Hashing",
+   "difficulty": "easy",
+   "question": "How does open addressing resolve collisions?",
+   "options": [
+    "By attaching a linked list to the slot",
+    "By probing other slots inside the same table until a free one is found",
+    "By growing the key until it fits",
+    "By rejecting the new key"
+   ],
+   "answer": 1,
+   "explanation": "All keys live in the table array itself, and a probe sequence finds an alternative slot."
+  },
+  {
+   "topic": "Hashing",
+   "difficulty": "easy",
+   "question": "With open addressing, what is the largest possible value of the load factor?",
+   "options": [
+    "0.5",
+    "2",
+    "1",
+    "It has no upper limit"
+   ],
+   "answer": 2,
+   "explanation": "Every key needs its own slot, so n can never exceed m."
+  },
+  {
+   "topic": "Hashing",
+   "difficulty": "easy",
+   "question": "Which problem is characteristic of linear probing?",
+   "options": [
+    "Secondary clustering only",
+    "Keys can never be found again",
+    "It needs a second hash function",
+    "Primary clustering: long runs of occupied slots form and grow"
+   ],
+   "answer": 3,
+   "explanation": "Linear probing fills consecutive slots, so clusters merge and lengthen probe sequences."
+  },
+  {
+   "topic": "Hashing",
+   "difficulty": "easy",
+   "question": "Quadratic probing reduces primary clustering. Which weaker problem does it still have?",
+   "options": [
+    "Secondary clustering: keys with the same home slot follow the same probe sequence",
+    "Primary clustering becomes worse",
+    "Keys are stored outside the table",
+    "Search becomes O(n log n) on average"
+   ],
+   "answer": 0,
+   "explanation": "The probe offsets depend only on the home slot, so keys sharing it collide in the same pattern."
+  },
+  {
+   "topic": "Hashing",
+   "difficulty": "easy",
+   "question": "What does double hashing use to compute the probe step size?",
+   "options": [
+    "The square of the attempt number",
+    "A second hash function applied to the key",
+    "A fixed step of 1",
+    "The current load factor"
+   ],
+   "answer": 1,
+   "explanation": "With step h2(k), keys that share a home slot usually follow different probe sequences."
+  },
+  {
+   "topic": "Hashing",
+   "difficulty": "easy",
+   "question": "What is rehashing?",
+   "options": [
+    "Hashing a key twice to get a better index",
+    "Deleting all keys and starting with an empty table",
+    "Creating a larger table and reinserting all existing keys when the load factor grows too high",
+    "Sorting the keys inside each chain"
+   ],
+   "answer": 2,
+   "explanation": "Because the index depends on the table size, every key must be hashed again into the new table."
+  },
+  {
+   "topic": "Hashing",
+   "difficulty": "easy",
+   "question": "With a good hash function and a low load factor, what is the average time to search a hash table?",
+   "options": [
+    "O(log n)",
+    "O(n)",
+    "O(n log n)",
+    "O(1)"
+   ],
+   "answer": 3,
+   "explanation": "Keys spread evenly, so only a constant number of slots or chain nodes are examined on average."
+  },
+  {
+   "topic": "Hashing",
+   "difficulty": "easy",
+   "question": "When using the division method h(k) = k mod m, which choice of m is generally best?",
+   "options": [
+    "A prime number not close to a power of 2",
+    "A power of 2 such as 1024",
+    "A power of 10 such as 1000",
+    "Any even number"
+   ],
+   "answer": 0,
+   "explanation": "Powers of 2 or 10 use only the low digits or bits of the key, while a suitable prime spreads keys better."
+  },
+  {
+   "topic": "Complexity of Operations",
+   "difficulty": "easy",
+   "question": "What is the time complexity of push on an array-based stack that has free space?",
+   "options": [
+    "O(n)",
+    "O(1)",
+    "O(log n)",
+    "O(n^2)"
+   ],
+   "answer": 1,
+   "explanation": "Push stores the item at top + 1 and increments top, a constant amount of work."
+  },
+  {
+   "topic": "Complexity of Operations",
+   "difficulty": "easy",
+   "question": "What is the worst-case time to search for a value in an unsorted array of n elements?",
+   "options": [
+    "O(1)",
+    "O(log n)",
+    "O(n)",
+    "O(n log n)"
+   ],
+   "answer": 2,
+   "explanation": "Without order every element may have to be checked, as in linear search."
+  },
+  {
+   "topic": "Complexity of Operations",
+   "difficulty": "easy",
+   "question": "What is the auxiliary space used by the recursive factorial function fact(n) = n * fact(n-1)?",
+   "options": [
+    "O(1)",
+    "O(log n)",
+    "O(n^2)",
+    "O(n)"
+   ],
+   "answer": 3,
+   "explanation": "There are n nested calls active at the deepest point, each with its own stack frame."
+  },
+  {
+   "topic": "Doubly Linked Lists",
+   "difficulty": "easy",
+   "question": "Compared with a singly linked list, which operation becomes O(1) in a doubly linked list when you already have a pointer to the node?",
+   "options": [
+    "Deleting that node",
+    "Accessing the node at index n/2",
+    "Searching for a value",
+    "Sorting the list"
+   ],
+   "answer": 0,
+   "explanation": "The node's prev pointer gives its predecessor directly, so it can be unlinked without traversal."
+  },
+  {
+   "topic": "Linked Lists",
+   "difficulty": "easy",
+   "question": "Compared with an array storing the same values, what extra memory does a singly linked list need per element?",
+   "options": [
+    "Two pointers per node",
+    "One pointer per node",
+    "One extra copy of each value",
+    "Nothing extra"
+   ],
+   "answer": 1,
+   "explanation": "Each node carries a next pointer in addition to its data."
+  },
+  {
+   "topic": "Queues",
+   "difficulty": "easy",
+   "question": "A queue is implemented with a singly linked list that keeps both head and tail pointers. Where should enqueue and dequeue operate for both to be O(1)?",
+   "options": [
+    "Enqueue at the head and dequeue at the tail",
+    "Both at the head",
+    "Enqueue at the tail and dequeue at the head",
+    "Both at the tail"
+   ],
+   "answer": 2,
+   "explanation": "Removing the tail of a singly linked list needs the previous node, which costs O(n), so removal must be at the head."
+  },
+  {
+   "topic": "Linked Lists",
+   "difficulty": "easy",
+   "question": "A C struct that contains a pointer to a struct of its own type is the basic building block of which structure?",
+   "options": [
+    "Static array",
+    "Hash function",
+    "Bit vector",
+    "Linked list"
+   ],
+   "answer": 3,
+   "explanation": "A self-referential struct lets each node point to another node of the same type."
+  },
+  {
+   "topic": "Circular Queues",
+   "difficulty": "easy",
+   "question": "An array circular queue of capacity size leaves one slot unused. Which condition means it is full?",
+   "options": [
+    "(rear + 1) % size == front",
+    "rear == front",
+    "rear == size - 1",
+    "front == 0"
+   ],
+   "answer": 0,
+   "explanation": "Keeping one slot free lets front == rear mean empty and (rear + 1) % size == front mean full."
+  },
+  {
+   "topic": "Expression Conversion",
+   "difficulty": "easy",
+   "question": "While converting infix to postfix with a stack, what does the stack temporarily hold?",
+   "options": [
+    "Operands only",
+    "Operators and left parentheses",
+    "The final postfix string",
+    "Numeric results of sub-expressions"
+   ],
+   "answer": 1,
+   "explanation": "Operands go straight to the output, and operators wait on the stack until precedence lets them out."
+  }
+ ]
+}

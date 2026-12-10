@@ -1,0 +1,473 @@
+{
+ "section": "software-quality-engineering",
+ "questions": [
+  {
+   "topic": "ISO 9001",
+   "difficulty": "easy",
+   "question": "ISO 9001 is an international standard for:",
+   "options": [
+    "Software life cycle processes for safety-critical systems",
+    "Information security controls",
+    "Quality management systems",
+    "Software product quality characteristics"
+   ],
+   "answer": 2,
+   "explanation": "ISO 9001 specifies requirements for an organisation's quality management system; ISO 25010 covers product quality and ISO 27001 security."
+  },
+  {
+   "topic": "Testing types",
+   "difficulty": "easy",
+   "question": "What is the main purpose of regression testing?",
+   "options": [
+    "To check that recent changes have not broken existing functionality",
+    "To test the system under extreme load",
+    "To test the software in the customer's environment for the first time",
+    "To find defects in requirements documents"
+   ],
+   "answer": 0,
+   "explanation": "Regression tests re-run existing checks after changes to catch unintended side effects."
+  },
+  {
+   "topic": "Testing types",
+   "difficulty": "easy",
+   "question": "A new build is deployed and testers first run a short set of checks to confirm the application starts and its main features work before detailed testing. What is this called?",
+   "options": [
+    "Soak testing",
+    "Exploratory testing",
+    "Mutation testing",
+    "Smoke testing"
+   ],
+   "answer": 3,
+   "explanation": "Smoke tests are a quick build verification step that decides whether the build is stable enough for further testing."
+  },
+  {
+   "topic": "Test automation",
+   "difficulty": "easy",
+   "question": "Which tests are the best candidates for automation?",
+   "options": [
+    "One-time tests of a feature that will soon be removed",
+    "Stable regression tests that are run repeatedly",
+    "Usability judgements about look and feel",
+    "Tests whose expected results change every day"
+   ],
+   "answer": 1,
+   "explanation": "Automation pays off when the same stable checks are executed many times."
+  },
+  {
+   "topic": "Testing types",
+   "difficulty": "easy",
+   "question": "How does beta testing differ from alpha testing?",
+   "options": [
+    "Beta testing is performed only by developers",
+    "Beta testing is done before unit testing",
+    "Beta testing is done by real users in their own environment; alpha testing is done at the developer's site",
+    "Beta testing uses only white-box techniques"
+   ],
+   "answer": 2,
+   "explanation": "Alpha testing happens in-house with potential users or testers; beta testing releases to external users in real conditions."
+  },
+  {
+   "topic": "Testing fundamentals",
+   "difficulty": "easy",
+   "question": "A developer misreads the tax rule and writes wrong code, which later makes the app show an incorrect bill. In standard terminology, the misreading is the:",
+   "options": [
+    "Incident report",
+    "Error (mistake)",
+    "Test oracle",
+    "Failure"
+   ],
+   "answer": 1,
+   "explanation": "A human error leads to a defect in the code, which may cause a visible failure at run time."
+  },
+  {
+   "topic": "Testing fundamentals",
+   "difficulty": "easy",
+   "question": "Running the same unchanged test cases again and again eventually stops finding new defects. Which testing principle is this?",
+   "options": [
+    "Defect clustering",
+    "Early testing",
+    "Absence-of-errors fallacy",
+    "Pesticide paradox"
+   ],
+   "answer": 3,
+   "explanation": "Like pests resisting pesticide, software 'resists' repeated tests; test cases need regular review and new variations."
+  },
+  {
+   "topic": "Cost of quality",
+   "difficulty": "easy",
+   "question": "Training developers in secure coding is an example of which cost of quality category?",
+   "options": [
+    "Prevention cost",
+    "Internal failure cost",
+    "Appraisal cost",
+    "External failure cost"
+   ],
+   "answer": 0,
+   "explanation": "Prevention costs are spent to stop defects being introduced; appraisal costs are for checking, and failure costs come from defects."
+  },
+  {
+   "topic": "Testing fundamentals",
+   "difficulty": "easy",
+   "question": "What is a test oracle?",
+   "options": [
+    "A database storing defect reports",
+    "A person who approves the release",
+    "A source used to determine the expected result of a test",
+    "A tool that generates random inputs"
+   ],
+   "answer": 2,
+   "explanation": "An oracle, such as a specification, a reference system or an expert, tells the tester whether an observed result is correct."
+  },
+  {
+   "topic": "Test automation",
+   "difficulty": "easy",
+   "question": "Selenium WebDriver is mainly used for:",
+   "options": [
+    "Automating web browser interactions for UI testing",
+    "Static analysis of C code",
+    "Managing defect reports",
+    "Measuring code coverage in Java"
+   ],
+   "answer": 0,
+   "explanation": "Selenium drives real browsers to automate functional tests of web applications."
+  },
+  {
+   "topic": "Testing fundamentals",
+   "difficulty": "easy",
+   "question": "Analysis shows that about 80% of the defects are found in 20% of the modules. Which testing principle does this reflect?",
+   "options": [
+    "Testing shows absence of defects",
+    "Defect clustering",
+    "Pesticide paradox",
+    "Exhaustive testing is impossible"
+   ],
+   "answer": 1,
+   "explanation": "Defect clustering, a Pareto effect, means a few modules usually contain most of the defects, so testing effort should focus on them."
+  },
+  {
+   "topic": "QA vs QC",
+   "difficulty": "easy",
+   "question": "Defining coding standards and auditing whether teams follow the development process are examples of:",
+   "options": [
+    "Quality control",
+    "Acceptance testing",
+    "Debugging",
+    "Quality assurance"
+   ],
+   "answer": 3,
+   "explanation": "QA is process-oriented and preventive; QC is product-oriented and detects defects, for example through testing."
+  },
+  {
+   "topic": "Metrics",
+   "difficulty": "medium",
+   "question": "What is the cyclomatic complexity of this function?\nint f(int n) {\n  int s = 0;\n  for (int i = 0; i < n; i++) {\n    if (i % 2 == 0) s += i;\n  }\n  while (s > 100) s /= 2;\n  return s;\n}",
+   "options": [
+    "3",
+    "5",
+    "4",
+    "2"
+   ],
+   "answer": 2,
+   "explanation": "There are three decision points (for, if, while), so V(G) = 3 + 1 = 4."
+  },
+  {
+   "topic": "Reliability",
+   "difficulty": "medium",
+   "question": "A service promises 99.9% availability. About how much downtime per year (8,760 hours) does that allow?",
+   "options": [
+    "87.6 hours",
+    "0.876 hours",
+    "52.6 minutes",
+    "8.76 hours"
+   ],
+   "answer": 3,
+   "explanation": "Allowed downtime = 0.001 x 8,760 = 8.76 hours per year."
+  },
+  {
+   "topic": "Reliability",
+   "difficulty": "medium",
+   "question": "A system had 4 failures during 2,000 hours of operation. What are its MTBF and failure rate?",
+   "options": [
+    "MTBF 8,000 hours, failure rate 0.000125 per hour",
+    "MTBF 500 hours, failure rate 0.002 per hour",
+    "MTBF 2,000 hours, failure rate 0.004 per hour",
+    "MTBF 500 hours, failure rate 0.02 per hour"
+   ],
+   "answer": 1,
+   "explanation": "MTBF = 2,000 / 4 = 500 hours, and the failure rate is its reciprocal, 1/500 = 0.002 per hour."
+  },
+  {
+   "topic": "CMMI",
+   "difficulty": "medium",
+   "question": "In a software house, every project manages its own requirements, plans and progress tracking, but there are no organisation-wide standard processes. Which CMMI maturity level best describes it?",
+   "options": [
+    "Level 2 - Managed",
+    "Level 3 - Defined",
+    "Level 4 - Quantitatively Managed",
+    "Level 1 - Initial"
+   ],
+   "answer": 0,
+   "explanation": "Managed (level 2) means basic project management at project level; Defined (level 3) requires tailored organisation-wide standard processes."
+  },
+  {
+   "topic": "Test automation",
+   "difficulty": "medium",
+   "question": "A manual regression run costs 4 hours. Automating it costs 60 hours up front, after which each run costs 1 hour of execution and maintenance. After how many runs does automation break even?",
+   "options": [
+    "60",
+    "12",
+    "15",
+    "20"
+   ],
+   "answer": 3,
+   "explanation": "Set 60 + 1n = 4n, so 3n = 60 and n = 20 runs."
+  },
+  {
+   "topic": "Reviews and inspections",
+   "difficulty": "medium",
+   "question": "In a formal inspection meeting, which role records the defects found and the decisions taken?",
+   "options": [
+    "Scribe (recorder)",
+    "Moderator",
+    "Author",
+    "Reader"
+   ],
+   "answer": 0,
+   "explanation": "The scribe logs defects; the moderator leads, the reader paraphrases the work product and the author answers questions."
+  },
+  {
+   "topic": "Reviews and inspections",
+   "difficulty": "medium",
+   "question": "Which ordering lists review types from least formal to most formal?",
+   "options": [
+    "Inspection, technical review, walkthrough, informal review",
+    "Technical review, informal review, inspection, walkthrough",
+    "Informal review, walkthrough, technical review, inspection",
+    "Walkthrough, inspection, informal review, technical review"
+   ],
+   "answer": 2,
+   "explanation": "Informal reviews have no process; walkthroughs are author-led; technical reviews are peer-based; inspections are fully defined with roles, entry and exit criteria, and metrics."
+  },
+  {
+   "topic": "Test design",
+   "difficulty": "medium",
+   "question": "A feature has three parameters, each with two possible values. All combinations need 8 tests. What is the minimum number of tests that still covers every pair of values (pairwise testing)?",
+   "options": [
+    "6",
+    "4",
+    "2",
+    "3"
+   ],
+   "answer": 1,
+   "explanation": "An orthogonal array L4 covers all value pairs of three two-level parameters in 4 tests."
+  },
+  {
+   "topic": "Six Sigma",
+   "difficulty": "medium",
+   "question": "A call centre handles 500 forms, each with 10 defect opportunities, and finds 25 defects. What is the DPMO?",
+   "options": [
+    "25,000",
+    "5,000",
+    "50,000",
+    "500"
+   ],
+   "answer": 1,
+   "explanation": "DPMO = 25 / (500 x 10) x 1,000,000 = 5,000."
+  },
+  {
+   "topic": "Test effectiveness",
+   "difficulty": "medium",
+   "question": "Mutation testing creates 50 mutants. The tests kill 40, and 5 of the survivors are equivalent mutants. What is the mutation score?",
+   "options": [
+    "80%",
+    "90%",
+    "About 88.9%",
+    "75%"
+   ],
+   "answer": 2,
+   "explanation": "Mutation score = killed / (total - equivalent) = 40 / 45, about 88.9%."
+  },
+  {
+   "topic": "Test automation",
+   "difficulty": "medium",
+   "question": "In Selenium-based test automation, what is the main purpose of the Page Object Model?",
+   "options": [
+    "To run tests on multiple browsers in parallel",
+    "To generate test data from the database",
+    "To record and replay user clicks",
+    "To keep page locators and actions in classes separate from test logic, reducing maintenance when the UI changes"
+   ],
+   "answer": 3,
+   "explanation": "When a page changes, only its page object needs updating instead of every test that uses the page."
+  },
+  {
+   "topic": "Testing types",
+   "difficulty": "medium",
+   "question": "An NADRA-like verification API must stay responsive while traffic is ramped up to find the point where response time degrades sharply or the system fails. Which test type is this?",
+   "options": [
+    "Stress testing",
+    "Usability testing",
+    "Smoke testing",
+    "Static testing"
+   ],
+   "answer": 0,
+   "explanation": "Stress testing pushes load beyond normal levels to find the breaking point and see how the system fails."
+  },
+  {
+   "topic": "Test automation",
+   "difficulty": "hard",
+   "question": "Automated UI tests use Thread.sleep(5000) before clicking buttons. They are slow and still fail randomly on the CI server. What is the best fix?",
+   "options": [
+    "Increase every sleep to 15 seconds",
+    "Retry each failing test up to 10 times",
+    "Replace fixed sleeps with explicit waits for specific conditions, such as an element becoming clickable",
+    "Run the tests only on developers' machines"
+   ],
+   "answer": 2,
+   "explanation": "Condition-based waits continue as soon as the UI is ready and adapt to slower environments, removing both slowness and flakiness."
+  },
+  {
+   "topic": "Risk-based testing",
+   "difficulty": "hard",
+   "question": "With limited regression time, modules are scored as likelihood x impact (1 to 5 each): Payments 4x5, Profile 5x2, Search 3x3, Reports 2x5. Which module should be tested first?",
+   "options": [
+    "Payments",
+    "Reports",
+    "Search",
+    "Profile"
+   ],
+   "answer": 0,
+   "explanation": "The risk scores are 20, 10, 9 and 10, so Payments has the highest risk."
+  },
+  {
+   "topic": "Metrics",
+   "difficulty": "hard",
+   "question": "After a team added a large amount of auto-generated boilerplate code, its defect density fell from 5 to 2 defects per KLOC, though customers report as many bugs as before. What is the best interpretation?",
+   "options": [
+    "Quality improved by 60%, so testing can be reduced",
+    "The metric is misleading because the size denominator grew without real quality improvement",
+    "Generated code always contains more defects",
+    "Defect density cannot be computed for generated code"
+   ],
+   "answer": 1,
+   "explanation": "Inflating KLOC lowers density on paper; metrics should be read alongside other indicators such as field defects."
+  },
+  {
+   "topic": "Metrics",
+   "difficulty": "hard",
+   "question": "Defects were found as follows: system testing 120, user acceptance testing 20 and production 10. What is the defect removal efficiency of system testing, considering only defects present when it started?",
+   "options": [
+    "85.7%",
+    "92.3%",
+    "75%",
+    "80%"
+   ],
+   "answer": 3,
+   "explanation": "DRE = 120 / (120 + 20 + 10) = 120/150 = 80%."
+  },
+  {
+   "topic": "ISO 9001",
+   "difficulty": "hard",
+   "question": "A client believes an ISO 9001 certified vendor is guaranteed to deliver defect-free software. What is the most accurate response?",
+   "options": [
+    "ISO 9001 is only for manufacturing and does not apply to software firms",
+    "ISO 9001 certifies that the vendor has a documented, audited quality management system, not that each product is defect-free",
+    "ISO 9001 certification means the vendor is at CMMI level 5",
+    "ISO 9001 certifies every product's code quality"
+   ],
+   "answer": 1,
+   "explanation": "ISO 9001 is about consistent, controlled processes and continual improvement; product quality still has to be verified."
+  },
+  {
+   "topic": "Six Sigma",
+   "difficulty": "hard",
+   "question": "A process has mean 100 and standard deviation 2, with specification limits of 94 and 106. Ignoring the long-term 1.5-sigma shift, what is its sigma level?",
+   "options": [
+    "2 sigma",
+    "6 sigma",
+    "1.5 sigma",
+    "3 sigma"
+   ],
+   "answer": 3,
+   "explanation": "Each limit is 6 units from the mean, which is 6/2 = 3 standard deviations."
+  },
+  {
+   "topic": "Test design",
+   "difficulty": "hard",
+   "question": "Using standard (non-robust) boundary value analysis with the single-fault assumption (min, min+, nominal, max-, max for each variable, others nominal), how many test cases does a function with 3 inputs need?",
+   "options": [
+    "13",
+    "15",
+    "125",
+    "19"
+   ],
+   "answer": 0,
+   "explanation": "Normal BVA gives 4n + 1 tests: 4 x 3 + 1 = 13. Robust BVA would give 6n + 1 = 19."
+  },
+  {
+   "topic": "Test design",
+   "difficulty": "hard",
+   "question": "A state table has 4 states and 5 events, giving 20 state-event cells. Only 7 cells represent valid transitions. To test that every invalid state-event pair is rejected, how many negative tests are needed at minimum?",
+   "options": [
+    "27",
+    "7",
+    "13",
+    "20"
+   ],
+   "answer": 2,
+   "explanation": "Each of the 20 - 7 = 13 invalid cells needs one test to confirm the event is rejected or ignored."
+  },
+  {
+   "topic": "Metrics",
+   "difficulty": "hard",
+   "question": "Counting each atomic condition separately, what is the cyclomatic complexity of this code?\nif (a > 0 && b > 0) {\n  x = 1;\n} else if (c > 0) {\n  x = 2;\n}",
+   "options": [
+    "4",
+    "2",
+    "3",
+    "5"
+   ],
+   "answer": 0,
+   "explanation": "Short-circuit && creates two decisions, plus one for c > 0, so there are 3 predicates and V(G) = 3 + 1 = 4."
+  },
+  {
+   "topic": "Test effectiveness",
+   "difficulty": "hard",
+   "question": "A test suite achieves 100% statement coverage but kills only 60% of the non-equivalent mutants. What does this most likely indicate?",
+   "options": [
+    "Mutation testing tools are faulty when coverage is high",
+    "More statement coverage is needed",
+    "The tests execute the code but have weak assertions that do not check results carefully",
+    "The code has no defects"
+   ],
+   "answer": 2,
+   "explanation": "Executing a line is not the same as verifying its output; surviving mutants show that the checks miss behavioural changes."
+  },
+  {
+   "topic": "Reliability",
+   "difficulty": "hard",
+   "question": "A system has an MTBF of 200 hours and an MTTR of 10 hours. Keeping MTBF the same, what must the MTTR be reduced to, at most, to reach 99% availability?",
+   "options": [
+    "About 5 hours",
+    "About 9.9 hours",
+    "About 1 hour",
+    "About 2.02 hours"
+   ],
+   "answer": 3,
+   "explanation": "200 / (200 + MTTR) = 0.99 gives MTTR = 200/0.99 - 200, which is about 2.02 hours. Current availability is 200/210, about 95.2%."
+  },
+  {
+   "topic": "Reviews and inspections",
+   "difficulty": "hard",
+   "question": "A team inspected 2,000 lines of code in a one-hour meeting and found only one defect. The guideline is about 150 to 200 LOC per hour. What is the best conclusion?",
+   "options": [
+    "Inspections are ineffective and should be replaced by testing",
+    "The inspection rate was far too fast, so the low defect count says little about quality and the code should be re-inspected at a proper rate",
+    "The code is very high quality and can be released",
+    "The team should inspect even faster to save time"
+   ],
+   "answer": 1,
+   "explanation": "Defect detection drops sharply at high inspection rates; the result reflects a rushed review, not clean code."
+  }
+ ]
+}

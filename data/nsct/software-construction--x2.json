@@ -1,0 +1,473 @@
+{
+ "section": "software-construction",
+ "questions": [
+  {
+   "topic": "Build tools",
+   "difficulty": "easy",
+   "question": "In a Maven project, where are the project's dependencies declared?",
+   "options": [
+    "build.gradle",
+    "pom.xml",
+    "requirements.txt",
+    "package.json"
+   ],
+   "answer": 1,
+   "explanation": "Maven reads its Project Object Model from pom.xml; build.gradle is Gradle, package.json is npm and requirements.txt is pip."
+  },
+  {
+   "topic": "Dependency management",
+   "difficulty": "easy",
+   "question": "What is the main purpose of a lock file such as package-lock.json or poetry.lock?",
+   "options": [
+    "To encrypt dependency downloads",
+    "To prevent other developers from editing package.json",
+    "To record exact resolved versions of all dependencies so every install is reproducible",
+    "To lock the repository during a release"
+   ],
+   "answer": 2,
+   "explanation": "A lock file pins the full resolved dependency tree, so CI and every developer get identical versions."
+  },
+  {
+   "topic": "CI/CD",
+   "difficulty": "easy",
+   "question": "What distinguishes Continuous Deployment from Continuous Delivery?",
+   "options": [
+    "In Continuous Deployment every change that passes the pipeline goes to production automatically, without a manual approval step",
+    "Continuous Deployment skips automated tests",
+    "Continuous Delivery never builds the code",
+    "Continuous Deployment is only used for mobile apps"
+   ],
+   "answer": 0,
+   "explanation": "Continuous Delivery keeps software always releasable but a person approves the release; Continuous Deployment releases automatically."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "easy",
+   "question": "In unit testing, what is a mock object mainly used for?",
+   "options": [
+    "To run tests in parallel",
+    "To measure code coverage",
+    "To generate random test data",
+    "To replace a real dependency and let the test verify how the code interacted with it"
+   ],
+   "answer": 3,
+   "explanation": "Mocks stand in for collaborators such as databases or gateways and record calls so the test can assert on them."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "easy",
+   "question": "What does the Arrange-Act-Assert pattern describe?",
+   "options": [
+    "The structure of a unit test: set up data, call the code under test, then check the result",
+    "A refactoring sequence for legacy code",
+    "The order of code review comments",
+    "The three stages of a CI pipeline"
+   ],
+   "answer": 0,
+   "explanation": "AAA keeps tests readable: prepare inputs and doubles, perform one action, and verify the outcome."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "easy",
+   "question": "What is the correct order of the Test-Driven Development cycle?",
+   "options": [
+    "Write code, refactor, then write tests",
+    "Write a failing test, make it pass with minimal code, then refactor",
+    "Write all tests for the release, then all code",
+    "Refactor, write a test, then write code"
+   ],
+   "answer": 1,
+   "explanation": "TDD follows Red (failing test), Green (simplest passing code), Refactor (clean up while tests stay green)."
+  },
+  {
+   "topic": "Code reviews",
+   "difficulty": "easy",
+   "question": "Besides catching defects early, which is a key benefit of regular code reviews?",
+   "options": [
+    "Removing the need for unit tests",
+    "Guaranteeing the code has no bugs",
+    "Making the build run faster",
+    "Spreading knowledge of the codebase across the team"
+   ],
+   "answer": 3,
+   "explanation": "Reviews share knowledge and standards among developers, reducing dependence on a single person."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "easy",
+   "question": "A stock price service must notify many dashboard widgets whenever a price changes, without knowing their concrete classes. Which pattern fits?",
+   "options": [
+    "Builder",
+    "Singleton",
+    "Observer",
+    "Prototype"
+   ],
+   "answer": 2,
+   "explanation": "Observer lets subjects publish changes to any number of registered subscribers through a common interface."
+  },
+  {
+   "topic": "Documentation",
+   "difficulty": "easy",
+   "question": "In Java, which comment syntax is processed by the Javadoc tool to generate API documentation?",
+   "options": [
+    "/* ... */",
+    "// ...",
+    "/** ... */",
+    "# ..."
+   ],
+   "answer": 2,
+   "explanation": "Javadoc reads comments that start with /** placed before classes, methods and fields."
+  },
+  {
+   "topic": "Defensive programming",
+   "difficulty": "easy",
+   "question": "What is a guard clause?",
+   "options": [
+    "A comment warning other developers not to change code",
+    "A try block that wraps the entire program",
+    "A unit test that protects a method from changes",
+    "A check at the start of a function that returns or throws early when inputs are invalid"
+   ],
+   "answer": 3,
+   "explanation": "Guard clauses handle invalid or special cases first, keeping the main logic flat and readable."
+  },
+  {
+   "topic": "Error handling",
+   "difficulty": "easy",
+   "question": "In Java, which statement about checked exceptions such as IOException is correct?",
+   "options": [
+    "They are subclasses of RuntimeException",
+    "The compiler requires them to be either caught or declared with throws",
+    "They cannot be caught with a catch block",
+    "They can only occur at compile time"
+   ],
+   "answer": 1,
+   "explanation": "Checked exceptions are enforced by the compiler; RuntimeException subclasses are unchecked."
+  },
+  {
+   "topic": "Performance tuning",
+   "difficulty": "easy",
+   "question": "Before optimizing a slow application, what should a developer do first?",
+   "options": [
+    "Profile the application to find where time is actually spent",
+    "Remove all logging and comments",
+    "Rewrite the whole program in a faster language",
+    "Replace every loop with recursion"
+   ],
+   "answer": 0,
+   "explanation": "Profiling locates real hotspots; optimizing by guesswork often wastes effort on code that does not matter."
+  },
+  {
+   "topic": "Error handling",
+   "difficulty": "medium",
+   "question": "A code review finds: try { saveToDb(order); } catch (Exception e) { }. What is the main problem?",
+   "options": [
+    "Empty catch blocks cause compile errors in Java",
+    "The try block should contain only one statement",
+    "Catching Exception makes the code run slower",
+    "Failures are silently swallowed, so data loss goes unnoticed; the exception should be logged, handled or rethrown"
+   ],
+   "answer": 3,
+   "explanation": "Swallowing exceptions hides errors and makes production failures very hard to diagnose."
+  },
+  {
+   "topic": "CI/CD",
+   "difficulty": "medium",
+   "question": "The main branch build fails on the CI server after a merge. What is the recommended team practice?",
+   "options": [
+    "Fix or revert the breaking change immediately, before anyone merges more work",
+    "Move all work to a new branch and abandon main",
+    "Disable the failing tests so the build turns green",
+    "Keep merging and fix it at the end of the sprint"
+   ],
+   "answer": 0,
+   "explanation": "A red main blocks everyone; continuous integration depends on restoring a green build quickly."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "medium",
+   "question": "A checkout class has a growing if-else chain for JazzCash, Easypaisa, card and bank transfer payments, and new methods are added often. Which pattern best removes the chain?",
+   "options": [
+    "Facade, to hide the database",
+    "Strategy, with one PaymentMethod class per option behind a common interface",
+    "Memento, to save payment state",
+    "Singleton, so there is only one payment object"
+   ],
+   "answer": 1,
+   "explanation": "Strategy encapsulates interchangeable algorithms; new payment methods become new classes without editing checkout (open/closed principle)."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "medium",
+   "question": "A new system expects a Notifier interface with send(to, text), but the legacy SMS library exposes only transmitMessage(msisdn, body, priority). Which pattern lets you use the library without changing it?",
+   "options": [
+    "Observer",
+    "Decorator",
+    "Adapter",
+    "Abstract Factory"
+   ],
+   "answer": 2,
+   "explanation": "An Adapter wraps the legacy class and translates the expected interface into calls it understands."
+  },
+  {
+   "topic": "Performance tuning",
+   "difficulty": "medium",
+   "question": "A Java loop builds a report with String s = \"\"; for 100,000 rows: s = s + row;. Why is it slow and what is the fix?",
+   "options": [
+    "Strings are stored on disk; use a char variable",
+    "The loop variable overflows; use long",
+    "Each + creates a new String and copies the old content, giving quadratic work; use a StringBuilder",
+    "String concatenation is not allowed in loops; use recursion"
+   ],
+   "answer": 2,
+   "explanation": "Strings are immutable, so repeated concatenation copies ever-larger strings; StringBuilder appends in amortised constant time."
+  },
+  {
+   "topic": "Performance tuning",
+   "difficulty": "medium",
+   "question": "A script checks each of 100,000 incoming CNICs against a Python list of 100,000 blocked CNICs using 'if cnic in blocked_list'. What is the best improvement?",
+   "options": [
+    "Use a while loop instead of a for loop",
+    "Convert blocked_list to a set so each lookup is O(1) on average",
+    "Sort the input CNICs first",
+    "Store CNICs as floats instead of strings"
+   ],
+   "answer": 1,
+   "explanation": "List membership is O(n), making the total roughly 10^10 comparisons; a hash set reduces it to about 10^5 lookups."
+  },
+  {
+   "topic": "Code reviews",
+   "difficulty": "medium",
+   "question": "Which pull-request practice leads to the most effective code reviews?",
+   "options": [
+    "Small, focused pull requests of a few hundred lines with a clear description",
+    "Reviews done only by the author before merging",
+    "Pull requests with no description so reviewers read the code fresh",
+    "One large pull request per month containing all features"
+   ],
+   "answer": 0,
+   "explanation": "Review effectiveness drops sharply with size; small, focused changes get more careful reviews."
+  },
+  {
+   "topic": "Build tools",
+   "difficulty": "medium",
+   "question": "In a Maven pom.xml, which scope should the JUnit dependency normally have?",
+   "options": [
+    "compile",
+    "runtime",
+    "system",
+    "test"
+   ],
+   "answer": 3,
+   "explanation": "Test scope puts JUnit on the test classpath only, so it is not bundled with the production artifact."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "medium",
+   "question": "A class StudentManager renders UI forms, runs SQL queries, calculates GPA and sends emails. Which principle does it violate and what is the remedy?",
+   "options": [
+    "Liskov Substitution Principle; add more subclasses",
+    "Interface Segregation; merge it with other managers",
+    "Single Responsibility Principle; split it into separate classes for each responsibility",
+    "DRY; copy the class into modules"
+   ],
+   "answer": 2,
+   "explanation": "A 'God class' with many reasons to change should be broken into cohesive classes, each with one responsibility."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "medium",
+   "question": "Code contains String city = order.getCustomer().getAddress().getCity();. Which smell or guideline does this illustrate?",
+   "options": [
+    "Primitive obsession; use more int fields",
+    "Refused bequest; remove inheritance",
+    "Lazy class; inline the Order class",
+    "Message chain, violating the Law of Demeter; consider Hide Delegate"
+   ],
+   "answer": 3,
+   "explanation": "Long navigation chains couple the caller to the structure of several objects; a method like order.getShippingCity() hides the delegation."
+  },
+  {
+   "topic": "Documentation",
+   "difficulty": "medium",
+   "question": "Code contains: int d; // elapsed time in days. Which change best follows the self-documenting code guideline?",
+   "options": [
+    "Rename the variable to elapsedTimeInDays and drop the comment",
+    "Move the explanation into the README file",
+    "Rename it to temp so it is shorter",
+    "Keep d and add the comment above every use"
+   ],
+   "answer": 0,
+   "explanation": "An intention-revealing name carries the meaning wherever the variable is used, so the comment becomes unnecessary."
+  },
+  {
+   "topic": "Defensive programming",
+   "difficulty": "medium",
+   "question": "What happens when this Java code is run with the plain command java Main (no -ea flag) and x is -5?\nassert x > 0 : \"x must be positive\";\nSystem.out.println(\"done\");",
+   "options": [
+    "It prints x must be positive and then done",
+    "It prints done, because assertions are disabled by default",
+    "It fails to compile",
+    "It throws AssertionError with message x must be positive"
+   ],
+   "answer": 1,
+   "explanation": "Java assertions are off unless enabled with -ea, so the assert is skipped; this is why asserts must not replace input validation."
+  },
+  {
+   "topic": "Defensive programming",
+   "difficulty": "hard",
+   "question": "What happens when this function is called as avg([]) under python -O?\ndef avg(xs):\n    assert len(xs) > 0, 'empty list'\n    return sum(xs) / len(xs)",
+   "options": [
+    "It returns None",
+    "An AssertionError with message 'empty list' is raised",
+    "It returns 0",
+    "A ZeroDivisionError is raised, because -O removes assert statements"
+   ],
+   "answer": 3,
+   "explanation": "Optimised mode strips asserts, so the check never runs and 0/0 raises ZeroDivisionError. Validation of external input should not rely on assert."
+  },
+  {
+   "topic": "Error handling",
+   "difficulty": "hard",
+   "question": "What happens when this Java method is compiled?\nvoid load() {\n  try { readFile(); }\n  catch (Exception e) { log(e); }\n  catch (IOException e) { retry(); }\n}",
+   "options": [
+    "It compiles, and both handlers run for an IOException",
+    "A runtime error occurs the first time an exception is thrown",
+    "Compile error: the IOException catch is unreachable because Exception already catches it",
+    "It compiles, and IOException goes to retry()"
+   ],
+   "answer": 2,
+   "explanation": "Catch blocks are checked in order; a subclass catch after its superclass is unreachable and Java rejects it at compile time."
+  },
+  {
+   "topic": "Performance tuning",
+   "difficulty": "hard",
+   "question": "How many calls in total, including the first, does this naive function make for fib(5)?\nint fib(int n) {\n  if (n <= 1) return n;\n  return fib(n-1) + fib(n-2);\n}",
+   "options": [
+    "15",
+    "9",
+    "5",
+    "31"
+   ],
+   "answer": 0,
+   "explanation": "calls(n) = calls(n-1) + calls(n-2) + 1 with calls(0)=calls(1)=1, giving 3, 5, 9 and then 15 for n=5. Memoization brings this down to linear."
+  },
+  {
+   "topic": "Performance tuning",
+   "difficulty": "hard",
+   "question": "Profiling shows a function uses 40% of a program's run time. If it is optimized to run twice as fast and nothing else changes, what is the overall speedup?",
+   "options": [
+    "2.0x",
+    "1.25x",
+    "1.4x",
+    "1.67x"
+   ],
+   "answer": 1,
+   "explanation": "By Amdahl's law, new time = 0.6 + 0.4/2 = 0.8 of the original, so the speedup is 1/0.8 = 1.25."
+  },
+  {
+   "topic": "Performance tuning",
+   "difficulty": "hard",
+   "question": "An ORM page loads 100 orders with one query, then lazily runs a separate query for each order's customer. How many queries run, and what is the usual fix?",
+   "options": [
+    "101 queries; use eager loading or a join fetch to get customers together with orders",
+    "200 queries; increase the connection pool",
+    "100 queries; add an index on order ID",
+    "2 queries; nothing needs fixing"
+   ],
+   "answer": 0,
+   "explanation": "This is the N+1 query problem: 1 query for orders plus 100 for customers. Eager loading fetches them in one or two queries."
+  },
+  {
+   "topic": "Refactoring",
+   "difficulty": "hard",
+   "question": "You must refactor a 3,000-line legacy billing module that has no automated tests. What should you do first?",
+   "options": [
+    "Add comments to every line, then refactor",
+    "Write characterization tests that capture current behaviour, then refactor in small steps",
+    "Rewrite the module from scratch in one go",
+    "Refactor quickly, then ask users to report problems"
+   ],
+   "answer": 1,
+   "explanation": "Characterization tests act as a safety net, showing whether a refactoring changed existing behaviour."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "hard",
+   "question": "A project has 500 slow UI end-to-end tests that take 3 hours, and very few unit tests. Developers wait a long time for feedback. What is the best improvement?",
+   "options": [
+    "Run the end-to-end tests only once a year",
+    "Remove all automated tests and test manually",
+    "Rebalance toward the test pyramid: many fast unit tests, fewer integration tests, and a small set of end-to-end tests",
+    "Add more end-to-end tests for higher confidence"
+   ],
+   "answer": 2,
+   "explanation": "This 'ice-cream cone' shape gives slow, brittle feedback; pushing checks down to unit level speeds up feedback and cuts maintenance."
+  },
+  {
+   "topic": "Release management",
+   "difficulty": "hard",
+   "question": "A library at version 3.7.2 releases a version that removes a deprecated public method and also fixes a bug. Under semantic versioning, what should the new version be?",
+   "options": [
+    "3.7.3",
+    "3.8.0",
+    "3.8.1",
+    "4.0.0"
+   ],
+   "answer": 3,
+   "explanation": "Removing a public API is a breaking change, which requires a major version bump; minor and patch numbers reset to 0."
+  },
+  {
+   "topic": "Error handling",
+   "difficulty": "hard",
+   "question": "A client retries a failed payment API call with exponential backoff: wait 1 s before the first retry and double the wait each time, up to 4 retries. If every attempt fails, what is the total waiting time before it gives up?",
+   "options": [
+    "10 seconds",
+    "16 seconds",
+    "15 seconds",
+    "8 seconds"
+   ],
+   "answer": 2,
+   "explanation": "The waits are 1 + 2 + 4 + 8 = 15 seconds over the four retries."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "hard",
+   "question": "A pull request has 15 commits such as 'wip', 'fix typo' and 'try again'. The team wants main to show one meaningful commit per feature but keep the branch's history linear. Which merge option fits best?",
+   "options": [
+    "Create a merge commit",
+    "Cherry-pick every commit separately",
+    "Fast-forward without changes",
+    "Squash and merge"
+   ],
+   "answer": 3,
+   "explanation": "Squash combines all branch commits into a single commit on main, keeping history clean and linear."
+  },
+  {
+   "topic": "Performance tuning",
+   "difficulty": "hard",
+   "question": "Two threads each run count++ 1,000,000 times on a shared Java int field. The result is often less than 2,000,000. What is the cause and a suitable fix?",
+   "options": [
+    "The JIT compiler removes some increments; disable JIT",
+    "count++ is a non-atomic read-modify-write, so updates are lost; use AtomicInteger or synchronization",
+    "int overflows at 1,000,000; use long",
+    "Threads run sequentially; add more threads"
+   ],
+   "answer": 1,
+   "explanation": "Interleaved read-increment-write steps overwrite each other; AtomicInteger.incrementAndGet() or a lock makes the update atomic."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "hard",
+   "question": "Adding support for a new currency, such as AED, requires small edits in 12 different classes. Which smell is this and which refactoring direction helps?",
+   "options": [
+    "Shotgun Surgery; move related currency behaviour into one class (Move Method/Move Field)",
+    "Data Clumps; add more parameters",
+    "Divergent Change; split each class into many smaller ones",
+    "Lazy Class; delete the 12 classes"
+   ],
+   "answer": 0,
+   "explanation": "Shotgun Surgery is one change scattered across many classes; consolidating the scattered logic localises future changes."
+  }
+ ]
+}

@@ -1,0 +1,655 @@
+{
+ "section": "artificial-intelligence",
+ "questions": [
+  {
+   "topic": "Propositional Logic",
+   "difficulty": "easy",
+   "question": "In propositional logic, a sentence that is true under every possible truth assignment is called:",
+   "options": [
+    "A tautology (valid sentence)",
+    "A contradiction",
+    "A contingent sentence",
+    "A satisfiable but invalid sentence"
+   ],
+   "answer": 0,
+   "explanation": "A valid sentence, or tautology, is true in every model; a contradiction is true in none."
+  },
+  {
+   "topic": "Truth Tables",
+   "difficulty": "easy",
+   "question": "How many rows does a complete truth table need for a sentence containing 4 distinct propositional symbols?",
+   "options": [
+    "8",
+    "16",
+    "4",
+    "32"
+   ],
+   "answer": 1,
+   "explanation": "Each symbol can be true or false, so there are 2^4 = 16 assignments."
+  },
+  {
+   "topic": "Propositional Logic",
+   "difficulty": "easy",
+   "question": "The implication P → Q is false in exactly which case?",
+   "options": [
+    "P is false and Q is true",
+    "P and Q are both false",
+    "P is true and Q is false",
+    "P and Q are both true"
+   ],
+   "answer": 2,
+   "explanation": "An implication only fails when the premise holds and the conclusion does not; in every other case it is true."
+  },
+  {
+   "topic": "Propositional Logic",
+   "difficulty": "easy",
+   "question": "The biconditional P ↔ Q is true when:",
+   "options": [
+    "P is true and Q is false",
+    "At least one of P or Q is true",
+    "P and Q have different truth values",
+    "P and Q have the same truth value"
+   ],
+   "answer": 3,
+   "explanation": "P ↔ Q means (P → Q) ∧ (Q → P), which holds exactly when both sides agree."
+  },
+  {
+   "topic": "CNF",
+   "difficulty": "easy",
+   "question": "A propositional sentence is in Conjunctive Normal Form (CNF) when it is:",
+   "options": [
+    "A conjunction (AND) of clauses, each clause being a disjunction (OR) of literals",
+    "A disjunction (OR) of terms, each term being a conjunction (AND) of literals",
+    "A single implication between two literals",
+    "A sentence that uses only negation and implication"
+   ],
+   "answer": 0,
+   "explanation": "CNF is an AND of ORs; the OR-of-ANDs form is Disjunctive Normal Form."
+  },
+  {
+   "topic": "Propositional Logic",
+   "difficulty": "easy",
+   "question": "In propositional logic, a literal is:",
+   "options": [
+    "Any sentence that contains no connectives other than AND",
+    "An atomic proposition or the negation of an atomic proposition",
+    "A constant value that is always true",
+    "A clause containing exactly two propositions"
+   ],
+   "answer": 1,
+   "explanation": "Literals such as P or ¬P are the building blocks of clauses."
+  },
+  {
+   "topic": "Entailment",
+   "difficulty": "easy",
+   "question": "The statement KB ⊨ α (the knowledge base entails α) means:",
+   "options": [
+    "α is true in at least one model in which KB is true",
+    "KB is true in every model in which α is true",
+    "α is true in every model in which KB is true",
+    "α and KB are never true together"
+   ],
+   "answer": 2,
+   "explanation": "Entailment requires that every model of the KB is also a model of α."
+  },
+  {
+   "topic": "Inference Rules",
+   "difficulty": "easy",
+   "question": "From the sentences P → Q and ¬Q, which conclusion follows by Modus Tollens?",
+   "options": [
+    "P",
+    "Q",
+    "P ∧ ¬Q",
+    "¬P"
+   ],
+   "answer": 3,
+   "explanation": "If P were true, Q would have to be true; since Q is false, P must be false."
+  },
+  {
+   "topic": "Inference Rules",
+   "difficulty": "easy",
+   "question": "An inference algorithm is called sound if:",
+   "options": [
+    "It derives only sentences that are actually entailed by the knowledge base",
+    "It can derive every sentence that is entailed by the knowledge base",
+    "It always terminates in polynomial time",
+    "It works only on sentences in Horn form"
+   ],
+   "answer": 0,
+   "explanation": "Soundness means no false conclusions are produced; deriving every entailed sentence is completeness."
+  },
+  {
+   "topic": "First-Order Logic",
+   "difficulty": "easy",
+   "question": "In first-order logic, Mother(Sara) is a function term that denotes an object. What kind of expression is Loves(Ali, Sara)?",
+   "options": [
+    "A function term that denotes a person",
+    "An atomic sentence whose value is true or false",
+    "A quantifier over the domain",
+    "A constant symbol"
+   ],
+   "answer": 1,
+   "explanation": "A predicate applied to terms forms an atomic sentence with a truth value, while a function returns an object."
+  },
+  {
+   "topic": "First-Order Logic",
+   "difficulty": "easy",
+   "question": "What is the main expressive advantage of first-order logic over propositional logic?",
+   "options": [
+    "It allows sentences to be partly true and partly false",
+    "It removes the need for any inference rules",
+    "It can describe objects and relations and quantify over them with ∀ and ∃",
+    "It can only represent facts about a single object"
+   ],
+   "answer": 2,
+   "explanation": "FOL adds objects, predicates, functions and quantifiers, so one sentence can cover many objects at once."
+  },
+  {
+   "topic": "FOL Inference",
+   "difficulty": "easy",
+   "question": "From ∀x (King(x) → Greedy(x)) we infer King(John) → Greedy(John). Which inference rule is this?",
+   "options": [
+    "Existential Instantiation",
+    "Modus Tollens",
+    "Skolemization",
+    "Universal Instantiation"
+   ],
+   "answer": 3,
+   "explanation": "Universal Instantiation substitutes any ground term for a universally quantified variable."
+  },
+  {
+   "topic": "Knowledge Representation",
+   "difficulty": "easy",
+   "question": "In a semantic network, knowledge is represented as:",
+   "options": [
+    "Nodes for concepts or objects connected by labelled links for relations",
+    "Rows and columns in a relational table",
+    "IF-THEN rules fired by an inference engine",
+    "Weighted sums passed through activation functions"
+   ],
+   "answer": 0,
+   "explanation": "A semantic net is a graph where links such as IS-A or HAS-PART connect concept nodes."
+  },
+  {
+   "topic": "Knowledge Representation",
+   "difficulty": "easy",
+   "question": "A semantic network states Sparrow IS-A Bird and Bird HAS Wings. Sparrow gets the property of having wings through:",
+   "options": [
+    "Backward chaining over IF-THEN rules",
+    "Inheritance along the IS-A link",
+    "Resolution with a negated goal",
+    "Unification of two predicates"
+   ],
+   "answer": 1,
+   "explanation": "Properties stored at a general class are inherited by its subclasses through IS-A links."
+  },
+  {
+   "topic": "Knowledge Representation",
+   "difficulty": "easy",
+   "question": "Frames, as proposed by Minsky, organize knowledge about a stereotyped object or situation using:",
+   "options": [
+    "Clauses joined only by disjunction",
+    "Probability tables attached to edges",
+    "Slots (attributes) and their fillers (values)",
+    "Hidden layers of neurons"
+   ],
+   "answer": 2,
+   "explanation": "A frame is a record-like structure whose slots hold values, defaults or attached procedures."
+  },
+  {
+   "topic": "Forward and Backward Chaining",
+   "difficulty": "easy",
+   "question": "Forward chaining is best described as:",
+   "options": [
+    "Goal-driven reasoning that starts from a query and works back to facts",
+    "Random selection of rules until a goal appears",
+    "Reasoning that works only with probabilities",
+    "Data-driven reasoning that starts from known facts and applies rules to derive new facts"
+   ],
+   "answer": 3,
+   "explanation": "Forward chaining fires every rule whose premises are satisfied, adding conclusions until nothing new appears."
+  },
+  {
+   "topic": "Forward and Backward Chaining",
+   "difficulty": "easy",
+   "question": "The Prolog language answers queries mainly using which strategy?",
+   "options": [
+    "Backward chaining with depth-first search",
+    "Forward chaining with breadth-first search",
+    "Gradient descent over rule weights",
+    "Simulated annealing over clauses"
+   ],
+   "answer": 0,
+   "explanation": "Prolog starts from the goal and recursively tries to prove subgoals, exploring clauses depth-first."
+  },
+  {
+   "topic": "Rule-Based Systems",
+   "difficulty": "easy",
+   "question": "A classical rule-based expert system stores its domain knowledge mainly as:",
+   "options": [
+    "Pixel arrays",
+    "IF-THEN production rules",
+    "Unlabelled clusters",
+    "Sorted linked lists"
+   ],
+   "answer": 1,
+   "explanation": "Expert systems keep a knowledge base of production rules and use an inference engine to apply them."
+  },
+  {
+   "topic": "Probability",
+   "difficulty": "easy",
+   "question": "If the probability that it rains in Lahore tomorrow is 0.3, what is the probability that it does not rain?",
+   "options": [
+    "0.3",
+    "0.13",
+    "0.7",
+    "1.3"
+   ],
+   "answer": 2,
+   "explanation": "P(¬A) = 1 − P(A) = 1 − 0.3 = 0.7."
+  },
+  {
+   "topic": "Bayes Rule",
+   "difficulty": "easy",
+   "question": "Which formula correctly states Bayes' rule?",
+   "options": [
+    "P(A|B) = P(A) · P(B)",
+    "P(A|B) = P(B|A) / P(A)",
+    "P(A|B) = P(A ∧ B) · P(B)",
+    "P(A|B) = P(B|A) · P(A) / P(B)"
+   ],
+   "answer": 3,
+   "explanation": "Bayes' rule reverses a conditional probability using the prior P(A) and the evidence P(B)."
+  },
+  {
+   "topic": "Probability",
+   "difficulty": "easy",
+   "question": "Two events A and B are independent exactly when:",
+   "options": [
+    "P(A ∧ B) = P(A) · P(B)",
+    "P(A ∧ B) = P(A) + P(B)",
+    "P(A | B) = P(B)",
+    "P(A ∧ B) = 0"
+   ],
+   "answer": 0,
+   "explanation": "Independence means knowing B does not change A, which is equivalent to the joint being the product of the marginals."
+  },
+  {
+   "topic": "Naive Bayes",
+   "difficulty": "easy",
+   "question": "What is the 'naive' assumption made by a Naive Bayes classifier?",
+   "options": [
+    "All classes have equal prior probability",
+    "Features are conditionally independent of each other given the class",
+    "Every feature is normally distributed",
+    "The data is linearly separable"
+   ],
+   "answer": 1,
+   "explanation": "Assuming conditional independence lets the likelihood factor into a product of per-feature probabilities."
+  },
+  {
+   "topic": "Bayesian Networks",
+   "difficulty": "easy",
+   "question": "A Bayesian network is:",
+   "options": [
+    "An undirected graph of neurons trained by backpropagation",
+    "A decision tree whose leaves store probabilities",
+    "A directed acyclic graph whose nodes are random variables, each with a conditional probability table given its parents",
+    "A cyclic graph of IF-THEN rules"
+   ],
+   "answer": 2,
+   "explanation": "The DAG structure plus CPTs compactly encodes the full joint distribution."
+  },
+  {
+   "topic": "Machine Learning Types",
+   "difficulty": "easy",
+   "question": "A robot learns to walk by trying moves and receiving a reward when it stays balanced and a penalty when it falls. This is:",
+   "options": [
+    "Supervised learning",
+    "Unsupervised learning",
+    "Association rule mining",
+    "Reinforcement learning"
+   ],
+   "answer": 3,
+   "explanation": "Learning from rewards and penalties through interaction with an environment is reinforcement learning."
+  },
+  {
+   "topic": "Linear Regression",
+   "difficulty": "easy",
+   "question": "Linear regression is used when the target variable is:",
+   "options": [
+    "A continuous numeric value, such as a house price",
+    "A category, such as spam or not spam",
+    "A cluster ID with no labels",
+    "A sequence of actions with rewards"
+   ],
+   "answer": 0,
+   "explanation": "Linear regression fits a line or hyperplane to predict real-valued outputs."
+  },
+  {
+   "topic": "Logistic Regression",
+   "difficulty": "easy",
+   "question": "Despite its name, logistic regression is mainly used for:",
+   "options": [
+    "Predicting unbounded real values",
+    "Classification, by outputting a probability through the sigmoid function",
+    "Clustering unlabelled data",
+    "Reducing the number of features"
+   ],
+   "answer": 1,
+   "explanation": "Logistic regression maps a linear score to a probability in (0, 1) and thresholds it to assign a class."
+  },
+  {
+   "topic": "k-Means",
+   "difficulty": "easy",
+   "question": "k-means is an example of which kind of algorithm?",
+   "options": [
+    "Supervised classification using k labelled neighbours",
+    "Reinforcement learning with k actions",
+    "Unsupervised clustering that assigns points to the nearest of k centroids",
+    "A decision tree with k levels"
+   ],
+   "answer": 2,
+   "explanation": "k-means needs no labels; it alternates between assigning points to centroids and recomputing centroids."
+  },
+  {
+   "topic": "k-Nearest Neighbours",
+   "difficulty": "easy",
+   "question": "In the k-Nearest Neighbours algorithm, what does k represent?",
+   "options": [
+    "The number of clusters to form",
+    "The number of training epochs",
+    "The number of hidden layers",
+    "The number of closest training examples used to make a prediction"
+   ],
+   "answer": 3,
+   "explanation": "k-NN finds the k nearest labelled points and takes a majority vote or average of their labels."
+  },
+  {
+   "topic": "Decision Trees",
+   "difficulty": "easy",
+   "question": "The ID3 decision tree algorithm chooses the splitting attribute at each node using:",
+   "options": [
+    "Information gain based on entropy",
+    "The attribute with the most missing values",
+    "Mean squared error of a linear fit",
+    "Random selection"
+   ],
+   "answer": 0,
+   "explanation": "ID3 picks the attribute whose split reduces entropy the most, i.e., gives maximum information gain."
+  },
+  {
+   "topic": "Overfitting",
+   "difficulty": "easy",
+   "question": "A model is said to overfit when it:",
+   "options": [
+    "Performs poorly on both training and test data",
+    "Learns noise in the training data, so it does well on training data but poorly on new data",
+    "Is trained on too few features to learn anything",
+    "Gives identical accuracy on every dataset"
+   ],
+   "answer": 1,
+   "explanation": "Overfitting means memorizing training details that do not generalize to unseen examples."
+  },
+  {
+   "topic": "Train/Validation/Test",
+   "difficulty": "easy",
+   "question": "What is the main purpose of a validation set?",
+   "options": [
+    "Training the model weights",
+    "Reporting the final unbiased performance",
+    "Tuning hyperparameters and choosing between models without touching the test set",
+    "Storing data that has missing values"
+   ],
+   "answer": 2,
+   "explanation": "The validation set guides model selection; the test set is kept for the final, unbiased estimate."
+  },
+  {
+   "topic": "Overfitting",
+   "difficulty": "easy",
+   "question": "A straight line is fitted to data that clearly follows a curved pattern, and the error is high on both training and test sets. This is:",
+   "options": [
+    "Overfitting (high variance)",
+    "Data leakage",
+    "A perfect fit",
+    "Underfitting (high bias)"
+   ],
+   "answer": 3,
+   "explanation": "A model too simple for the pattern misses it everywhere, which is underfitting."
+  },
+  {
+   "topic": "Evaluation Metrics",
+   "difficulty": "easy",
+   "question": "Precision of a binary classifier is computed as:",
+   "options": [
+    "TP / (TP + FP)",
+    "TP / (TP + FN)",
+    "(TP + TN) / total",
+    "TN / (TN + FP)"
+   ],
+   "answer": 0,
+   "explanation": "Precision is the fraction of predicted positives that are actually positive."
+  },
+  {
+   "topic": "Evaluation Metrics",
+   "difficulty": "easy",
+   "question": "Recall is also known as:",
+   "options": [
+    "Specificity or true negative rate",
+    "Sensitivity or true positive rate",
+    "Positive predictive value",
+    "False discovery rate"
+   ],
+   "answer": 1,
+   "explanation": "Recall = TP / (TP + FN), the share of actual positives that are found, also called sensitivity."
+  },
+  {
+   "topic": "Evaluation Metrics",
+   "difficulty": "easy",
+   "question": "The F1 score is:",
+   "options": [
+    "The arithmetic mean of accuracy and recall",
+    "The product of precision and specificity",
+    "The harmonic mean of precision and recall",
+    "The geometric mean of TP and TN"
+   ],
+   "answer": 2,
+   "explanation": "F1 = 2PR / (P + R), which is low if either precision or recall is low."
+  },
+  {
+   "topic": "Confusion Matrix",
+   "difficulty": "easy",
+   "question": "For an email spam filter where 'spam' is the positive class, a false negative is:",
+   "options": [
+    "A normal email wrongly moved to the spam folder",
+    "A spam email correctly sent to the spam folder",
+    "A normal email correctly delivered to the inbox",
+    "A spam email that is delivered to the inbox as not spam"
+   ],
+   "answer": 3,
+   "explanation": "A false negative is an actual positive (spam) predicted as negative (not spam)."
+  },
+  {
+   "topic": "Perceptron",
+   "difficulty": "easy",
+   "question": "A single perceptron computes its output by:",
+   "options": [
+    "Taking a weighted sum of inputs plus a bias and passing it through a step activation",
+    "Averaging the labels of its nearest neighbours",
+    "Counting how often each input occurs",
+    "Splitting the input on the attribute with highest information gain"
+   ],
+   "answer": 0,
+   "explanation": "The perceptron is a linear threshold unit: output = step(w·x + b)."
+  },
+  {
+   "topic": "Neural Networks",
+   "difficulty": "easy",
+   "question": "The ReLU activation function is defined as:",
+   "options": [
+    "f(x) = 1 / (1 + e^(−x))",
+    "f(x) = max(0, x)",
+    "f(x) = x²",
+    "f(x) = −x for all x"
+   ],
+   "answer": 1,
+   "explanation": "ReLU passes positive inputs unchanged and outputs 0 for negative inputs."
+  },
+  {
+   "topic": "Neural Networks",
+   "difficulty": "easy",
+   "question": "What is the purpose of the backpropagation algorithm?",
+   "options": [
+    "To choose the number of hidden layers automatically",
+    "To split the dataset into training and test sets",
+    "To compute the gradient of the loss with respect to every weight using the chain rule",
+    "To convert text into tokens"
+   ],
+   "answer": 2,
+   "explanation": "Backpropagation sends error signals backward through the layers so gradient descent can update the weights."
+  },
+  {
+   "topic": "Neural Networks",
+   "difficulty": "easy",
+   "question": "In gradient descent, the learning rate controls:",
+   "options": [
+    "How many layers the network has",
+    "How many classes the output has",
+    "How much data is put in the test set",
+    "How large a step is taken when weights are updated"
+   ],
+   "answer": 3,
+   "explanation": "Each update is w ← w − η·∇L, so η sets the step size."
+  },
+  {
+   "topic": "NLP Basics",
+   "difficulty": "easy",
+   "question": "In text preprocessing, stop words are:",
+   "options": [
+    "Very common words such as 'the', 'is' and 'and' that are often removed",
+    "Words that end a sentence, such as full stops",
+    "Rare words that appear only once in a corpus",
+    "Words that are misspelled"
+   ],
+   "answer": 0,
+   "explanation": "Stop words carry little topic information, so many pipelines drop them."
+  },
+  {
+   "topic": "NLP Basics",
+   "difficulty": "easy",
+   "question": "Reducing 'playing', 'played' and 'plays' to the common form 'play' by cutting off suffixes is called:",
+   "options": [
+    "Tokenization",
+    "Stemming",
+    "Part-of-speech tagging",
+    "Named entity recognition"
+   ],
+   "answer": 1,
+   "explanation": "Stemming strips affixes with simple rules to reach a root form."
+  },
+  {
+   "topic": "NLP Basics",
+   "difficulty": "easy",
+   "question": "Named Entity Recognition (NER) aims to:",
+   "options": [
+    "Translate text into another language",
+    "Count word frequencies in a document",
+    "Find and label names of people, organizations, places and similar entities in text",
+    "Correct grammar mistakes automatically"
+   ],
+   "answer": 2,
+   "explanation": "NER tags spans such as 'Habib Bank' as ORGANIZATION or 'Quetta' as LOCATION."
+  },
+  {
+   "topic": "NLP Basics",
+   "difficulty": "easy",
+   "question": "Word embeddings such as Word2Vec represent each word as:",
+   "options": [
+    "A single integer ID with no notion of similarity",
+    "A very long one-hot vector with a single 1",
+    "A list of its characters in reverse order",
+    "A dense vector in which words with similar meanings lie close together"
+   ],
+   "answer": 3,
+   "explanation": "Embeddings learn real-valued vectors from context so related words get similar vectors."
+  },
+  {
+   "topic": "Generative AI",
+   "difficulty": "easy",
+   "question": "In the model name 'GPT', the letters stand for:",
+   "options": [
+    "Generative Pre-trained Transformer",
+    "General Purpose Translator",
+    "Graph Processing Tree",
+    "Gradient Propagation Technique"
+   ],
+   "answer": 0,
+   "explanation": "GPT models are transformers pre-trained on large text corpora to generate text."
+  },
+  {
+   "topic": "Generative AI",
+   "difficulty": "easy",
+   "question": "When a large language model confidently states a fact or citation that is false or made up, this is called:",
+   "options": [
+    "Overfitting",
+    "Hallucination",
+    "Tokenization",
+    "Regularization"
+   ],
+   "answer": 1,
+   "explanation": "Hallucination refers to fluent output that is not grounded in fact."
+  },
+  {
+   "topic": "Generative AI",
+   "difficulty": "easy",
+   "question": "A large language model produces a reply mainly by:",
+   "options": [
+    "Looking up the full answer in a fixed database of replies",
+    "Running a decision tree on the question words",
+    "Repeatedly predicting the next token from the tokens that came before",
+    "Sorting the words of the question alphabetically"
+   ],
+   "answer": 2,
+   "explanation": "LLMs are autoregressive: each new token is sampled from a probability distribution conditioned on the context."
+  },
+  {
+   "topic": "Generative AI",
+   "difficulty": "easy",
+   "question": "Which of these is an example of generative AI?",
+   "options": [
+    "A model that labels emails as spam or not spam",
+    "A model that predicts tomorrow's temperature as a number",
+    "A model that groups customers into segments",
+    "A model that creates a new image from a text description"
+   ],
+   "answer": 3,
+   "explanation": "Generative models produce new content such as text, images or audio, unlike pure classifiers or regressors."
+  },
+  {
+   "topic": "AI Ethics",
+   "difficulty": "easy",
+   "question": "Algorithmic bias in a machine learning system most commonly comes from:",
+   "options": [
+    "Training data that is unrepresentative or reflects past discrimination",
+    "Using too fast a computer for training",
+    "Choosing an odd value of k in k-NN",
+    "Writing the code in Python instead of Java"
+   ],
+   "answer": 0,
+   "explanation": "Models learn the patterns in their data, including historical and sampling biases."
+  },
+  {
+   "topic": "AI Ethics",
+   "difficulty": "easy",
+   "question": "Explainable AI (XAI) aims to:",
+   "options": [
+    "Make models run faster on mobile phones",
+    "Make a model's decisions understandable to the humans affected by them",
+    "Remove the need for training data",
+    "Hide how a model works to protect it"
+   ],
+   "answer": 1,
+   "explanation": "XAI methods show which factors drove a decision, which supports trust, debugging and accountability."
+  }
+ ]
+}

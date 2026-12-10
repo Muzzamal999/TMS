@@ -1,0 +1,655 @@
+{
+ "section": "artificial-intelligence",
+ "questions": [
+  {
+   "topic": "A* Search",
+   "difficulty": "hard",
+   "question": "A directed graph has edges S→A (1), S→B (2), A→C (3), A→G (9), B→C (1), C→G (4). The heuristic is h(S)=6, h(A)=5, h(B)=4, h(C)=3, h(G)=0, and ties in f are broken alphabetically. What does A* return, and in what order are nodes expanded?",
+   "options": [
+    "S–B–C–G with cost 7, expanding S, A, B, C, G",
+    "S–A–C–G with cost 8, expanding S, A, C, G",
+    "S–A–G with cost 10, expanding S, A, G",
+    "S–B–C–G with cost 7, expanding S, B, C, G"
+   ],
+   "answer": 0,
+   "explanation": "A and B tie at f=6 so A goes first (adding C at f=7 and G at f=10); B (f=6) then lowers C to g=3, f=6; C gives G with g=7, f=7, which is expanded last."
+  },
+  {
+   "topic": "A* Search",
+   "difficulty": "hard",
+   "question": "A* graph search never re-opens a node once it is expanded. Edges: S→A (3), S→B (1), B→A (1), A→G (3). Heuristic: h(S)=0, h(A)=0, h(B)=4, h(G)=0. What is the cost of the returned path, and why?",
+   "options": [
+    "5 via S–B–A–G, because h is admissible",
+    "6 via S–A–G, because h is admissible but not consistent",
+    "5 via S–B–A–G, after A is re-opened",
+    "No path, because A is closed when B is expanded"
+   ],
+   "answer": 1,
+   "explanation": "A (f=3) is expanded before B (f=5) and closed with g=3; the cheaper g=2 found later via B is ignored. h(B)=4 > 1 + h(A) breaks consistency."
+  },
+  {
+   "topic": "Alpha-Beta Pruning",
+   "difficulty": "hard",
+   "question": "A MAX root has two MIN children L and R, searched left to right with alpha-beta. L has MAX children with leaves (3, 5) and (6, 9); R has MAX children with leaves (1, 2) and (0, −1). What is the root value and which leaves are pruned?",
+   "options": [
+    "Root = 5; only leaf 9 is pruned",
+    "Root = 6; leaves 0 and −1 are pruned",
+    "Root = 5; leaves 9, 0 and −1 are pruned",
+    "Root = 5; leaves 2, 0 and −1 are pruned"
+   ],
+   "answer": 2,
+   "explanation": "L's first MAX child gives 5 (β=5); the second sees 6 ≥ 5 and prunes 9. With α=5 at the root, R's first MAX child returns 2 ≤ 5, so R's second MAX child (0, −1) is pruned."
+  },
+  {
+   "topic": "Expectimax",
+   "difficulty": "hard",
+   "question": "MAX chooses action A or B. A leads to a chance node: with probability 0.6 a MIN node with leaves (3, 7), with 0.4 a MIN node with leaves (8, 5). B leads to a chance node: 0.5 → MIN (4, 6), 0.5 → MIN (2, 10). What does expectiminimax choose?",
+   "options": [
+    "B, with value 3.0",
+    "A, with value 5.0",
+    "B, with value 4.0",
+    "A, with value 3.8"
+   ],
+   "answer": 3,
+   "explanation": "A: 0.6·3 + 0.4·5 = 3.8. B: 0.5·4 + 0.5·2 = 3.0. MAX picks A."
+  },
+  {
+   "topic": "Expectimax",
+   "difficulty": "hard",
+   "question": "A game program's leaf values are replaced by an order-preserving but non-linear transformation (for example, squaring positive scores). Which statement is correct?",
+   "options": [
+    "Minimax decisions are unchanged, but expectimax decisions may change",
+    "Both minimax and expectimax decisions are unchanged",
+    "Minimax decisions may change, but expectimax decisions cannot",
+    "Both decisions always change"
+   ],
+   "answer": 0,
+   "explanation": "Minimax depends only on the ordering of values; expected values depend on their magnitudes, so only a positive linear transformation is safe for expectimax."
+  },
+  {
+   "topic": "Expectimax",
+   "difficulty": "hard",
+   "question": "Expectimax compares action A (50% → 0, 50% → 10) with action B (certain 4). Then every leaf utility is replaced by its square root. What happens to the decision?",
+   "options": [
+    "It stays A (5 versus 4)",
+    "It changes from A to B (about 1.58 versus 2)",
+    "It changes from B to A",
+    "It stays A (about 1.58 versus 1.41)"
+   ],
+   "answer": 1,
+   "explanation": "Originally A = 5 > 4. After the square root, A = 0.5·0 + 0.5·√10 ≈ 1.58 and B = √4 = 2, so B is now preferred."
+  },
+  {
+   "topic": "Constraint Satisfaction",
+   "difficulty": "hard",
+   "question": "Variables X, Y, Z have domain {1, 2, 3} and constraints X < Y and Y < Z. What are the domains after AC-3 finishes?",
+   "options": [
+    "X = {1, 2}, Y = {2}, Z = {3}",
+    "X = {1, 2}, Y = {2, 3}, Z = {2, 3}",
+    "X = {1}, Y = {2}, Z = {3}",
+    "X = {1}, Y = {2, 3}, Z = {3}"
+   ],
+   "answer": 2,
+   "explanation": "X<Y gives X {1,2}, Y {2,3}; Y<Z gives Y {2}, Z {3}; since Y changed, the arc X→Y is rechecked and X shrinks to {1}."
+  },
+  {
+   "topic": "Constraint Satisfaction",
+   "difficulty": "hard",
+   "question": "Variables X, Y, Z each have domain {Red, Green} with constraints X≠Y, Y≠Z and X≠Z. What does AC-3 do?",
+   "options": [
+    "It empties a domain and so detects the inconsistency",
+    "It reduces each domain to one value, giving a solution",
+    "It removes Green from Z only",
+    "No domain is reduced, yet the CSP has no solution"
+   ],
+   "answer": 3,
+   "explanation": "Every value has a differing value in each neighbour, so all arcs are consistent; but three mutually different variables cannot be coloured with two colours. Arc consistency is not enough to detect this."
+  },
+  {
+   "topic": "Constraint Satisfaction",
+   "difficulty": "hard",
+   "question": "Variables W, X, Y, Z have domain {R, G, B} and constraints W≠X, W≠Y, X≠Y, X≠Z, Y≠Z. Assign W = R, then Z = G, using forward checking after each assignment. Which statement is true?",
+   "options": [
+    "Forward checking leaves X = {B} and Y = {B} and misses the failure, but arc consistency would detect it",
+    "Forward checking empties X's domain immediately",
+    "Forward checking leaves X = {G, B} and Y = {G, B}",
+    "No failure exists; X = B and Y = B is a valid assignment"
+   ],
+   "answer": 0,
+   "explanation": "Forward checking only prunes neighbours of the variable just assigned, so it does not check X≠Y between two unassigned variables, both now {B}."
+  },
+  {
+   "topic": "Constraint Satisfaction",
+   "difficulty": "hard",
+   "question": "A CSP for a university timetable has 50 variables, domain size 4, and its constraint graph is a tree. Which approach and cost apply?",
+   "options": [
+    "Backtracking is unavoidable, needing O(d^n) = 4^50 steps",
+    "Make it directionally arc consistent and assign in topological order, in O(n·d²) ≈ 800 steps",
+    "Use AC-3, which always costs O(n²·d³) and still needs search",
+    "Use min-conflicts, which is guaranteed to finish in n steps"
+   ],
+   "answer": 1,
+   "explanation": "Tree-structured CSPs can be solved without backtracking in time linear in n: n·d² = 50·16 = 800."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "hard",
+   "question": "For a uniform tree with b = 2 and the goal at depth 4 (worst case), compare the number of nodes generated below the root by Iterative Deepening Search and by Breadth-First Search.",
+   "options": [
+    "30 versus 52, so IDS generates fewer nodes",
+    "31 versus 31, the same number",
+    "52 versus 30, so the repeated work is relatively large when b is small",
+    "16 versus 30, since IDS only generates the last level"
+   ],
+   "answer": 2,
+   "explanation": "IDS: 4·2 + 3·4 + 2·8 + 1·16 = 52. BFS: 2 + 4 + 8 + 16 = 30. The overhead ratio is much higher than about 11% seen for b = 10."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "hard",
+   "question": "A route graph contains an action with cost −3 (a cashback offer). Why can Uniform-Cost Search return a wrong answer?",
+   "options": [
+    "UCS cannot handle any graph with cycles",
+    "UCS ignores edge costs and counts edges instead",
+    "UCS needs an admissible heuristic to work",
+    "UCS assumes path costs never decrease, so a cheaper path through the negative edge may be found after the goal is expanded"
+   ],
+   "answer": 3,
+   "explanation": "Optimality of UCS relies on non-negative step costs; with negative edges, expanding the goal first does not guarantee no cheaper path exists."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "hard",
+   "question": "For b = 10 and goal depth d = 6, roughly how many nodes do bidirectional BFS and ordinary BFS generate?",
+   "options": [
+    "About 2 × 10^3 versus about 10^6",
+    "About 10^3 versus about 10^3",
+    "About 2 × 10^6 versus about 10^6",
+    "About 10^6 versus about 2 × 10^3"
+   ],
+   "answer": 0,
+   "explanation": "Each half-search reaches depth 3: 2·10^3 nodes, compared with 10^6 for a single search to depth 6."
+  },
+  {
+   "topic": "Heuristics",
+   "difficulty": "hard",
+   "question": "h1 and h2 are both admissible. Which of these are guaranteed admissible? (i) max(h1, h2) (ii) h1 + h2 (iii) (h1 + h2) / 2 (iv) 2 · min(h1, h2)",
+   "options": [
+    "(i) only",
+    "(i) and (iii) only",
+    "(i), (ii) and (iii)",
+    "(iii) and (iv) only"
+   ],
+   "answer": 1,
+   "explanation": "Both the max and the average of two values ≤ h* stay ≤ h*. If h1 = h2 = h*, the sum and 2·min equal 2h* and overestimate."
+  },
+  {
+   "topic": "Heuristics",
+   "difficulty": "hard",
+   "question": "8-puzzle heuristics can be derived from relaxed problems. Which pairing is correct?",
+   "options": [
+    "Misplaced tiles: a tile can move to any adjacent square; Manhattan distance: a tile can move anywhere",
+    "Both come from removing the goal test",
+    "Misplaced tiles: a tile can move to any square; Manhattan distance: a tile can move to any adjacent square",
+    "Both come from allowing two tiles to swap"
+   ],
+   "answer": 2,
+   "explanation": "If tiles can jump anywhere, each misplaced tile needs one move; if they can slide into adjacent squares even when occupied, each tile needs its Manhattan distance."
+  },
+  {
+   "topic": "A* Search",
+   "difficulty": "hard",
+   "question": "A* runs on edges S→A (2), S→B (1), A→G (2), B→G (4), with h(S)=0, h(A)=5, h(B)=1, h(G)=0. What does it return?",
+   "options": [
+    "Cost 4 via S–A–G, since A* is optimal",
+    "Cost 4 via S–A–G, after re-expanding A",
+    "Cost 6 via S–A–G",
+    "Cost 5 via S–B–G, because h(A) overestimates and hides the cost-4 path"
+   ],
+   "answer": 3,
+   "explanation": "f(A)=7 and f(B)=2; B adds G with f=5, which is expanded before A. h(A)=5 > h*(A)=2, so the heuristic is not admissible."
+  },
+  {
+   "topic": "Heuristics",
+   "difficulty": "hard",
+   "question": "A robot on a grid can move in 8 directions (including diagonals), each move costing 1. From (2, 3) to (7, 1), which heuristic is admissible and gives the largest value?",
+   "options": [
+    "Chebyshev distance, max(5, 2) = 5",
+    "Manhattan distance, 5 + 2 = 7",
+    "Euclidean distance, √29 ≈ 5.39",
+    "Number of coordinates that differ, 2"
+   ],
+   "answer": 0,
+   "explanation": "With diagonal moves the true cost is 5. Manhattan (7) and Euclidean (≈5.39) overestimate, and 2 is admissible but weaker."
+  },
+  {
+   "topic": "A* Search",
+   "difficulty": "hard",
+   "question": "Weighted A* uses f(n) = g(n) + 2·h(n) with an admissible h. Which statement best describes its result?",
+   "options": [
+    "It always returns the optimal path",
+    "It may return a sub-optimal path, but the cost is at most twice the optimal",
+    "It may return a path of any cost, with no bound",
+    "It returns the optimal path but expands more nodes than A*"
+   ],
+   "answer": 1,
+   "explanation": "Inflating h makes search greedier and faster; with admissible h the solution cost is bounded by w times the optimum."
+  },
+  {
+   "topic": "Local Search",
+   "difficulty": "hard",
+   "question": "In simulated annealing (maximizing), a move worse by 2 (ΔE = −2) is proposed at T = 10 and again late in the run at T = 1. What are the acceptance probabilities?",
+   "options": [
+    "About 0.14 at T = 10 and about 0.82 at T = 1",
+    "0.2 at T = 10 and 2 at T = 1",
+    "About 0.82 at T = 10 and about 0.14 at T = 1",
+    "0.5 at both temperatures"
+   ],
+   "answer": 2,
+   "explanation": "e^(−2/10) = e^(−0.2) ≈ 0.82 and e^(−2/1) = e^(−2) ≈ 0.14, so bad moves become rare as the system cools."
+  },
+  {
+   "topic": "Local Search",
+   "difficulty": "hard",
+   "question": "A genetic algorithm for a TSP over cities A–E applies single-point crossover after position 2 to parent tours A B C D E and C E A B D. What goes wrong?",
+   "options": [
+    "The child A B C D E is identical to a parent, so there is no change",
+    "The child C E C D E is invalid only because it starts with C",
+    "Nothing; the child A B A B D is a valid tour",
+    "The child A B A B D repeats cities and omits others, so a permutation-preserving crossover is needed"
+   ],
+   "answer": 3,
+   "explanation": "The first two genes A B come from parent 1 and the rest A B D from parent 2, visiting A and B twice and never C or E; order crossover avoids this."
+  },
+  {
+   "topic": "Local Search",
+   "difficulty": "hard",
+   "question": "In a genetic algorithm with no mutation, every individual in the population has 0 in bit position 5. What follows?",
+   "options": [
+    "No offspring can ever have 1 in position 5, which may block the optimum",
+    "Crossover will eventually produce a 1 there",
+    "Selection will introduce a 1 at random",
+    "The optimum must have 0 in that position"
+   ],
+   "answer": 0,
+   "explanation": "Crossover only recombines existing genes; without mutation a value absent from the whole population can never appear."
+  },
+  {
+   "topic": "Environment Types",
+   "difficulty": "hard",
+   "question": "Which environment classification is fully correct?",
+   "options": [
+    "Poker: fully observable, deterministic, episodic, static, discrete, multiagent",
+    "Crossword puzzle: fully observable, deterministic, sequential, static, discrete, single-agent",
+    "Taxi driving: fully observable, deterministic, episodic, static, discrete, single-agent",
+    "Medical diagnosis: fully observable, deterministic, episodic, static, discrete, multiagent"
+   ],
+   "answer": 1,
+   "explanation": "Crossword fits every listed property; poker is partially observable and stochastic, taxi driving is partially observable, stochastic and dynamic, and diagnosis is partially observable and stochastic."
+  },
+  {
+   "topic": "Intelligent Agents",
+   "difficulty": "hard",
+   "question": "A university email service wants its spam filter to adapt as spammers change tactics, using users clicking 'Mark as spam'. Which design fits best?",
+   "options": [
+    "A simple reflex agent with a fixed list of banned words",
+    "A goal-based agent that plans a sequence of emails",
+    "A learning agent whose critic uses the user's spam marks as feedback",
+    "A table-driven agent listing every possible email"
+   ],
+   "answer": 2,
+   "explanation": "Changing spam patterns require learning; user marks act as the performance standard feeding the critic, which guides the learning element."
+  },
+  {
+   "topic": "Foundations of AI",
+   "difficulty": "hard",
+   "question": "A chatbot fools 30% of judges after five-minute text chats. A professor claims this proves the chatbot understands language. Which response is best?",
+   "options": [
+    "The claim is correct, because the Turing Test measures understanding directly",
+    "The claim is wrong, because only a 100% fooling rate counts",
+    "The claim is wrong, because chatbots cannot use natural language",
+    "Passing shows behavioural similarity only; the Chinese Room argument says symbol manipulation need not involve understanding"
+   ],
+   "answer": 3,
+   "explanation": "The Turing Test is a behavioural test; whether passing it implies real understanding is exactly what Searle disputes."
+  },
+  {
+   "topic": "Intelligent Agents",
+   "difficulty": "hard",
+   "question": "A rational delivery agent checks both ways and crosses a street, but a cargo door falls from a passing plane and hits it. Was the agent irrational?",
+   "options": [
+    "No; rationality maximizes expected performance given the percepts, which is not the same as omniscience",
+    "Yes; a rational agent must avoid every possible accident",
+    "Yes; it should never have crossed any street",
+    "No; rational agents ignore their percepts"
+   ],
+   "answer": 0,
+   "explanation": "Rational choice depends on what the agent can perceive and know; it cannot be blamed for an unforeseeable event."
+  },
+  {
+   "topic": "Problem Formulation",
+   "difficulty": "hard",
+   "question": "How many distinct states of the 8-puzzle can be reached from any given state?",
+   "options": [
+    "362,880",
+    "181,440",
+    "40,320",
+    "387,420,489"
+   ],
+   "answer": 1,
+   "explanation": "There are 9! = 362,880 arrangements, but they split into two parity classes of 9!/2 = 181,440 that cannot reach each other."
+  },
+  {
+   "topic": "Problem Formulation",
+   "difficulty": "hard",
+   "question": "In a vacuum world, each location is clean or dirty and the robot is in exactly one location. How many states are there with 3 locations?",
+   "options": [
+    "8",
+    "16",
+    "24",
+    "9"
+   ],
+   "answer": 2,
+   "explanation": "The robot can be in 3 places and each location has 2 dirt states: 3 × 2^3 = 24."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "hard",
+   "question": "An undirected graph has edges S–A, S–B, A–B and A–G. DFS tree search (no visited set) starts at S and always expands the alphabetically first neighbour first. What happens?",
+   "options": [
+    "It finds S–A–G immediately",
+    "It finds S–B–A–G",
+    "It reports failure after visiting each node once",
+    "It loops S, A, B, A, B, ... and never reaches G"
+   ],
+   "answer": 3,
+   "explanation": "From A the first neighbour is B, and from B the first neighbour is A again, so the search cycles forever without a visited set."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "hard",
+   "question": "A graph has edges S→G (10), S→A (1) and A→G (2). Uniform-Cost Search is run once with the goal test when a node is generated, and once when it is expanded. What are the results?",
+   "options": [
+    "Generation-time test returns cost 10; expansion-time test returns cost 3",
+    "Both return cost 3",
+    "Both return cost 10",
+    "Generation-time test returns cost 3; expansion-time test returns cost 10"
+   ],
+   "answer": 0,
+   "explanation": "Expanding S generates G with cost 10, which a generation-time test accepts at once; testing on expansion waits until G with cost 3 is the cheapest in the frontier."
+  },
+  {
+   "topic": "A* Search",
+   "difficulty": "hard",
+   "question": "A* is given a perfect heuristic h(n) = h*(n), and ties are broken in favour of deeper nodes. Which nodes does it expand?",
+   "options": [
+    "Every node with g(n) less than the optimal cost",
+    "Essentially only the nodes on an optimal path",
+    "All nodes in the state space",
+    "Only the start node"
+   ],
+   "answer": 1,
+   "explanation": "With h = h*, f(n) equals the optimal cost on optimal paths and is larger elsewhere, so search goes straight to the goal."
+  },
+  {
+   "topic": "Game Playing",
+   "difficulty": "hard",
+   "question": "A depth-limited chess program stops searching at depth 6 and misses that its queen will be captured at depth 7 after a series of forced delaying moves. This is called:",
+   "options": [
+    "Quiescence",
+    "Alpha-beta cutoff",
+    "The horizon effect",
+    "The minimax theorem"
+   ],
+   "answer": 2,
+   "explanation": "Delaying moves push an unavoidable loss beyond the search horizon, so the evaluation wrongly sees no loss."
+  },
+  {
+   "topic": "Alpha-Beta Pruning",
+   "difficulty": "hard",
+   "question": "During alpha-beta search, a MAX node is called with α = 3 and β = 7. Its children, examined in order, return 5, 8 and 2. What happens?",
+   "options": [
+    "No pruning occurs; the node returns 8 after examining all children",
+    "The third child is pruned because 5 > α",
+    "Pruning happens after the first child because 5 is inside the window",
+    "After the 8, the third child is pruned because the value is at least β"
+   ],
+   "answer": 3,
+   "explanation": "5 raises α to 5; 8 ≥ β = 7 means MIN above will never let play reach this node, so the remaining child is cut off."
+  },
+  {
+   "topic": "Expectimax",
+   "difficulty": "hard",
+   "question": "Why can alpha-beta-style pruning not be applied at chance nodes in expectimax unless the leaf values are bounded?",
+   "options": [
+    "An unexamined child could have an arbitrarily large or small value that changes the average",
+    "Chance nodes always have only one child",
+    "Expected values cannot be computed recursively",
+    "Chance nodes are always at the root of the tree"
+   ],
+   "answer": 0,
+   "explanation": "Without known bounds, no partial sum can rule out the remaining outcomes, so every child must be examined."
+  },
+  {
+   "topic": "Constraint Satisfaction",
+   "difficulty": "hard",
+   "question": "A CSP has 4 variables with domain size 3. If backtracking may choose ANY unassigned variable at each level instead of a fixed order, how many leaves does the naive search tree have, compared with a fixed order?",
+   "options": [
+    "81 versus 81",
+    "1,944 versus 81",
+    "1,944 versus 24",
+    "12 versus 81"
+   ],
+   "answer": 1,
+   "explanation": "Branching over variables and values gives n!·d^n = 24·81 = 1,944 leaves; since assignment order doesn't matter, fixing it leaves d^n = 81."
+  },
+  {
+   "topic": "Constraint Satisfaction",
+   "difficulty": "hard",
+   "question": "A university's finished exam timetable needs repair after one room becomes unavailable. Which method is best suited to quickly repair it with few changes?",
+   "options": [
+    "Backtracking from an empty assignment",
+    "Breadth-first search over all timetables",
+    "Min-conflicts local search starting from the current timetable",
+    "Minimax with alpha-beta pruning"
+   ],
+   "answer": 2,
+   "explanation": "Min-conflicts starts from a complete assignment and repeatedly reassigns conflicted variables, so it can fix a near-solution with few changes."
+  },
+  {
+   "topic": "Local Search",
+   "difficulty": "hard",
+   "question": "Roulette-wheel selection picks 4 parents from individuals with fitness 5, 15, 30 and 50. What is the expected number of times the fittest individual is picked?",
+   "options": [
+    "1",
+    "0.5",
+    "4",
+    "2"
+   ],
+   "answer": 3,
+   "explanation": "It is selected with probability 50/100 = 0.5 per spin, so 4 spins give 4 × 0.5 = 2 expected copies."
+  },
+  {
+   "topic": "Local Search",
+   "difficulty": "hard",
+   "question": "One run of hill climbing solves a problem with probability 0.14. About how many independent random restarts are expected until a success?",
+   "options": [
+    "About 7",
+    "About 14",
+    "About 3",
+    "About 1.2"
+   ],
+   "answer": 0,
+   "explanation": "The number of trials until the first success is geometric with mean 1/p = 1/0.14 ≈ 7.1."
+  },
+  {
+   "topic": "Problem Formulation",
+   "difficulty": "hard",
+   "question": "A 4-litre jug and a 3-litre jug start empty. Actions are filling a jug, emptying a jug, or pouring one into the other. What is the fewest number of actions to have exactly 2 litres in the 4-litre jug?",
+   "options": [
+    "4",
+    "6",
+    "5",
+    "7"
+   ],
+   "answer": 1,
+   "explanation": "For example (0,0)→(0,3)→(3,0)→(3,3)→(4,2)→(0,2)→(2,0); BFS shows no path of 5 or fewer actions puts 2 litres in the 4-litre jug."
+  },
+  {
+   "topic": "Intelligent Agents",
+   "difficulty": "hard",
+   "question": "A Pakistani bank designs a fraud-detection agent. Fraud is under 1% of transactions. Which performance measure is most appropriate?",
+   "options": [
+    "Overall accuracy on all transactions",
+    "Number of transactions processed per second",
+    "Total expected cost of missed frauds plus the cost of blocking genuine transactions",
+    "Number of transactions blocked per day"
+   ],
+   "answer": 2,
+   "explanation": "With rare fraud, accuracy is misleading; the measure should reflect the real costs of both error types."
+  },
+  {
+   "topic": "Environment Types",
+   "difficulty": "hard",
+   "question": "Klondike solitaire has face-down cards, but once the deck is shuffled the outcome of each move is fixed. Why might an agent still treat it as stochastic?",
+   "options": [
+    "Because the rules change during the game",
+    "Because another player acts randomly",
+    "Because the board is continuous",
+    "Because it is partially observable, the agent is uncertain which card a move will reveal"
+   ],
+   "answer": 3,
+   "explanation": "The environment is deterministic, but hidden information makes the result of revealing a card unpredictable from the agent's view."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "hard",
+   "question": "Why is bidirectional search hard to apply to the 8-queens problem?",
+   "options": [
+    "The goal is described implicitly by a test, not as one explicit state to search backward from",
+    "8-queens has no branching factor",
+    "Bidirectional search needs negative step costs",
+    "8-queens has only one goal state"
+   ],
+   "answer": 0,
+   "explanation": "Backward search needs explicit goal states and computable predecessors; 8-queens has 92 goals defined only by the non-attacking condition."
+  },
+  {
+   "topic": "Uninformed Search",
+   "difficulty": "hard",
+   "question": "A state space contains a loop of actions that each cost 0. How can this affect Uniform-Cost Search?",
+   "options": [
+    "It makes UCS behave exactly like DFS",
+    "It may cycle forever without increasing path cost, so completeness needs every step cost ≥ some ε > 0",
+    "It causes UCS to skip the goal state",
+    "It has no effect because UCS ignores step costs"
+   ],
+   "answer": 1,
+   "explanation": "If costs never grow, UCS can keep expanding the zero-cost loop; a positive lower bound on step costs guarantees progress."
+  },
+  {
+   "topic": "Alpha-Beta Pruning",
+   "difficulty": "hard",
+   "question": "A MAX root has three MIN children, each with two leaves: A (2, 7), B (8, 9), C (4, 6). How many leaves does alpha-beta prune when children are searched in order A, B, C, compared with order B, A, C?",
+   "options": [
+    "2 leaves versus 1 leaf",
+    "0 leaves versus 2 leaves",
+    "1 leaf versus 2 leaves",
+    "1 leaf versus 1 leaf"
+   ],
+   "answer": 2,
+   "explanation": "A, B, C: α = 2 after A; B's leaves 8 and 9 exceed 2, giving α = 8; C's first leaf 4 prunes 6. B, A, C: α = 8 at once, so A's 7 and C's 6 are both pruned."
+  },
+  {
+   "topic": "Game Playing",
+   "difficulty": "hard",
+   "question": "A depth-limited game search sees a position just after a capture, where the opponent can immediately recapture. What technique handles this?",
+   "options": [
+    "Reducing the search depth by one",
+    "Replacing minimax with expectimax",
+    "Using a random evaluation function",
+    "Quiescence search, which extends the search until the position is quiet"
+   ],
+   "answer": 3,
+   "explanation": "Evaluating a position in the middle of an exchange is unreliable, so quiescence search keeps expanding capture moves until things settle."
+  },
+  {
+   "topic": "A* Search",
+   "difficulty": "hard",
+   "question": "A* must run on an embedded device with very little memory, and an optimal path is still required. Which choice is most suitable?",
+   "options": [
+    "IDA* (iterative deepening A*) with an admissible heuristic",
+    "Standard A* with a larger frontier",
+    "Greedy best-first search",
+    "Breadth-first search"
+   ],
+   "answer": 0,
+   "explanation": "IDA* uses depth-first iterations bounded by f-cost thresholds, keeping memory linear while preserving optimality with an admissible heuristic."
+  },
+  {
+   "topic": "Local Search",
+   "difficulty": "hard",
+   "question": "A local search problem has states with thousands of neighbours, and evaluating all of them each step is too slow. Which hill-climbing variant is most suitable?",
+   "options": [
+    "Steepest-ascent hill climbing",
+    "First-choice hill climbing, which takes the first random neighbour that is better",
+    "Exhaustive breadth-first search",
+    "Minimax search"
+   ],
+   "answer": 1,
+   "explanation": "First-choice hill climbing generates successors randomly until one improves, avoiding the cost of evaluating every neighbour."
+  },
+  {
+   "topic": "A* Search",
+   "difficulty": "hard",
+   "question": "The optimal solution cost is C* = 20. Frontier nodes have P (g=12, h=6), Q (g=15, h=8), R (g=18, h=1), T (g=9, h=10), with consistent h. Which node would Uniform-Cost Search expand before finishing but A* would not?",
+   "options": [
+    "P",
+    "R",
+    "Q",
+    "T"
+   ],
+   "answer": 2,
+   "explanation": "UCS expands every node with g < 20, which includes all four. A* expands only nodes with f = g + h < 20: P (18), R (19), T (19), but not Q (23)."
+  },
+  {
+   "topic": "A* Search",
+   "difficulty": "hard",
+   "question": "IDA* starts with threshold f-limit = h(start) = 7. During that iteration, the nodes cut off had f-values 9, 11 and 13. What is the threshold for the next iteration?",
+   "options": [
+    "11",
+    "13",
+    "8",
+    "9"
+   ],
+   "answer": 3,
+   "explanation": "IDA* sets the next threshold to the smallest f-value that exceeded the current limit, so no solution of lower cost is skipped."
+  },
+  {
+   "topic": "Local Search",
+   "difficulty": "hard",
+   "question": "Steepest-ascent hill climbing gets stuck on a ridge: a narrow crest that rises diagonally, while every single move goes downhill. What is the underlying cause?",
+   "options": [
+    "The ridge rises in a direction that no single available move follows",
+    "The temperature was lowered too quickly",
+    "The population lost its diversity",
+    "The heuristic is inadmissible"
+   ],
+   "answer": 0,
+   "explanation": "On a ridge, improvement requires combining moves, but each individual operator leads to a worse state, so the algorithm stops."
+  },
+  {
+   "topic": "Heuristics",
+   "difficulty": "hard",
+   "question": "Edges: S→A (4), S→B (5), A→B (2), B→G (3). The heuristic is h(S)=6, h(A)=4, h(B)=1, h(G)=0. It is admissible. Which edge violates the consistency condition h(n) ≤ c(n, n') + h(n')?",
+   "options": [
+    "S→A",
+    "A→B",
+    "S→B",
+    "B→G"
+   ],
+   "answer": 1,
+   "explanation": "A→B needs 4 ≤ 2 + 1 = 3, which fails. S→A: 6 ≤ 8, S→B: 6 ≤ 6 and B→G: 1 ≤ 3 all hold."
+  }
+ ]
+}

@@ -1,0 +1,655 @@
+{
+ "section": "data-structures",
+ "questions": [
+  {
+   "topic": "Tree Traversal",
+   "difficulty": "hard",
+   "question": "A binary tree has inorder D B H E A F C G and postorder D H E B F G C A. What is its preorder traversal?",
+   "options": [
+    "A B D E H C F G",
+    "A B D H E C F G",
+    "A B E D H C G F",
+    "A B D E C H F G"
+   ],
+   "answer": 0,
+   "explanation": "Postorder ends with A (root). Left inorder D B H E with postorder D H E B gives B(D, E(H, -)); right gives C(F, G). Preorder: A B D E H C F G."
+  },
+  {
+   "topic": "Tree Traversal",
+   "difficulty": "hard",
+   "question": "Which pair of traversals does NOT always determine a unique binary tree, even when all keys are distinct?",
+   "options": [
+    "Preorder and inorder",
+    "Preorder and postorder",
+    "Postorder and inorder",
+    "Level order and inorder"
+   ],
+   "answer": 1,
+   "explanation": "Without inorder, a node with a single child cannot be told apart as left or right child: e.g. root A with only child B gives the same preorder and postorder either way."
+  },
+  {
+   "topic": "Tree Traversal",
+   "difficulty": "hard",
+   "question": "A binary tree has level-order traversal 1 2 3 4 5 6 and inorder traversal 2 4 1 5 3 6. What is its postorder traversal?",
+   "options": [
+    "4 5 2 6 3 1",
+    "2 4 5 6 3 1",
+    "4 2 5 6 3 1",
+    "4 2 6 5 3 1"
+   ],
+   "answer": 2,
+   "explanation": "Root 1; left part {2, 4}: 2 comes first in level order and 4 follows 2 in inorder, so 4 is 2's right child. Right part: 3 with left 5 and right 6. Postorder: 4 2 5 6 3 1."
+  },
+  {
+   "topic": "Binary Search Trees",
+   "difficulty": "hard",
+   "question": "A BST is built by inserting 40, 20, 60, 10, 30, 50, 70, 25, 35. Node 20 is deleted by replacing it with its inorder successor. What is the preorder traversal afterwards?",
+   "options": [
+    "40 30 10 25 35 60 50 70",
+    "40 25 10 35 30 60 50 70",
+    "40 10 30 25 35 60 50 70",
+    "40 25 10 30 35 60 50 70"
+   ],
+   "answer": 3,
+   "explanation": "The successor of 20 is the minimum of its right subtree, 25 (a leaf). 25 takes 20's place, leaving 30 with only right child 35."
+  },
+  {
+   "topic": "AVL Trees",
+   "difficulty": "hard",
+   "question": "The keys 1, 2, 3, 4, 5, 6, 7 are inserted in that order into an empty AVL tree. What is the preorder traversal of the final tree?",
+   "options": [
+    "4 2 1 3 6 5 7",
+    "1 2 3 4 5 6 7",
+    "2 1 4 3 6 5 7",
+    "4 2 1 3 5 6 7"
+   ],
+   "answer": 0,
+   "explanation": "Left rotations happen at 1 (after 3), at 3 (after 5), at 2 (after 6) and at 5 (after 7), giving a perfect tree rooted at 4 with subtrees 2(1, 3) and 6(5, 7)."
+  },
+  {
+   "topic": "AVL Trees",
+   "difficulty": "hard",
+   "question": "The keys 50, 25, 75, 10, 30, 5 are inserted in that order into an empty AVL tree. Which rebalancing happens and what is the root afterwards?",
+   "options": [
+    "A single right rotation at 25; root stays 50",
+    "A single right rotation at 50; root becomes 25",
+    "A left-right double rotation at 50; root becomes 30",
+    "No rotation is needed; root stays 50"
+   ],
+   "answer": 1,
+   "explanation": "After inserting 5, node 50 has left height 2 and right height 0 (left-left case), so a single right rotation at 50 makes 25 the root with children 10(5) and 50(30, 75)."
+  },
+  {
+   "topic": "AVL Trees",
+   "difficulty": "hard",
+   "question": "Which statement about restoring balance in an AVL tree is correct?",
+   "options": [
+    "Both insertion and deletion need at most one rotation",
+    "Deletion never needs rotations, only insertion does",
+    "Insertion needs at most one single or double rotation, but deletion may need rotations at O(log n) ancestors",
+    "Insertion may need O(log n) rotations, deletion at most one"
+   ],
+   "answer": 2,
+   "explanation": "After an insertion rotation the subtree returns to its old height, stopping propagation; a deletion rotation can shorten the subtree and unbalance ancestors all the way up."
+  },
+  {
+   "topic": "AVL Trees",
+   "difficulty": "hard",
+   "question": "Counting height in edges, the minimum numbers of nodes in AVL trees of heights 0, 1, 2 and 3 are 1, 2, 4 and 7. What is the maximum possible height of an AVL tree with 20 nodes?",
+   "options": [
+    "4",
+    "6",
+    "3",
+    "5"
+   ],
+   "answer": 3,
+   "explanation": "Using N(h) = N(h-1) + N(h-2) + 1: N(4) = 12 and N(5) = 20, so 20 nodes can form an AVL tree of height 5, but height 6 would need 33."
+  },
+  {
+   "topic": "Red-Black Trees",
+   "difficulty": "hard",
+   "question": "In a red-black tree, the shortest path from the root to a leaf (not counting NIL nodes) has 5 nodes. What is the maximum number of nodes on the longest root-to-leaf path?",
+   "options": [
+    "10",
+    "5",
+    "7",
+    "15"
+   ],
+   "answer": 0,
+   "explanation": "The shortest path can be all black, so the black count is 5; the longest path alternates black and red, giving at most 2 * 5 = 10 nodes."
+  },
+  {
+   "topic": "Red-Black Trees",
+   "difficulty": "hard",
+   "question": "A system performs millions of insertions and deletions but comparatively few lookups. Why is a red-black tree usually preferred over an AVL tree here?",
+   "options": [
+    "Red-black trees have strictly smaller height than AVL trees",
+    "Red-black trees need fewer rotations per update because their balance rule is looser",
+    "Red-black trees never rotate during deletion",
+    "AVL trees cannot support deletion"
+   ],
+   "answer": 1,
+   "explanation": "Red-black fix-up uses at most 2 rotations for insertion and 3 for deletion, whereas AVL trees rebalance more often; AVL's tighter balance mainly helps lookup-heavy workloads."
+  },
+  {
+   "topic": "Heaps",
+   "difficulty": "hard",
+   "question": "The array [1, 2, 3, 4, 5, 6, 7] is converted into a max-heap with bottom-up build-heap (0-indexed). What is the resulting array?",
+   "options": [
+    "[7, 6, 5, 4, 3, 2, 1]",
+    "[7, 5, 3, 4, 2, 6, 1]",
+    "[7, 5, 6, 4, 2, 1, 3]",
+    "[7, 4, 6, 1, 2, 5, 3]"
+   ],
+   "answer": 2,
+   "explanation": "Index 2: 3 swaps with 7. Index 1: 2 swaps with 5. Index 0: 1 swaps with 7, then with 6, giving [7, 5, 6, 4, 2, 1, 3]."
+  },
+  {
+   "topic": "Heaps",
+   "difficulty": "hard",
+   "question": "A max-heap contains 15 distinct keys. In how many array positions could the smallest key be located?",
+   "options": [
+    "1",
+    "7",
+    "15",
+    "8"
+   ],
+   "answer": 3,
+   "explanation": "The minimum cannot have children (it would be smaller than them), so it must be a leaf; a 15-node complete tree has 8 leaves."
+  },
+  {
+   "topic": "Heaps",
+   "difficulty": "hard",
+   "question": "A bank must report the 10 largest transactions out of n = 10 million records arriving as a stream. What is the most efficient approach?",
+   "options": [
+    "Keep a min-heap of size 10 and replace its root when a larger value arrives: O(n log 10)",
+    "Insert all records in a max-heap, then extract 10 times: O(n log n)",
+    "Sort all records with quick sort and take the last 10: O(n log n)",
+    "Keep a max-heap of size 10 and replace its root when a larger value arrives"
+   ],
+   "answer": 0,
+   "explanation": "A size-k min-heap keeps the k largest seen so far with the smallest of them at the root for quick comparison, using O(k) memory and O(n log k) time."
+  },
+  {
+   "topic": "Heaps",
+   "difficulty": "hard",
+   "question": "Heap sort is applied to [5a, 5b, 3], where 5a and 5b have equal keys and the letters show original order. Build-heap swaps only when a child is strictly larger. What is the final sorted order?",
+   "options": [
+    "3, 5a, 5b",
+    "3, 5b, 5a",
+    "5a, 5b, 3",
+    "5b, 5a, 3"
+   ],
+   "answer": 1,
+   "explanation": "Build-heap leaves [5a, 5b, 3]. Extracting moves 5a to the end; 3 sifts below 5b; extracting moves 5b before 5a. Equal keys end up reversed, showing heap sort is unstable."
+  },
+  {
+   "topic": "Heaps",
+   "difficulty": "hard",
+   "question": "In a 0-indexed 4-ary heap (children of i at 4i+1 to 4i+4), what is the index of the parent of the node at index 22?",
+   "options": [
+    "4",
+    "6",
+    "5",
+    "3"
+   ],
+   "answer": 2,
+   "explanation": "Parent = floor((22 - 1) / 4) = floor(21 / 4) = 5; indeed the children of 5 are 21, 22, 23 and 24."
+  },
+  {
+   "topic": "B-Trees",
+   "difficulty": "hard",
+   "question": "The keys 10, 20, 30, 40, 50, 60, 70 are inserted in order into an empty B-tree of order 3 (at most 2 keys per node; an overflowing node splits and pushes its middle key up). What does the final tree look like?",
+   "options": [
+    "Root [20, 40, 60] with four leaves",
+    "Root [40] with two leaves [10, 20, 30] and [50, 60, 70]",
+    "Root [30, 60] with three leaves",
+    "Root [40], two internal nodes [20] and [60], and four leaves"
+   ],
+   "answer": 3,
+   "explanation": "Splits push 20, then 40, then 60 up; when the root [20, 40, 60] overflows it splits and 40 becomes the new root, giving 3 levels with leaves [10], [30], [50], [70]."
+  },
+  {
+   "topic": "B-Trees",
+   "difficulty": "hard",
+   "question": "What is the minimum number of keys in a B-tree of order 5 (at most 5 children, non-root nodes at least 3 children) whose height is 2 (three levels)?",
+   "options": [
+    "17",
+    "7",
+    "26",
+    "13"
+   ],
+   "answer": 0,
+   "explanation": "Root: 1 key, 2 children. Level 1: 2 nodes with 2 keys each (3 children each). Level 2: 6 leaves with 2 keys each. Total 1 + 4 + 12 = 17."
+  },
+  {
+   "topic": "B-Trees",
+   "difficulty": "hard",
+   "question": "A B+ tree index on a university's 1,000,000 student records has full nodes: each internal node has 100 children and each leaf holds 100 records. How many node reads does a single exact-match lookup need?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "20"
+   ],
+   "answer": 1,
+   "explanation": "There are 10,000 leaves, 100 nodes above them, and 1 root, so the tree has 3 levels and a lookup reads one node per level."
+  },
+  {
+   "topic": "Tries",
+   "difficulty": "hard",
+   "question": "Why would a dictionary app with 1 lakh words use a compressed trie (radix tree) instead of a plain trie?",
+   "options": [
+    "It allows searches in O(1) regardless of word length",
+    "It removes the need to store the characters of the keys",
+    "It merges chains of single-child nodes into one edge, greatly reducing the number of nodes",
+    "It keeps words in hash order for faster prefix queries"
+   ],
+   "answer": 2,
+   "explanation": "Plain tries waste memory on long non-branching chains; a radix tree labels edges with strings so those chains become single edges."
+  },
+  {
+   "topic": "Tries",
+   "difficulty": "hard",
+   "question": "The words bat, bath, bad, ban, band and cat are inserted into an empty trie. How many nodes does it have, not counting the root?",
+   "options": [
+    "17",
+    "9",
+    "12",
+    "10"
+   ],
+   "answer": 3,
+   "explanation": "Under b-a: t (then h), d, and n (then d); plus c-a-t. Nodes: b, a, t, h, d, n, d, c, a, t = 10."
+  },
+  {
+   "topic": "Graphs",
+   "difficulty": "hard",
+   "question": "A student checks for a cycle in an undirected graph like this:\nbool dfs(int u) {\n  vis[u] = true;\n  for (int v : adj[u]) {\n    if (vis[v]) return true;\n    if (dfs(v)) return true;\n  }\n  return false;\n}\nWhat goes wrong?",
+   "options": [
+    "It reports a cycle for any graph that has at least one edge, because it does not ignore the edge back to the parent",
+    "It never detects any cycle",
+    "It works correctly for all undirected graphs",
+    "It only fails for graphs with self-loops"
+   ],
+   "answer": 0,
+   "explanation": "For edge u-v, v's list contains u, which is already visited, so the code wrongly returns true; it must skip the parent vertex."
+  },
+  {
+   "topic": "Graphs",
+   "difficulty": "hard",
+   "question": "A directed graph has edges A->B, A->C, B->D, C->D. A cycle-checking DFS marks vertices with a single visited flag and reports a cycle whenever it meets an already visited vertex. What is the result and why?",
+   "options": [
+    "It correctly reports no cycle",
+    "It wrongly reports a cycle, because reaching D a second time via C is not a back edge",
+    "It correctly reports a cycle A->B->D->A",
+    "It goes into infinite recursion"
+   ],
+   "answer": 1,
+   "explanation": "D is finished before C is explored, so the edge C->D is a cross edge; correct detection needs to track vertices still on the recursion stack (grey vertices)."
+  },
+  {
+   "topic": "Graph Traversal",
+   "difficulty": "hard",
+   "question": "An undirected graph has edges S-A, S-B, A-C, B-C, C-D, B-E, E-D, D-F. What is the length (in edges) of the shortest path from S to F found by BFS?",
+   "options": [
+    "3",
+    "5",
+    "4",
+    "6"
+   ],
+   "answer": 2,
+   "explanation": "BFS levels: S (0); A, B (1); C, E (2); D (3); F (4). F is only adjacent to D."
+  },
+  {
+   "topic": "Graphs",
+   "difficulty": "hard",
+   "question": "Which of these undirected graphs is NOT bipartite?",
+   "options": [
+    "A tree with 10 vertices",
+    "A cycle of length 6",
+    "A graph with no edges",
+    "A graph containing a cycle of length 5"
+   ],
+   "answer": 3,
+   "explanation": "A graph is bipartite exactly when it has no odd-length cycle; BFS 2-colouring fails on a 5-cycle."
+  },
+  {
+   "topic": "Graph Representation",
+   "difficulty": "hard",
+   "question": "An undirected simple graph has adjacency matrix rows 0110, 1011, 1101, 0110. How many edges does it have?",
+   "options": [
+    "5",
+    "10",
+    "4",
+    "6"
+   ],
+   "answer": 0,
+   "explanation": "The sum of all entries is 2 + 3 + 3 + 2 = 10; each undirected edge appears twice, so there are 5 edges."
+  },
+  {
+   "topic": "Graph Representation",
+   "difficulty": "hard",
+   "question": "A road network has 10,000 junctions and 50,000 two-way roads. Roughly how many entries are needed for an adjacency matrix versus adjacency lists (one entry per direction)?",
+   "options": [
+    "10,000 matrix cells versus 50,000 list entries",
+    "100,000,000 matrix cells versus 100,000 list entries",
+    "100,000,000 matrix cells versus 50,000 list entries",
+    "50,000 matrix cells versus 100,000,000 list entries"
+   ],
+   "answer": 1,
+   "explanation": "A matrix needs V^2 = 10^8 cells; lists store each two-way road twice, giving 2 * 50,000 = 100,000 entries plus 10,000 heads."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "hard",
+   "question": "LSD radix sort uses quick sort (unstable) to sort by each digit instead of counting sort. What happens?",
+   "options": [
+    "The result is correct but slower",
+    "The result is correct and faster",
+    "The result may be wrong, because order fixed by lower digits can be destroyed when higher digits are equal",
+    "Radix sort becomes stable but uses more memory"
+   ],
+   "answer": 2,
+   "explanation": "Each pass must keep the order produced by earlier passes for keys with equal current digits; an unstable per-digit sort breaks that."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "hard",
+   "question": "Quick sort with Lomuto partition (pivot = last element, elements <= pivot go left) is run on an array where all n keys are equal. What is its running time?",
+   "options": [
+    "O(n log n), because the array is already sorted",
+    "O(n), because no swaps are needed",
+    "O(log n), because the pivot is always correct",
+    "O(n^2), because every partition puts all other elements on one side"
+   ],
+   "answer": 3,
+   "explanation": "Every element satisfies <= pivot, so each partition produces sizes n-1 and 0; Hoare partition or three-way partition avoids this."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "hard",
+   "question": "How can quick sort's recursion stack be limited to O(log n) even when partitions are badly unbalanced?",
+   "options": [
+    "Recurse on the smaller partition and handle the larger one with a loop",
+    "Always recurse on the larger partition first",
+    "Use the first element as pivot",
+    "Switch to bubble sort when the stack grows"
+   ],
+   "answer": 0,
+   "explanation": "Recursing only on the smaller side means each nested call handles at most half of its parent's range, bounding depth by log n."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "hard",
+   "question": "Two sorted lists of sizes 5 and 7 are merged with the standard merge procedure. What are the minimum and maximum numbers of comparisons?",
+   "options": [
+    "7 and 12",
+    "5 and 11",
+    "5 and 12",
+    "1 and 11"
+   ],
+   "answer": 1,
+   "explanation": "Best case: all 5 elements of the shorter list are smaller than the other list, giving 5 comparisons; worst case is m + n - 1 = 11."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "hard",
+   "question": "Insertion sort is run on [4, 3, 2, 10, 12, 1, 5, 6]. How many element shifts does it make?",
+   "options": [
+    "10",
+    "8",
+    "12",
+    "15"
+   ],
+   "answer": 2,
+   "explanation": "Shifts equal inversions: 4 has 3 (3, 2, 1), 3 has 2, 2 has 1, 10 has 3 (1, 5, 6), 12 has 3 (1, 5, 6); total 12."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "hard",
+   "question": "Bubble sort with an early-exit flag (stop after a pass with no swaps) is run on [6, 1, 2, 3, 4, 5]. How many passes run in total, including the final no-swap pass?",
+   "options": [
+    "1",
+    "5",
+    "6",
+    "2"
+   ],
+   "answer": 3,
+   "explanation": "Pass 1 moves 6 to the end, giving a sorted array; pass 2 makes no swaps and the algorithm stops."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "hard",
+   "question": "Selection sort (choose the first minimum found, then swap it into place) is applied to [4a, 2, 4b, 1], where 4a and 4b have equal keys. What is the final order?",
+   "options": [
+    "1, 2, 4b, 4a",
+    "1, 2, 4a, 4b",
+    "1, 4a, 2, 4b",
+    "2, 1, 4a, 4b"
+   ],
+   "answer": 0,
+   "explanation": "Pass 1 swaps 4a with 1, moving 4a behind 4b: [1, 2, 4b, 4a]. Later passes make no changes, showing selection sort is unstable."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "hard",
+   "question": "In counting sort, the final placement loop scans the input from the last element to the first, using the cumulative count array. Why?",
+   "options": [
+    "To make it run in O(n) instead of O(n + k)",
+    "To make the sort stable: equal keys are placed from the back so they keep their original order",
+    "To avoid needing an output array",
+    "To handle negative numbers"
+   ],
+   "answer": 1,
+   "explanation": "Cumulative counts give the last slot for each key, so filling from the end of the input keeps equal keys in their original relative order."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "hard",
+   "question": "LSD radix sort is applied to 13-digit CNIC numbers, but instead of base 10 it uses base 1000 (three decimal digits per pass). How many passes are needed?",
+   "options": [
+    "13",
+    "4",
+    "5",
+    "3"
+   ],
+   "answer": 2,
+   "explanation": "Thirteen decimal digits split into groups of 3 needs ceil(13 / 3) = 5 passes."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "hard",
+   "question": "What is the minimum number of comparisons that any comparison-based algorithm needs in the worst case to sort 4 distinct elements?",
+   "options": [
+    "4",
+    "6",
+    "24",
+    "5"
+   ],
+   "answer": 3,
+   "explanation": "There are 4! = 24 possible orders and each comparison has two outcomes, so at least ceil(log2 24) = 5 comparisons are needed (and 5 is achievable)."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "hard",
+   "question": "Production sort routines often switch from quick sort or merge sort to insertion sort for subarrays smaller than about 16 elements. Why?",
+   "options": [
+    "Insertion sort has very low overhead and runs fast on small inputs, beating the recursive algorithms there",
+    "Insertion sort has a better asymptotic complexity than O(n log n)",
+    "Quick sort cannot handle arrays with fewer than 16 elements",
+    "Insertion sort uses less memory than an array of 16 elements"
+   ],
+   "answer": 0,
+   "explanation": "For small n the constant factors and recursion cost dominate; insertion sort's simple inner loop is faster even though it is O(n^2) in theory."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "hard",
+   "question": "An e-commerce company must sort a 50 GB order log on a server with 4 GB of RAM. Which approach is most suitable?",
+   "options": [
+    "Load all data and run in-memory quick sort",
+    "External merge sort: sort chunks that fit in memory, write them as runs, then k-way merge the runs",
+    "Heap sort the file in place on disk element by element",
+    "Counting sort on the order IDs"
+   ],
+   "answer": 1,
+   "explanation": "External merge sort reads and writes data sequentially in large blocks, which keeps disk I/O manageable when data exceeds memory."
+  },
+  {
+   "topic": "Searching",
+   "difficulty": "hard",
+   "question": "Binary search computes mid = (low + high) / 2 using 32-bit ints. Why does it fail for very large arrays, and what is the fix?",
+   "options": [
+    "mid may round the wrong way; use mid = (low + high + 1) / 2",
+    "high may become negative; use unsigned high only",
+    "low + high can overflow; use mid = low + (high - low) / 2",
+    "The loop never ends; use while (low < high)"
+   ],
+   "answer": 2,
+   "explanation": "When low + high exceeds the int range the sum wraps to a negative number; computing the offset first keeps every value in range."
+  },
+  {
+   "topic": "Searching",
+   "difficulty": "hard",
+   "question": "What happens when this function searches for x = 3 in a = [1, 3] (n = 2)?\nint lo = 0, hi = n - 1;\nwhile (lo < hi) {\n  int mid = (lo + hi) / 2;\n  if (a[mid] < x) lo = mid;\n  else hi = mid - 1;\n}",
+   "options": [
+    "It returns index 1 correctly",
+    "It returns index 0",
+    "It reads outside the array",
+    "It loops forever, because lo = 0, hi = 1 gives mid = 0 and lo never changes"
+   ],
+   "answer": 3,
+   "explanation": "mid = 0 and a[0] = 1 < 3, so lo = mid = 0 again; the range never shrinks. lo = mid + 1 is the fix."
+  },
+  {
+   "topic": "Searching",
+   "difficulty": "hard",
+   "question": "Interpolation search looks for 64 in [2, 4, 8, 16, 32, 64, 128, 256] (indices 0 to 7). Which index does it probe first, using integer division?",
+   "options": [
+    "1",
+    "5",
+    "3",
+    "0"
+   ],
+   "answer": 0,
+   "explanation": "pos = 0 + (64 - 2) * (7 - 0) / (256 - 2) = 434 / 254 = 1. On exponentially growing data the estimate is poor, so interpolation search can degrade to O(n)."
+  },
+  {
+   "topic": "Searching",
+   "difficulty": "hard",
+   "question": "A static list of 1,000,000 sorted records is searched 50,000 times a day. What is the best evaluation of linear versus binary search here?",
+   "options": [
+    "Linear search, because it avoids the cost of sorting",
+    "Binary search: about 20 comparisons per lookup instead of up to 1,000,000",
+    "Linear search, because binary search needs a linked list",
+    "Both are equal because the data is static"
+   ],
+   "answer": 1,
+   "explanation": "The data is already sorted, so binary search costs about log2(10^6), roughly 20 comparisons per query, a huge saving over linear scans."
+  },
+  {
+   "topic": "Binary Trees",
+   "difficulty": "hard",
+   "question": "A binary tree has 20 leaves and 15 nodes with exactly one child. How many nodes does it have in total?",
+   "options": [
+    "35",
+    "55",
+    "54",
+    "50"
+   ],
+   "answer": 2,
+   "explanation": "In any binary tree, nodes with two children = leaves - 1 = 19, so total = 20 + 15 + 19 = 54."
+  },
+  {
+   "topic": "Binary Trees",
+   "difficulty": "hard",
+   "question": "A binary tree with 40 nodes is stored using left and right child pointers. How many of its child pointers are NULL?",
+   "options": [
+    "40",
+    "39",
+    "80",
+    "41"
+   ],
+   "answer": 3,
+   "explanation": "There are 2 * 40 = 80 pointers and 39 of them point to nodes (one per non-root node), leaving 80 - 39 = 41 NULL pointers."
+  },
+  {
+   "topic": "Binary Trees",
+   "difficulty": "hard",
+   "question": "How many structurally different binary trees can be formed with 4 nodes?",
+   "options": [
+    "14",
+    "5",
+    "24",
+    "16"
+   ],
+   "answer": 0,
+   "explanation": "The number of binary tree shapes with n nodes is the Catalan number C4 = 14."
+  },
+  {
+   "topic": "Binary Search Trees",
+   "difficulty": "hard",
+   "question": "A BST has postorder traversal 5 15 10 25 35 30 20. What is its preorder traversal?",
+   "options": [
+    "20 10 15 5 30 35 25",
+    "20 10 5 15 30 25 35",
+    "5 10 15 20 25 30 35",
+    "20 30 25 35 10 5 15"
+   ],
+   "answer": 1,
+   "explanation": "The root is 20 (last). Keys below 20 form left subtree 10(5, 15) and keys above form right subtree 30(25, 35)."
+  },
+  {
+   "topic": "Binary Search Trees",
+   "difficulty": "hard",
+   "question": "A function checks whether a binary tree is a BST by testing only node->left->key < node->key < node->right->key at every node. Which tree does it wrongly accept?",
+   "options": [
+    "Root 10 with left child 5 and right child 20",
+    "Root 10 with left child 12 and right child 20",
+    "Root 10 with left child 5 and right child 20, where 5 has right child 15",
+    "Root 10 with only a right child 5"
+   ],
+   "answer": 2,
+   "explanation": "Each local test passes, but 15 lies in 10's left subtree while being greater than 10. A correct check passes min/max bounds down the tree."
+  },
+  {
+   "topic": "Binary Search Trees",
+   "difficulty": "hard",
+   "question": "You must answer 'k-th smallest key' queries on a balanced BST that is updated often. What is the most efficient design?",
+   "options": [
+    "Do a full inorder traversal per query: O(log n)",
+    "Copy the keys into an array after every update: O(1) per update",
+    "Keep a separate max-heap of all keys: O(1) per query",
+    "Store subtree sizes in each node and walk down choosing a side: O(log n) per query"
+   ],
+   "answer": 3,
+   "explanation": "With subtree sizes, compare k to the left subtree's size at each node and go left or right, which costs O(height) = O(log n) and sizes are easy to maintain during updates."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "hard",
+   "question": "A student portal must sort about 30 records per request. The sort must be stable, use O(1) extra memory, and be very fast when the records are already nearly sorted. Which algorithm best meets all three needs?",
+   "options": [
+    "Insertion sort",
+    "Selection sort",
+    "Heap sort",
+    "Merge sort"
+   ],
+   "answer": 0,
+   "explanation": "Insertion sort is stable, in-place and runs in near-linear time on nearly sorted input; selection and heap sort are unstable and merge sort needs O(n) extra space."
+  },
+  {
+   "topic": "Graphs",
+   "difficulty": "hard",
+   "question": "This code counts components of an undirected graph with vertices 0 to 6 and edges 0-1, 2-3, 3-4, 4-2, 5-6:\nint count = 0;\nfor (int v = 0; v < 7; v++)\n  if (!vis[v]) { dfs(v); count++; }\nWhat is count, and which component contains a cycle?",
+   "options": [
+    "4; the component {5, 6}",
+    "3; the component {2, 3, 4}",
+    "3; the component {0, 1}",
+    "2; the component {2, 3, 4}"
+   ],
+   "answer": 1,
+   "explanation": "dfs is started from 0, 2 and 5, giving components {0, 1}, {2, 3, 4} and {5, 6}; only {2, 3, 4} has as many edges as vertices, forming the cycle 2-3-4-2."
+  }
+ ]
+}

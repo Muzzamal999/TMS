@@ -1,0 +1,473 @@
+{
+ "section": "software-requirements-engineering",
+ "questions": [
+  {
+   "topic": "Validation",
+   "difficulty": "easy",
+   "question": "What does requirements validation check?",
+   "options": [
+    "That the servers have enough capacity",
+    "That the database is normalised",
+    "That the code compiles without errors",
+    "That the documented requirements reflect what stakeholders actually need"
+   ],
+   "answer": 3,
+   "explanation": "Validation asks whether these are the right requirements; problems found here are cheapest to fix."
+  },
+  {
+   "topic": "Traceability",
+   "difficulty": "easy",
+   "question": "Forward traceability links each requirement to:",
+   "options": [
+    "The stakeholders who originally requested it",
+    "The project budget lines",
+    "The design elements, code and test cases that implement and verify it",
+    "Earlier versions of the requirement"
+   ],
+   "answer": 2,
+   "explanation": "Forward traceability goes downstream from requirements to later artefacts; backward traceability goes from artefacts to their sources."
+  },
+  {
+   "topic": "Prioritization",
+   "difficulty": "easy",
+   "question": "In the Kano model, what is a basic (must-be) attribute?",
+   "options": [
+    "A feature whose satisfaction grows linearly with performance",
+    "A feature users take for granted, whose absence causes strong dissatisfaction",
+    "A feature that delights users unexpectedly",
+    "A feature users do not care about"
+   ],
+   "answer": 1,
+   "explanation": "Must-be features, such as secure login in a banking app, do not increase satisfaction when present but cause dissatisfaction when missing."
+  },
+  {
+   "topic": "Change management",
+   "difficulty": "easy",
+   "question": "What is requirements volatility?",
+   "options": [
+    "The rate at which requirements are added, changed or deleted over time",
+    "The number of stakeholders on a project",
+    "The speed of the system's response",
+    "The ambiguity of individual requirements"
+   ],
+   "answer": 0,
+   "explanation": "High volatility means the requirements change often, which affects estimates, design stability and cost."
+  },
+  {
+   "topic": "Change management",
+   "difficulty": "easy",
+   "question": "What is the role of a Change Control Board (CCB)?",
+   "options": [
+    "To interview end users during elicitation",
+    "To write all test cases for the system",
+    "To evaluate proposed changes to baselined requirements and decide whether to approve them",
+    "To deploy code to production"
+   ],
+   "answer": 2,
+   "explanation": "The CCB reviews change requests and their impact, then approves, rejects or defers them."
+  },
+  {
+   "topic": "Elicitation",
+   "difficulty": "easy",
+   "question": "Which elicitation technique has a group freely generate many ideas without criticism, and evaluates them later?",
+   "options": [
+    "Document analysis",
+    "Questionnaire",
+    "Observation",
+    "Brainstorming"
+   ],
+   "answer": 3,
+   "explanation": "Brainstorming separates idea generation from evaluation to encourage creative input."
+  },
+  {
+   "topic": "SRS quality",
+   "difficulty": "easy",
+   "question": "In SRS documents, which keyword conventionally marks a mandatory requirement?",
+   "options": [
+    "shall",
+    "might",
+    "could",
+    "may"
+   ],
+   "answer": 0,
+   "explanation": "'Shall' indicates a binding requirement; 'may' and similar words mark optional or desirable features."
+  },
+  {
+   "topic": "Requirement types",
+   "difficulty": "easy",
+   "question": "'Reduce student admission processing time by 40% within one year' is best classified as a:",
+   "options": [
+    "System requirement",
+    "Business requirement",
+    "Design constraint",
+    "Test case"
+   ],
+   "answer": 1,
+   "explanation": "It states a high-level organisational objective that the system should support, not a specific system behaviour."
+  },
+  {
+   "topic": "Use cases",
+   "difficulty": "easy",
+   "question": "In relation to a use case, what is a scenario?",
+   "options": [
+    "One specific path through the use case, such as a successful order or a failed payment",
+    "The list of non-functional requirements",
+    "A diagram showing all actors",
+    "The database schema used by the use case"
+   ],
+   "answer": 0,
+   "explanation": "A use case is a collection of related scenarios; each scenario is one concrete sequence of steps and outcomes."
+  },
+  {
+   "topic": "Elicitation",
+   "difficulty": "easy",
+   "question": "Analysts study existing forms, manuals, reports and regulations to gather requirements. Which technique is this?",
+   "options": [
+    "Prototyping",
+    "Document analysis",
+    "Brainstorming",
+    "Role playing"
+   ],
+   "answer": 1,
+   "explanation": "Document analysis extracts requirements from existing written material, which is especially useful when replacing a current system."
+  },
+  {
+   "topic": "SRS structure",
+   "difficulty": "easy",
+   "question": "Why does an SRS include a glossary?",
+   "options": [
+    "To list the project's budget",
+    "To store the source code",
+    "To record test results",
+    "To define domain terms and acronyms so all readers interpret them the same way"
+   ],
+   "answer": 3,
+   "explanation": "A glossary removes ambiguity by giving one agreed meaning to terms such as 'semester', 'challan' or 'credit hour'."
+  },
+  {
+   "topic": "Stakeholders",
+   "difficulty": "easy",
+   "question": "Which of the following is an indirect stakeholder of a university's online fee-payment system?",
+   "options": [
+    "The accounts clerk who reconciles payments daily",
+    "A student paying fees",
+    "The partner bank whose payment gateway the system uses",
+    "The admin who manages fee structures"
+   ],
+   "answer": 2,
+   "explanation": "The bank does not use the application's screens but is affected by it and constrains it, so it is an indirect stakeholder."
+  },
+  {
+   "topic": "Modelling",
+   "difficulty": "medium",
+   "question": "The context diagram shows the system receiving 'Application Form' and producing 'Admission Letter'. The level-1 DFD also shows an output flow 'SMS Alert' to the Applicant, which is missing from the context diagram. What is the problem?",
+   "options": [
+    "The level-1 DFD has too many processes",
+    "External entities cannot receive outputs",
+    "A data store is missing",
+    "The DFDs are not balanced: flows at the boundary must match between levels"
+   ],
+   "answer": 3,
+   "explanation": "Balancing requires that the inputs and outputs of a parent process match those of its child diagram."
+  },
+  {
+   "topic": "Modelling",
+   "difficulty": "medium",
+   "question": "Which data flow is NOT allowed in a standard DFD?",
+   "options": [
+    "Data flowing from a process to a data store",
+    "Data flowing directly from one data store to another",
+    "Data flowing from an external entity to a process",
+    "Data flowing from a process to another process"
+   ],
+   "answer": 1,
+   "explanation": "Data cannot move between stores without a process to move or transform it."
+  },
+  {
+   "topic": "Modelling",
+   "difficulty": "medium",
+   "question": "In an ER model, each student enrolls in many courses and each course has many students, and the grade belongs to a particular student-course pair. How should this be modelled?",
+   "options": [
+    "Use a many-to-many relationship turned into an associative entity Enrollment that holds the grade",
+    "Store the grade in the Student entity",
+    "Use a one-to-one relationship between Student and Course",
+    "Store the grade in the Course entity"
+   ],
+   "answer": 0,
+   "explanation": "The grade depends on both student and course, so it belongs to the relationship, which is implemented as an associative entity or table."
+  },
+  {
+   "topic": "Modelling",
+   "difficulty": "medium",
+   "question": "An order may be cancelled only before it is shipped. The order state machine has states Placed, Paid, Shipped and Delivered. From which states should the 'cancel' transition be allowed?",
+   "options": [
+    "Only Delivered",
+    "Shipped and Delivered",
+    "Placed and Paid",
+    "All four states"
+   ],
+   "answer": 2,
+   "explanation": "Cancellation is valid only before shipment, so the transition must leave only from Placed and Paid."
+  },
+  {
+   "topic": "Traceability",
+   "difficulty": "medium",
+   "question": "A traceability matrix covers 10 requirements and 25 test cases. Requirements R3 and R7 have no linked test cases. What is the requirements test coverage?",
+   "options": [
+    "92%",
+    "40%",
+    "80%",
+    "20%"
+   ],
+   "answer": 2,
+   "explanation": "Eight of the ten requirements are covered by at least one test: 8/10 = 80%."
+  },
+  {
+   "topic": "Prioritization",
+   "difficulty": "medium",
+   "question": "A banking app must show the State Bank-mandated tax deduction on every transaction receipt to stay compliant. In MoSCoW, how should this be classified?",
+   "options": [
+    "Must have",
+    "Could have",
+    "Won't have this time",
+    "Should have"
+   ],
+   "answer": 0,
+   "explanation": "Legal or regulatory compliance features are non-negotiable for release, so they are Must-haves."
+  },
+  {
+   "topic": "Prioritization",
+   "difficulty": "medium",
+   "question": "University students did not expect, but are thrilled by, an automatic WhatsApp reminder three days before a fee deadline. In the Kano model, this is a:",
+   "options": [
+    "Indifferent feature",
+    "Attractive (delighter) feature",
+    "Must-be (basic) feature",
+    "Reverse feature"
+   ],
+   "answer": 1,
+   "explanation": "Attractive features raise satisfaction when present but cause no dissatisfaction when absent, because users do not expect them."
+  },
+  {
+   "topic": "Validation",
+   "difficulty": "medium",
+   "question": "In a requirements review, each reviewer reads the SRS from a specific role's viewpoint, such as tester, designer or end user, using role-specific questions. What is this technique called?",
+   "options": [
+    "Walkthrough by the author",
+    "Ad hoc reading",
+    "Pair programming",
+    "Perspective-based reading"
+   ],
+   "answer": 3,
+   "explanation": "Perspective-based reading gives each reviewer a focused viewpoint, which improves defect detection and reduces overlap between reviewers."
+  },
+  {
+   "topic": "Change management",
+   "difficulty": "medium",
+   "question": "A project baselined 120 requirements. During design, 18 requirements were added, modified or deleted. What is the requirements volatility for that phase?",
+   "options": [
+    "15%",
+    "18%",
+    "85%",
+    "12%"
+   ],
+   "answer": 0,
+   "explanation": "Volatility = changes / baseline = 18/120 = 15%."
+  },
+  {
+   "topic": "Stakeholders",
+   "difficulty": "medium",
+   "question": "On a power/interest grid, a stakeholder has high power but low interest in the project's details, for example a vice-chancellor. What is the recommended strategy?",
+   "options": [
+    "Keep informed",
+    "Monitor with minimal effort",
+    "Manage closely",
+    "Keep satisfied"
+   ],
+   "answer": 3,
+   "explanation": "High-power, low-interest stakeholders should be kept satisfied so they do not block the project, without overloading them with details."
+  },
+  {
+   "topic": "SRS structure",
+   "difficulty": "medium",
+   "question": "In the IEEE 830 SRS outline, where are the detailed functional requirements placed?",
+   "options": [
+    "Section 1, Introduction",
+    "Section 3, Specific Requirements",
+    "Section 2, Overall Description",
+    "The appendices"
+   ],
+   "answer": 1,
+   "explanation": "Section 3 contains the detailed functional, interface, performance and other specific requirements; Section 2 gives the general context."
+  },
+  {
+   "topic": "Use cases",
+   "difficulty": "medium",
+   "question": "In the 'Change Password' use case, the condition 'The user is logged in' must be true before the use case starts. What is it?",
+   "options": [
+    "A postcondition",
+    "A trigger",
+    "A precondition",
+    "An extension point"
+   ],
+   "answer": 2,
+   "explanation": "Preconditions must hold before a use case starts; postconditions describe the state after it completes."
+  },
+  {
+   "topic": "Modelling",
+   "difficulty": "hard",
+   "question": "In a DFD, the process 'Compute GPA' receives only the data flow 'Student Name' but outputs 'GPA'. What kind of error is this?",
+   "options": [
+    "Black hole: a process with inputs but no outputs",
+    "Miracle: a process with outputs but no inputs",
+    "Gray hole: the inputs are insufficient to produce the output",
+    "Unbalanced context diagram"
+   ],
+   "answer": 2,
+   "explanation": "The process has both inputs and outputs, but a name alone cannot yield a GPA; it would need marks and credit hours."
+  },
+  {
+   "topic": "Modelling",
+   "difficulty": "hard",
+   "question": "In an HR ER model, a Dependent (an employee's child) is identified only by its name together with the employee's ID, and cannot exist without the employee. How should Dependent be modelled?",
+   "options": [
+    "As a multivalued attribute of Department",
+    "As a weak entity with an identifying relationship to Employee and a partial key 'name'",
+    "As a strong entity with its own surrogate primary key only",
+    "As a subclass of Employee"
+   ],
+   "answer": 1,
+   "explanation": "A weak entity depends on its owner for identification; its key combines the owner's key with a partial key."
+  },
+  {
+   "topic": "Modelling",
+   "difficulty": "hard",
+   "question": "A helpdesk ticket state machine has the transitions New to Assigned, Assigned to Resolved, Resolved to Closed, Resolved to Reopened, and Reopened to Assigned. Which sequence is valid?",
+   "options": [
+    "New, Resolved, Closed",
+    "New, Assigned, Resolved, Closed, Reopened",
+    "New, Assigned, Closed",
+    "New, Assigned, Resolved, Reopened, Assigned, Resolved, Closed"
+   ],
+   "answer": 3,
+   "explanation": "Every step of that sequence uses a defined transition; the others need New to Resolved, Closed to Reopened or Assigned to Closed, which do not exist."
+  },
+  {
+   "topic": "Stakeholders",
+   "difficulty": "hard",
+   "question": "An exam management system was built after interviewing only students and faculty. At rollout it was rejected because its result format did not meet the higher education regulator's reporting rules. What is the root cause?",
+   "options": [
+    "A key stakeholder (the regulator) was not identified during stakeholder analysis",
+    "The system had too many use cases",
+    "The developers wrote poor code",
+    "Too many students were interviewed"
+   ],
+   "answer": 0,
+   "explanation": "Missing a stakeholder means its requirements are never elicited; regulators and similar indirect stakeholders are easy to overlook."
+  },
+  {
+   "topic": "Prioritization",
+   "difficulty": "hard",
+   "question": "In a MoSCoW plan, 85% of the release effort is marked 'Must have'. What is the main risk?",
+   "options": [
+    "There is almost no contingency, so any slippage threatens the release and the categories lose their meaning; Musts should usually be about 60% of effort",
+    "There is no risk; more Musts means clearer priorities",
+    "The Could-haves will certainly all be delivered",
+    "Must-haves cannot be tested"
+   ],
+   "answer": 0,
+   "explanation": "MoSCoW relies on lower-priority items acting as a buffer; when nearly everything is a Must, prioritisation gives no protection."
+  },
+  {
+   "topic": "Quality attributes",
+   "difficulty": "hard",
+   "question": "A payment API adds end-to-end encryption, signature verification and multi-hop fraud checks on every request. Which pair of quality attributes is most directly in tension?",
+   "options": [
+    "Usability and testability",
+    "Reusability and interoperability",
+    "Security and performance",
+    "Portability and maintainability"
+   ],
+   "answer": 2,
+   "explanation": "The extra cryptographic and validation work improves security but adds processing time and latency."
+  },
+  {
+   "topic": "Validation",
+   "difficulty": "hard",
+   "question": "During an SRS inspection the requirement 'The system shall support up to 1,000 users' is flagged. What is the most important issue to resolve?",
+   "options": [
+    "Whether the number should be written as 'one thousand'",
+    "Whether the requirement belongs in the glossary",
+    "Whether the word 'shall' is correct",
+    "Whether 1,000 means registered accounts or concurrent active users, and under what response-time conditions"
+   ],
+   "answer": 3,
+   "explanation": "Registered versus concurrent users imply very different architectures; without that and a performance target the requirement cannot be tested."
+  },
+  {
+   "topic": "SRS quality",
+   "difficulty": "hard",
+   "question": "Requirement: 'Students with outstanding dues of more than Rs. 5,000 shall not be allowed to register, unless they have an approved deferment.' Which case must be ALLOWED to register?",
+   "options": [
+    "Dues of Rs. 5,001 with no deferment",
+    "Dues of exactly Rs. 5,000 with no deferment",
+    "Dues of Rs. 12,500 with no deferment",
+    "Dues of Rs. 8,000 with no deferment"
+   ],
+   "answer": 1,
+   "explanation": "Only dues strictly greater than Rs. 5,000 block registration, so exactly Rs. 5,000 is allowed; this boundary should be confirmed with stakeholders."
+  },
+  {
+   "topic": "Requirements documentation",
+   "difficulty": "hard",
+   "question": "A bank is outsourcing a regulated core system to an offshore vendor under a fixed-price contract. Which requirements approach is most appropriate?",
+   "options": [
+    "Only short user stories written on cards with no further detail",
+    "Verbal agreements in weekly calls",
+    "A detailed SRS with fully specified use cases and acceptance criteria, under formal change control",
+    "Letting the vendor decide requirements after delivery"
+   ],
+   "answer": 2,
+   "explanation": "Contracts, regulators and distance need precise, verifiable and controlled documentation; lightweight stories rely on close collaboration that is missing here."
+  },
+  {
+   "topic": "Traceability",
+   "difficulty": "hard",
+   "question": "A traceability matrix shows requirement R9 with no linked test case and test case T12 linked to no requirement. What are the correct conclusions?",
+   "options": [
+    "R9 should be deleted and T12 kept as is",
+    "Both are acceptable as long as other tests pass",
+    "T12 automatically covers R9",
+    "R9 may go unverified, and T12 either tests undocumented functionality or is missing a link; both need follow-up"
+   ],
+   "answer": 3,
+   "explanation": "Uncovered requirements are verification gaps; orphan tests point to missing requirements, gold plating or broken links."
+  },
+  {
+   "topic": "Modelling",
+   "difficulty": "hard",
+   "question": "Which element should NOT appear on a context (level-0) diagram of a university admission system?",
+   "options": [
+    "The data flow 'Admission Decision' to the Applicant",
+    "The internal data store 'Applicant DB'",
+    "The external entity 'Applicant'",
+    "The external entity 'Partner Bank'"
+   ],
+   "answer": 1,
+   "explanation": "Context diagrams show only the single system process, external entities and boundary flows; internal stores appear in lower-level DFDs."
+  },
+  {
+   "topic": "Change management",
+   "difficulty": "hard",
+   "question": "A project started with 150 baselined requirements. By delivery, 60 new requirements had been added and none removed, mostly through informal requests. What scope growth does this represent, and what does it suggest?",
+   "options": [
+    "40% growth, suggesting scope creep and weak change control",
+    "60% growth, which is normal for any project",
+    "40% growth, which proves the original elicitation was complete",
+    "29% growth, suggesting good change control"
+   ],
+   "answer": 0,
+   "explanation": "Growth = 60/150 = 40%. Large uncontrolled additions point to scope creep that a formal change process should manage."
+  }
+ ]
+}

@@ -1,0 +1,655 @@
+{
+ "section": "artificial-intelligence",
+ "questions": [
+  {
+   "topic": "Entailment",
+   "difficulty": "hard",
+   "question": "A knowledge base contains P → Q, Q → R and ¬R. Which sentence is entailed by it?",
+   "options": [
+    "¬P",
+    "P ∨ R",
+    "Q",
+    "P ∧ ¬Q"
+   ],
+   "answer": 0,
+   "explanation": "From ¬R and Q → R we get ¬Q, and from ¬Q and P → Q we get ¬P; the other options are false in the KB's only model."
+  },
+  {
+   "topic": "Resolution",
+   "difficulty": "hard",
+   "question": "Using resolution on the clauses {¬A ∨ B, ¬B ∨ C, A, ¬C}, what is the minimum number of resolution steps needed to derive the empty clause?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "explanation": "All four clauses are needed, and each step merges two clauses, so 3 steps (e.g., A with ¬A∨B gives B, then C, then the empty clause)."
+  },
+  {
+   "topic": "CNF",
+   "difficulty": "hard",
+   "question": "Converting the negated implication ¬(P → (Q ∨ R)) into conjunctive normal form gives:",
+   "options": [
+    "¬P ∨ Q ∨ R",
+    "P ∧ (¬Q ∨ ¬R)",
+    "P ∧ ¬Q ∧ ¬R",
+    "¬P ∧ Q ∧ R"
+   ],
+   "answer": 2,
+   "explanation": "¬(¬P ∨ Q ∨ R) by De Morgan becomes P ∧ ¬Q ∧ ¬R, three unit clauses."
+  },
+  {
+   "topic": "Satisfiability",
+   "difficulty": "hard",
+   "question": "Which set of clauses is unsatisfiable?",
+   "options": [
+    "{P ∨ Q, ¬P ∨ Q, P ∨ ¬Q}",
+    "{P, ¬P ∨ Q, ¬Q ∨ R}",
+    "{¬P ∨ ¬Q, P ∨ Q}",
+    "{P ∨ Q, ¬P ∨ Q, P ∨ ¬Q, ¬P ∨ ¬Q}"
+   ],
+   "answer": 3,
+   "explanation": "Each of the four clauses rules out one of the four assignments of P and Q, so no model remains."
+  },
+  {
+   "topic": "Truth Tables",
+   "difficulty": "hard",
+   "question": "How many of the 8 assignments to P, Q, R satisfy (P → Q) ∧ (Q → R)?",
+   "options": [
+    "4",
+    "5",
+    "3",
+    "6"
+   ],
+   "answer": 0,
+   "explanation": "Truth values must not decrease from P to Q to R: FFF, FFT, FTT and TTT are the only models."
+  },
+  {
+   "topic": "Inference Rules",
+   "difficulty": "hard",
+   "question": "Which of the following argument forms is NOT valid?",
+   "options": [
+    "From P → Q and ¬Q, conclude ¬P",
+    "From P → Q and Q, conclude P",
+    "From P → Q and Q → R, conclude P → R",
+    "From P ∨ Q and ¬P, conclude Q"
+   ],
+   "answer": 1,
+   "explanation": "Concluding P from Q is the fallacy of affirming the consequent: P = false, Q = true makes the premises true and the conclusion false."
+  },
+  {
+   "topic": "First-Order Logic",
+   "difficulty": "hard",
+   "question": "Which sentence is equivalent to ¬∃x ∀y Likes(x, y)?",
+   "options": [
+    "∃x ∀y ¬Likes(x, y)",
+    "∀x ∀y ¬Likes(x, y)",
+    "∀x ∃y ¬Likes(x, y)",
+    "∃x ∃y ¬Likes(x, y)"
+   ],
+   "answer": 2,
+   "explanation": "Pushing negation inward flips each quantifier: ¬∃x becomes ∀x¬ and ¬∀y becomes ∃y¬."
+  },
+  {
+   "topic": "First-Order Logic",
+   "difficulty": "hard",
+   "question": "Compare S1: ∀x ∃y Loves(x, y) and S2: ∃y ∀x Loves(x, y). Which statement is correct?",
+   "options": [
+    "S1 and S2 are logically equivalent",
+    "S1 entails S2, but S2 does not entail S1",
+    "Neither sentence entails the other",
+    "S2 entails S1, but S1 does not entail S2"
+   ],
+   "answer": 3,
+   "explanation": "If one person is loved by everyone (S2), then everyone loves someone (S1); but everyone loving someone does not mean they all love the same person."
+  },
+  {
+   "topic": "First-Order Logic",
+   "difficulty": "hard",
+   "question": "Why is ∃x (Student(x) → Smart(x)) a poor translation of 'Some student is smart'?",
+   "options": [
+    "It is true whenever there is any non-student, even if no student is smart",
+    "It requires every object to be a student",
+    "It is false whenever there is a smart student",
+    "It cannot be written in first-order logic"
+   ],
+   "answer": 0,
+   "explanation": "For a non-student x the implication is vacuously true, so the sentence is satisfied trivially; ∃x (Student(x) ∧ Smart(x)) is correct."
+  },
+  {
+   "topic": "FOL Inference",
+   "difficulty": "hard",
+   "question": "Rule: Parent(x, y) ∧ Parent(y, z) → Grandparent(x, z). Facts: Parent(Ali, Bilal), Parent(Bilal, Sana), Parent(Bilal, Omar), Parent(Sana, Zara). How many Grandparent facts does forward chaining derive?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "explanation": "Grandparent(Ali, Sana), Grandparent(Ali, Omar) and Grandparent(Bilal, Zara)."
+  },
+  {
+   "topic": "FOL Inference",
+   "difficulty": "hard",
+   "question": "When converting ∀x ∃y Loves(x, y) to clause form, what does Skolemization produce?",
+   "options": [
+    "∀x Loves(x, C), where C is a new constant",
+    "∃y Loves(y, y)",
+    "∀x Loves(x, F(x)), where F is a new Skolem function",
+    "∀x ∀y Loves(x, y)"
+   ],
+   "answer": 2,
+   "explanation": "Because y lies inside the scope of ∀x, the chosen y may depend on x, so it becomes a function of x, not a single constant."
+  },
+  {
+   "topic": "Backward Chaining",
+   "difficulty": "hard",
+   "question": "Given this Prolog program:\nparent(ali, sara).\nparent(sara, hina).\nparent(sara, umar).\ngrand(X, Z) :- parent(X, Y), parent(Y, Z).\nWhat is the first answer to the query ?- grand(ali, W).",
+   "options": [
+    "W = umar",
+    "W = sara",
+    "false",
+    "W = hina"
+   ],
+   "answer": 3,
+   "explanation": "Prolog binds Y = sara from the first fact, then tries parent(sara, Z) in order; the first match is hina."
+  },
+  {
+   "topic": "Forward and Backward Chaining",
+   "difficulty": "hard",
+   "question": "A telecom intrusion monitor receives a stream of log events and must raise every alert that follows from them. A helpdesk system must answer 'Is user X allowed to access server Y?'. Which strategies fit best?",
+   "options": [
+    "Forward chaining for the monitor, backward chaining for the helpdesk",
+    "Backward chaining for the monitor, forward chaining for the helpdesk",
+    "Backward chaining for both",
+    "Forward chaining for both"
+   ],
+   "answer": 0,
+   "explanation": "New data should trigger all consequences (data-driven), while a specific yes/no query is best answered by working back from the goal."
+  },
+  {
+   "topic": "Semantic Networks",
+   "difficulty": "hard",
+   "question": "A semantic network says Quakers are typically pacifists and Republicans are typically not pacifists. Nixon IS-A Quaker and IS-A Republican. What problem does this show?",
+   "options": [
+    "The network contains a cycle, so inference never stops",
+    "Multiple inheritance gives conflicting default values with no rule to choose between them",
+    "Pacifist cannot be stored as a node property",
+    "Inheritance only works for single-parent hierarchies, so Nixon has no properties"
+   ],
+   "answer": 1,
+   "explanation": "With two parents giving opposite defaults, plain inheritance is ambiguous; extra priority or specificity rules are needed."
+  },
+  {
+   "topic": "Bayes Rule",
+   "difficulty": "hard",
+   "question": "A disease affects 2% of people. A test has 95% sensitivity and a 10% false positive rate. A patient tests positive twice on independent tests. What is the probability the patient has the disease?",
+   "options": [
+    "About 0.16",
+    "About 0.95",
+    "About 0.65",
+    "About 0.90"
+   ],
+   "answer": 2,
+   "explanation": "After one positive: 0.019/0.117 ≈ 0.162. Using that as the prior again: 0.154/(0.154 + 0.084) ≈ 0.65."
+  },
+  {
+   "topic": "Bayes Rule",
+   "difficulty": "hard",
+   "question": "Machines M1, M2 and M3 produce 50%, 30% and 20% of a factory's output, with defect rates 1%, 2% and 3%. A randomly chosen item is defective. What is the probability it came from M1?",
+   "options": [
+    "0.50",
+    "About 0.35",
+    "0.01",
+    "About 0.29"
+   ],
+   "answer": 3,
+   "explanation": "P(defect) = 0.005 + 0.006 + 0.006 = 0.017, so P(M1|defect) = 0.005/0.017 ≈ 0.29."
+  },
+  {
+   "topic": "Naive Bayes",
+   "difficulty": "hard",
+   "question": "For predicting Pass/Fail, P(Pass) = 0.6. P(HighAttendance | Pass) = 0.8, P(HighAttendance | Fail) = 0.3, P(AssignmentsDone | Pass) = 0.7, P(AssignmentsDone | Fail) = 0.4. With Naive Bayes, what is P(Pass) for a student with high attendance who did the assignments?",
+   "options": [
+    "0.875",
+    "0.336",
+    "0.600",
+    "0.750"
+   ],
+   "answer": 0,
+   "explanation": "Pass: 0.6 × 0.8 × 0.7 = 0.336. Fail: 0.4 × 0.3 × 0.4 = 0.048. 0.336 / 0.384 = 0.875."
+  },
+  {
+   "topic": "Bayesian Networks",
+   "difficulty": "hard",
+   "question": "In the network Burglary → Alarm ← Earthquake, which statement is correct?",
+   "options": [
+    "Burglary and Earthquake are always dependent",
+    "Burglary and Earthquake are independent, but they become dependent once Alarm is observed",
+    "Burglary and Earthquake become independent once Alarm is observed",
+    "Observing Alarm makes Burglary certain"
+   ],
+   "answer": 1,
+   "explanation": "In a collider (v-structure), observing the common effect couples its causes: this is 'explaining away'."
+  },
+  {
+   "topic": "Bayesian Networks",
+   "difficulty": "hard",
+   "question": "In the network Cloudy → Rain, P(Cloudy) = 0.5, P(Rain | Cloudy) = 0.8 and P(Rain | ¬Cloudy) = 0.1. Given that it rained, what is P(Cloudy | Rain)?",
+   "options": [
+    "0.80",
+    "0.45",
+    "About 0.89",
+    "0.50"
+   ],
+   "answer": 2,
+   "explanation": "P(Rain) = 0.4 + 0.05 = 0.45, so P(Cloudy|Rain) = 0.4 / 0.45 ≈ 0.89."
+  },
+  {
+   "topic": "Bayesian Networks",
+   "difficulty": "hard",
+   "question": "For 10 Boolean variables, the full joint table needs 2^10 − 1 = 1023 numbers. If a Bayesian network gives each node at most 2 parents, what is the most numbers its CPTs need?",
+   "options": [
+    "20",
+    "100",
+    "1023",
+    "40"
+   ],
+   "answer": 3,
+   "explanation": "A Boolean node with 2 Boolean parents needs 2^2 = 4 numbers, so 10 nodes need at most 10 × 4 = 40."
+  },
+  {
+   "topic": "Decision Trees",
+   "difficulty": "hard",
+   "question": "A node has 4 Yes and 4 No examples. Attribute A splits it into [3 Yes, 1 No] and [1 Yes, 3 No]. Attribute B splits it into [4 Yes, 2 No] and [0 Yes, 2 No]. Which attribute does ID3 choose?",
+   "options": [
+    "B, with information gain ≈ 0.31",
+    "A, with information gain ≈ 0.19",
+    "A, with information gain ≈ 0.81",
+    "Either, because both gains are equal"
+   ],
+   "answer": 0,
+   "explanation": "Gain(A) = 1 − 0.811 ≈ 0.19. Gain(B) = 1 − (6/8)(0.918) − 0 ≈ 0.31, so B is chosen."
+  },
+  {
+   "topic": "Decision Trees",
+   "difficulty": "hard",
+   "question": "A dataset includes a StudentID attribute with a unique value per row. Why will plain information gain favour it, and what is a common remedy?",
+   "options": [
+    "It has no missing values; remove all other attributes",
+    "It splits the data into pure single-example leaves; gain ratio penalizes attributes with many values",
+    "It is numeric; convert it to text",
+    "It has low entropy; use Gini impurity instead, which ignores it"
+   ],
+   "answer": 1,
+   "explanation": "Each child is pure, giving maximum gain but no generalization; C4.5's gain ratio divides by split information to correct this."
+  },
+  {
+   "topic": "k-Means",
+   "difficulty": "hard",
+   "question": "One-dimensional points 2, 4, 10, 12, 20 are clustered with k-means (k = 2), starting with centroids 2 and 20. Where do the centroids end up after convergence?",
+   "options": [
+    "3 and 14",
+    "2 and 20",
+    "About 5.33 and 16",
+    "4 and 16"
+   ],
+   "answer": 2,
+   "explanation": "Iteration 1: {2, 4, 10} and {12, 20}, giving centroids 5.33 and 16. Reassigning gives the same clusters, so it stops."
+  },
+  {
+   "topic": "k-Means",
+   "difficulty": "hard",
+   "question": "The data forms two concentric rings: an inner circle of points and an outer ring around it. Why does k-means with k = 2 fail to separate them?",
+   "options": [
+    "k-means needs labelled data",
+    "k-means cannot handle two-dimensional data",
+    "k-means always puts the same number of points in each cluster",
+    "k-means assigns points to the nearest centroid, so it can only produce convex, roughly spherical clusters"
+   ],
+   "answer": 3,
+   "explanation": "Nearest-centroid boundaries are straight lines, so non-convex ring shapes need methods like DBSCAN or spectral clustering."
+  },
+  {
+   "topic": "k-Nearest Neighbours",
+   "difficulty": "hard",
+   "question": "A k-NN classifier is trained on 1,000 examples, 700 of which are class A. What happens if k is set to 1,000?",
+   "options": [
+    "Every query is predicted as class A, the majority class",
+    "The classifier becomes a perfect memorizer with zero training error",
+    "Every query is predicted as the class of its single closest point",
+    "The classifier refuses to predict because k is too large"
+   ],
+   "answer": 0,
+   "explanation": "With k equal to the training size, every query sees all points, so the vote always goes to the majority class: extreme underfitting."
+  },
+  {
+   "topic": "Overfitting",
+   "difficulty": "hard",
+   "question": "A model has 30% training error and 32% validation error, while the target is 5%. What is the diagnosis and the best next step?",
+   "options": [
+    "High variance (overfitting); add stronger regularization",
+    "High bias (underfitting); use a more expressive model or better features",
+    "Data leakage; remove the validation set",
+    "The model is fine; deploy it"
+   ],
+   "answer": 1,
+   "explanation": "Training and validation errors are close but both high, so the model is too simple; more regularization would make it worse."
+  },
+  {
+   "topic": "Data Leakage",
+   "difficulty": "hard",
+   "question": "A telecom churn model reaches 99% validation accuracy. One input feature is 'disconnection_date', which is only filled in after a customer leaves. What is the problem?",
+   "options": [
+    "Underfitting caused by too few features",
+    "Class imbalance caused by too many churners",
+    "Target leakage: the feature reveals the label and will not be available at prediction time",
+    "Vanishing gradients in the model"
+   ],
+   "answer": 2,
+   "explanation": "A feature recorded after the outcome encodes the answer, giving very high validation scores that collapse in real use."
+  },
+  {
+   "topic": "Evaluation Metrics",
+   "difficulty": "hard",
+   "question": "A fraud model's probability threshold is lowered from 0.5 to 0.2. What is the most likely effect?",
+   "options": [
+    "Precision rises and recall falls",
+    "Both precision and recall rise",
+    "Neither metric changes, only accuracy changes",
+    "Recall rises and precision falls, because more cases are flagged as fraud"
+   ],
+   "answer": 3,
+   "explanation": "A lower threshold flags more cases, catching more true frauds but also more false alarms."
+  },
+  {
+   "topic": "Evaluation Metrics",
+   "difficulty": "hard",
+   "question": "Out of 1,000 bank transactions, 20 are fraud. A model flags 50 transactions, of which 15 are actually fraud. Which set of metrics is correct?",
+   "options": [
+    "Precision 0.30, recall 0.75, F1 ≈ 0.43, accuracy 96%",
+    "Precision 0.75, recall 0.30, F1 ≈ 0.43, accuracy 96%",
+    "Precision 0.30, recall 0.75, F1 ≈ 0.53, accuracy 98.5%",
+    "Precision 0.30, recall 0.15, F1 ≈ 0.20, accuracy 95%"
+   ],
+   "answer": 0,
+   "explanation": "TP = 15, FP = 35, FN = 5, TN = 945. P = 15/50, R = 15/20, F1 = 0.45/1.05 ≈ 0.43, accuracy = 960/1000."
+  },
+  {
+   "topic": "Evaluation Metrics",
+   "difficulty": "hard",
+   "question": "A two-class model has F1 = 0.95 on class A (900 test samples) and F1 = 0.40 on class B (100 test samples). What are its macro-F1 and weighted-F1?",
+   "options": [
+    "Macro 0.895, weighted 0.675",
+    "Macro 0.675, weighted 0.895",
+    "Macro 0.675, weighted 0.675",
+    "Macro 0.95, weighted 0.40"
+   ],
+   "answer": 1,
+   "explanation": "Macro averages equally: (0.95 + 0.40)/2. Weighted uses support: 0.9 × 0.95 + 0.1 × 0.40 = 0.895."
+  },
+  {
+   "topic": "Perceptron",
+   "difficulty": "hard",
+   "question": "A perceptron outputs 1 if w1·x1 + w2·x2 + b ≥ 0, else 0. Which setting implements logical AND on binary inputs?",
+   "options": [
+    "w = [1, 1], b = −0.5",
+    "w = [1, 1], b = 0.5",
+    "w = [1, 1], b = −1.5",
+    "w = [1, −1], b = −0.5"
+   ],
+   "answer": 2,
+   "explanation": "With b = −1.5 only (1,1) gives a non-negative sum (0.5); b = −0.5 gives OR, and b = 0.5 fires even for (0,0)."
+  },
+  {
+   "topic": "Neural Networks",
+   "difficulty": "hard",
+   "question": "A network uses step units (output 1 if input ≥ 0). h1 = step(x1 + x2 − 0.5), h2 = step(x1 + x2 − 1.5), y = step(h1 − h2 − 0.5). What are the outputs y for inputs (0,0), (0,1), (1,0), (1,1)?",
+   "options": [
+    "0, 1, 1, 1",
+    "1, 0, 0, 1",
+    "0, 0, 0, 1",
+    "0, 1, 1, 0"
+   ],
+   "answer": 3,
+   "explanation": "h1 is OR and h2 is AND; y fires when OR is true and AND is false, which is XOR."
+  },
+  {
+   "topic": "Gradient Descent",
+   "difficulty": "hard",
+   "question": "The loss is L(w) = (w − 3)². Starting at w = 5 with learning rate 0.1, what is w after one gradient descent step?",
+   "options": [
+    "4.6",
+    "4.2",
+    "5.4",
+    "4.8"
+   ],
+   "answer": 0,
+   "explanation": "dL/dw = 2(w − 3) = 4, so w = 5 − 0.1 × 4 = 4.6."
+  },
+  {
+   "topic": "Backpropagation",
+   "difficulty": "hard",
+   "question": "A single sigmoid neuron has output a = 0.8, target t = 1, input x = 2 and loss L = ½(a − t)². What is dL/dw for the weight on x?",
+   "options": [
+    "−0.4",
+    "−0.064",
+    "0.064",
+    "−0.032"
+   ],
+   "answer": 1,
+   "explanation": "dL/dw = (a − t)·a(1 − a)·x = (−0.2)(0.16)(2) = −0.064."
+  },
+  {
+   "topic": "Neural Networks",
+   "difficulty": "hard",
+   "question": "During training, the loss jumps up and down wildly and sometimes becomes NaN, although the code and data are correct. What is the most likely cause?",
+   "options": [
+    "The learning rate is too low",
+    "The validation set is too large",
+    "The learning rate is too high, so updates overshoot the minimum",
+    "The network has too few training epochs"
+   ],
+   "answer": 2,
+   "explanation": "Large steps overshoot and can diverge; reducing the learning rate usually stabilizes training."
+  },
+  {
+   "topic": "Overfitting",
+   "difficulty": "hard",
+   "question": "Training loss keeps falling for 30 epochs, while validation loss is lowest at epoch 12 and rises after that. With early stopping, which model should be kept?",
+   "options": [
+    "The checkpoint from epoch 30",
+    "The checkpoint from epoch 1",
+    "The average of all 30 checkpoints",
+    "The checkpoint from epoch 12"
+   ],
+   "answer": 3,
+   "explanation": "Validation loss rising while training loss falls signals overfitting; early stopping keeps the weights with the best validation loss."
+  },
+  {
+   "topic": "Language Models",
+   "difficulty": "hard",
+   "question": "A bigram model is trained on: '<s> I like AI </s>', '<s> I like ML </s>', '<s> you like AI </s>'. Using maximum-likelihood estimates, what is P('<s> I like AI </s>')?",
+   "options": [
+    "4/9",
+    "2/3",
+    "1/3",
+    "2/9"
+   ],
+   "answer": 0,
+   "explanation": "P(I|<s>) = 2/3, P(like|I) = 1, P(AI|like) = 2/3, P(</s>|AI) = 1; the product is 4/9."
+  },
+  {
+   "topic": "NLP Basics",
+   "difficulty": "hard",
+   "question": "In a corpus of 500 news articles, the word 'the' appears in every article. Using IDF = log(N/df), what TF-IDF weight does 'the' get in any article, and why is this useful?",
+   "options": [
+    "Very high, because it is the most frequent word",
+    "0, because a word found in every document does not help tell documents apart",
+    "1, because every word gets the same IDF",
+    "Undefined, because log(1) cannot be computed"
+   ],
+   "answer": 1,
+   "explanation": "IDF = log(500/500) = log 1 = 0, so the TF-IDF weight is 0 whatever the term frequency."
+  },
+  {
+   "topic": "NLP Basics",
+   "difficulty": "hard",
+   "question": "What is the Levenshtein edit distance between 'sunday' and 'saturday', where insertions, deletions and substitutions each cost 1?",
+   "options": [
+    "2",
+    "4",
+    "3",
+    "5"
+   ],
+   "answer": 2,
+   "explanation": "Insert 'a' and 't' after 's' (2 edits) and substitute 'n' with 'r' (1 edit), and no shorter sequence exists."
+  },
+  {
+   "topic": "Transformers",
+   "difficulty": "hard",
+   "question": "In standard transformer self-attention, the attention score matrix grows with sequence length n. If the context length is doubled, the attention computation grows by about:",
+   "options": [
+    "2 times",
+    "8 times",
+    "It stays the same",
+    "4 times"
+   ],
+   "answer": 3,
+   "explanation": "Every token attends to every other token, so the cost is O(n²); doubling n multiplies it by 4."
+  },
+  {
+   "topic": "Generative AI",
+   "difficulty": "hard",
+   "question": "A small Pakistani startup wants an LLM to sort customer complaints into 5 categories. It has only 20 labelled examples and no GPUs. What is the most suitable approach?",
+   "options": [
+    "Few-shot prompting with a handful of labelled examples in the prompt",
+    "Training a new LLM from scratch",
+    "Full fine-tuning of a large model on the 20 examples",
+    "Unsupervised k-means on the raw complaint text, then using the cluster numbers as categories"
+   ],
+   "answer": 0,
+   "explanation": "Few-shot prompting uses the model's existing abilities with no training compute; 20 examples are far too few for pre-training or reliable fine-tuning."
+  },
+  {
+   "topic": "Generative AI",
+   "difficulty": "hard",
+   "question": "A model's next-token probabilities at temperature 1 are [0.5, 0.3, 0.2]. What are they at temperature 0.5?",
+   "options": [
+    "[0.5, 0.3, 0.2]",
+    "About [0.66, 0.24, 0.11]",
+    "About [0.41, 0.32, 0.27]",
+    "About [0.71, 0.29, 0.00]"
+   ],
+   "answer": 1,
+   "explanation": "Dividing logits by T = 0.5 squares each probability before renormalizing: 0.25, 0.09, 0.04 over 0.38."
+  },
+  {
+   "topic": "Generative AI",
+   "difficulty": "hard",
+   "question": "An LLM-based assistant often gets large-number arithmetic wrong, such as multiplying two 9-digit invoice amounts. What is the most reliable fix?",
+   "options": [
+    "Raise the temperature so it tries more answers",
+    "Ask the model to answer more briefly",
+    "Let the model call a calculator or code-execution tool and use its result",
+    "Add more stop words to the prompt"
+   ],
+   "answer": 2,
+   "explanation": "Token-by-token prediction is unreliable for exact arithmetic; tool use hands the exact computation to a deterministic program."
+  },
+  {
+   "topic": "Embeddings",
+   "difficulty": "hard",
+   "question": "A query embedding is q = [1, 2, 0]. Which document embedding is most similar by cosine similarity?",
+   "options": [
+    "d2 = [1, 0, 0]",
+    "d3 = [0, 2, 2]",
+    "d4 = [3, 1, 1]",
+    "d1 = [2, 3, 1]"
+   ],
+   "answer": 3,
+   "explanation": "Cosines are about 0.96 for d1, 0.45 for d2, 0.63 for d3 and 0.67 for d4."
+  },
+  {
+   "topic": "AI Ethics",
+   "difficulty": "hard",
+   "question": "A hiring model shortlists 60 of 100 male applicants and 30 of 100 female applicants. Using the four-fifths (80%) rule for disparate impact, what is the conclusion?",
+   "options": [
+    "The ratio is 0.5, below 0.8, which signals possible adverse impact against women",
+    "The ratio is 2.0, so the model favours women",
+    "The ratio is 0.5, which passes because it is above 0.3",
+    "There is no concern because both groups had 100 applicants"
+   ],
+   "answer": 0,
+   "explanation": "Selection rates are 0.30 and 0.60; 0.30/0.60 = 0.5 is well below the 0.8 guideline."
+  },
+  {
+   "topic": "AI Ethics",
+   "difficulty": "hard",
+   "question": "A face recognition system trained mostly on light-skinned faces has much higher error rates for darker-skinned users. Which response best addresses the root cause?",
+   "options": [
+    "Raise the overall accuracy target and retrain on the same data",
+    "Collect more representative training data and report accuracy separately for each subgroup",
+    "Hide the error rates from users",
+    "Lower the match threshold for all users equally"
+   ],
+   "answer": 1,
+   "explanation": "This is representation bias; diverse data plus disaggregated evaluation targets the cause instead of hiding it."
+  },
+  {
+   "topic": "AI Ethics",
+   "difficulty": "hard",
+   "question": "A telecom wants to fine-tune a language model on customer chat logs that contain names, CNIC numbers and phone numbers. Which step is most important before training?",
+   "options": [
+    "Increase the number of training epochs",
+    "Translate all chats into English",
+    "Detect and remove or anonymize personal data, and check that customers' consent covers this use",
+    "Train only on the longest chats"
+   ],
+   "answer": 2,
+   "explanation": "Models can memorize and reproduce personal data, so PII removal and lawful use of the data are essential."
+  },
+  {
+   "topic": "Logistic Regression",
+   "difficulty": "hard",
+   "question": "A logistic regression model has w = [2, −1] and b = −4, and predicts class 1 when w·x + b > 0. Which point is classified as class 1?",
+   "options": [
+    "(1, 1)",
+    "(2, 2)",
+    "(0, 0)",
+    "(3, 1)"
+   ],
+   "answer": 3,
+   "explanation": "Scores: (3,1) → 6 − 1 − 4 = 1 > 0; (1,1) → −3; (2,2) → −2; (0,0) → −4."
+  },
+  {
+   "topic": "Reinforcement Learning",
+   "difficulty": "hard",
+   "question": "In Q-learning, Q(s, a) = 5, the reward is 2, γ = 0.9, max over a' of Q(s', a') = 10 and α = 0.5. What is the updated Q(s, a)?",
+   "options": [
+    "8",
+    "11",
+    "6.5",
+    "7"
+   ],
+   "answer": 0,
+   "explanation": "Target = 2 + 0.9 × 10 = 11. Q ← 5 + 0.5 × (11 − 5) = 8."
+  },
+  {
+   "topic": "Machine Learning Types",
+   "difficulty": "hard",
+   "question": "A Pakistani e-commerce firm has millions of product reviews but only 2,000 labelled with sentiment. Which approach makes the best use of this data?",
+   "options": [
+    "Throw away the unlabelled reviews and train only on 2,000",
+    "Semi-supervised or self-supervised pre-training on all reviews, then fine-tuning on the 2,000 labelled ones",
+    "Use k-means and treat cluster 1 as positive and cluster 2 as negative",
+    "Copy the 2,000 labelled reviews many times to enlarge the training set"
+   ],
+   "answer": 1,
+   "explanation": "Learning representations from abundant unlabelled text and then fine-tuning on few labels usually beats either alone."
+  }
+ ]
+}

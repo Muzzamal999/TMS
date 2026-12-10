@@ -1,0 +1,655 @@
+{
+ "section": "programming-fundamentals",
+ "questions": [
+  {
+   "topic": "Problem solving",
+   "difficulty": "easy",
+   "question": "In the standard problem-solving process for programming, which step should come first?",
+   "options": [
+    "Understanding and analyzing the problem",
+    "Writing the source code",
+    "Testing the program with sample data",
+    "Writing the user documentation"
+   ],
+   "answer": 0,
+   "explanation": "You must first understand the problem (inputs, outputs, constraints) before designing an algorithm or writing code."
+  },
+  {
+   "topic": "Problem solving",
+   "difficulty": "easy",
+   "question": "Which property of an algorithm requires that every step be precisely stated and have only one interpretation?",
+   "options": [
+    "Finiteness",
+    "Definiteness",
+    "Generality",
+    "Effectiveness"
+   ],
+   "answer": 1,
+   "explanation": "Definiteness means each instruction is clear and unambiguous, so it can be carried out in exactly one way."
+  },
+  {
+   "topic": "Problem solving",
+   "difficulty": "easy",
+   "question": "In a flowchart, which symbol is used to represent an input or output operation such as 'Read marks' or 'Print result'?",
+   "options": [
+    "Rectangle",
+    "Diamond",
+    "Parallelogram",
+    "Oval"
+   ],
+   "answer": 2,
+   "explanation": "A parallelogram denotes input/output; rectangles are processes, diamonds are decisions and ovals are terminals."
+  },
+  {
+   "topic": "Problem solving",
+   "difficulty": "easy",
+   "question": "Which flowchart symbol marks the Start and End points of an algorithm?",
+   "options": [
+    "Rectangle (process)",
+    "Parallelogram (input/output)",
+    "Circle (connector)",
+    "Oval (terminal)"
+   ],
+   "answer": 3,
+   "explanation": "The terminal symbol, drawn as an oval or rounded rectangle, marks where the flowchart begins and ends."
+  },
+  {
+   "topic": "Problem solving",
+   "difficulty": "easy",
+   "question": "Which statement best describes pseudocode?",
+   "options": [
+    "An informal, language-independent description of an algorithm's steps",
+    "Machine code produced by the compiler",
+    "A diagram made of standard geometric symbols",
+    "Code that compiles in any programming language"
+   ],
+   "answer": 0,
+   "explanation": "Pseudocode describes algorithm logic in structured plain language without following the syntax of a real language."
+  },
+  {
+   "topic": "Problem solving",
+   "difficulty": "easy",
+   "question": "In a flowchart, a rectangle containing 'total = total + price' represents:",
+   "options": [
+    "A decision step",
+    "A process (computation or assignment) step",
+    "An input step",
+    "A connector to another page"
+   ],
+   "answer": 1,
+   "explanation": "Rectangles represent processing steps such as calculations and assignments."
+  },
+  {
+   "topic": "Data types",
+   "difficulty": "easy",
+   "question": "In C++, how many bytes does a variable of type char occupy?",
+   "options": [
+    "2",
+    "4",
+    "1",
+    "8"
+   ],
+   "answer": 2,
+   "explanation": "The C++ standard defines sizeof(char) as exactly 1 byte."
+  },
+  {
+   "topic": "Data types",
+   "difficulty": "easy",
+   "question": "What is the range of an 8-bit signed integer stored in two's complement form?",
+   "options": [
+    "-127 to 127",
+    "0 to 255",
+    "-128 to 128",
+    "-128 to 127"
+   ],
+   "answer": 3,
+   "explanation": "An n-bit two's complement integer ranges from -2^(n-1) to 2^(n-1) - 1, which is -128 to 127 for 8 bits."
+  },
+  {
+   "topic": "Data types",
+   "difficulty": "easy",
+   "question": "What is the range of a 16-bit unsigned integer?",
+   "options": [
+    "0 to 65535",
+    "0 to 65536",
+    "-32768 to 32767",
+    "0 to 32767"
+   ],
+   "answer": 0,
+   "explanation": "An n-bit unsigned integer holds 0 to 2^n - 1, and 2^16 - 1 = 65535."
+  },
+  {
+   "topic": "Data types",
+   "difficulty": "easy",
+   "question": "A university portal must store a student's CGPA such as 3.67. Which C++ data type is the most suitable?",
+   "options": [
+    "int",
+    "double",
+    "char",
+    "bool"
+   ],
+   "answer": 1,
+   "explanation": "CGPA has a fractional part, so a floating-point type such as double is needed; int would drop the decimals."
+  },
+  {
+   "topic": "Data types",
+   "difficulty": "easy",
+   "question": "What does this C++ statement print?\ncout << true << \" \" << false;",
+   "options": [
+    "true false",
+    "T F",
+    "1 0",
+    "0 1"
+   ],
+   "answer": 2,
+   "explanation": "By default cout prints bool values as 1 and 0 unless the boolalpha manipulator is used."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "easy",
+   "question": "In Python 3, what is the value of 7 / 2?",
+   "options": [
+    "3",
+    "3.0",
+    "4",
+    "3.5"
+   ],
+   "answer": 3,
+   "explanation": "In Python 3 the / operator always performs true division and returns a float, so 7 / 2 is 3.5."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "easy",
+   "question": "In Python 3, what is the value of 17 // 5?",
+   "options": [
+    "3",
+    "3.4",
+    "2",
+    "4"
+   ],
+   "answer": 0,
+   "explanation": "The // operator performs floor division; 17 / 5 = 3.4 and its floor is 3."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "easy",
+   "question": "Among the C++ operators +, *, = and ==, which has the highest precedence?",
+   "options": [
+    "+",
+    "*",
+    "==",
+    "="
+   ],
+   "answer": 1,
+   "explanation": "Multiplicative operators bind tighter than additive ones, which bind tighter than equality, and assignment is lowest."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "easy",
+   "question": "In C++, after executing int a, b; a = b = 5; what are the values of a and b?",
+   "options": [
+    "a is undefined and b = 5",
+    "a = 5 and b is undefined",
+    "a = 5 and b = 5",
+    "Compile error: chained assignment is not allowed"
+   ],
+   "answer": 2,
+   "explanation": "Assignment is right-associative, so b = 5 is evaluated first and its result 5 is then assigned to a."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "easy",
+   "question": "Which of the following C++ expressions causes a compile-time error?",
+   "options": [
+    "7 % 2",
+    "7 / 2.0",
+    "fmod(7.5, 2)",
+    "7.5 % 2"
+   ],
+   "answer": 3,
+   "explanation": "The % operator in C++ requires integer operands; fmod from <cmath> is used for floating-point remainders."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "easy",
+   "question": "In C++, what is the value of 9 / 4 * 4 + 9 % 4?",
+   "options": [
+    "9",
+    "10",
+    "8",
+    "11"
+   ],
+   "answer": 0,
+   "explanation": "9 / 4 is 2 (integer division), 2 * 4 = 8, and 9 % 4 = 1, so the result is 9; in general (a/b)*b + a%b equals a."
+  },
+  {
+   "topic": "Type conversion",
+   "difficulty": "easy",
+   "question": "In C++, what value does (int)3.99 produce?",
+   "options": [
+    "4",
+    "3",
+    "3.99",
+    "0"
+   ],
+   "answer": 1,
+   "explanation": "Converting a floating-point value to int truncates the fractional part toward zero, giving 3."
+  },
+  {
+   "topic": "Type conversion",
+   "difficulty": "easy",
+   "question": "In C++, if an int is added to a double, what is the type of the result?",
+   "options": [
+    "int",
+    "float",
+    "double",
+    "long"
+   ],
+   "answer": 2,
+   "explanation": "Usual arithmetic conversions promote the int to double, so the result is a double."
+  },
+  {
+   "topic": "Type conversion",
+   "difficulty": "easy",
+   "question": "Which C++ cast is intended for ordinary, well-defined conversions such as double to int?",
+   "options": [
+    "reinterpret_cast",
+    "const_cast",
+    "dynamic_cast",
+    "static_cast"
+   ],
+   "answer": 3,
+   "explanation": "static_cast performs compile-time checked standard conversions; the others are for bit reinterpretation, constness or polymorphic types."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "easy",
+   "question": "What are the values of x and y after this C++ code?\nint x = 5;\nint y = ++x;",
+   "options": [
+    "x = 6, y = 6",
+    "x = 6, y = 5",
+    "x = 5, y = 6",
+    "x = 5, y = 5"
+   ],
+   "answer": 0,
+   "explanation": "Prefix ++ increments x first and then yields the new value, so both become 6."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "easy",
+   "question": "What are the values of a and b after this C++ code?\nint a = 10;\nint b = a--;",
+   "options": [
+    "a = 9, b = 9",
+    "a = 9, b = 10",
+    "a = 10, b = 9",
+    "a = 10, b = 10"
+   ],
+   "answer": 1,
+   "explanation": "Postfix -- yields the old value (10) to b and then decrements a to 9."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "easy",
+   "question": "What does this C++ statement print?\ncout << !(5 > 3);",
+   "options": [
+    "1",
+    "-1",
+    "0",
+    "false3"
+   ],
+   "answer": 2,
+   "explanation": "5 > 3 is true, the logical NOT makes it false, and cout prints false as 0."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "easy",
+   "question": "Which C++ operator yields true only when both of its operands are true?",
+   "options": [
+    "||",
+    "!",
+    "^",
+    "&&"
+   ],
+   "answer": 3,
+   "explanation": "Logical AND (&&) is true only if both operands are true."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "easy",
+   "question": "In C++, what is the value of 5 & 3?",
+   "options": [
+    "1",
+    "7",
+    "8",
+    "15"
+   ],
+   "answer": 0,
+   "explanation": "In binary 101 & 011 = 001, so the bitwise AND is 1."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "easy",
+   "question": "In C++, what is the value of 6 | 1?",
+   "options": [
+    "6",
+    "7",
+    "1",
+    "5"
+   ],
+   "answer": 1,
+   "explanation": "In binary 110 | 001 = 111, which is 7."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "easy",
+   "question": "In C++, what is the value of 1 << 4?",
+   "options": [
+    "4",
+    "5",
+    "16",
+    "8"
+   ],
+   "answer": 2,
+   "explanation": "Shifting left by 4 bits multiplies by 2^4, so 1 << 4 is 16."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "easy",
+   "question": "In C++, what is the value of 20 >> 2?",
+   "options": [
+    "10",
+    "80",
+    "18",
+    "5"
+   ],
+   "answer": 3,
+   "explanation": "Shifting right by 2 bits divides a non-negative value by 4, so 20 >> 2 is 5."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "easy",
+   "question": "On a two's complement system, what is the value of ~0 for a C++ int?",
+   "options": [
+    "-1",
+    "0",
+    "1",
+    "2147483647"
+   ],
+   "answer": 0,
+   "explanation": "~0 flips all bits to 1, and an all-ones pattern represents -1 in two's complement."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "easy",
+   "question": "In C++, what is the value of 9 ^ 9?",
+   "options": [
+    "81",
+    "0",
+    "18",
+    "1"
+   ],
+   "answer": 1,
+   "explanation": "^ is bitwise XOR, not exponentiation; any value XORed with itself is 0."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "easy",
+   "question": "In the C++ expression (A || B), when is B NOT evaluated?",
+   "options": [
+    "When A is false",
+    "When B has no side effects",
+    "When A is true",
+    "B is always evaluated"
+   ],
+   "answer": 2,
+   "explanation": "|| short-circuits: if A is already true the whole expression is true, so B is skipped."
+  },
+  {
+   "topic": "Control flow",
+   "difficulty": "easy",
+   "question": "In C++, when an else could belong to more than one if (the 'dangling else'), which if does it match?",
+   "options": [
+    "The outermost if",
+    "The first if in the function",
+    "It is a compile error",
+    "The nearest preceding unmatched if"
+   ],
+   "answer": 3,
+   "explanation": "C++ pairs an else with the closest previous if that does not yet have an else, regardless of indentation."
+  },
+  {
+   "topic": "Control flow",
+   "difficulty": "easy",
+   "question": "What is the main purpose of break inside a case of a C++ switch statement?",
+   "options": [
+    "To exit the switch and prevent fall-through to the next case",
+    "To restart the switch from the first case",
+    "To skip to the default case",
+    "To terminate the whole program"
+   ],
+   "answer": 0,
+   "explanation": "Without break, execution falls through into the following case labels; break leaves the switch."
+  },
+  {
+   "topic": "Control flow",
+   "difficulty": "easy",
+   "question": "Which of the following cannot be used as a case label in a C++ switch statement?",
+   "options": [
+    "'A'",
+    "2.5",
+    "7",
+    "An enum constant such as RED"
+   ],
+   "answer": 1,
+   "explanation": "Case labels must be constant integral (or enumeration) expressions; floating-point values are not allowed."
+  },
+  {
+   "topic": "Control flow",
+   "difficulty": "easy",
+   "question": "In a C++ switch statement, when are the statements under default executed?",
+   "options": [
+    "Always, after the matching case",
+    "Only when the expression is zero",
+    "When no case label matches the switch expression",
+    "Only when it is written as the first label"
+   ],
+   "answer": 2,
+   "explanation": "default runs when none of the case values equal the controlling expression."
+  },
+  {
+   "topic": "Control flow",
+   "difficulty": "easy",
+   "question": "What does this C++ code print?\nint x = 5;\nif (x = 0)\n    cout << \"A\";\nelse\n    cout << \"B\";",
+   "options": [
+    "A",
+    "AB",
+    "Compile error",
+    "B"
+   ],
+   "answer": 3,
+   "explanation": "x = 0 is an assignment, not a comparison; it stores 0 and the condition value 0 is false, so the else branch runs."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "easy",
+   "question": "In the loop for (int i = 0; i < 10; i++), when is i++ executed?",
+   "options": [
+    "After each execution of the loop body, before the condition is checked again",
+    "Before the first condition check",
+    "Before each execution of the body",
+    "Only once, when the loop ends"
+   ],
+   "answer": 0,
+   "explanation": "The update expression runs at the end of each iteration, then the condition is tested again."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "easy",
+   "question": "Which C++ loops are entry-controlled (the condition is checked before the body runs)?",
+   "options": [
+    "do-while only",
+    "for and while",
+    "while and do-while",
+    "for and do-while"
+   ],
+   "answer": 1,
+   "explanation": "for and while test the condition first; do-while is exit-controlled and runs its body at least once."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "easy",
+   "question": "How many times does the body of this loop execute?\nfor (int i = 1; i <= 10; i += 2)\n    cout << i;",
+   "options": [
+    "10",
+    "6",
+    "5",
+    "4"
+   ],
+   "answer": 2,
+   "explanation": "i takes the values 1, 3, 5, 7 and 9, so the body runs 5 times."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "easy",
+   "question": "What does a break statement do when executed inside a loop in C++?",
+   "options": [
+    "Terminates all enclosing loops",
+    "Skips to the next iteration",
+    "Ends the program",
+    "Immediately terminates the innermost enclosing loop"
+   ],
+   "answer": 3,
+   "explanation": "break exits only the innermost loop (or switch) that contains it."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "easy",
+   "question": "What does a continue statement do inside a C++ loop?",
+   "options": [
+    "Skips the rest of the current iteration and proceeds to the next one",
+    "Exits the loop permanently",
+    "Restarts the loop from its first iteration",
+    "Pauses the loop until input is given"
+   ],
+   "answer": 0,
+   "explanation": "continue jumps to the loop's next iteration (the update step in a for loop) without running the remaining body statements."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "easy",
+   "question": "Which of these C++ loop headers creates an infinite loop?",
+   "options": [
+    "for (int i = 0; i < 3; i++)",
+    "for (;;)",
+    "while (0)",
+    "for (int i = 5; i > 0; i--)"
+   ],
+   "answer": 1,
+   "explanation": "A for loop with an empty condition treats the condition as true, so it never stops unless break or return is used."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "easy",
+   "question": "An outer loop runs 3 times and, for each outer iteration, an inner loop runs 4 times. How many times does the inner loop body execute in total?",
+   "options": [
+    "7",
+    "4",
+    "12",
+    "3"
+   ],
+   "answer": 2,
+   "explanation": "For nested loops with independent counts, the inner body runs outer x inner = 3 x 4 = 12 times."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "easy",
+   "question": "In Python, what is list(range(2, 10, 3))?",
+   "options": [
+    "[2, 5, 8, 11]",
+    "[3, 6, 9]",
+    "[2, 4, 6, 8]",
+    "[2, 5, 8]"
+   ],
+   "answer": 3,
+   "explanation": "range(start, stop, step) starts at 2, adds 3 each time and stops before 10, giving 2, 5, 8."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "easy",
+   "question": "In Python, which keyword is the logical AND operator?",
+   "options": [
+    "and",
+    "&&",
+    "&",
+    "also"
+   ],
+   "answer": 0,
+   "explanation": "Python uses the keywords and, or and not for logical operations; & is bitwise AND."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "easy",
+   "question": "What is the value of m after this C++ statement?\nint m = (4 > 7) ? 4 : 7;",
+   "options": [
+    "4",
+    "7",
+    "1",
+    "0"
+   ],
+   "answer": 1,
+   "explanation": "The condition 4 > 7 is false, so the conditional operator yields the third operand, 7."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "easy",
+   "question": "What is the value of x after this C++ code?\nint x = 10;\nx -= 3;\nx *= 2;",
+   "options": [
+    "4",
+    "17",
+    "14",
+    "20"
+   ],
+   "answer": 2,
+   "explanation": "x -= 3 makes x 7, then x *= 2 makes it 14."
+  },
+  {
+   "topic": "Data types",
+   "difficulty": "easy",
+   "question": "For a 32-bit signed int in C++, what is the value of INT_MAX?",
+   "options": [
+    "4294967295",
+    "32767",
+    "2147483648",
+    "2147483647"
+   ],
+   "answer": 3,
+   "explanation": "A 32-bit two's complement int has a maximum of 2^31 - 1 = 2147483647."
+  },
+  {
+   "topic": "Problem solving",
+   "difficulty": "easy",
+   "question": "During a dry run of an algorithm, what is a trace table used for?",
+   "options": [
+    "Recording the values of variables after each step to check the logic",
+    "Listing the syntax errors reported by the compiler",
+    "Measuring the program's execution time",
+    "Storing the program's final output in a file"
+   ],
+   "answer": 0,
+   "explanation": "A trace table records how each variable changes step by step, helping find logic errors without running the code."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "easy",
+   "question": "What does this Python code print?\nfor i in range(3):\n    print(i, end=' ')",
+   "options": [
+    "1 2 3",
+    "0 1 2",
+    "0 1 2 3",
+    "1 2"
+   ],
+   "answer": 1,
+   "explanation": "range(3) produces 0, 1, 2; the stop value 3 is excluded."
+  }
+ ]
+}

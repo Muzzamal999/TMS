@@ -1,0 +1,655 @@
+{
+ "section": "software-engineering",
+ "questions": [
+  {
+   "topic": "Design principles",
+   "difficulty": "easy",
+   "question": "Which design principle means focusing on the essential characteristics of an entity while ignoring details that are irrelevant to the current purpose?",
+   "options": [
+    "Abstraction",
+    "Polymorphism",
+    "Redundancy",
+    "Serialization"
+   ],
+   "answer": 0,
+   "explanation": "Abstraction keeps only what matters for a given view of a problem and suppresses the rest of the detail."
+  },
+  {
+   "topic": "Information hiding",
+   "difficulty": "easy",
+   "question": "Who proposed information hiding as the main criterion for decomposing a system into modules?",
+   "options": [
+    "Barry Boehm",
+    "David Parnas",
+    "Fred Brooks",
+    "Tom DeMarco"
+   ],
+   "answer": 1,
+   "explanation": "Parnas's 1972 paper argued that each module should hide a design decision that is likely to change."
+  },
+  {
+   "topic": "Cohesion",
+   "difficulty": "easy",
+   "question": "Which type of cohesion is considered the strongest and most desirable?",
+   "options": [
+    "Communicational cohesion",
+    "Logical cohesion",
+    "Functional cohesion",
+    "Temporal cohesion"
+   ],
+   "answer": 2,
+   "explanation": "In functional cohesion every element of the module contributes to one single, well-defined task."
+  },
+  {
+   "topic": "Cohesion",
+   "difficulty": "easy",
+   "question": "Which type of cohesion is the weakest, where module elements have no meaningful relationship with each other?",
+   "options": [
+    "Procedural cohesion",
+    "Sequential cohesion",
+    "Communicational cohesion",
+    "Coincidental cohesion"
+   ],
+   "answer": 3,
+   "explanation": "Coincidental cohesion groups unrelated parts by chance, so it is at the bottom of the cohesion scale."
+  },
+  {
+   "topic": "Coupling",
+   "difficulty": "easy",
+   "question": "Which type of coupling is the loosest and most desirable between two modules?",
+   "options": [
+    "Data coupling",
+    "Stamp coupling",
+    "Control coupling",
+    "Common coupling"
+   ],
+   "answer": 0,
+   "explanation": "In data coupling, modules share only the elementary data items they need through parameters."
+  },
+  {
+   "topic": "Coupling",
+   "difficulty": "easy",
+   "question": "When one module directly modifies the local data or jumps into the internal code of another module, the coupling is called:",
+   "options": [
+    "External coupling",
+    "Content coupling",
+    "Data coupling",
+    "Stamp coupling"
+   ],
+   "answer": 1,
+   "explanation": "Content coupling is the tightest and worst form because one module depends on the internals of another."
+  },
+  {
+   "topic": "Design principles",
+   "difficulty": "easy",
+   "question": "In software design, the DRY principle stands for:",
+   "options": [
+    "Design Reusable Yields",
+    "Divide, Refine, Yield",
+    "Don't Repeat Yourself",
+    "Document Requirements Yearly"
+   ],
+   "answer": 2,
+   "explanation": "DRY says every piece of knowledge should have a single, authoritative representation in the system."
+  },
+  {
+   "topic": "SOLID",
+   "difficulty": "easy",
+   "question": "Which SOLID principle states that clients should not be forced to depend on methods they do not use?",
+   "options": [
+    "Single Responsibility Principle",
+    "Open/Closed Principle",
+    "Liskov Substitution Principle",
+    "Interface Segregation Principle"
+   ],
+   "answer": 3,
+   "explanation": "ISP favours several small, client-specific interfaces over one large general-purpose interface."
+  },
+  {
+   "topic": "SOLID",
+   "difficulty": "easy",
+   "question": "The Dependency Inversion Principle says that high-level modules should depend on:",
+   "options": [
+    "Abstractions such as interfaces",
+    "Concrete low-level classes",
+    "Global configuration variables",
+    "The database schema directly"
+   ],
+   "answer": 0,
+   "explanation": "DIP says both high-level and low-level modules should depend on abstractions, not on each other's concrete details."
+  },
+  {
+   "topic": "Design patterns",
+   "difficulty": "easy",
+   "question": "The Factory Method pattern belongs to which category of GoF design patterns?",
+   "options": [
+    "Structural",
+    "Creational",
+    "Behavioral",
+    "Architectural"
+   ],
+   "answer": 1,
+   "explanation": "Factory Method deals with object creation, letting subclasses decide which class to instantiate."
+  },
+  {
+   "topic": "Design patterns",
+   "difficulty": "easy",
+   "question": "Which design pattern converts the interface of an existing class into another interface that clients expect?",
+   "options": [
+    "Observer",
+    "Builder",
+    "Adapter",
+    "Iterator"
+   ],
+   "answer": 2,
+   "explanation": "Adapter is a structural pattern that lets classes with incompatible interfaces work together."
+  },
+  {
+   "topic": "Design patterns",
+   "difficulty": "easy",
+   "question": "Which pattern defines a family of interchangeable algorithms, encapsulates each one, and lets the client choose one at runtime?",
+   "options": [
+    "Singleton",
+    "Facade",
+    "Prototype",
+    "Strategy"
+   ],
+   "answer": 3,
+   "explanation": "Strategy is a behavioral pattern that makes algorithms interchangeable behind a common interface."
+  },
+  {
+   "topic": "Design patterns",
+   "difficulty": "easy",
+   "question": "Which pattern provides a single simplified interface to a complex subsystem of many classes?",
+   "options": [
+    "Facade",
+    "Composite",
+    "Command",
+    "Memento"
+   ],
+   "answer": 0,
+   "explanation": "Facade hides subsystem complexity behind one easy-to-use entry point."
+  },
+  {
+   "topic": "Design patterns",
+   "difficulty": "easy",
+   "question": "Which pattern lets clients treat individual objects and compositions of objects (such as files and folders) uniformly in a tree structure?",
+   "options": [
+    "Adapter",
+    "Composite",
+    "State",
+    "Abstract Factory"
+   ],
+   "answer": 1,
+   "explanation": "Composite represents part-whole hierarchies so leaves and containers share one interface."
+  },
+  {
+   "topic": "Design patterns",
+   "difficulty": "easy",
+   "question": "Which creational pattern creates new objects by copying (cloning) an existing instance?",
+   "options": [
+    "Builder",
+    "Singleton",
+    "Prototype",
+    "Factory Method"
+   ],
+   "answer": 2,
+   "explanation": "Prototype creates objects by cloning a prototypical instance instead of calling a constructor directly."
+  },
+  {
+   "topic": "Design patterns",
+   "difficulty": "easy",
+   "question": "Which pattern separates the step-by-step construction of a complex object from its representation?",
+   "options": [
+    "Proxy",
+    "Decorator",
+    "Visitor",
+    "Builder"
+   ],
+   "answer": 3,
+   "explanation": "Builder constructs an object step by step, so the same process can produce different representations."
+  },
+  {
+   "topic": "Architectural styles",
+   "difficulty": "easy",
+   "question": "In the MVC architectural pattern, which component receives user input and decides how the model or view should respond?",
+   "options": [
+    "Controller",
+    "Model",
+    "View",
+    "Repository"
+   ],
+   "answer": 0,
+   "explanation": "The controller handles input events and coordinates updates between the model and the view."
+  },
+  {
+   "topic": "Architectural styles",
+   "difficulty": "easy",
+   "question": "The Linux command 'cat log.txt | grep ERROR | sort | uniq' is a classic example of which architectural style?",
+   "options": [
+    "Client-server",
+    "Pipe-and-filter",
+    "Layered",
+    "Model-View-Controller"
+   ],
+   "answer": 1,
+   "explanation": "Each command is a filter that transforms a data stream, and the pipes connect them in sequence."
+  },
+  {
+   "topic": "Architectural styles",
+   "difficulty": "easy",
+   "question": "In a strictly layered architecture, a layer is allowed to use services of:",
+   "options": [
+    "Any layer above or below it",
+    "Only the layer directly above it",
+    "Only the layer directly below it",
+    "Only the topmost layer"
+   ],
+   "answer": 2,
+   "explanation": "Strict layering restricts each layer to calling only the next lower layer, which reduces dependencies."
+  },
+  {
+   "topic": "Architectural styles",
+   "difficulty": "easy",
+   "question": "Which statement best describes a microservices architecture?",
+   "options": [
+    "One large deployable unit sharing one database",
+    "A strict stack of layers deployed together",
+    "A single server that all clients log into directly",
+    "Small, independently deployable services, each owning its own data"
+   ],
+   "answer": 3,
+   "explanation": "Microservices split an application into small services that can be developed, deployed and scaled independently."
+  },
+  {
+   "topic": "Architectural styles",
+   "difficulty": "easy",
+   "question": "In an event-driven architecture, event publishers typically:",
+   "options": [
+    "Do not know which components consume their events",
+    "Call each consumer's methods directly",
+    "Wait for every consumer to finish before continuing",
+    "Share a global variable with consumers"
+   ],
+   "answer": 0,
+   "explanation": "Publishers emit events to a channel or broker, which decouples them from subscribers."
+  },
+  {
+   "topic": "Architectural styles",
+   "difficulty": "easy",
+   "question": "In the client-server style, which party normally initiates communication?",
+   "options": [
+    "The server polls each client for work",
+    "The client sends a request to the server",
+    "Both sides broadcast to all peers",
+    "A filter pushes data to the next filter"
+   ],
+   "answer": 1,
+   "explanation": "Clients request services and the server listens for and answers those requests."
+  },
+  {
+   "topic": "Testing levels",
+   "difficulty": "easy",
+   "question": "Which testing level is usually carried out by the customer or end users to decide whether to accept the delivered system?",
+   "options": [
+    "Unit testing",
+    "Integration testing",
+    "Acceptance testing",
+    "Component testing"
+   ],
+   "answer": 2,
+   "explanation": "Acceptance testing checks the system against user needs and business requirements before sign-off."
+  },
+  {
+   "topic": "Testing levels",
+   "difficulty": "easy",
+   "question": "Beta testing is best described as testing that is:",
+   "options": [
+    "Done by developers on individual functions",
+    "Done by testers at the developer's site under supervision",
+    "Done automatically after every commit",
+    "Done by real users in their own environment before final release"
+   ],
+   "answer": 3,
+   "explanation": "Beta testing happens at customer sites with real users. Alpha testing happens at the developer's site."
+  },
+  {
+   "topic": "Testing techniques",
+   "difficulty": "easy",
+   "question": "Which of the following is a white-box testing technique?",
+   "options": [
+    "Statement coverage",
+    "Equivalence partitioning",
+    "Boundary value analysis",
+    "Decision table testing"
+   ],
+   "answer": 0,
+   "explanation": "Statement coverage needs knowledge of the internal code structure, so it is white-box."
+  },
+  {
+   "topic": "Testing techniques",
+   "difficulty": "easy",
+   "question": "Statement coverage measures the percentage of:",
+   "options": [
+    "Requirements covered by the tests",
+    "Executable statements executed by the tests",
+    "Decision outcomes taken by the tests",
+    "Independent paths executed by the tests"
+   ],
+   "answer": 1,
+   "explanation": "Statement coverage = statements executed / total executable statements x 100."
+  },
+  {
+   "topic": "Cyclomatic complexity",
+   "difficulty": "easy",
+   "question": "Which formula gives McCabe's cyclomatic complexity of a control flow graph with E edges, N nodes and P connected components?",
+   "options": [
+    "V(G) = N - E + 2P",
+    "V(G) = E + N - 2P",
+    "V(G) = E - N + 2P",
+    "V(G) = E x N / P"
+   ],
+   "answer": 2,
+   "explanation": "McCabe's metric is V(G) = E - N + 2P, which is E - N + 2 for a single program."
+  },
+  {
+   "topic": "TDD",
+   "difficulty": "easy",
+   "question": "What is the correct order of the Test-Driven Development cycle?",
+   "options": [
+    "Green, Red, Refactor",
+    "Refactor, Red, Green",
+    "Design, Code, Test",
+    "Red, Green, Refactor"
+   ],
+   "answer": 3,
+   "explanation": "In TDD you first write a failing test (red), then make it pass (green), then clean up the code (refactor)."
+  },
+  {
+   "topic": "Verification and validation",
+   "difficulty": "easy",
+   "question": "Which activity is an example of verification rather than validation?",
+   "options": [
+    "Inspecting the design document against the requirements",
+    "User acceptance testing with bank staff",
+    "Beta release to selected customers",
+    "Usability sessions with end users"
+   ],
+   "answer": 0,
+   "explanation": "Verification checks work products against their specifications, often with static reviews and inspections."
+  },
+  {
+   "topic": "Testing techniques",
+   "difficulty": "easy",
+   "question": "Reviews, walkthroughs and inspections in which code is examined without being executed are called:",
+   "options": [
+    "Dynamic testing",
+    "Static testing",
+    "Load testing",
+    "Regression testing"
+   ],
+   "answer": 1,
+   "explanation": "Static testing finds defects by examining artifacts without running the program."
+  },
+  {
+   "topic": "Estimation",
+   "difficulty": "easy",
+   "question": "Function point analysis measures software size based on:",
+   "options": [
+    "The number of physical lines of source code",
+    "The number of developers in the team",
+    "Functionality delivered to the user, independent of programming language",
+    "The size of the compiled executable"
+   ],
+   "answer": 2,
+   "explanation": "Function points count user-visible functions (inputs, outputs, inquiries, files), so they do not depend on the language."
+  },
+  {
+   "topic": "Estimation",
+   "difficulty": "easy",
+   "question": "Which of the following is NOT one of the three project modes in Basic COCOMO?",
+   "options": [
+    "Organic",
+    "Semi-detached",
+    "Embedded",
+    "Distributed"
+   ],
+   "answer": 3,
+   "explanation": "Basic COCOMO defines organic, semi-detached and embedded modes only."
+  },
+  {
+   "topic": "Estimation",
+   "difficulty": "easy",
+   "question": "In PERT, the standard deviation of an activity with optimistic time O, most likely time M and pessimistic time P is estimated as:",
+   "options": [
+    "(P - O) / 6",
+    "(O + 4M + P) / 6",
+    "(P - O) / 2",
+    "(P + O) / 6"
+   ],
+   "answer": 0,
+   "explanation": "PERT assumes the range from O to P covers about six standard deviations, so SD = (P - O)/6."
+  },
+  {
+   "topic": "Project scheduling",
+   "difficulty": "easy",
+   "question": "The critical path of a project network is the:",
+   "options": [
+    "Shortest path through the network",
+    "Longest path, whose activities have zero total float",
+    "Path with the most activities",
+    "Path with the cheapest activities"
+   ],
+   "answer": 1,
+   "explanation": "The longest path sets the minimum project duration, so any delay on it delays the project."
+  },
+  {
+   "topic": "Earned value",
+   "difficulty": "easy",
+   "question": "In earned value management, Earned Value (EV) represents:",
+   "options": [
+    "The actual money spent to date",
+    "The budgeted cost of the work scheduled to date",
+    "The budgeted cost of the work actually completed",
+    "The total budget of the project"
+   ],
+   "answer": 2,
+   "explanation": "EV is the planned value of the work actually performed (BCWP)."
+  },
+  {
+   "topic": "Earned value",
+   "difficulty": "easy",
+   "question": "A Cost Performance Index (CPI) of 0.85 means the project is:",
+   "options": [
+    "Under budget",
+    "Ahead of schedule",
+    "Exactly on budget",
+    "Over budget"
+   ],
+   "answer": 3,
+   "explanation": "CPI = EV/AC. A value below 1 means each rupee spent earns less than a rupee of planned work."
+  },
+  {
+   "topic": "Risk management",
+   "difficulty": "easy",
+   "question": "Risk exposure is commonly calculated as:",
+   "options": [
+    "Probability of the risk x Loss if it occurs",
+    "Loss if it occurs - Probability of the risk",
+    "Number of risks x Project budget",
+    "Probability of the risk / Loss if it occurs"
+   ],
+   "answer": 0,
+   "explanation": "Risk exposure (RE) = P x L gives the expected loss used to rank risks."
+  },
+  {
+   "topic": "Risk management",
+   "difficulty": "easy",
+   "question": "A software house buys insurance against data-centre damage. Which risk response strategy is this?",
+   "options": [
+    "Avoid",
+    "Transfer",
+    "Accept",
+    "Exploit"
+   ],
+   "answer": 1,
+   "explanation": "Insurance moves the financial impact of the risk to a third party, which is risk transfer."
+  },
+  {
+   "topic": "Maintenance",
+   "difficulty": "easy",
+   "question": "Restructuring and documenting code so that future problems are less likely, without changing its behaviour, is which type of maintenance?",
+   "options": [
+    "Corrective",
+    "Adaptive",
+    "Preventive",
+    "Perfective"
+   ],
+   "answer": 2,
+   "explanation": "Preventive maintenance improves maintainability to reduce future deterioration."
+  },
+  {
+   "topic": "Maintenance",
+   "difficulty": "easy",
+   "question": "Fixing a defect reported by users after release, such as a wrong total on an invoice, is which type of maintenance?",
+   "options": [
+    "Adaptive",
+    "Perfective",
+    "Preventive",
+    "Corrective"
+   ],
+   "answer": 3,
+   "explanation": "Corrective maintenance repairs faults discovered in the delivered software."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "easy",
+   "question": "Which of the following is a centralized version control system?",
+   "options": [
+    "Subversion (SVN)",
+    "Git",
+    "Mercurial",
+    "Bazaar"
+   ],
+   "answer": 0,
+   "explanation": "SVN keeps one central repository. Git, Mercurial and Bazaar are distributed systems."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "easy",
+   "question": "In Git, a merge conflict typically occurs when:",
+   "options": [
+    "A branch is created from main",
+    "Two branches change the same lines of the same file differently",
+    "A commit message is too long",
+    "A file is added to .gitignore"
+   ],
+   "answer": 1,
+   "explanation": "Git cannot decide automatically which of two overlapping changes to keep, so it asks the developer."
+  },
+  {
+   "topic": "Configuration management",
+   "difficulty": "easy",
+   "question": "What is the main role of a Change Control Board (CCB)?",
+   "options": [
+    "Write the source code for approved changes",
+    "Run the nightly build",
+    "Evaluate change requests and approve or reject them",
+    "Design the user interface"
+   ],
+   "answer": 2,
+   "explanation": "The CCB reviews the impact, cost and benefit of proposed changes and decides whether to make them."
+  },
+  {
+   "topic": "Quality metrics",
+   "difficulty": "easy",
+   "question": "Defect density is usually expressed as:",
+   "options": [
+    "Number of testers per module",
+    "Hours spent per defect",
+    "Number of releases per year",
+    "Number of defects per KLOC (or per function point)"
+   ],
+   "answer": 3,
+   "explanation": "Defect density normalizes defect counts by size so modules of different sizes can be compared."
+  },
+  {
+   "topic": "Quality metrics",
+   "difficulty": "easy",
+   "question": "MTBF is a metric that mainly reflects a system's:",
+   "options": [
+    "Reliability",
+    "Portability",
+    "Usability",
+    "Readability"
+   ],
+   "answer": 0,
+   "explanation": "Mean Time Between Failures measures how long a system runs between failures, which indicates reliability."
+  },
+  {
+   "topic": "Quality metrics",
+   "difficulty": "easy",
+   "question": "What is a key weakness of using Lines of Code (LOC) as a size measure?",
+   "options": [
+    "It can only be measured before coding",
+    "It depends on the programming language and coding style",
+    "It ignores the number of files",
+    "It cannot be counted automatically"
+   ],
+   "answer": 1,
+   "explanation": "The same functionality can take very different LOC in different languages or styles."
+  },
+  {
+   "topic": "Design metrics",
+   "difficulty": "easy",
+   "question": "The fan-out of a module is the number of:",
+   "options": [
+    "Modules that call it",
+    "Lines of code inside it",
+    "Other modules it calls",
+    "Test cases written for it"
+   ],
+   "answer": 2,
+   "explanation": "Fan-out counts outgoing calls. High fan-out means the module depends on many others."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "easy",
+   "question": "During unit testing, a fake object that simulates a dependency and checks how it was called is known as a:",
+   "options": [
+    "Driver program",
+    "Baseline",
+    "Release candidate",
+    "Mock object"
+   ],
+   "answer": 3,
+   "explanation": "Mocks replace real dependencies so the unit can be tested in isolation and its interactions verified."
+  },
+  {
+   "topic": "Testing types",
+   "difficulty": "easy",
+   "question": "A quick set of tests that checks whether a new build is stable enough for deeper testing is called:",
+   "options": [
+    "Smoke testing",
+    "Stress testing",
+    "Mutation testing",
+    "Exploratory testing"
+   ],
+   "answer": 0,
+   "explanation": "Smoke testing confirms the critical functions work before more detailed testing starts."
+  },
+  {
+   "topic": "Design principles",
+   "difficulty": "easy",
+   "question": "Which design principle is mainly applied when a large system is divided into separately named, addressable components that are integrated to meet requirements?",
+   "options": [
+    "Inheritance",
+    "Modularity",
+    "Recursion",
+    "Normalization"
+   ],
+   "answer": 1,
+   "explanation": "Modularity breaks a system into manageable modules that can be developed and understood separately."
+  }
+ ]
+}

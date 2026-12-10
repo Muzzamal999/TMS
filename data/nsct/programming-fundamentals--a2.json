@@ -1,0 +1,655 @@
+{
+ "section": "programming-fundamentals",
+ "questions": [
+  {
+   "topic": "Problem solving",
+   "difficulty": "medium",
+   "question": "What is printed by this pseudocode?\nSET total = 0\nFOR k = 1 TO 5\n    IF k MOD 2 = 0 THEN total = total + k\nEND FOR\nPRINT total",
+   "options": [
+    "6",
+    "9",
+    "15",
+    "4"
+   ],
+   "answer": 0,
+   "explanation": "Only the even values of k (2 and 4) are added, so total = 6."
+  },
+  {
+   "topic": "Problem solving",
+   "difficulty": "medium",
+   "question": "What is printed by this pseudocode when N = 50720?\nSET count = 0\nWHILE N > 0\n    count = count + 1\n    N = N DIV 10\nEND WHILE\nPRINT count",
+   "options": [
+    "4",
+    "5",
+    "3",
+    "50720"
+   ],
+   "answer": 1,
+   "explanation": "Each iteration removes one digit: 50720, 5072, 507, 50, 5, so the loop runs 5 times, counting the digits."
+  },
+  {
+   "topic": "Problem solving",
+   "difficulty": "medium",
+   "question": "What are the values of a and b after this C++ code?\nint a = 3, b = 8;\na = a + b;\nb = a - b;\na = a - b;",
+   "options": [
+    "a = 3, b = 8",
+    "a = 11, b = 3",
+    "a = 8, b = 3",
+    "a = 8, b = 11"
+   ],
+   "answer": 2,
+   "explanation": "a becomes 11, then b = 11 - 8 = 3, then a = 11 - 3 = 8; the values are swapped without a temporary."
+  },
+  {
+   "topic": "Data types",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\nunsigned char c = 250;\nc = c + 10;\ncout << (int)c;",
+   "options": [
+    "260",
+    "255",
+    "-6",
+    "4"
+   ],
+   "answer": 3,
+   "explanation": "unsigned char holds 0..255, so 260 wraps modulo 256 to 4."
+  },
+  {
+   "topic": "Data types",
+   "difficulty": "medium",
+   "question": "Assuming a 32-bit unsigned int, what is printed?\nunsigned int x = 0;\nx = x - 1;\ncout << x;",
+   "options": [
+    "4294967295",
+    "-1",
+    "0",
+    "2147483647"
+   ],
+   "answer": 0,
+   "explanation": "Unsigned arithmetic wraps modulo 2^32, so 0 - 1 becomes 2^32 - 1 = 4294967295."
+  },
+  {
+   "topic": "Data types",
+   "difficulty": "medium",
+   "question": "A sensor stores readings as 12-bit two's complement signed integers. What range of values can it represent?",
+   "options": [
+    "0 to 4095",
+    "-2048 to 2047",
+    "-4096 to 4095",
+    "-2047 to 2048"
+   ],
+   "answer": 1,
+   "explanation": "For n = 12 bits the range is -2^11 to 2^11 - 1, i.e. -2048 to 2047."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "medium",
+   "question": "What is the value of r after this C++ statement?\nint r = 100 / 10 / 5 + 2 * 3 % 4;",
+   "options": [
+    "52",
+    "2",
+    "4",
+    "6"
+   ],
+   "answer": 2,
+   "explanation": "/ is left-associative: (100/10)/5 = 2. Then 2*3 = 6 and 6 % 4 = 2, so r = 2 + 2 = 4."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\nint a = 3, b = 5, c = 7;\ncout << (a < b == c > b);",
+   "options": [
+    "0",
+    "3",
+    "Compile error",
+    "1"
+   ],
+   "answer": 3,
+   "explanation": "Relational operators bind tighter than ==: (a < b) is 1 and (c > b) is 1, and 1 == 1 gives 1."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "medium",
+   "question": "In C++11 and later, what is printed?\ncout << -7 / 2 << \" \" << -7 % 2;",
+   "options": [
+    "-3 -1",
+    "-4 1",
+    "-3 1",
+    "-4 -1"
+   ],
+   "answer": 0,
+   "explanation": "C++ integer division truncates toward zero (-3), and the remainder takes the sign of the dividend: -7 - (2 * -3) = -1."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\nint n = 4728;\ncout << (n / 10) % 10;",
+   "options": [
+    "7",
+    "2",
+    "8",
+    "472"
+   ],
+   "answer": 1,
+   "explanation": "n / 10 is 472 and 472 % 10 is 2, which is the tens digit of 4728."
+  },
+  {
+   "topic": "Type conversion",
+   "difficulty": "medium",
+   "question": "Given int a = 7, b = 2; which C++ expression evaluates to 3.5?",
+   "options": [
+    "(double)(a / b)",
+    "a / b * 1.0",
+    "(double)a / b",
+    "double(a / b)"
+   ],
+   "answer": 2,
+   "explanation": "Only casting before dividing forces floating-point division; the others divide integers first, giving 3 (or 3.0)."
+  },
+  {
+   "topic": "Type conversion",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\nchar c = 'A' + 2;\ncout << c;",
+   "options": [
+    "67",
+    "A2",
+    "B",
+    "C"
+   ],
+   "answer": 3,
+   "explanation": "'A' is 65, so 'A' + 2 = 67, which is stored in a char and printed as the character C."
+  },
+  {
+   "topic": "Type conversion",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\ncout << 'a' + 1;",
+   "options": [
+    "98",
+    "b",
+    "a1",
+    "97"
+   ],
+   "answer": 0,
+   "explanation": "'a' is promoted to int (97) in the addition, so an int 98 is printed, not a character."
+  },
+  {
+   "topic": "Type conversion",
+   "difficulty": "medium",
+   "question": "What value is stored in x?\nint x = 3.99 + 2.5;",
+   "options": [
+    "7",
+    "6",
+    "6.49",
+    "5"
+   ],
+   "answer": 1,
+   "explanation": "3.99 + 2.5 = 6.49 is computed as double, then truncated to 6 when assigned to an int."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\nint x = 10;\nint y = x-- * 2;\nint z = --x;\ncout << y << \" \" << z << \" \" << x;",
+   "options": [
+    "18 8 8",
+    "20 9 8",
+    "20 8 8",
+    "20 8 9"
+   ],
+   "answer": 2,
+   "explanation": "x-- yields 10 (y = 20) and x becomes 9; --x makes x 8 and yields 8, so z = 8 and x = 8."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\nint n = 3;\nwhile (n-- > 0)\n    cout << n;",
+   "options": [
+    "321",
+    "3210",
+    "21",
+    "210"
+   ],
+   "answer": 3,
+   "explanation": "The test uses the old value then decrements: 3>0 prints 2, 2>0 prints 1, 1>0 prints 0, and 0>0 ends the loop."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\nint x = 12;\ncout << (x & (x - 1));",
+   "options": [
+    "8",
+    "11",
+    "4",
+    "0"
+   ],
+   "answer": 0,
+   "explanation": "1100 & 1011 = 1000, which is 8; x & (x - 1) clears the lowest set bit."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\ncout << (7 << 3) << \" \" << (100 >> 3);",
+   "options": [
+    "21 33",
+    "56 12",
+    "56 13",
+    "10 97"
+   ],
+   "answer": 1,
+   "explanation": "7 << 3 multiplies by 8 to give 56; 100 >> 3 divides by 8 and truncates to 12."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "medium",
+   "question": "What are a and b after this C++ code?\nint a = 6, b = 9;\na ^= b;\nb ^= a;\na ^= b;",
+   "options": [
+    "a = 6, b = 9",
+    "a = 15, b = 6",
+    "a = 9, b = 6",
+    "a = 0, b = 15"
+   ],
+   "answer": 2,
+   "explanation": "a = 6^9 = 15, b = 9^15 = 6, a = 15^6 = 9: the XOR trick swaps the two values."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\nint x = 1;\nx = x | (1 << 3);\ncout << x;",
+   "options": [
+    "8",
+    "4",
+    "16",
+    "9"
+   ],
+   "answer": 3,
+   "explanation": "1 << 3 is 8 (binary 1000); ORing with 0001 sets bit 3, giving 1001 = 9."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\nint a = 2, b = 4;\ncout << (a && b) << \" \" << (a & b);",
+   "options": [
+    "1 0",
+    "1 6",
+    "0 0",
+    "4 0"
+   ],
+   "answer": 0,
+   "explanation": "Both are non-zero so a && b is 1; bitwise 010 & 100 = 000, which is 0."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\nbool t() { cout << \"T\"; return true; }\nbool f() { cout << \"F\"; return false; }\nint main() {\n    if (t() || f()) cout << \"X\";\n}",
+   "options": [
+    "TFX",
+    "TX",
+    "FX",
+    "T"
+   ],
+   "answer": 1,
+   "explanation": "t() returns true, so || short-circuits and f() is never called; then X is printed."
+  },
+  {
+   "topic": "Control flow",
+   "difficulty": "medium",
+   "question": "A university assigns grades with this C++ code. What is printed for m = 72?\nif (m >= 80) cout << \"A\";\nelse if (m >= 70) cout << \"B\";\nelse if (m >= 60) cout << \"C\";\nelse cout << \"F\";",
+   "options": [
+    "A",
+    "BC",
+    "B",
+    "C"
+   ],
+   "answer": 2,
+   "explanation": "The first true condition is m >= 70, so B is printed and the rest of the ladder is skipped."
+  },
+  {
+   "topic": "Control flow",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\nint a = 5, b = 3;\nif (a > 10)\n    if (b > 2)\n        cout << \"P\";\nelse\n    cout << \"Q\";",
+   "options": [
+    "Q",
+    "P",
+    "PQ",
+    "Nothing is printed"
+   ],
+   "answer": 3,
+   "explanation": "The else belongs to the inner if (despite the indentation); since a > 10 is false, neither branch runs."
+  },
+  {
+   "topic": "Control flow",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\nint d = 9;\nswitch (d % 4) {\n    case 0: cout << \"zero\"; break;\n    default: cout << \"other \";\n    case 2: cout << \"two\"; break;\n    case 3: cout << \"three\";\n}",
+   "options": [
+    "other two",
+    "other ",
+    "two",
+    "other three"
+   ],
+   "answer": 0,
+   "explanation": "9 % 4 = 1 matches no case, so control jumps to default; with no break it falls through into case 2 and prints two."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\nfor (int i = 10; i > 0; i -= 3)\n    cout << i << \" \";",
+   "options": [
+    "10 7 4",
+    "10 7 4 1",
+    "10 7 4 1 -2",
+    "7 4 1"
+   ],
+   "answer": 1,
+   "explanation": "i takes 10, 7, 4, 1; the next value -2 fails i > 0."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\nint k = 10;\ndo {\n    k += 5;\n} while (k < 10);\ncout << k;",
+   "options": [
+    "10",
+    "20",
+    "15",
+    "Nothing; it loops forever"
+   ],
+   "answer": 2,
+   "explanation": "A do-while body runs once before the test, so k becomes 15; then 15 < 10 is false and the loop ends."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\nint s = 0;\nfor (int i = 1; i <= 5; i++)\n    s += i * i;\ncout << s;",
+   "options": [
+    "15",
+    "30",
+    "225",
+    "55"
+   ],
+   "answer": 3,
+   "explanation": "s = 1 + 4 + 9 + 16 + 25 = 55, the sum of squares from 1 to 5."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "medium",
+   "question": "How many '*' characters does this C++ code print?\nfor (int i = 1; i <= 4; i++)\n    for (int j = 1; j <= i; j++)\n        cout << '*';",
+   "options": [
+    "10",
+    "16",
+    "8",
+    "4"
+   ],
+   "answer": 0,
+   "explanation": "The inner loop runs i times for i = 1..4, giving 1 + 2 + 3 + 4 = 10 stars (a triangle)."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\nfor (int i = 1; i <= 3; i++) {\n    for (int j = 1; j <= 3; j++) {\n        if (j == 2) break;\n        cout << i << j << \" \";\n    }\n}",
+   "options": [
+    "11 ",
+    "11 21 31",
+    "11 12 13",
+    "11 13 21 23 31 33"
+   ],
+   "answer": 1,
+   "explanation": "break exits only the inner loop when j reaches 2, so each outer iteration prints just the pair with j = 1."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\nfor (int i = 1; i <= 6; i++) {\n    if (i % 3 == 0) continue;\n    cout << i;\n}",
+   "options": [
+    "12",
+    "36",
+    "1245",
+    "123456"
+   ],
+   "answer": 2,
+   "explanation": "continue skips the print for multiples of 3 (3 and 6), so 1, 2, 4 and 5 are printed."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\nint n = 1230, rev = 0;\nwhile (n > 0) {\n    rev = rev * 10 + n % 10;\n    n /= 10;\n}\ncout << rev;",
+   "options": [
+    "0321",
+    "3210",
+    "1230",
+    "321"
+   ],
+   "answer": 3,
+   "explanation": "rev evolves 0, 3, 32, 321; the leading zero of the reversed number disappears because it is stored as an int."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "medium",
+   "question": "What does this Python code print?\nfor i in range(10, 0, -4):\n    print(i, end=' ')",
+   "options": [
+    "10 6 2",
+    "10 6 2 -2",
+    "10 6",
+    "6 2"
+   ],
+   "answer": 0,
+   "explanation": "Counting down by 4 from 10: 10, 6, 2; the next value -2 is past the stop value 0."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "medium",
+   "question": "What does this Python code print?\ntotal = 0\nfor i in range(1, 10):\n    if i % 2:\n        continue\n    total += i\nprint(total)",
+   "options": [
+    "25",
+    "20",
+    "45",
+    "30"
+   ],
+   "answer": 1,
+   "explanation": "Odd i makes i % 2 truthy so it is skipped; only 2, 4, 6 and 8 are added, giving 20."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "medium",
+   "question": "What does this Python code print?\ni = 0\nwhile i < 3:\n    i += 1\nelse:\n    print('done', i)",
+   "options": [
+    "done 2",
+    "Nothing is printed",
+    "done 3",
+    "done 4"
+   ],
+   "answer": 2,
+   "explanation": "A while loop's else block runs when the loop ends normally (without break); at that point i is 3."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "medium",
+   "question": "A student's countdown prints only one number. What is printed by this C++ code?\nint k;\nfor (k = 10; k > 3; k -= 2);\n{\n    cout << k;\n}",
+   "options": [
+    "10864",
+    "4",
+    "3",
+    "2"
+   ],
+   "answer": 3,
+   "explanation": "The semicolon after the for header is an empty loop body; k steps 10, 8, 6, 4, 2 and stops at 2, then the block runs once and prints 2."
+  },
+  {
+   "topic": "Problem solving",
+   "difficulty": "medium",
+   "question": "What is the final value of a, and how many loop iterations occur?\nint a = 48, b = 18;\nwhile (b != 0) {\n    int t = b;\n    b = a % b;\n    a = t;\n}",
+   "options": [
+    "a = 6, 3 iterations",
+    "a = 6, 2 iterations",
+    "a = 12, 2 iterations",
+    "a = 3, 4 iterations"
+   ],
+   "answer": 0,
+   "explanation": "Euclid's algorithm: (48,18) to (18,12) to (12,6) to (6,0) takes 3 iterations and leaves the GCD 6 in a."
+  },
+  {
+   "topic": "Problem solving",
+   "difficulty": "medium",
+   "question": "To test whether n is prime by trial division in for (int i = 2; ____; i++), which condition is the most efficient one that still gives correct results?",
+   "options": [
+    "i * i < n",
+    "i * i <= n",
+    "i <= n / 2",
+    "i < sqrt(n)"
+   ],
+   "answer": 1,
+   "explanation": "Any factor pair has one member at most sqrt(n), so stopping at i*i <= n is enough; i*i < n and i < sqrt(n) miss n = 9, and n/2 is correct but slower."
+  },
+  {
+   "topic": "Data types",
+   "difficulty": "medium",
+   "question": "A NADRA-like system stores a 13-digit CNIC number (e.g. 3520212345671) as an integer. Which C++ type can hold it?",
+   "options": [
+    "int",
+    "unsigned int",
+    "long long",
+    "short"
+   ],
+   "answer": 2,
+   "explanation": "A 13-digit value exceeds the 32-bit limits (about 2.1 or 4.29 billion); a 64-bit long long can hold it."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\nint x = 5;\ncout << (!x == 0);",
+   "options": [
+    "0",
+    "5",
+    "Compile error",
+    "1"
+   ],
+   "answer": 3,
+   "explanation": "! has higher precedence than ==, so !x (0) is compared with 0, which is true and prints 1."
+  },
+  {
+   "topic": "Type conversion",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\ncout << (int)(unsigned char)300;",
+   "options": [
+    "44",
+    "300",
+    "255",
+    "-212"
+   ],
+   "answer": 0,
+   "explanation": "Converting to an 8-bit unsigned type keeps the value modulo 256, and 300 - 256 = 44."
+  },
+  {
+   "topic": "Type conversion",
+   "difficulty": "medium",
+   "question": "What is the value of (int)-2.7 in C++?",
+   "options": [
+    "-3",
+    "-2",
+    "2",
+    "-2.7"
+   ],
+   "answer": 1,
+   "explanation": "Conversion from floating-point to int truncates toward zero, so -2.7 becomes -2, not -3."
+  },
+  {
+   "topic": "Type conversion",
+   "difficulty": "medium",
+   "question": "What does this Python code print?\nprint(int(-3.9), int('42') + 1)",
+   "options": [
+    "-4 43",
+    "-3 421",
+    "-3 43",
+    "-4 421"
+   ],
+   "answer": 2,
+   "explanation": "int() truncates toward zero, giving -3, and int('42') parses the string as the number 42, so 42 + 1 = 43."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\nint x = 1;\nwhile (x < 100)\n    x *= 3;\ncout << x;",
+   "options": [
+    "81",
+    "99",
+    "729",
+    "243"
+   ],
+   "answer": 3,
+   "explanation": "x goes 1, 3, 9, 27, 81, 243; 243 is the first value not below 100, so the loop stops there."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "medium",
+   "question": "What is the value of count after this C++ code?\nint count = 0;\nfor (int i = 1; i <= 4; i++)\n    for (int j = 1; j <= 4; j++)\n        if (i != j) count++;",
+   "options": [
+    "12",
+    "16",
+    "4",
+    "6"
+   ],
+   "answer": 0,
+   "explanation": "There are 4 x 4 = 16 pairs, and the 4 pairs with i == j are excluded, leaving 12."
+  },
+  {
+   "topic": "Type conversion",
+   "difficulty": "medium",
+   "question": "A grading program computes a percentage. What is printed?\nint obtained = 45, total = 60;\nint pct = obtained / total * 100;\ncout << pct;",
+   "options": [
+    "75",
+    "0",
+    "75.0",
+    "45"
+   ],
+   "answer": 1,
+   "explanation": "45 / 60 is integer division and gives 0, and 0 * 100 is 0; computing obtained * 100 / total would give 75."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "medium",
+   "question": "What is the value of m?\nint a = 5, b = 9, c = 7;\nint m = (a > b) ? (a > c ? a : c) : (b > c ? b : c);",
+   "options": [
+    "7",
+    "5",
+    "9",
+    "1"
+   ],
+   "answer": 2,
+   "explanation": "a > b is false, so the second branch runs: b > c is true, so m = b = 9 (the largest of the three)."
+  },
+  {
+   "topic": "Problem solving",
+   "difficulty": "medium",
+   "question": "A program uses this leap-year test:\n(y % 4 == 0 && y % 100 != 0) || y % 400 == 0\nFor which year does it evaluate to false?",
+   "options": [
+    "2000",
+    "2024",
+    "2016",
+    "1900"
+   ],
+   "answer": 3,
+   "explanation": "1900 is divisible by 100 but not by 400, so both parts are false; 2000 is divisible by 400 and 2016 and 2024 are ordinary leap years."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "medium",
+   "question": "What is the value of c after this C++ code?\nint c = 0;\nfor (int i = 1; i <= 100; i *= 2)\n    c++;",
+   "options": [
+    "7",
+    "6",
+    "50",
+    "8"
+   ],
+   "answer": 0,
+   "explanation": "i takes 1, 2, 4, 8, 16, 32, 64; the next value 128 exceeds 100, so the body runs 7 times."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "medium",
+   "question": "What is printed by this C++ code?\nint x = 0xA7;\ncout << ((x >> 4) & 0xF);",
+   "options": [
+    "7",
+    "10",
+    "167",
+    "15"
+   ],
+   "answer": 1,
+   "explanation": "Shifting 0xA7 right by 4 gives 0xA, and masking with 0xF keeps that nibble, which is 10 in decimal."
+  }
+ ]
+}

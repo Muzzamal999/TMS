@@ -1,0 +1,655 @@
+{
+ "section": "data-structures",
+ "questions": [
+  {
+   "topic": "Binary Search Trees",
+   "difficulty": "medium",
+   "question": "The keys 10, 20, 30, 40, 50 are inserted in that order into an empty (non-balancing) BST. What is the height of the resulting tree, counting edges?",
+   "options": [
+    "4",
+    "2",
+    "3",
+    "5"
+   ],
+   "answer": 0,
+   "explanation": "Each key is larger than all previous keys, so every node becomes a right child and the tree is a chain of 5 nodes with height 4."
+  },
+  {
+   "topic": "Binary Search Trees",
+   "difficulty": "medium",
+   "question": "A BST is built by inserting 50, 30, 70, 20, 40, 60, 80. Node 50 is then deleted, replacing it with its inorder successor. What is the preorder traversal of the new tree?",
+   "options": [
+    "40 30 20 70 60 80",
+    "60 30 20 40 70 80",
+    "60 30 20 40 80 70",
+    "70 30 20 40 60 80"
+   ],
+   "answer": 1,
+   "explanation": "The inorder successor of 50 is 60 (leftmost in the right subtree); 60 replaces the root and is removed from its leaf position."
+  },
+  {
+   "topic": "Binary Search Trees",
+   "difficulty": "medium",
+   "question": "A BST is built by inserting 50, 30, 70, 20, 40, 35. How many nodes are compared when searching for 35?",
+   "options": [
+    "3",
+    "2",
+    "4",
+    "6"
+   ],
+   "answer": 2,
+   "explanation": "The search path is 50 -> 30 -> 40 -> 35, so 4 nodes are examined."
+  },
+  {
+   "topic": "Binary Search Trees",
+   "difficulty": "medium",
+   "question": "A BST was created and its preorder traversal is 30 20 10 25 40 35 50. What is its postorder traversal?",
+   "options": [
+    "10 20 25 30 35 40 50",
+    "25 10 20 50 35 40 30",
+    "10 25 35 50 20 40 30",
+    "10 25 20 35 50 40 30"
+   ],
+   "answer": 3,
+   "explanation": "Root 30 has left subtree 20(10, 25) and right subtree 40(35, 50); postorder lists left, right, root at every level."
+  },
+  {
+   "topic": "Binary Trees",
+   "difficulty": "medium",
+   "question": "A binary tree is stored level by level in a 1-indexed array [A, B, C, D, E, F, G] (children of i at 2i and 2i+1). What is its preorder traversal?",
+   "options": [
+    "A B D E C F G",
+    "A B C D E F G",
+    "D B E A F C G",
+    "D E B F G C A"
+   ],
+   "answer": 0,
+   "explanation": "A has children B and C; B has D and E; C has F and G. Preorder visits root, left, right: A B D E C F G."
+  },
+  {
+   "topic": "Tree Traversal",
+   "difficulty": "medium",
+   "question": "A binary tree has root 1; node 1 has left child 2 and right child 3; node 2 has children 4 (left) and 5 (right); node 3 has only a right child 6. What is its postorder traversal?",
+   "options": [
+    "4 2 5 1 3 6",
+    "4 5 2 6 3 1",
+    "1 2 4 5 3 6",
+    "4 5 6 2 3 1"
+   ],
+   "answer": 1,
+   "explanation": "Postorder: left subtree (4 5 2), right subtree (6 3), then root 1."
+  },
+  {
+   "topic": "Tree Traversal",
+   "difficulty": "medium",
+   "question": "A binary tree has root 1; node 1 has left child 2 and right child 3; node 2 has children 4 (left) and 5 (right); node 3 has only a right child 6. What is its inorder traversal?",
+   "options": [
+    "4 5 2 6 3 1",
+    "1 2 4 5 3 6",
+    "4 2 5 1 3 6",
+    "4 2 5 1 6 3"
+   ],
+   "answer": 2,
+   "explanation": "Inorder visits left, root, right: 4 2 5, then 1, then 3 6 (6 is the right child of 3)."
+  },
+  {
+   "topic": "Binary Trees",
+   "difficulty": "medium",
+   "question": "What does this C++ function compute for a binary tree?\nint f(Node* r) {\n  if (r == nullptr) return 0;\n  if (r->left == nullptr && r->right == nullptr) return 1;\n  return f(r->left) + f(r->right);\n}",
+   "options": [
+    "The total number of nodes",
+    "The height of the tree",
+    "The number of internal nodes",
+    "The number of leaf nodes"
+   ],
+   "answer": 3,
+   "explanation": "It returns 1 only for nodes with no children and sums those counts, so it counts leaves."
+  },
+  {
+   "topic": "Heaps",
+   "difficulty": "medium",
+   "question": "A binary heap with 50 elements is stored in a 1-indexed array. What is the index of the last non-leaf node?",
+   "options": [
+    "25",
+    "24",
+    "26",
+    "49"
+   ],
+   "answer": 0,
+   "explanation": "The last element is at index 50 and its parent is at floor(50/2) = 25; every index after 25 is a leaf."
+  },
+  {
+   "topic": "AVL Trees",
+   "difficulty": "medium",
+   "question": "The keys 10, 30, 20 are inserted in that order into an empty AVL tree. What rebalancing is needed and what is the final root?",
+   "options": [
+    "A single left rotation; root becomes 30",
+    "A right-left double rotation; root becomes 20",
+    "A single right rotation; root becomes 10",
+    "No rotation is needed; root stays 10"
+   ],
+   "answer": 1,
+   "explanation": "20 is inserted into the left subtree of 10's right child (30), the RL case, which needs a right rotation at 30 then a left rotation at 10, making 20 the root."
+  },
+  {
+   "topic": "AVL Trees",
+   "difficulty": "medium",
+   "question": "In an AVL tree, a node's left subtree has height 3 and its right subtree has height 1. What is the node's balance factor and what does it mean?",
+   "options": [
+    "+2; the node is still within the AVL limit",
+    "+1; the node is balanced",
+    "+2; the node is unbalanced and must be rotated",
+    "-2; the node is right-heavy"
+   ],
+   "answer": 2,
+   "explanation": "Balance factor = 3 - 1 = +2, which is outside the allowed range of -1 to +1, so a rotation is required."
+  },
+  {
+   "topic": "Red-Black Trees",
+   "difficulty": "medium",
+   "question": "A red-black tree contains n internal nodes. What is the maximum possible height of the tree?",
+   "options": [
+    "log2(n + 1)",
+    "1.44 log2 n",
+    "n / 2",
+    "2 log2(n + 1)"
+   ],
+   "answer": 3,
+   "explanation": "Black-height is at most log2(n + 1), and red nodes can at most double a path's length, so height <= 2 log2(n + 1)."
+  },
+  {
+   "topic": "Red-Black Trees",
+   "difficulty": "medium",
+   "question": "During red-black tree insertion, the new red node's parent is red and its uncle is also red. What fix-up is applied?",
+   "options": [
+    "Recolour the parent and uncle black and the grandparent red, then continue checking from the grandparent",
+    "Perform a single rotation at the parent and stop",
+    "Delete the new node and reinsert it as black",
+    "Recolour only the new node black and stop"
+   ],
+   "answer": 0,
+   "explanation": "The red-uncle case is solved by recolouring alone; the red grandparent may now violate the rule higher up, so fixing continues there."
+  },
+  {
+   "topic": "Heaps",
+   "difficulty": "medium",
+   "question": "The array [3, 9, 2, 1, 4, 5] is turned into a max-heap using the bottom-up build-heap method (0-indexed, sift down from index n/2 - 1 to 0). What is the resulting array?",
+   "options": [
+    "[9, 3, 5, 1, 4, 2]",
+    "[9, 4, 5, 1, 3, 2]",
+    "[9, 5, 4, 3, 1, 2]",
+    "[9, 4, 3, 1, 5, 2]"
+   ],
+   "answer": 1,
+   "explanation": "Index 2: 2 swaps with 5. Index 1: 9 is fine. Index 0: 3 swaps with 9, then 3 swaps with its larger child 4, giving [9, 4, 5, 1, 3, 2]."
+  },
+  {
+   "topic": "Heaps",
+   "difficulty": "medium",
+   "question": "The maximum is removed from the max-heap [50, 30, 40, 10, 20, 35]. What does the array look like after the heap property is restored?",
+   "options": [
+    "[40, 35, 30, 10, 20]",
+    "[35, 30, 40, 10, 20]",
+    "[40, 30, 35, 10, 20]",
+    "[40, 30, 20, 10, 35]"
+   ],
+   "answer": 2,
+   "explanation": "The last element 35 moves to the root; its children are 30 and 40, so it swaps with 40 and lands at index 2, which has no children."
+  },
+  {
+   "topic": "Heaps",
+   "difficulty": "medium",
+   "question": "Which of the following arrays (0-indexed, children of i at 2i+1 and 2i+2) is a valid max-heap?",
+   "options": [
+    "[90, 15, 10, 7, 16, 2]",
+    "[90, 10, 15, 12, 7, 2]",
+    "[15, 90, 10, 7, 12, 2]",
+    "[90, 15, 10, 7, 12, 2]"
+   ],
+   "answer": 3,
+   "explanation": "In [90, 15, 10, 7, 12, 2], 90 >= 15, 10; 15 >= 7, 12; and 10 >= 2. Each other option has a child larger than its parent."
+  },
+  {
+   "topic": "Heaps",
+   "difficulty": "medium",
+   "question": "Heap sort is applied to the max-heap [8, 6, 7, 2, 5, 3]. After the first extraction step (swap root with last element, shrink the heap and sift down), what is the array?",
+   "options": [
+    "[7, 6, 3, 2, 5, 8]",
+    "[7, 6, 5, 2, 3, 8]",
+    "[3, 6, 7, 2, 5, 8]",
+    "[6, 5, 7, 2, 3, 8]"
+   ],
+   "answer": 0,
+   "explanation": "Swapping 8 and 3 gives [3, 6, 7, 2, 5 | 8]; 3 sifts down by swapping with its larger child 7, giving [7, 6, 3, 2, 5, 8]."
+  },
+  {
+   "topic": "Heaps",
+   "difficulty": "medium",
+   "question": "The value 25 is inserted into the max-heap [20, 15, 18, 8, 10, 12]. What is the array after sift-up?",
+   "options": [
+    "[25, 20, 18, 8, 10, 12, 15]",
+    "[25, 15, 20, 8, 10, 12, 18]",
+    "[20, 15, 25, 8, 10, 12, 18]",
+    "[25, 15, 18, 8, 10, 12, 20]"
+   ],
+   "answer": 1,
+   "explanation": "25 is placed at index 6, swaps with its parent 18 (index 2), then with 20 (index 0), becoming the root."
+  },
+  {
+   "topic": "B-Trees",
+   "difficulty": "medium",
+   "question": "In a B-tree of order 5 (each node has at most 5 children), what are the maximum number of keys in a node and the minimum number of keys in a non-root node?",
+   "options": [
+    "5 and 2",
+    "4 and 3",
+    "4 and 2",
+    "5 and 3"
+   ],
+   "answer": 2,
+   "explanation": "A node can hold at most m - 1 = 4 keys; a non-root node has at least ceil(5/2) = 3 children, so at least 2 keys."
+  },
+  {
+   "topic": "B-Trees",
+   "difficulty": "medium",
+   "question": "Why does a B+ tree answer range queries such as 'all students with roll numbers 200 to 350' efficiently?",
+   "options": [
+    "Every internal node stores a full copy of the data",
+    "It keeps all keys in a single root node",
+    "It hashes keys so ranges map to one bucket",
+    "Its leaves are linked in key order, so after finding the first key the scan just follows leaf links"
+   ],
+   "answer": 3,
+   "explanation": "Once the search reaches the leaf with the start key, the remaining results are read sequentially along the linked leaves."
+  },
+  {
+   "topic": "Tries",
+   "difficulty": "medium",
+   "question": "The words car, cart, care and cat are inserted into an empty trie. How many nodes does the trie have, not counting the root?",
+   "options": [
+    "6",
+    "13",
+    "7",
+    "5"
+   ],
+   "answer": 0,
+   "explanation": "Paths share c-a; under a are r and t; under r are t and e. Nodes: c, a, r, t, e, t, giving 6."
+  },
+  {
+   "topic": "Tries",
+   "difficulty": "medium",
+   "question": "Which operation does a trie support efficiently that an ordinary hash table does not?",
+   "options": [
+    "Checking whether a single exact key exists",
+    "Listing all stored keys that start with a given prefix",
+    "Inserting a new key",
+    "Deleting an exact key"
+   ],
+   "answer": 1,
+   "explanation": "A trie groups keys by prefix in one subtree; a hash table scatters keys, so prefix queries require scanning every key."
+  },
+  {
+   "topic": "Graph Representation",
+   "difficulty": "medium",
+   "question": "In the adjacency matrix A of a directed graph, where A[i][j] = 1 means an edge from i to j, what does the sum of row i give?",
+   "options": [
+    "The in-degree of vertex i",
+    "The number of vertices reachable from i",
+    "The out-degree of vertex i",
+    "The number of edges in the whole graph"
+   ],
+   "answer": 2,
+   "explanation": "Row i lists the edges leaving vertex i, so its sum is the out-degree; a column sum gives the in-degree."
+  },
+  {
+   "topic": "Graph Traversal",
+   "difficulty": "medium",
+   "question": "An undirected graph has edges 1-2, 1-3, 2-4, 3-4, 4-5, 3-6. BFS starts at 1 and visits neighbours in increasing order. What is the visiting order?",
+   "options": [
+    "1 2 4 3 6 5",
+    "1 2 3 4 5 6",
+    "1 3 2 4 6 5",
+    "1 2 3 4 6 5"
+   ],
+   "answer": 3,
+   "explanation": "Queue: 1 adds 2, 3; 2 adds 4; 3 adds 6; 4 adds 5. The order of removal is 1 2 3 4 6 5."
+  },
+  {
+   "topic": "Graph Traversal",
+   "difficulty": "medium",
+   "question": "An undirected graph has edges 1-2, 1-3, 2-4, 3-4, 4-5, 3-6. Recursive DFS starts at 1 and visits neighbours in increasing order. What is the visiting order?",
+   "options": [
+    "1 2 4 3 6 5",
+    "1 2 3 4 6 5",
+    "1 2 4 5 3 6",
+    "1 3 6 4 2 5"
+   ],
+   "answer": 0,
+   "explanation": "1 -> 2 -> 4; from 4 the smallest unvisited neighbour is 3; from 3 go to 6; backtrack to 4 and visit 5."
+  },
+  {
+   "topic": "Graphs",
+   "difficulty": "medium",
+   "question": "An undirected graph has vertices 1 to 8 and edges 1-2, 2-3, 4-5, 6-7. Vertex 8 has no edges. How many connected components does it have?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "8"
+   ],
+   "answer": 1,
+   "explanation": "The components are {1, 2, 3}, {4, 5}, {6, 7} and {8}."
+  },
+  {
+   "topic": "Graphs",
+   "difficulty": "medium",
+   "question": "An undirected graph has 10 vertices, 3 connected components and no cycles. How many edges does it have?",
+   "options": [
+    "9",
+    "10",
+    "7",
+    "3"
+   ],
+   "answer": 2,
+   "explanation": "An acyclic graph is a forest; each component with k vertices is a tree with k - 1 edges, so E = V - C = 10 - 3 = 7."
+  },
+  {
+   "topic": "Graphs",
+   "difficulty": "medium",
+   "question": "When DFS is used to detect a cycle in a directed graph, which observation proves a cycle exists?",
+   "options": [
+    "An edge to any vertex that was visited earlier",
+    "A vertex with out-degree zero",
+    "Two vertices with the same discovery time",
+    "An edge to a vertex that is still on the current recursion stack (a back edge)"
+   ],
+   "answer": 3,
+   "explanation": "An edge back to an ancestor still on the recursion stack closes a directed cycle; an edge to a finished vertex does not."
+  },
+  {
+   "topic": "Graph Traversal",
+   "difficulty": "medium",
+   "question": "During DFS on an undirected graph, every edge is either a tree edge or which other kind of edge?",
+   "options": [
+    "Back edge",
+    "Cross edge",
+    "Forward edge",
+    "Bridge edge"
+   ],
+   "answer": 0,
+   "explanation": "In an undirected DFS, a non-tree edge always connects a vertex to one of its ancestors, so it is a back edge."
+  },
+  {
+   "topic": "Graph Traversal",
+   "difficulty": "medium",
+   "question": "What is the time complexity of BFS when the graph is stored as an adjacency matrix with V vertices?",
+   "options": [
+    "O(V + E)",
+    "O(V^2)",
+    "O(E log V)",
+    "O(V)"
+   ],
+   "answer": 1,
+   "explanation": "For each dequeued vertex, finding its neighbours needs a scan of a whole matrix row of length V."
+  },
+  {
+   "topic": "Graph Representation",
+   "difficulty": "medium",
+   "question": "A telecom company models 1,000,000 towers as vertices with about 3,000,000 links between them. Which representation should it use?",
+   "options": [
+    "Adjacency matrix, because edge lookup is O(1)",
+    "Adjacency matrix, because it uses O(V + E) space",
+    "Adjacency list, because the graph is sparse and a matrix would need 10^12 cells",
+    "Edge list sorted by weight, because it supports BFS best"
+   ],
+   "answer": 2,
+   "explanation": "With E much smaller than V^2, an adjacency list uses O(V + E) memory while a matrix would be impossibly large."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "medium",
+   "question": "What is the array [5, 1, 4, 2, 8] after the first pass of bubble sort (ascending)?",
+   "options": [
+    "[1, 5, 4, 2, 8]",
+    "[1, 2, 4, 5, 8]",
+    "[1, 4, 5, 2, 8]",
+    "[1, 4, 2, 5, 8]"
+   ],
+   "answer": 3,
+   "explanation": "5 is swapped past 1, 4 and 2 and stops before 8, giving [1, 4, 2, 5, 8]."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "medium",
+   "question": "Insertion sort (ascending) is applied to [7, 4, 5, 2, 9, 1]. What is the array after the first three insertions (elements at index 1, 2 and 3 have been inserted)?",
+   "options": [
+    "[2, 4, 5, 7, 9, 1]",
+    "[4, 5, 7, 2, 9, 1]",
+    "[2, 4, 5, 7, 1, 9]",
+    "[1, 2, 4, 5, 7, 9]"
+   ],
+   "answer": 0,
+   "explanation": "Insert 4: [4,7,...]; insert 5: [4,5,7,...]; insert 2: [2,4,5,7], with 9 and 1 not yet processed."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "medium",
+   "question": "How many key comparisons are needed to merge the sorted lists [1, 3, 5] and [2, 4, 6] using the standard merge procedure?",
+   "options": [
+    "6",
+    "5",
+    "3",
+    "9"
+   ],
+   "answer": 1,
+   "explanation": "Comparisons: 1-2, 3-2, 3-4, 5-4, 5-6. After 5 is output, the remaining 6 is copied without a comparison."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "medium",
+   "question": "Quick sort uses Lomuto partition with the last element as pivot on [4, 8, 1, 6, 3, 5]. What is the array after the first partition?",
+   "options": [
+    "[4, 1, 3, 5, 6, 8]",
+    "[1, 3, 4, 5, 8, 6]",
+    "[4, 1, 3, 5, 8, 6]",
+    "[4, 3, 1, 5, 8, 6]"
+   ],
+   "answer": 2,
+   "explanation": "Pivot 5: 4, 1 and 3 are moved to the front in that order, giving [4, 1, 3, 6, 8, 5]; then the pivot swaps with 6."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "medium",
+   "question": "Counting sort is applied to [3, 1, 3, 0, 2, 1] (values 0 to 3). What is the cumulative count array C[0..3] used to place elements?",
+   "options": [
+    "[1, 2, 1, 2]",
+    "[0, 1, 3, 4]",
+    "[1, 3, 5, 6]",
+    "[1, 3, 4, 6]"
+   ],
+   "answer": 3,
+   "explanation": "Counts are 0:1, 1:2, 2:1, 3:2; running sums give [1, 3, 4, 6]."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "medium",
+   "question": "LSD radix sort (base 10) is applied to [170, 45, 75, 90, 802, 24, 2, 66]. What is the list after the first pass (units digit)?",
+   "options": [
+    "[170, 90, 802, 2, 24, 45, 75, 66]",
+    "[2, 24, 45, 66, 75, 90, 170, 802]",
+    "[802, 2, 24, 45, 66, 170, 75, 90]",
+    "[170, 90, 2, 802, 24, 45, 75, 66]"
+   ],
+   "answer": 0,
+   "explanation": "Grouping stably by units digit: 0 -> 170, 90; 2 -> 802, 2; 4 -> 24; 5 -> 45, 75; 6 -> 66."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "medium",
+   "question": "How many key comparisons does selection sort make on an array of 6 elements?",
+   "options": [
+    "5 on sorted input and 15 on reversed input",
+    "15, whatever the input order",
+    "36",
+    "6"
+   ],
+   "answer": 1,
+   "explanation": "Selection sort always compares (n-1) + (n-2) + ... + 1 = n(n-1)/2 = 15 times, even if the array is already sorted."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "medium",
+   "question": "Customer records are already sorted by name. You now sort them by city and want customers in each city to stay in name order. Which algorithm guarantees this?",
+   "options": [
+    "Quick sort",
+    "Heap sort",
+    "Merge sort",
+    "Selection sort"
+   ],
+   "answer": 2,
+   "explanation": "Only a stable sort preserves the earlier name order among equal cities; merge sort is stable while the others are not in their standard forms."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "medium",
+   "question": "How many swaps does bubble sort perform on [3, 1, 2, 5, 4]?",
+   "options": [
+    "2",
+    "4",
+    "5",
+    "3"
+   ],
+   "answer": 3,
+   "explanation": "Bubble sort swaps exactly once per inversion; the inversions are (3,1), (3,2) and (5,4)."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "medium",
+   "question": "Merge sort is applied to an array of 16 elements. How many levels of merging are performed?",
+   "options": [
+    "4",
+    "16",
+    "8",
+    "5"
+   ],
+   "answer": 0,
+   "explanation": "The array is halved until size 1: 16 -> 8 -> 4 -> 2 -> 1, so there are log2 16 = 4 levels of merges."
+  },
+  {
+   "topic": "Sorting",
+   "difficulty": "medium",
+   "question": "Why is counting sort a poor choice for sorting 1,000 thirteen-digit CNIC numbers directly by value?",
+   "options": [
+    "Counting sort cannot sort integers",
+    "The value range k is enormous compared to n, so the count array would be far too large",
+    "Counting sort is unstable and would scramble the data",
+    "Counting sort always needs O(n^2) time"
+   ],
+   "answer": 1,
+   "explanation": "Counting sort costs O(n + k); with k about 10^13 the count array is impractical, so radix sort or a comparison sort fits better."
+  },
+  {
+   "topic": "Searching",
+   "difficulty": "medium",
+   "question": "Binary search (low = 0, high = n - 1, mid = (low + high) / 2) is run for 40 on [3, 8, 12, 17, 23, 31, 40, 52, 60]. Which elements are compared with 40, in order?",
+   "options": [
+    "23, 52, 40",
+    "31, 40",
+    "23, 40",
+    "17, 31, 40"
+   ],
+   "answer": 2,
+   "explanation": "mid = 4 gives 23 < 40, so low = 5; mid = (5 + 8) / 2 = 6 gives 40, found."
+  },
+  {
+   "topic": "Searching",
+   "difficulty": "medium",
+   "question": "Interpolation search looks for 70 in the sorted array [10, 20, 30, 40, 50, 60, 70, 80, 90, 100] (indices 0 to 9). Which index does it probe first?",
+   "options": [
+    "4",
+    "5",
+    "7",
+    "6"
+   ],
+   "answer": 3,
+   "explanation": "pos = 0 + (70 - 10) * (9 - 0) / (100 - 10) = 60 * 9 / 90 = 6, and arr[6] is 70."
+  },
+  {
+   "topic": "Searching",
+   "difficulty": "medium",
+   "question": "What does this function return for a = [1, 3, 3, 5, 8, 8, 10], n = 7, x = 6?\nint f(int a[], int n, int x) {\n  int lo = 0, hi = n - 1, ans = -1;\n  while (lo <= hi) {\n    int mid = (lo + hi) / 2;\n    if (a[mid] >= x) { ans = mid; hi = mid - 1; }\n    else lo = mid + 1;\n  }\n  return ans;\n}",
+   "options": [
+    "4",
+    "3",
+    "5",
+    "-1"
+   ],
+   "answer": 0,
+   "explanation": "It finds the first index with a[i] >= x. mid=3 (5) -> lo=4; mid=5 (8) -> ans=5, hi=4; mid=4 (8) -> ans=4, hi=3; return 4."
+  },
+  {
+   "topic": "Searching",
+   "difficulty": "medium",
+   "question": "What is the purpose of placing a sentinel copy of the key at the end of the array in linear search?",
+   "options": [
+    "It makes linear search run in O(log n)",
+    "It removes the need to check the array bound in every loop iteration",
+    "It sorts the array during the search",
+    "It allows the search to skip half the elements"
+   ],
+   "answer": 1,
+   "explanation": "Since the key is guaranteed to be found at the sentinel, the loop only compares values, saving one test per iteration."
+  },
+  {
+   "topic": "Binary Trees",
+   "difficulty": "medium",
+   "question": "A binary heap holds 11 elements. How many of them are leaves?",
+   "options": [
+    "5",
+    "4",
+    "6",
+    "7"
+   ],
+   "answer": 2,
+   "explanation": "In a complete binary tree with n nodes there are floor(n/2) = 5 internal nodes, so 11 - 5 = 6 leaves."
+  },
+  {
+   "topic": "Binary Search Trees",
+   "difficulty": "medium",
+   "question": "How many structurally different BSTs can be built from the 3 distinct keys 1, 2 and 3?",
+   "options": [
+    "6",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 3,
+   "explanation": "The count is the Catalan number C3 = 5: root 1 gives 2 shapes, root 2 gives 1, root 3 gives 2."
+  },
+  {
+   "topic": "Tree Terminology",
+   "difficulty": "medium",
+   "question": "A full 3-ary tree (every internal node has exactly 3 children) has 8 internal nodes. How many leaves does it have?",
+   "options": [
+    "17",
+    "24",
+    "16",
+    "25"
+   ],
+   "answer": 0,
+   "explanation": "For a full m-ary tree, L = (m - 1)I + 1 = 2 * 8 + 1 = 17."
+  },
+  {
+   "topic": "Binary Trees",
+   "difficulty": "medium",
+   "question": "A complete binary tree has 20 nodes. What is its height, counting edges?",
+   "options": [
+    "5",
+    "4",
+    "3",
+    "10"
+   ],
+   "answer": 1,
+   "explanation": "Height of a complete binary tree is floor(log2 n) = floor(log2 20) = 4, since 2^4 = 16 <= 20 < 32."
+  }
+ ]
+}

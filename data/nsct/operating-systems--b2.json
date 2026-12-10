@@ -1,0 +1,655 @@
+{
+ "section": "operating-systems",
+ "questions": [
+  {
+   "topic": "Banker's algorithm",
+   "difficulty": "medium",
+   "question": "A system has 14 units of one resource type. Current allocation / maximum claim: P0 4/9, P1 3/5, P2 3/8. Which of the following is a safe sequence?",
+   "options": [
+    "P2, P1, P0",
+    "P0, P1, P2",
+    "P1, P0, P2",
+    "P0, P2, P1"
+   ],
+   "answer": 2,
+   "explanation": "Available = 14 - 10 = 4. Needs are P0 5, P1 2, P2 5, so only P1 can start; it returns 3 (available 7), then P0 (need 5) and P2 can finish."
+  },
+  {
+   "topic": "Banker's algorithm",
+   "difficulty": "medium",
+   "question": "For resources (A, B, C), process P2 has Max = (6, 4, 3) and Allocation = (2, 1, 1). What is P2's row in the Need matrix?",
+   "options": [
+    "(8, 5, 4)",
+    "(4, 3, 2)",
+    "(2, 1, 1)",
+    "(4, 3, 3)"
+   ],
+   "answer": 1,
+   "explanation": "Need = Max - Allocation = (6-2, 4-1, 3-1) = (4, 3, 2)."
+  },
+  {
+   "topic": "Deadlocks",
+   "difficulty": "medium",
+   "question": "A computer lab server has 6 identical tape drives. Each of n processes may need at most 2 drives at a time. What is the largest n for which deadlock is impossible?",
+   "options": [
+    "5",
+    "3",
+    "6",
+    "4"
+   ],
+   "answer": 0,
+   "explanation": "Deadlock is impossible if n(2-1) + 1 <= 6, so n <= 5; with 5 processes, one can always get its second drive."
+  },
+  {
+   "topic": "Resource allocation graph",
+   "difficulty": "medium",
+   "question": "R1 has 2 instances and R2 has 1 instance. P1 holds R2 and requests R1; both instances of R1 are held, one by P2 and one by P3; P2 requests R2. P3 is not waiting for anything. Is the system deadlocked?",
+   "options": [
+    "No; resource allocation graphs never show deadlock with two resource types",
+    "Yes; the cycle P1-R1-P2-R2-P1 guarantees deadlock",
+    "Yes; R2 has only one instance",
+    "No; P3 can finish and release an instance of R1, breaking the cycle"
+   ],
+   "answer": 3,
+   "explanation": "With multi-instance resources a cycle is necessary but not sufficient; P3 can finish and free an R1 instance for P1."
+  },
+  {
+   "topic": "Deadlock prevention",
+   "difficulty": "medium",
+   "question": "To prevent the hold-and-wait condition, a bank's batch system requires each job to request all its resources before it starts. What is the main drawback?",
+   "options": [
+    "Mutual exclusion can no longer be enforced",
+    "Circular wait becomes more likely",
+    "Low resource utilization and possible starvation of jobs needing many popular resources",
+    "The system needs the Banker's algorithm as well"
+   ],
+   "answer": 2,
+   "explanation": "Resources are held long before they are used, and a job needing several busy resources may wait indefinitely."
+  },
+  {
+   "topic": "Deadlock prevention",
+   "difficulty": "medium",
+   "question": "In the wait-die scheme, each transaction has a timestamp. An older transaction T1 requests a lock held by a younger transaction T2. What happens?",
+   "options": [
+    "T1 is rolled back",
+    "T1 waits for T2",
+    "T2 is rolled back",
+    "Both transactions are rolled back"
+   ],
+   "answer": 1,
+   "explanation": "In wait-die, older transactions may wait for younger ones, while a younger requester is killed (dies) and restarted."
+  },
+  {
+   "topic": "Deadlock recovery",
+   "difficulty": "medium",
+   "question": "An OS recovers from deadlock by repeatedly preempting resources from the same low-cost process and rolling it back. What problem can arise and how is it usually avoided?",
+   "options": [
+    "Starvation; include the number of rollbacks in the victim cost",
+    "Thrashing; add more memory",
+    "Belady's anomaly; switch to LRU",
+    "Priority inversion; use spinlocks"
+   ],
+   "answer": 0,
+   "explanation": "If the same process is always chosen as victim it may never finish; counting its rollbacks in the cost factor prevents this."
+  },
+  {
+   "topic": "Memory allocation",
+   "difficulty": "medium",
+   "question": "Free holes (in memory order) are 150 KB, 420 KB, 260 KB, 310 KB and 700 KB. A 240 KB request arrives. Which hole does best fit choose?",
+   "options": [
+    "310 KB",
+    "420 KB",
+    "700 KB",
+    "260 KB"
+   ],
+   "answer": 3,
+   "explanation": "Best fit takes the smallest hole that is large enough; 260 KB leaves only 20 KB."
+  },
+  {
+   "topic": "Memory allocation",
+   "difficulty": "medium",
+   "question": "Free holes in memory order are 200, 450, 120, 380 and 600 KB. Requests arrive in order: 350, 180, 420, 300 KB. Which placement strategy fails to satisfy all four requests?",
+   "options": [
+    "Best fit",
+    "First fit",
+    "Worst fit",
+    "Both first fit and best fit"
+   ],
+   "answer": 2,
+   "explanation": "Worst fit puts 350 in 600 (leaves 250) and 180 in 450 (leaves 270), so the largest hole is 380 when 420 arrives; first and best fit both succeed."
+  },
+  {
+   "topic": "Fragmentation",
+   "difficulty": "medium",
+   "question": "A process of 18,000 bytes is loaded into a system with 4 KB (4096-byte) pages. How much internal fragmentation occurs in its last page?",
+   "options": [
+    "1808 bytes",
+    "2480 bytes",
+    "4096 bytes",
+    "0 bytes"
+   ],
+   "answer": 1,
+   "explanation": "It needs ceil(18000/4096) = 5 pages = 20480 bytes, wasting 20480 - 18000 = 2480 bytes."
+  },
+  {
+   "topic": "Address translation",
+   "difficulty": "medium",
+   "question": "Page size is 512 bytes and the page table maps page 2 to frame 7. What physical address corresponds to logical address 1350?",
+   "options": [
+    "3910",
+    "3584",
+    "1862",
+    "4166"
+   ],
+   "answer": 0,
+   "explanation": "1350 = 2 x 512 + 326, so page 2, offset 326. Physical = 7 x 512 + 326 = 3584 + 326 = 3910."
+  },
+  {
+   "topic": "Address translation",
+   "difficulty": "medium",
+   "question": "A logical address space has 64 pages of 1 KB each, mapped onto a physical memory of 32 frames. How many bits are in the logical and physical addresses?",
+   "options": [
+    "Logical 16 bits, physical 16 bits",
+    "Logical 15 bits, physical 16 bits",
+    "Logical 6 bits, physical 5 bits",
+    "Logical 16 bits, physical 15 bits"
+   ],
+   "answer": 3,
+   "explanation": "Logical: 2^6 pages x 2^10 bytes = 2^16. Physical: 2^5 frames x 2^10 bytes = 2^15."
+  },
+  {
+   "topic": "Page table size",
+   "difficulty": "medium",
+   "question": "A system has 36-bit virtual addresses, 8 KB pages and 4-byte page-table entries. How large is a single-level page table for one process?",
+   "options": [
+    "64 MB",
+    "16 MB",
+    "32 MB",
+    "8 MB"
+   ],
+   "answer": 2,
+   "explanation": "8 KB = 2^13, so there are 2^(36-13) = 2^23 entries; 2^23 x 4 bytes = 2^25 bytes = 32 MB."
+  },
+  {
+   "topic": "Address translation",
+   "difficulty": "medium",
+   "question": "A 32-bit system uses 4 KB pages. For virtual address 0x00403ABC, what are the page number and offset?",
+   "options": [
+    "Page 0x0040, offset 0x3ABC",
+    "Page 0x00403, offset 0xABC",
+    "Page 0x00403A, offset 0xBC",
+    "Page 0x403AB, offset 0xC"
+   ],
+   "answer": 1,
+   "explanation": "4 KB pages use a 12-bit offset, which is the last three hex digits (0xABC); the remaining 20 bits (0x00403) are the page number."
+  },
+  {
+   "topic": "Segmentation",
+   "difficulty": "medium",
+   "question": "Segment table: segment 0 (base 1200, limit 500), segment 1 (base 2400, limit 600), segment 2 (base 5000, limit 300). Which logical address causes an addressing trap?",
+   "options": [
+    "(2, 320)",
+    "(0, 499)",
+    "(1, 580)",
+    "(2, 0)"
+   ],
+   "answer": 0,
+   "explanation": "Offset 320 is not less than segment 2's limit of 300, so the hardware traps; the other offsets are within their limits."
+  },
+  {
+   "topic": "Segmentation",
+   "difficulty": "medium",
+   "question": "Segment table: segment 0 (base 1200, limit 500), segment 1 (base 2400, limit 600), segment 2 (base 5000, limit 300). What physical address does logical address (1, 580) map to?",
+   "options": [
+    "5580",
+    "1780",
+    "3000",
+    "2980"
+   ],
+   "answer": 3,
+   "explanation": "580 < 600, so it is valid; physical = base 2400 + 580 = 2980."
+  },
+  {
+   "topic": "TLB",
+   "difficulty": "medium",
+   "question": "A TLB lookup takes 10 ns, a memory access takes 80 ns and the TLB hit ratio is 90%. With a single-level page table, what is the effective memory access time?",
+   "options": [
+    "170 ns",
+    "90 ns",
+    "98 ns",
+    "89 ns"
+   ],
+   "answer": 2,
+   "explanation": "Hit: 10 + 80 = 90 ns. Miss: 10 + 80 + 80 = 170 ns. EAT = 0.9 x 90 + 0.1 x 170 = 81 + 17 = 98 ns."
+  },
+  {
+   "topic": "TLB",
+   "difficulty": "medium",
+   "question": "A TLB lookup takes 5 ns and a memory access takes 50 ns, with a single-level page table. What TLB hit ratio is needed for an effective access time of 58 ns?",
+   "options": [
+    "90%",
+    "94%",
+    "96%",
+    "84%"
+   ],
+   "answer": 1,
+   "explanation": "EAT = h(55) + (1-h)(105) = 105 - 50h. Setting 105 - 50h = 58 gives h = 0.94."
+  },
+  {
+   "topic": "Multi-level paging",
+   "difficulty": "medium",
+   "question": "A system uses a three-level page table and no TLB hit occurs. How many memory accesses are needed to fetch one data byte?",
+   "options": [
+    "4",
+    "3",
+    "2",
+    "6"
+   ],
+   "answer": 0,
+   "explanation": "One access for each of the three page-table levels plus one for the data itself."
+  },
+  {
+   "topic": "Multi-level paging",
+   "difficulty": "medium",
+   "question": "TLB lookup is 10 ns, memory access is 60 ns, the TLB hit ratio is 90% and a two-level page table is used. What is the effective access time?",
+   "options": [
+    "130 ns",
+    "76 ns",
+    "70 ns",
+    "82 ns"
+   ],
+   "answer": 3,
+   "explanation": "Hit: 10 + 60 = 70 ns. Miss: 10 + 60 + 60 + 60 = 190 ns. EAT = 0.9 x 70 + 0.1 x 190 = 63 + 19 = 82 ns."
+  },
+  {
+   "topic": "Demand paging",
+   "difficulty": "medium",
+   "question": "Memory access time is 150 ns, a page fault takes 5 ms to service, and 1 in every 2000 accesses causes a page fault. What is the effective access time approximately?",
+   "options": [
+    "5 ms",
+    "155 ns",
+    "2.65 microseconds",
+    "26.5 microseconds"
+   ],
+   "answer": 2,
+   "explanation": "EAT = 0.9995 x 150 + 0.0005 x 5,000,000 ns = about 150 + 2500 = 2650 ns, roughly 17 times slower than memory."
+  },
+  {
+   "topic": "Page replacement",
+   "difficulty": "medium",
+   "question": "With 3 initially empty frames and FIFO replacement, how many page faults occur for the reference string 5, 2, 5, 0, 1, 2, 4, 0, 2, 5?",
+   "options": [
+    "6",
+    "7",
+    "8",
+    "5"
+   ],
+   "answer": 1,
+   "explanation": "Faults on 5, 2, 0, 1 (evicts 5), 4 (evicts 2), 2 (evicts 0) and 5 (evicts 1); the second 5, first repeat 2 and 0 are hits: 7 faults."
+  },
+  {
+   "topic": "Page replacement",
+   "difficulty": "medium",
+   "question": "With 3 initially empty frames and LRU replacement, how many page faults occur for the reference string 3, 1, 4, 1, 5, 2, 6, 5, 3, 5?",
+   "options": [
+    "7",
+    "8",
+    "6",
+    "9"
+   ],
+   "answer": 0,
+   "explanation": "Faults on 3, 1, 4, 5 (evicts 3), 2 (evicts 4), 6 (evicts 1) and 3 (evicts 2); the repeats of 1 and both later 5s are hits."
+  },
+  {
+   "topic": "Page replacement",
+   "difficulty": "medium",
+   "question": "With 3 initially empty frames and the optimal (OPT) algorithm, how many page faults occur for 6, 1, 6, 2, 1, 3, 6, 4, 1, 2?",
+   "options": [
+    "8",
+    "5",
+    "7",
+    "6"
+   ],
+   "answer": 3,
+   "explanation": "Faults on 6, 1, 2, 3 (evicts 2, used farthest), 4 (evicts 6 or 3, never used again) and the final 2: 6 faults."
+  },
+  {
+   "topic": "Page replacement",
+   "difficulty": "medium",
+   "question": "Frames in a clock (second-chance) list hold pages A, B, C, D with reference bits 1, 0, 1, 1, and the hand points at A. A page fault occurs. Which page is replaced?",
+   "options": [
+    "D, the last page in the list",
+    "A, because the hand points to it",
+    "B, after A's reference bit is cleared",
+    "C, after A and B get second chances"
+   ],
+   "answer": 2,
+   "explanation": "A has bit 1, so it gets a second chance (bit cleared) and the hand moves to B, whose bit is 0, so B is the victim."
+  },
+  {
+   "topic": "Working set",
+   "difficulty": "medium",
+   "question": "A process's page references at times t1 to t10 are 3, 5, 3, 7, 2, 2, 2, 8, 2, 9. With a working-set window of 5 references, what is the working set at t10?",
+   "options": [
+    "{2, 3, 5, 7, 8, 9}",
+    "{2, 8, 9}",
+    "{2, 7, 8, 9}",
+    "{8, 9}"
+   ],
+   "answer": 1,
+   "explanation": "The last 5 references (t6 to t10) are 2, 2, 8, 2, 9, whose distinct pages are {2, 8, 9}."
+  },
+  {
+   "topic": "Thrashing",
+   "difficulty": "medium",
+   "question": "Four processes have working-set sizes of 40, 25, 30 and 20 frames, and the system has 100 free frames. What should a working-set based OS do?",
+   "options": [
+    "Suspend (swap out) one process because total demand of 115 frames exceeds 100",
+    "Admit another process to increase CPU utilization",
+    "Switch from LRU to FIFO replacement",
+    "Reduce the page size to half"
+   ],
+   "answer": 0,
+   "explanation": "When the sum of working sets exceeds available frames the system will thrash, so a process should be suspended."
+  },
+  {
+   "topic": "Virtual memory",
+   "difficulty": "medium",
+   "question": "A system with global page replacement sees one memory-hungry process stealing frames from all others, making every process fault often. Which change limits this effect?",
+   "options": [
+    "Increase the disk block size",
+    "Use a larger TLB",
+    "Disable the dirty bit",
+    "Use local replacement so each process replaces only its own frames"
+   ],
+   "answer": 3,
+   "explanation": "With local replacement one process's faulting cannot take frames from others, containing thrashing to that process."
+  },
+  {
+   "topic": "Virtual memory",
+   "difficulty": "medium",
+   "question": "In C, a 1024 x 1024 int array (4-byte ints) is stored row-major, pages are 4 KB, and the process has very few frames. Which loop order causes far fewer page faults?",
+   "options": [
+    "Both cause the same number of faults",
+    "for j (columns) outer, for i (rows) inner: a[i][j] = 0",
+    "for i (rows) outer, for j (columns) inner: a[i][j] = 0",
+    "It depends only on the replacement algorithm"
+   ],
+   "answer": 2,
+   "explanation": "Each row is exactly one 4 KB page, so row-by-row access touches each page once; column-wise access jumps to a new page every element."
+  },
+  {
+   "topic": "Page size",
+   "difficulty": "medium",
+   "question": "A designer increases the page size from 4 KB to 64 KB. Which effect is most expected?",
+   "options": [
+    "Larger page tables and less internal fragmentation",
+    "Smaller page tables but more internal fragmentation",
+    "External fragmentation appears",
+    "TLB reach decreases"
+   ],
+   "answer": 1,
+   "explanation": "Fewer, larger pages shrink the page table and increase TLB reach, but the average wasted half-page grows."
+  },
+  {
+   "topic": "Demand paging",
+   "difficulty": "medium",
+   "question": "When a page fault occurs and a free frame is available, which is the correct order of main steps?",
+   "options": [
+    "Trap to OS, check the reference is valid, read page from disk into frame, update page table, restart the instruction",
+    "Restart instruction, read page from disk, trap to OS, update page table",
+    "Update page table, trap to OS, restart instruction, read page",
+    "Check TLB, flush cache, terminate process, reload program"
+   ],
+   "answer": 0,
+   "explanation": "The OS validates the reference, schedules the disk read, updates the table when it completes and then re-executes the faulting instruction."
+  },
+  {
+   "topic": "File allocation",
+   "difficulty": "medium",
+   "question": "A file uses linked allocation and the directory entry gives only its first block. How many disk reads are needed to read the 10th block of the file (with nothing cached)?",
+   "options": [
+    "9",
+    "1",
+    "2",
+    "10"
+   ],
+   "answer": 3,
+   "explanation": "Each block contains the pointer to the next one, so blocks 1 to 9 must be read to find block 10, then block 10 itself."
+  },
+  {
+   "topic": "FAT",
+   "difficulty": "medium",
+   "question": "A 4 GB partition uses 4 KB clusters and a FAT with 4-byte entries. How much space does one copy of the FAT need?",
+   "options": [
+    "16 MB",
+    "1 MB",
+    "4 MB",
+    "512 KB"
+   ],
+   "answer": 2,
+   "explanation": "4 GB / 4 KB = 2^32 / 2^12 = 2^20 clusters, each needing a 4-byte entry: 2^22 bytes = 4 MB."
+  },
+  {
+   "topic": "Inodes",
+   "difficulty": "medium",
+   "question": "An inode has 12 direct block pointers and the block size is 4 KB. What is the largest file that can be stored using only the direct pointers?",
+   "options": [
+    "12 KB",
+    "48 KB",
+    "4 KB",
+    "64 KB"
+   ],
+   "answer": 1,
+   "explanation": "12 direct pointers x 4 KB per block = 48 KB."
+  },
+  {
+   "topic": "Inodes",
+   "difficulty": "medium",
+   "question": "With 1 KB blocks and 4-byte block pointers, how much file data can a single-indirect block address?",
+   "options": [
+    "256 KB",
+    "1 KB",
+    "1 MB",
+    "64 KB"
+   ],
+   "answer": 0,
+   "explanation": "An index block of 1024 bytes holds 1024 / 4 = 256 pointers, each to a 1 KB block: 256 KB."
+  },
+  {
+   "topic": "Free-space management",
+   "difficulty": "medium",
+   "question": "A 1 TB disk uses 4 KB blocks and a bitmap to track free blocks. How large is the bitmap?",
+   "options": [
+    "32 KB",
+    "256 MB",
+    "4 MB",
+    "32 MB"
+   ],
+   "answer": 3,
+   "explanation": "1 TB / 4 KB = 2^40 / 2^12 = 2^28 blocks, needing 2^28 bits = 2^25 bytes = 32 MB."
+  },
+  {
+   "topic": "File allocation",
+   "difficulty": "medium",
+   "question": "A video archive at a TV channel mostly reads huge files sequentially, while a university database needs fast random access to any block of large files that grow over time. Which allocation methods fit these two cases best?",
+   "options": [
+    "Indexed for the archive, linked for the database",
+    "Linked for both",
+    "Contiguous for the archive, indexed for the database",
+    "Linked for the archive, contiguous for the database"
+   ],
+   "answer": 2,
+   "explanation": "Contiguous allocation gives excellent sequential speed for write-once files; indexed allocation supports direct access and growth without external fragmentation."
+  },
+  {
+   "topic": "File systems",
+   "difficulty": "medium",
+   "question": "After a power failure, a journaling file system such as ext4 recovers quickly. Why?",
+   "options": [
+    "It keeps two full copies of every file",
+    "It replays or discards only the logged transactions instead of scanning the whole disk",
+    "It stores all metadata in RAM",
+    "It never writes metadata to disk"
+   ],
+   "answer": 1,
+   "explanation": "Metadata changes are first written to a log; on restart only incomplete log entries are processed, avoiding a full consistency check."
+  },
+  {
+   "topic": "Disk scheduling",
+   "difficulty": "medium",
+   "question": "The head is at cylinder 70. The queue, in arrival order, is 120, 30, 95, 10, 160, 60. What is the total head movement under FCFS?",
+   "options": [
+    "540 cylinders",
+    "450 cylinders",
+    "490 cylinders",
+    "210 cylinders"
+   ],
+   "answer": 0,
+   "explanation": "50 + 90 + 65 + 85 + 150 + 100 = 540 cylinders."
+  },
+  {
+   "topic": "Disk scheduling",
+   "difficulty": "medium",
+   "question": "The head is at cylinder 80. Pending requests are 25, 90, 140, 35, 180, 65. What is the total head movement under SSTF?",
+   "options": [
+    "535 cylinders",
+    "255 cylinders",
+    "210 cylinders",
+    "230 cylinders"
+   ],
+   "answer": 3,
+   "explanation": "Order 90, 65, 35, 25, 140, 180: 10 + 25 + 30 + 10 + 115 + 40 = 230 cylinders."
+  },
+  {
+   "topic": "Disk scheduling",
+   "difficulty": "medium",
+   "question": "Cylinders are numbered 0-199. The head is at 80 moving toward higher cylinders. Requests: 25, 90, 140, 35, 180, 65. What is the total head movement under SCAN?",
+   "options": [
+    "383 cylinders",
+    "255 cylinders",
+    "293 cylinders",
+    "274 cylinders"
+   ],
+   "answer": 2,
+   "explanation": "SCAN goes from 80 to the end at 199 (119), then reverses down to 25 (174): 119 + 174 = 293."
+  },
+  {
+   "topic": "Disk scheduling",
+   "difficulty": "medium",
+   "question": "Cylinders are numbered 0-499. The head is at 200 moving toward lower cylinders. Requests: 300, 120, 450, 20, 380, 250. What is the total head movement under LOOK?",
+   "options": [
+    "650 cylinders",
+    "610 cylinders",
+    "680 cylinders",
+    "430 cylinders"
+   ],
+   "answer": 1,
+   "explanation": "LOOK goes down only to 20 (180), then reverses up to 450 (430): 180 + 430 = 610."
+  },
+  {
+   "topic": "Disk scheduling",
+   "difficulty": "medium",
+   "question": "A disk server receives a steady stream of requests clustered near cylinder 100, while one request waits at cylinder 900. Which algorithm may leave the cylinder 900 request waiting indefinitely?",
+   "options": [
+    "SSTF",
+    "FCFS",
+    "SCAN",
+    "C-SCAN"
+   ],
+   "answer": 0,
+   "explanation": "SSTF always picks the nearest request, so a far request can starve while nearby ones keep arriving."
+  },
+  {
+   "topic": "Disk performance",
+   "difficulty": "medium",
+   "question": "A disk has an average seek time of 6 ms, spins at 10,000 RPM and transfers data at 100 MB/s. About how long does it take to read one random 4 KB block?",
+   "options": [
+    "About 3.04 ms",
+    "About 6.04 ms",
+    "About 12.04 ms",
+    "About 9.04 ms"
+   ],
+   "answer": 3,
+   "explanation": "Seek 6 ms + average rotation (6 ms / 2 = 3 ms) + transfer (4 KB / 100 MB/s, about 0.04 ms) = about 9.04 ms."
+  },
+  {
+   "topic": "I/O systems",
+   "difficulty": "medium",
+   "question": "During a DMA transfer, the DMA controller occasionally takes control of the memory bus for one cycle, briefly delaying the CPU's memory accesses. What is this called?",
+   "options": [
+    "Polling",
+    "Bus mastering by the CPU",
+    "Cycle stealing",
+    "Interrupt chaining"
+   ],
+   "answer": 2,
+   "explanation": "The controller steals bus cycles from the CPU; the CPU slows slightly but continues working."
+  },
+  {
+   "topic": "I/O systems",
+   "difficulty": "medium",
+   "question": "A 10 Gbps network card would raise one interrupt per incoming packet under interrupt-driven I/O. Under heavy traffic the CPU spends most of its time handling interrupts. Which approach best reduces this overhead?",
+   "options": [
+    "Use programmed I/O with one byte per interrupt",
+    "Switch to polling/batched processing during high load (as Linux NAPI does)",
+    "Increase the CPU time quantum",
+    "Disable DMA so the CPU copies data directly"
+   ],
+   "answer": 1,
+   "explanation": "At high rates, polling a ring buffer in batches avoids an interrupt per packet; interrupts are re-enabled when traffic drops."
+  },
+  {
+   "topic": "I/O systems",
+   "difficulty": "medium",
+   "question": "On a system with memory-mapped I/O, how does a driver write a value to a device control register?",
+   "options": [
+    "With an ordinary store instruction to an address assigned to that register",
+    "With a special IN/OUT port instruction only",
+    "By issuing a system call for every byte",
+    "By sending a DMA request to itself"
+   ],
+   "answer": 0,
+   "explanation": "Device registers appear in the physical address space, so normal load and store instructions access them."
+  },
+  {
+   "topic": "Protection",
+   "difficulty": "medium",
+   "question": "A teacher runs chmod 640 marks.xlsx on a Linux server. Who can do what with the file?",
+   "options": [
+    "Owner can read and write, group and others can read",
+    "Owner can read, write and execute, group can read, others can read",
+    "Everyone can read; only the owner can write",
+    "Owner can read and write, group can read, others have no access"
+   ],
+   "answer": 3,
+   "explanation": "6 = rw-, 4 = r--, 0 = ---, so owner rw, group r, others nothing."
+  },
+  {
+   "topic": "Protection",
+   "difficulty": "medium",
+   "question": "An organization must instantly remove a contractor's access to a single sensitive file. Which protection representation makes this easiest?",
+   "options": [
+    "A global table searched by domain",
+    "Capability lists held by each process",
+    "Access control list stored with the file",
+    "Lock-key scheme with one key per process"
+   ],
+   "answer": 2,
+   "explanation": "With an ACL you edit the file's list once; revoking capabilities would require finding every copy held by processes."
+  },
+  {
+   "topic": "Protection",
+   "difficulty": "medium",
+   "question": "The Linux passwd program must update /etc/shadow, which ordinary users cannot write. How does it work when a normal user runs it?",
+   "options": [
+    "It asks the kernel to temporarily make /etc/shadow world-writable",
+    "It has the set-user-ID bit, so it runs with the file owner's (root's) effective UID",
+    "It copies the user's password into the inode",
+    "It uses DMA to bypass file permissions"
+   ],
+   "answer": 1,
+   "explanation": "The setuid bit makes the process's effective UID the program owner's for the duration of execution."
+  }
+ ]
+}

@@ -1,0 +1,655 @@
+{
+ "section": "operating-systems",
+ "questions": [
+  {
+   "topic": "Deadlocks",
+   "difficulty": "easy",
+   "question": "Printers cannot be used by two jobs at the same moment, while read-only files can be opened by many processes at once. Which deadlock condition applies to the printer but not to the read-only file?",
+   "options": [
+    "Circular wait",
+    "Mutual exclusion",
+    "No preemption",
+    "Hold and wait"
+   ],
+   "answer": 1,
+   "explanation": "A printer is a non-sharable resource, so mutual exclusion holds for it; a read-only file is sharable, so it can never be part of a deadlock."
+  },
+  {
+   "topic": "Deadlocks",
+   "difficulty": "easy",
+   "question": "A process already holds a scanner and is blocked waiting for a plotter that another process holds. Which deadlock condition does this situation directly show?",
+   "options": [
+    "Hold and wait",
+    "Mutual exclusion",
+    "Preemption",
+    "Starvation"
+   ],
+   "answer": 0,
+   "explanation": "Holding at least one resource while waiting for additional resources held by others is the hold-and-wait condition."
+  },
+  {
+   "topic": "Deadlocks",
+   "difficulty": "easy",
+   "question": "An OS numbers every resource type and forces each process to request resources only in increasing order of these numbers. Which deadlock condition does this rule prevent?",
+   "options": [
+    "No preemption",
+    "Mutual exclusion",
+    "Hold and wait",
+    "Circular wait"
+   ],
+   "answer": 3,
+   "explanation": "With a global ordering, a cycle of processes each waiting for a higher-numbered resource held by the next cannot close, so circular wait is impossible."
+  },
+  {
+   "topic": "Resource allocation graph",
+   "difficulty": "easy",
+   "question": "In a resource allocation graph, what does a directed edge from process P1 to resource type R2 represent?",
+   "options": [
+    "P1 has released R2",
+    "An instance of R2 is currently allocated to P1",
+    "P1 has requested an instance of R2 and is waiting for it",
+    "R2 is waiting for P1 to finish"
+   ],
+   "answer": 2,
+   "explanation": "A process-to-resource edge is a request edge; a resource-to-process edge is an assignment edge."
+  },
+  {
+   "topic": "Resource allocation graph",
+   "difficulty": "easy",
+   "question": "In a resource allocation graph where every resource type has exactly one instance, what does a cycle indicate?",
+   "options": [
+    "A deadlock may or may not exist",
+    "A deadlock definitely exists",
+    "The system is in a safe state",
+    "Starvation but not deadlock"
+   ],
+   "answer": 1,
+   "explanation": "With single-instance resources, a cycle is both necessary and sufficient for deadlock."
+  },
+  {
+   "topic": "Deadlock avoidance",
+   "difficulty": "easy",
+   "question": "What does it mean for a system to be in a safe state?",
+   "options": [
+    "There exists some order in which all processes can obtain their maximum needs and finish",
+    "No process currently holds any resource",
+    "At least one process is waiting for a resource",
+    "All resources are currently free"
+   ],
+   "answer": 0,
+   "explanation": "A safe state is one where a safe sequence exists, so every process can eventually run to completion."
+  },
+  {
+   "topic": "Deadlock avoidance",
+   "difficulty": "easy",
+   "question": "The Banker's algorithm is an example of which deadlock-handling strategy?",
+   "options": [
+    "Deadlock recovery",
+    "Deadlock prevention",
+    "Deadlock detection",
+    "Deadlock avoidance"
+   ],
+   "answer": 3,
+   "explanation": "The Banker's algorithm checks each request against declared maximum needs and grants it only if the system stays in a safe state, which is avoidance."
+  },
+  {
+   "topic": "Banker's algorithm",
+   "difficulty": "easy",
+   "question": "In the Banker's algorithm, how is the Need matrix computed?",
+   "options": [
+    "Need = Available - Allocation",
+    "Need = Allocation - Max",
+    "Need = Max - Allocation",
+    "Need = Max + Available"
+   ],
+   "answer": 2,
+   "explanation": "Need holds the resources each process may still request: its declared maximum minus what it already holds."
+  },
+  {
+   "topic": "Deadlocks",
+   "difficulty": "easy",
+   "question": "Most general-purpose operating systems such as Linux and Windows simply ignore the possibility of deadlock and let administrators restart stuck programs. What is this approach commonly called?",
+   "options": [
+    "The banker's algorithm",
+    "The ostrich algorithm",
+    "Wait-die scheme",
+    "Two-phase locking"
+   ],
+   "answer": 1,
+   "explanation": "Pretending deadlocks never happen is nicknamed the ostrich algorithm; it is chosen because deadlocks are rare and prevention is costly."
+  },
+  {
+   "topic": "Deadlock recovery",
+   "difficulty": "easy",
+   "question": "After a detection algorithm finds a deadlock, which of the following is a valid recovery technique?",
+   "options": [
+    "Abort one or more processes in the cycle",
+    "Increase the CPU time quantum",
+    "Add more threads to each process",
+    "Convert all locks into spinlocks"
+   ],
+   "answer": 0,
+   "explanation": "Recovery is done by terminating processes or preempting resources from them until the cycle is broken."
+  },
+  {
+   "topic": "Memory allocation",
+   "difficulty": "easy",
+   "question": "Under first-fit contiguous allocation, which free hole is chosen for a new request?",
+   "options": [
+    "The hole closest to the operating system",
+    "The smallest hole that is large enough",
+    "The largest hole available",
+    "The first hole in the list that is large enough"
+   ],
+   "answer": 3,
+   "explanation": "First fit scans from the start of the free list and stops at the first hole big enough, which makes it fast."
+  },
+  {
+   "topic": "Memory allocation",
+   "difficulty": "easy",
+   "question": "Which allocation strategy always places a process in the largest available hole, hoping the leftover piece will still be useful?",
+   "options": [
+    "First fit",
+    "Best fit",
+    "Worst fit",
+    "Next fit"
+   ],
+   "answer": 2,
+   "explanation": "Worst fit picks the largest hole so the remaining fragment is as large as possible."
+  },
+  {
+   "topic": "Fragmentation",
+   "difficulty": "easy",
+   "question": "Total free memory is 300 KB, but it is split into many small non-adjacent holes, so a 200 KB process cannot be loaded. What is this problem called?",
+   "options": [
+    "Internal fragmentation",
+    "External fragmentation",
+    "Thrashing",
+    "Belady's anomaly"
+   ],
+   "answer": 1,
+   "explanation": "Enough total free space exists, but it is not contiguous; this is external fragmentation."
+  },
+  {
+   "topic": "Fragmentation",
+   "difficulty": "easy",
+   "question": "Which technique removes external fragmentation by shuffling allocated memory blocks together so that free space forms one large block?",
+   "options": [
+    "Compaction",
+    "Swapping",
+    "Overlaying",
+    "Prepaging"
+   ],
+   "answer": 0,
+   "explanation": "Compaction relocates processes to merge scattered holes, which requires dynamic run-time relocation."
+  },
+  {
+   "topic": "Memory management",
+   "difficulty": "easy",
+   "question": "Which hardware component converts the logical addresses generated by the CPU into physical addresses at run time?",
+   "options": [
+    "Interrupt controller",
+    "Direct memory access controller",
+    "Arithmetic logic unit",
+    "Memory management unit (MMU)"
+   ],
+   "answer": 3,
+   "explanation": "The MMU performs address translation using relocation registers or page tables."
+  },
+  {
+   "topic": "Memory protection",
+   "difficulty": "easy",
+   "question": "A system uses a base register of 30000 and a limit register of 12000 for a process. Which logical address would cause a trap to the OS?",
+   "options": [
+    "11999",
+    "0",
+    "12500",
+    "5000"
+   ],
+   "answer": 2,
+   "explanation": "Valid logical addresses must be less than the limit (12000); 12500 exceeds it and triggers an addressing-error trap."
+  },
+  {
+   "topic": "Paging",
+   "difficulty": "easy",
+   "question": "In a paging system, physical memory is divided into fixed-size blocks called:",
+   "options": [
+    "Pages",
+    "Frames",
+    "Segments",
+    "Sectors"
+   ],
+   "answer": 1,
+   "explanation": "Logical memory is split into pages and physical memory into frames of the same size."
+  },
+  {
+   "topic": "Paging",
+   "difficulty": "easy",
+   "question": "If the page size is 2 KB, how many bits of a logical address are used for the page offset?",
+   "options": [
+    "11",
+    "10",
+    "12",
+    "16"
+   ],
+   "answer": 0,
+   "explanation": "2 KB = 2048 = 2^11 bytes, so 11 bits are needed to address any byte within a page."
+  },
+  {
+   "topic": "Segmentation",
+   "difficulty": "easy",
+   "question": "In pure segmentation, a logical address is made up of which two parts?",
+   "options": [
+    "Track and sector",
+    "Page number and frame number",
+    "Base and limit",
+    "Segment number and offset"
+   ],
+   "answer": 3,
+   "explanation": "The segment number selects an entry (base, limit) in the segment table, and the offset is checked against the limit."
+  },
+  {
+   "topic": "Paging",
+   "difficulty": "easy",
+   "question": "What is unusual about an inverted page table compared with a conventional per-process page table?",
+   "options": [
+    "It has one entry per disk block",
+    "It is stored inside the TLB",
+    "It has one entry per physical frame rather than one per virtual page",
+    "It maps physical addresses back to disk sectors"
+   ],
+   "answer": 2,
+   "explanation": "An inverted page table has one entry for each real frame recording which process and page occupy it, which saves memory but makes lookup slower."
+  },
+  {
+   "topic": "Virtual memory",
+   "difficulty": "easy",
+   "question": "In demand paging, when is a page loaded into memory?",
+   "options": [
+    "When the program is compiled",
+    "Only when it is referenced during execution",
+    "All pages are loaded before the process starts",
+    "When the process terminates"
+   ],
+   "answer": 1,
+   "explanation": "Demand paging is lazy: a page is brought in only when a reference to it causes a page fault."
+  },
+  {
+   "topic": "Virtual memory",
+   "difficulty": "easy",
+   "question": "A process references a page whose page-table entry has its valid-invalid bit set to invalid because the page is on disk. What happens?",
+   "options": [
+    "A page fault trap is raised and the OS loads the page",
+    "The CPU silently reads the data from disk",
+    "The process is immediately terminated",
+    "The TLB is flushed and execution continues"
+   ],
+   "answer": 0,
+   "explanation": "An invalid bit for a legal page causes a page-fault trap; the OS reads the page into a frame, updates the table and restarts the instruction."
+  },
+  {
+   "topic": "Virtual memory",
+   "difficulty": "easy",
+   "question": "What is the purpose of the dirty (modify) bit in a page-table entry?",
+   "options": [
+    "To count how many times a page was referenced",
+    "To mark pages that contain executable code",
+    "To indicate that the page is shared",
+    "To avoid writing a victim page back to disk if it was not modified"
+   ],
+   "answer": 3,
+   "explanation": "If the dirty bit is clear, the disk copy is still current, so the victim page can be discarded without a write."
+  },
+  {
+   "topic": "Page replacement",
+   "difficulty": "easy",
+   "question": "The LRU page replacement algorithm chooses which page as the victim?",
+   "options": [
+    "The page that will not be used for the longest time",
+    "The page that was loaded earliest",
+    "The page that has not been used for the longest time",
+    "The page with the fewest references overall"
+   ],
+   "answer": 2,
+   "explanation": "LRU uses the recent past as an approximation of the future and evicts the least recently used page."
+  },
+  {
+   "topic": "Page replacement",
+   "difficulty": "easy",
+   "question": "Why can the optimal (OPT) page replacement algorithm not be implemented in a real operating system?",
+   "options": [
+    "It needs too much disk space",
+    "It requires knowing the future reference string",
+    "It causes Belady's anomaly",
+    "It only works with segmentation"
+   ],
+   "answer": 1,
+   "explanation": "OPT evicts the page whose next use is farthest in the future, which the OS cannot know in advance; it is used as a benchmark."
+  },
+  {
+   "topic": "Page replacement",
+   "difficulty": "easy",
+   "question": "LRU and OPT never suffer from Belady's anomaly. Which property explains this?",
+   "options": [
+    "They are stack algorithms: pages in memory with n frames are always a subset of those with n+1 frames",
+    "They never replace dirty pages",
+    "They use hardware reference bits",
+    "They allocate frames proportionally to process size"
+   ],
+   "answer": 0,
+   "explanation": "For stack algorithms the set of resident pages grows with the number of frames, so adding frames can never increase faults."
+  },
+  {
+   "topic": "Working set",
+   "difficulty": "easy",
+   "question": "In the working-set model, what is the working set of a process at time t?",
+   "options": [
+    "The pages written to swap space",
+    "All pages the process will ever reference",
+    "The pages currently in the TLB",
+    "The set of distinct pages referenced in the most recent delta references"
+   ],
+   "answer": 3,
+   "explanation": "The working set is defined over a sliding window of the last delta page references and approximates the program's locality."
+  },
+  {
+   "topic": "Virtual memory",
+   "difficulty": "easy",
+   "question": "With copy-on-write, what happens immediately after a fork() system call?",
+   "options": [
+    "The child is given no memory until it calls exec()",
+    "All pages of the parent are copied to new frames for the child",
+    "Parent and child share the same pages until one of them writes to a page",
+    "The parent is suspended until the child exits"
+   ],
+   "answer": 2,
+   "explanation": "Pages are marked shared and read-only; a private copy of a page is made only when either process writes to it."
+  },
+  {
+   "topic": "File allocation",
+   "difficulty": "easy",
+   "question": "In contiguous file allocation, which information in a directory entry is enough to locate every block of a file?",
+   "options": [
+    "A pointer to an index block",
+    "The starting block and the length of the file",
+    "The address of the last block only",
+    "A pointer to the FAT"
+   ],
+   "answer": 1,
+   "explanation": "The blocks are consecutive, so block i is simply start + i, given the start address and length."
+  },
+  {
+   "topic": "File allocation",
+   "difficulty": "easy",
+   "question": "What is the main drawback of linked file allocation?",
+   "options": [
+    "Direct (random) access is slow because blocks must be followed one by one",
+    "It suffers from external fragmentation",
+    "A file cannot grow after creation",
+    "It requires an index block for every file"
+   ],
+   "answer": 0,
+   "explanation": "To reach block i you must read the i-1 blocks before it, so random access is inefficient."
+  },
+  {
+   "topic": "File allocation",
+   "difficulty": "easy",
+   "question": "In the File Allocation Table (FAT) scheme used by MS-DOS and USB drives, what does each FAT entry store?",
+   "options": [
+    "A checksum of the data block",
+    "The file name and its permissions",
+    "The physical address of the inode",
+    "The number of the next block in the file, or an end-of-file marker"
+   ],
+   "answer": 3,
+   "explanation": "FAT is linked allocation with the links moved into a table: the entry for a block holds the next block of the same file."
+  },
+  {
+   "topic": "File systems",
+   "difficulty": "easy",
+   "question": "Which of the following is NOT stored in a UNIX inode?",
+   "options": [
+    "The owner's user ID",
+    "The file size",
+    "The file name",
+    "Pointers to data blocks"
+   ],
+   "answer": 2,
+   "explanation": "File names live in directory entries, which map names to inode numbers; the inode holds metadata and block pointers."
+  },
+  {
+   "topic": "File systems",
+   "difficulty": "easy",
+   "question": "A user creates a hard link named report2 to an existing file report1 on the same Linux file system. What is true?",
+   "options": [
+    "report2 contains the path string of report1",
+    "Both names refer to the same inode",
+    "report2 is a full copy of the data",
+    "Deleting report1 makes report2 a dangling link"
+   ],
+   "answer": 1,
+   "explanation": "A hard link is just another directory entry for the same inode; the data remains until the link count drops to zero."
+  },
+  {
+   "topic": "Directories",
+   "difficulty": "easy",
+   "question": "Which directory structure lets two different users each have a file named notes.txt without conflict, but does not allow users to create their own subdirectories?",
+   "options": [
+    "Two-level directory",
+    "Single-level directory",
+    "Tree-structured directory",
+    "General graph directory"
+   ],
+   "answer": 0,
+   "explanation": "A two-level directory gives each user a separate user file directory, solving name collisions but without deeper nesting."
+  },
+  {
+   "topic": "Free-space management",
+   "difficulty": "easy",
+   "question": "A file system keeps one bit per disk block, with 1 meaning free and 0 meaning allocated. What is this free-space method called?",
+   "options": [
+    "Counting",
+    "Linked free list",
+    "Grouping",
+    "Bit vector (bitmap)"
+   ],
+   "answer": 3,
+   "explanation": "A bitmap uses one bit per block and makes it easy to find runs of free blocks."
+  },
+  {
+   "topic": "Disk scheduling",
+   "difficulty": "easy",
+   "question": "The disk head is at cylinder 50. Requests arrive in the order 60, 40, 70. What is the total head movement under FCFS?",
+   "options": [
+    "50 cylinders",
+    "40 cylinders",
+    "60 cylinders",
+    "70 cylinders"
+   ],
+   "answer": 2,
+   "explanation": "50 to 60 is 10, 60 to 40 is 20 and 40 to 70 is 30, giving 60 cylinders."
+  },
+  {
+   "topic": "Disk scheduling",
+   "difficulty": "easy",
+   "question": "Which disk scheduling algorithm is also known as the elevator algorithm?",
+   "options": [
+    "FCFS",
+    "SCAN",
+    "SSTF",
+    "Round robin"
+   ],
+   "answer": 1,
+   "explanation": "SCAN moves the head to one end of the disk servicing requests, then reverses, like an elevator."
+  },
+  {
+   "topic": "Disk scheduling",
+   "difficulty": "easy",
+   "question": "Why does C-SCAN give a more uniform waiting time than SCAN?",
+   "options": [
+    "It services requests in only one direction and jumps back to the start without servicing on the return",
+    "It always serves the closest request first",
+    "It serves requests in arrival order",
+    "It never moves the head past the last request"
+   ],
+   "answer": 0,
+   "explanation": "Treating the cylinders as a circular list means every request waits about the same amount of time for the head to come around."
+  },
+  {
+   "topic": "Disk performance",
+   "difficulty": "easy",
+   "question": "Which component of disk access time is the time taken to move the read/write arm to the correct cylinder?",
+   "options": [
+    "Controller overhead",
+    "Rotational latency",
+    "Transfer time",
+    "Seek time"
+   ],
+   "answer": 3,
+   "explanation": "Seek time is arm movement; rotational latency is waiting for the sector to rotate under the head."
+  },
+  {
+   "topic": "Disk performance",
+   "difficulty": "easy",
+   "question": "A disk spins at 7200 RPM. What is its average rotational latency?",
+   "options": [
+    "About 7.2 ms",
+    "About 8.33 ms",
+    "About 4.17 ms",
+    "About 1.39 ms"
+   ],
+   "answer": 2,
+   "explanation": "One rotation takes 60/7200 s = 8.33 ms, and on average the sector is half a rotation away, so about 4.17 ms."
+  },
+  {
+   "topic": "I/O systems",
+   "difficulty": "easy",
+   "question": "What is the main benefit of Direct Memory Access (DMA)?",
+   "options": [
+    "It lets user programs access device registers directly",
+    "A controller transfers whole blocks between the device and memory without the CPU moving each byte",
+    "It removes the need for device drivers",
+    "It makes the CPU poll devices faster"
+   ],
+   "answer": 1,
+   "explanation": "The CPU only sets up the transfer; the DMA controller moves the data and interrupts the CPU once the block is done."
+  },
+  {
+   "topic": "I/O systems",
+   "difficulty": "easy",
+   "question": "When the CPU repeatedly reads a device status register in a loop until the device is ready, the technique is called:",
+   "options": [
+    "Polling (busy waiting)",
+    "Interrupt-driven I/O",
+    "DMA",
+    "Spooling"
+   ],
+   "answer": 0,
+   "explanation": "Polling wastes CPU cycles checking the busy bit instead of letting the device raise an interrupt."
+  },
+  {
+   "topic": "I/O systems",
+   "difficulty": "easy",
+   "question": "Several users in a university lab send print jobs at the same time. The OS stores each job on disk and feeds them to the printer one by one. This technique is called:",
+   "options": [
+    "Swapping",
+    "Caching",
+    "Buffering of a single byte",
+    "Spooling"
+   ],
+   "answer": 3,
+   "explanation": "Spooling queues output for a device that cannot interleave jobs, such as a printer."
+  },
+  {
+   "topic": "I/O systems",
+   "difficulty": "easy",
+   "question": "What is the main reason an operating system uses buffering for I/O?",
+   "options": [
+    "To prevent deadlocks between processes",
+    "To encrypt data before it reaches the device",
+    "To cope with speed mismatches between producer and consumer of data",
+    "To reduce the number of device drivers"
+   ],
+   "answer": 2,
+   "explanation": "A buffer holds data temporarily so a fast CPU and a slow device (or vice versa) can work at their own speeds."
+  },
+  {
+   "topic": "Protection",
+   "difficulty": "easy",
+   "question": "In an access matrix used for protection, what do the rows and columns usually represent?",
+   "options": [
+    "Rows are files, columns are disk blocks",
+    "Rows are domains, columns are objects",
+    "Rows are CPUs, columns are processes",
+    "Rows are users, columns are passwords"
+   ],
+   "answer": 1,
+   "explanation": "Entry (i, j) lists the operations a process in domain i may perform on object j."
+  },
+  {
+   "topic": "Protection",
+   "difficulty": "easy",
+   "question": "An access control list (ACL) corresponds to which part of the access matrix?",
+   "options": [
+    "A column, stored with the object",
+    "A row, stored with the domain",
+    "A single cell",
+    "The diagonal of the matrix"
+   ],
+   "answer": 0,
+   "explanation": "An ACL lists, for one object, every domain and its rights; that is one column of the matrix."
+  },
+  {
+   "topic": "Protection",
+   "difficulty": "easy",
+   "question": "A web server process runs with only the permissions needed to read its web files and bind to its port, not as an administrator. Which principle does this follow?",
+   "options": [
+    "Defense by default deny of all users",
+    "Separation of mechanism and policy",
+    "Security through obscurity",
+    "Principle of least privilege"
+   ],
+   "answer": 3,
+   "explanation": "Least privilege limits the damage a compromised or buggy process can cause."
+  },
+  {
+   "topic": "Security",
+   "difficulty": "easy",
+   "question": "A free game downloaded by a student secretly copies saved passwords from the browser and sends them to an attacker. This program is best described as a:",
+   "options": [
+    "Logic bomb",
+    "Worm",
+    "Trojan horse",
+    "Trap door"
+   ],
+   "answer": 2,
+   "explanation": "A Trojan horse appears useful but performs hidden malicious actions using the victim's own rights."
+  },
+  {
+   "topic": "Protection",
+   "difficulty": "easy",
+   "question": "A Linux file has permissions rwxr-x---. What is the octal form of these permissions?",
+   "options": [
+    "754",
+    "750",
+    "740",
+    "751"
+   ],
+   "answer": 1,
+   "explanation": "Owner rwx = 7, group r-x = 5, others --- = 0, giving 750."
+  },
+  {
+   "topic": "Security",
+   "difficulty": "easy",
+   "question": "Why do operating systems store a salted hash of each password instead of the password itself?",
+   "options": [
+    "So a stolen password file does not reveal passwords and identical passwords produce different hashes",
+    "So users can recover forgotten passwords easily",
+    "So passwords can be longer than the disk block size",
+    "So login is faster than comparing plain text"
+   ],
+   "answer": 0,
+   "explanation": "Hashing hides the password, and a per-user salt defeats precomputed tables and makes equal passwords look different."
+  }
+ ]
+}

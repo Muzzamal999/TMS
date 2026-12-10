@@ -1,0 +1,460 @@
+{
+ "section": "parallel-distributed-computing",
+ "questions": [
+  {
+   "topic": "Deadlock",
+   "difficulty": "easy",
+   "question": "Which of the following is NOT one of the four necessary conditions for deadlock?",
+   "options": [
+    "Mutual exclusion",
+    "Resources can be forcibly preempted",
+    "Hold and wait",
+    "Circular wait"
+   ],
+   "answer": 1,
+   "explanation": "Deadlock requires no preemption; if resources can be taken away, one of the conditions is broken."
+  },
+  {
+   "topic": "GPU and CUDA",
+   "difficulty": "easy",
+   "question": "In CUDA C, which qualifier marks a kernel that runs on the GPU and is launched from the host?",
+   "options": [
+    "__host__",
+    "__shared__",
+    "__global__",
+    "__constant__"
+   ],
+   "answer": 2,
+   "explanation": "__global__ functions are kernels called with the <<<grid, block>>> launch syntax."
+  },
+  {
+   "topic": "GPU and CUDA",
+   "difficulty": "easy",
+   "question": "What is the CUDA thread hierarchy from largest to smallest?",
+   "options": [
+    "Block, grid, thread",
+    "Thread, block, grid",
+    "Grid, block, thread",
+    "Warp, grid, block"
+   ],
+   "answer": 2,
+   "explanation": "A kernel launch creates a grid of blocks, and each block contains threads."
+  },
+  {
+   "topic": "CAP theorem",
+   "difficulty": "easy",
+   "question": "What do the three letters in the CAP theorem stand for?",
+   "options": [
+    "Consistency, Availability, Partition tolerance",
+    "Concurrency, Atomicity, Persistence",
+    "Caching, Allocation, Parallelism",
+    "Consensus, Accuracy, Performance"
+   ],
+   "answer": 0,
+   "explanation": "CAP says a distributed system can't guarantee all three during a network partition."
+  },
+  {
+   "topic": "Logical clocks",
+   "difficulty": "easy",
+   "question": "What ordering do Lamport logical clocks capture?",
+   "options": [
+    "The exact physical time of every event",
+    "The order in which CPUs were manufactured",
+    "The priority of each process",
+    "The happened-before relation between events"
+   ],
+   "answer": 3,
+   "explanation": "If a happened before b, then L(a) < L(b)."
+  },
+  {
+   "topic": "Replication",
+   "difficulty": "easy",
+   "question": "Why are data replicated across several servers in a distributed system?",
+   "options": [
+    "To reduce the amount of storage used",
+    "To guarantee there are never conflicts",
+    "To improve availability and fault tolerance",
+    "To remove the need for a network"
+   ],
+   "answer": 2,
+   "explanation": "If one replica fails, others can still serve requests, and reads can be spread across copies."
+  },
+  {
+   "topic": "MapReduce",
+   "difficulty": "easy",
+   "question": "What are the main phases of a MapReduce job, in order?",
+   "options": [
+    "Reduce, map, shuffle",
+    "Map, shuffle and sort, reduce",
+    "Split, reduce, map",
+    "Shuffle, map, reduce"
+   ],
+   "answer": 1,
+   "explanation": "Mappers emit key-value pairs, the framework groups them by key, and reducers aggregate each group."
+  },
+  {
+   "topic": "Load balancing",
+   "difficulty": "easy",
+   "question": "What is the goal of load balancing in parallel computing?",
+   "options": [
+    "Spreading work evenly so no processor sits idle while others are overloaded",
+    "Giving all work to the fastest processor",
+    "Reducing the number of processors used",
+    "Making every task the same size in code"
+   ],
+   "answer": 0,
+   "explanation": "Balanced load minimizes the time of the slowest processor, which sets the total runtime."
+  },
+  {
+   "topic": "Synchronization",
+   "difficulty": "easy",
+   "question": "What does a barrier do in a parallel program?",
+   "options": [
+    "Makes every thread wait until all threads in the group reach it",
+    "Lets only one thread run at a time",
+    "Stops a thread from accessing memory",
+    "Cancels all threads that arrive late"
+   ],
+   "answer": 0,
+   "explanation": "No thread continues past the barrier until the whole group has arrived."
+  },
+  {
+   "topic": "Scalability",
+   "difficulty": "easy",
+   "question": "Strong scaling measures how runtime changes when:",
+   "options": [
+    "More processors are added while the total problem size stays fixed",
+    "The problem size grows with the number of processors",
+    "The clock rate is increased",
+    "The program is run on a single faster core"
+   ],
+   "answer": 0,
+   "explanation": "Weak scaling, by contrast, grows the problem size along with the processor count."
+  },
+  {
+   "topic": "Threads",
+   "difficulty": "easy",
+   "question": "Which statement about threads of the same process is correct?",
+   "options": [
+    "Each thread has a completely separate address space",
+    "They share the process's address space but each has its own stack and registers",
+    "Threads can't access global variables",
+    "Only one thread can exist per process"
+   ],
+   "answer": 1,
+   "explanation": "Sharing memory makes communication cheap but requires synchronization."
+  },
+  {
+   "topic": "Consensus",
+   "difficulty": "easy",
+   "question": "In the Raft consensus algorithm, what are the three roles a server can have?",
+   "options": [
+    "Master, slave, witness",
+    "Leader, follower, candidate",
+    "Proposer, learner, client",
+    "Primary, backup, arbiter"
+   ],
+   "answer": 1,
+   "explanation": "Followers become candidates when they stop hearing from a leader, and a candidate with majority votes becomes leader."
+  },
+  {
+   "topic": "CAP theorem",
+   "difficulty": "medium",
+   "question": "During a network partition, an AP (availability + partition tolerance) system typically:",
+   "options": [
+    "Keeps answering requests on both sides but may return stale or conflicting data",
+    "Rejects all requests until the partition heals",
+    "Guarantees linearizable reads on every node",
+    "Shuts down all replicas except the leader"
+   ],
+   "answer": 0,
+   "explanation": "AP systems prefer availability and reconcile differences after the partition ends."
+  },
+  {
+   "topic": "GPU and CUDA",
+   "difficulty": "medium",
+   "question": "A CUDA kernel is launched with kernel<<<64, 256>>>(...). How many threads are created?",
+   "options": [
+    "320",
+    "256",
+    "16384",
+    "4096"
+   ],
+   "answer": 2,
+   "explanation": "64 blocks × 256 threads per block = 16384 threads."
+  },
+  {
+   "topic": "GPU and CUDA",
+   "difficulty": "medium",
+   "question": "In a kernel, idx = blockIdx.x * blockDim.x + threadIdx.x. What is idx for blockIdx.x = 3, blockDim.x = 128, threadIdx.x = 5?",
+   "options": [
+    "136",
+    "389",
+    "384",
+    "1920"
+   ],
+   "answer": 1,
+   "explanation": "3 × 128 + 5 = 389."
+  },
+  {
+   "topic": "MapReduce",
+   "difficulty": "medium",
+   "question": "A word-count MapReduce job (no combiner) gets two lines: \"a b a\" and \"b c\". How many intermediate key-value pairs do the mappers emit?",
+   "options": [
+    "5",
+    "3",
+    "2",
+    "6"
+   ],
+   "answer": 0,
+   "explanation": "The mapper emits (word, 1) for every word occurrence: 3 + 2 = 5 pairs."
+  },
+  {
+   "topic": "MapReduce",
+   "difficulty": "medium",
+   "question": "What is the main benefit of adding a combiner to a word-count MapReduce job?",
+   "options": [
+    "It replaces the reduce phase completely",
+    "It sorts the final output alphabetically",
+    "It makes the map function run on the GPU",
+    "It pre-aggregates mapper output locally, cutting data sent in the shuffle"
+   ],
+   "answer": 3,
+   "explanation": "Summing counts on each mapper before shuffling sends fewer pairs over the network."
+  },
+  {
+   "topic": "Load balancing",
+   "difficulty": "medium",
+   "question": "Loop iterations in an OpenMP program have very different and unpredictable costs. Which schedule usually balances the load best?",
+   "options": [
+    "schedule(static)",
+    "schedule(dynamic)",
+    "No schedule clause with one thread",
+    "schedule(static, N) with N equal to the loop length"
+   ],
+   "answer": 1,
+   "explanation": "Dynamic scheduling hands out chunks as threads become free, so slow iterations don't leave others idle."
+  },
+  {
+   "topic": "Consensus",
+   "difficulty": "medium",
+   "question": "A Raft cluster has 7 servers. How many votes does a candidate need to become leader?",
+   "options": [
+    "3",
+    "5",
+    "7",
+    "4"
+   ],
+   "answer": 3,
+   "explanation": "A majority of 7 is ⌊7/2⌋ + 1 = 4 votes, including its own."
+  },
+  {
+   "topic": "Distributed transactions",
+   "difficulty": "medium",
+   "question": "In two-phase commit, one participant votes NO in the prepare phase while all others vote YES. What does the coordinator decide?",
+   "options": [
+    "Abort the transaction at all participants",
+    "Commit at the participants that voted YES",
+    "Commit everywhere, because most voted YES",
+    "Retry the prepare phase forever"
+   ],
+   "answer": 0,
+   "explanation": "2PC needs unanimous YES votes; a single NO forces a global abort."
+  },
+  {
+   "topic": "Consistency models",
+   "difficulty": "medium",
+   "question": "A student posts a comment on a university portal, refreshes the page and doesn't see the comment, though it appears later. Which consistency guarantee was violated?",
+   "options": [
+    "Read-your-writes",
+    "Eventual consistency",
+    "Monotonic writes",
+    "Partition tolerance"
+   ],
+   "answer": 0,
+   "explanation": "Read-your-writes promises a client always sees its own earlier updates."
+  },
+  {
+   "topic": "Performance metrics",
+   "difficulty": "medium",
+   "question": "A serial run takes 128 s. On 16 processors the parallel run takes 10 s. What is the total parallel overhead (p·Tp − Ts)?",
+   "options": [
+    "118 s",
+    "32 s",
+    "8 s",
+    "160 s"
+   ],
+   "answer": 1,
+   "explanation": "p·Tp = 16 × 10 = 160 s, and 160 − 128 = 32 s of overhead across all processors."
+  },
+  {
+   "topic": "Cache coherence",
+   "difficulty": "medium",
+   "question": "Two threads update different counters that happen to sit in the same cache line, and the program runs much slower than expected. What is the cause?",
+   "options": [
+    "A race condition on one variable",
+    "Deadlock between the threads",
+    "Too few cache misses",
+    "False sharing"
+   ],
+   "answer": 3,
+   "explanation": "Each write invalidates the whole line in the other core's cache even though the data are different; padding the counters fixes it."
+  },
+  {
+   "topic": "OpenMP",
+   "difficulty": "hard",
+   "question": "What is the problem with this code?\nint x = 5;\n#pragma omp parallel private(x)\n{\n  x = x + 1;\n}",
+   "options": [
+    "x is shared, so there is a race condition",
+    "Each thread's private x is uninitialized, so firstprivate(x) is needed to start from 5",
+    "private makes x read-only inside the region",
+    "The original x becomes 5 + number of threads"
+   ],
+   "answer": 1,
+   "explanation": "private creates a new uninitialized copy per thread; firstprivate copies in the original value."
+  },
+  {
+   "topic": "OpenMP",
+   "difficulty": "hard",
+   "question": "What is the value of s after this code runs (any number of threads)?\nint s = 10;\n#pragma omp parallel for reduction(+:s)\nfor (int i = 1; i <= 4; i++)\n  s += i;",
+   "options": [
+    "10",
+    "40",
+    "It depends on the number of threads",
+    "20"
+   ],
+   "answer": 3,
+   "explanation": "Private copies start at 0 and their total 1 + 2 + 3 + 4 = 10 is added to the original 10."
+  },
+  {
+   "topic": "MPI",
+   "difficulty": "hard",
+   "question": "if (rank == 0)\n  MPI_Bcast(buf, n, MPI_INT, 0, MPI_COMM_WORLD);\nWhat is wrong with this code?",
+   "options": [
+    "Non-root ranks receive the data twice",
+    "MPI_Bcast must use MPI_COMM_SELF",
+    "Only the root calls the collective, so the other ranks never receive the data; every rank must call MPI_Bcast",
+    "The root must call MPI_Recv after MPI_Bcast"
+   ],
+   "answer": 2,
+   "explanation": "Collectives must be called by all processes in the communicator, with matching arguments."
+  },
+  {
+   "topic": "MPI",
+   "difficulty": "hard",
+   "question": "Four processes call MPI_Scan with MPI_SUM, each contributing rank + 1. What does rank 2 receive?",
+   "options": [
+    "3",
+    "10",
+    "6",
+    "5"
+   ],
+   "answer": 2,
+   "explanation": "MPI_Scan is an inclusive prefix reduction: rank 2 gets 1 + 2 + 3 = 6."
+  },
+  {
+   "topic": "Communication cost",
+   "difficulty": "hard",
+   "question": "Sending one message costs ts + m·tw with ts = 50 µs and tw = 0.1 µs per word. A 1000-word message is broadcast to 8 processes with a binomial tree. What is the total time?",
+   "options": [
+    "1050 µs",
+    "150 µs",
+    "450 µs",
+    "1200 µs"
+   ],
+   "answer": 2,
+   "explanation": "One message takes 50 + 100 = 150 µs, and the tree needs log2 8 = 3 rounds, giving 450 µs."
+  },
+  {
+   "topic": "GPU and CUDA",
+   "difficulty": "hard",
+   "question": "Inside a CUDA kernel: if (threadIdx.x % 2 == 0) doA(); else doB(); What is the performance effect within a warp?",
+   "options": [
+    "Half the warp is moved to another streaming multiprocessor",
+    "The kernel crashes because threads must follow one path",
+    "Warp divergence: the warp runs both paths one after the other, masking off inactive threads",
+    "Both paths run fully in parallel at no extra cost"
+   ],
+   "answer": 2,
+   "explanation": "Threads of a warp share one instruction stream, so divergent branches are serialized."
+  },
+  {
+   "topic": "GPU and CUDA",
+   "difficulty": "hard",
+   "question": "Threads in a warp read a[threadIdx.x * 32] from global memory, where a is a float array. Why is this slow, and what is better?",
+   "options": [
+    "The accesses cause bank conflicts in registers; use more threads",
+    "Floats can't be read from global memory; use integers",
+    "The accesses are strided and can't be coalesced; consecutive threads should read consecutive elements",
+    "The index overflows; use blockIdx.x instead"
+   ],
+   "answer": 2,
+   "explanation": "Coalescing merges a warp's accesses into few transactions only when the addresses are contiguous."
+  },
+  {
+   "topic": "Load balancing",
+   "difficulty": "hard",
+   "question": "Four workers are given one task each, statically, taking 10, 20, 30 and 40 s. What is the parallel efficiency compared with a perfectly balanced 25 s each?",
+   "options": [
+    "100%",
+    "62.5%",
+    "25%",
+    "75%"
+   ],
+   "answer": 1,
+   "explanation": "Runtime is set by the slowest worker (40 s); efficiency = 100 / (4 × 40) = 0.625."
+  },
+  {
+   "topic": "Distributed transactions",
+   "difficulty": "hard",
+   "question": "In two-phase commit, all participants vote YES and then the coordinator crashes before sending its decision. What is the main problem?",
+   "options": [
+    "Participants are blocked holding locks, since they can't safely commit or abort alone",
+    "Participants automatically commit, causing inconsistency",
+    "Participants automatically abort, losing data",
+    "The transaction is committed twice"
+   ],
+   "answer": 0,
+   "explanation": "After voting YES a participant must wait for the decision, which is why 2PC is called a blocking protocol."
+  },
+  {
+   "topic": "Consistency models",
+   "difficulty": "hard",
+   "question": "Ali posts a question, Sara replies to it, and Bilal's replica shows Sara's reply but not Ali's post. Which consistency model does this violate?",
+   "options": [
+    "Eventual consistency",
+    "Read-your-writes for Bilal",
+    "Weak consistency",
+    "Causal consistency"
+   ],
+   "answer": 3,
+   "explanation": "The reply causally depends on the post, so every replica must show the post before the reply."
+  },
+  {
+   "topic": "MapReduce",
+   "difficulty": "hard",
+   "question": "In a MapReduce job, one key accounts for 40% of all intermediate pairs. Partitioning is hash(key) mod R. What problem results?",
+   "options": [
+    "The combiner stops working for every key",
+    "All reducers receive the same amount of data",
+    "The mappers must run sequentially",
+    "One reducer gets far more data and becomes a straggler that delays job completion"
+   ],
+   "answer": 3,
+   "explanation": "All pairs of a key go to one reducer, so skew creates load imbalance; key salting or splitting helps."
+  },
+  {
+   "topic": "Clock synchronization",
+   "difficulty": "hard",
+   "question": "Using Cristian's algorithm, a client sends a request at local 10:00:00.000, gets server time 10:00:05.000 and receives it at local 10:00:00.040. What should the client set its clock to?",
+   "options": [
+    "10:00:05.000",
+    "10:00:05.040",
+    "10:00:04.980",
+    "10:00:05.020"
+   ],
+   "answer": 3,
+   "explanation": "Assuming symmetric delay, add half the round-trip time (40 ms / 2) to the server's time."
+  }
+ ]
+}

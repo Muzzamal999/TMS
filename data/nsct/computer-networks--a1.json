@@ -1,0 +1,655 @@
+{
+ "section": "computer-networks",
+ "questions": [
+  {
+   "topic": "Network types",
+   "difficulty": "easy",
+   "question": "A telecom company links the offices of a bank spread across one city such as Lahore using a high-speed network. Which network type best describes this coverage?",
+   "options": [
+    "PAN (Personal Area Network)",
+    "LAN (Local Area Network)",
+    "MAN (Metropolitan Area Network)",
+    "SAN (Storage Area Network)"
+   ],
+   "answer": 2,
+   "explanation": "A MAN spans a city or large campus, bigger than a LAN but smaller than a WAN."
+  },
+  {
+   "topic": "Topologies",
+   "difficulty": "easy",
+   "question": "What is the main practical disadvantage of a full mesh topology?",
+   "options": [
+    "It needs a large number of cables and interface ports",
+    "A single cable break stops the whole network",
+    "It cannot provide any redundant paths",
+    "All traffic must pass through one central device"
+   ],
+   "answer": 0,
+   "explanation": "Every device links to every other device, so cabling and port count grow as n(n-1)/2, making it costly."
+  },
+  {
+   "topic": "Topologies",
+   "difficulty": "easy",
+   "question": "In which topology do all devices share a single backbone cable, so a break in that cable can bring down the whole segment?",
+   "options": [
+    "Star",
+    "Bus",
+    "Tree",
+    "Mesh"
+   ],
+   "answer": 1,
+   "explanation": "A bus topology uses one shared backbone; damage to it disrupts communication for every attached device."
+  },
+  {
+   "topic": "Topologies",
+   "difficulty": "easy",
+   "question": "In a ring topology, how does data normally travel between devices?",
+   "options": [
+    "Directly from the sender to every device at the same time",
+    "Over a dedicated point-to-point link between every pair of devices",
+    "Through a central switch that forwards it to the destination",
+    "From one device to the next around the ring until it reaches the destination"
+   ],
+   "answer": 3,
+   "explanation": "Each device in a ring is connected to two neighbours and data is passed along the ring, often in one direction."
+  },
+  {
+   "topic": "Network types",
+   "difficulty": "easy",
+   "question": "A student connects wireless earbuds and a smartwatch to a mobile phone using Bluetooth. What type of network is formed?",
+   "options": [
+    "MAN",
+    "WAN",
+    "PAN",
+    "CAN"
+   ],
+   "answer": 2,
+   "explanation": "A Personal Area Network covers a few metres around one person, which is typical of Bluetooth devices."
+  },
+  {
+   "topic": "OSI model",
+   "difficulty": "easy",
+   "question": "Which OSI layer is responsible for data translation, encryption and compression?",
+   "options": [
+    "Transport layer",
+    "Data link layer",
+    "Session layer",
+    "Presentation layer"
+   ],
+   "answer": 3,
+   "explanation": "The presentation layer (layer 6) handles data format, encryption and compression so the application receives usable data."
+  },
+  {
+   "topic": "OSI model",
+   "difficulty": "easy",
+   "question": "Which OSI layer establishes, manages and terminates dialogues between applications and can insert synchronization checkpoints?",
+   "options": [
+    "Network layer",
+    "Physical layer",
+    "Presentation layer",
+    "Session layer"
+   ],
+   "answer": 3,
+   "explanation": "The session layer (layer 5) controls dialogues and adds checkpoints so a long transfer can resume after failure."
+  },
+  {
+   "topic": "PDUs",
+   "difficulty": "easy",
+   "question": "What is the protocol data unit (PDU) at the network layer called?",
+   "options": [
+    "Frame",
+    "Bit",
+    "Packet",
+    "Segment"
+   ],
+   "answer": 2,
+   "explanation": "The network layer encapsulates transport data into packets (datagrams) that carry IP addresses."
+  },
+  {
+   "topic": "PDUs",
+   "difficulty": "easy",
+   "question": "When TCP is used, what is the transport layer PDU called?",
+   "options": [
+    "Segment",
+    "Frame",
+    "Packet",
+    "Symbol"
+   ],
+   "answer": 0,
+   "explanation": "TCP breaks application data into segments; UDP's PDU is usually called a datagram."
+  },
+  {
+   "topic": "PDUs",
+   "difficulty": "easy",
+   "question": "At the physical layer, data is handled in the form of:",
+   "options": [
+    "Frames",
+    "Messages",
+    "Packets",
+    "Bits"
+   ],
+   "answer": 3,
+   "explanation": "The physical layer transmits raw bits as electrical, optical or radio signals."
+  },
+  {
+   "topic": "TCP/IP model",
+   "difficulty": "easy",
+   "question": "In the TCP/IP model, which single layer covers the functions of the OSI application, presentation and session layers?",
+   "options": [
+    "Network access layer",
+    "Internet layer",
+    "Application layer",
+    "Transport layer"
+   ],
+   "answer": 2,
+   "explanation": "TCP/IP merges the top three OSI layers into one application layer."
+  },
+  {
+   "topic": "Encapsulation",
+   "difficulty": "easy",
+   "question": "As data moves down the protocol stack on the sending host, what happens at each layer?",
+   "options": [
+    "The destination address is erased",
+    "A header (and sometimes a trailer) is added",
+    "The data is converted directly into bits",
+    "The previous header is removed"
+   ],
+   "answer": 1,
+   "explanation": "Encapsulation adds layer-specific control information; the receiver removes it in reverse order (decapsulation)."
+  },
+  {
+   "topic": "Network devices",
+   "difficulty": "easy",
+   "question": "At which OSI layer does a hub operate?",
+   "options": [
+    "Physical layer",
+    "Transport layer",
+    "Network layer",
+    "Data link layer"
+   ],
+   "answer": 0,
+   "explanation": "A hub simply repeats incoming electrical signals out of all ports without reading any addresses."
+  },
+  {
+   "topic": "Network devices",
+   "difficulty": "easy",
+   "question": "How does a layer 2 switch decide which port to send a frame out of?",
+   "options": [
+    "It always sends the frame out of every port",
+    "It looks up the destination MAC address in its MAC address table",
+    "It checks the destination port number in the TCP header",
+    "It looks up the destination IP address in its routing table"
+   ],
+   "answer": 1,
+   "explanation": "A switch forwards frames using its MAC address (CAM) table built from source addresses it has learned."
+  },
+  {
+   "topic": "Collision domains",
+   "difficulty": "easy",
+   "question": "Eight computers are connected to a single hub. How many collision domains exist?",
+   "options": [
+    "2",
+    "0",
+    "8",
+    "1"
+   ],
+   "answer": 3,
+   "explanation": "A hub repeats signals to all ports, so all attached devices share one collision domain."
+  },
+  {
+   "topic": "Broadcast domains",
+   "difficulty": "easy",
+   "question": "Which device, by default, separates broadcast domains on each of its interfaces?",
+   "options": [
+    "Repeater",
+    "Layer 2 switch",
+    "Router",
+    "Hub"
+   ],
+   "answer": 2,
+   "explanation": "Routers do not forward layer 2 broadcasts, so each router interface is a separate broadcast domain."
+  },
+  {
+   "topic": "Network devices",
+   "difficulty": "easy",
+   "question": "Which device connects two LAN segments and filters traffic between them using MAC addresses?",
+   "options": [
+    "Repeater",
+    "Hub",
+    "Modem",
+    "Bridge"
+   ],
+   "answer": 3,
+   "explanation": "A bridge works at layer 2, forwarding a frame to the other segment only when the destination MAC is there."
+  },
+  {
+   "topic": "Network devices",
+   "difficulty": "easy",
+   "question": "What is the main function of a repeater?",
+   "options": [
+    "Regenerate a weakened signal to extend the cable distance",
+    "Filter frames based on MAC addresses",
+    "Translate private IP addresses to public ones",
+    "Route packets between different IP networks"
+   ],
+   "answer": 0,
+   "explanation": "A repeater is a physical layer device that regenerates signals so they can travel farther."
+  },
+  {
+   "topic": "Data communication",
+   "difficulty": "easy",
+   "question": "In digital networking, the data rate of a link is commonly measured in:",
+   "options": [
+    "Bytes per frame",
+    "Decibels (dB)",
+    "Hertz (Hz)",
+    "Bits per second (bps)"
+   ],
+   "answer": 3,
+   "explanation": "Data rate, often loosely called bandwidth, is expressed as bits per second such as Mbps or Gbps."
+  },
+  {
+   "topic": "Transmission modes",
+   "difficulty": "easy",
+   "question": "Which is an example of simplex communication?",
+   "options": [
+    "A walkie-talkie conversation",
+    "A keyboard sending keystrokes to a computer",
+    "Two people talking on a mobile phone",
+    "Two computers on a full-duplex Ethernet link"
+   ],
+   "answer": 1,
+   "explanation": "In simplex mode data flows in only one direction, as from a keyboard to the computer."
+  },
+  {
+   "topic": "Transmission modes",
+   "difficulty": "easy",
+   "question": "A walkie-talkie lets both users talk, but only one at a time. Which transmission mode is this?",
+   "options": [
+    "Simplex",
+    "Half duplex",
+    "Full duplex",
+    "Multiplexed duplex"
+   ],
+   "answer": 1,
+   "explanation": "Half duplex allows two-way communication but not at the same time."
+  },
+  {
+   "topic": "Channel capacity",
+   "difficulty": "easy",
+   "question": "Which formula gives the Nyquist maximum bit rate of a noiseless channel with bandwidth B and L signal levels?",
+   "options": [
+    "C = 2B log2(L)",
+    "C = B / log2(L)",
+    "C = B log2(1 + SNR)",
+    "C = 2B x L"
+   ],
+   "answer": 0,
+   "explanation": "Nyquist's theorem for a noiseless channel states the bit rate is 2B log2 L."
+  },
+  {
+   "topic": "Channel capacity",
+   "difficulty": "easy",
+   "question": "Shannon's capacity formula C = B log2(1 + SNR) applies to which kind of channel?",
+   "options": [
+    "A noisy channel",
+    "A channel with infinite bandwidth",
+    "A channel carrying analog voice only",
+    "A noiseless channel only"
+   ],
+   "answer": 0,
+   "explanation": "Shannon's theorem gives the theoretical maximum data rate for a channel with given bandwidth and signal-to-noise ratio."
+  },
+  {
+   "topic": "Line encoding",
+   "difficulty": "easy",
+   "question": "Why is Manchester encoding called self-clocking?",
+   "options": [
+    "It sends a clock byte before every frame",
+    "It never changes the signal level",
+    "Every bit has a transition in the middle that the receiver can use for timing",
+    "It uses a separate clock wire alongside the data wire"
+   ],
+   "answer": 2,
+   "explanation": "The mid-bit transition in every bit period lets the receiver stay synchronized with the sender."
+  },
+  {
+   "topic": "Line encoding",
+   "difficulty": "easy",
+   "question": "What is a well-known problem of NRZ-L encoding when long runs of identical bits are sent?",
+   "options": [
+    "It always causes collisions",
+    "The receiver may lose bit synchronization",
+    "It cannot represent the bit 0",
+    "The signal needs twice the bandwidth"
+   ],
+   "answer": 1,
+   "explanation": "Long runs of 0s or 1s give no level changes, so the receiver's clock can drift."
+  },
+  {
+   "topic": "Multiplexing",
+   "difficulty": "easy",
+   "question": "FM radio stations share the air by each using a different carrier frequency. Which multiplexing technique is this?",
+   "options": [
+    "Frequency division multiplexing (FDM)",
+    "Code division multiplexing (CDM)",
+    "Space division multiplexing",
+    "Time division multiplexing (TDM)"
+   ],
+   "answer": 0,
+   "explanation": "FDM divides the available bandwidth into separate frequency bands, one per signal."
+  },
+  {
+   "topic": "Multiplexing",
+   "difficulty": "easy",
+   "question": "In time division multiplexing (TDM), how do several signals share one link?",
+   "options": [
+    "Each signal gets its own time slot in turn",
+    "Each signal uses a different cable",
+    "Each signal gets its own wavelength of light",
+    "Each signal gets its own frequency band"
+   ],
+   "answer": 0,
+   "explanation": "TDM gives each input the whole link bandwidth for a short time slot in a repeating cycle."
+  },
+  {
+   "topic": "Multiplexing",
+   "difficulty": "easy",
+   "question": "Wavelength division multiplexing (WDM) is used mainly on which medium?",
+   "options": [
+    "Unshielded twisted pair",
+    "Coaxial cable",
+    "Infrared remote links",
+    "Optical fibre"
+   ],
+   "answer": 3,
+   "explanation": "WDM combines several light signals of different wavelengths on one fibre; it is the optical form of FDM."
+  },
+  {
+   "topic": "Transmission media",
+   "difficulty": "easy",
+   "question": "Light stays inside the core of an optical fibre mainly because of:",
+   "options": [
+    "Total internal reflection",
+    "Electromagnetic induction",
+    "Twisting of the cable",
+    "Signal amplification at every metre"
+   ],
+   "answer": 0,
+   "explanation": "The core has a higher refractive index than the cladding, so light reflects back into the core."
+  },
+  {
+   "topic": "Transmission media",
+   "difficulty": "easy",
+   "question": "Why are the wire pairs in UTP cable twisted?",
+   "options": [
+    "To allow the cable to carry light",
+    "To reduce the cost of copper",
+    "To reduce crosstalk and electromagnetic interference",
+    "To increase the cable's tensile strength only"
+   ],
+   "answer": 2,
+   "explanation": "Twisting makes induced noise affect both wires of a pair nearly equally, so it cancels out."
+  },
+  {
+   "topic": "Transmission media",
+   "difficulty": "easy",
+   "question": "Which of the following is an unguided (wireless) transmission medium?",
+   "options": [
+    "Microwave",
+    "Coaxial cable",
+    "Shielded twisted pair",
+    "Optical fibre"
+   ],
+   "answer": 0,
+   "explanation": "Unguided media carry signals through air or space without a physical conductor."
+  },
+  {
+   "topic": "Error detection",
+   "difficulty": "easy",
+   "question": "The 7-bit data 1011001 is sent with an even parity bit. What is the value of the parity bit?",
+   "options": [
+    "1",
+    "0",
+    "7",
+    "4"
+   ],
+   "answer": 1,
+   "explanation": "The data already has four 1s (an even count), so the even parity bit is 0."
+  },
+  {
+   "topic": "Error detection",
+   "difficulty": "easy",
+   "question": "A single parity bit can always detect which type of error?",
+   "options": [
+    "Any burst error of any length",
+    "Any even number of flipped bits",
+    "Any odd number of flipped bits",
+    "Exactly two flipped bits"
+   ],
+   "answer": 2,
+   "explanation": "Flipping an odd number of bits changes the parity, but an even number of flips leaves it unchanged."
+  },
+  {
+   "topic": "Error detection",
+   "difficulty": "easy",
+   "question": "Cyclic redundancy check (CRC) is based on which operation?",
+   "options": [
+    "Counting the number of 1 bits",
+    "Modulo-2 polynomial division",
+    "Decimal addition of all bytes",
+    "Multiplying the data by a prime number"
+   ],
+   "answer": 1,
+   "explanation": "CRC divides the data, treated as a polynomial, by a generator using XOR-based modulo-2 arithmetic."
+  },
+  {
+   "topic": "Error correction",
+   "difficulty": "easy",
+   "question": "What is the main purpose of a Hamming (7,4) code?",
+   "options": [
+    "Compress the data before sending",
+    "Detect and correct single-bit errors",
+    "Detect only burst errors longer than 7 bits",
+    "Encrypt the data for privacy"
+   ],
+   "answer": 1,
+   "explanation": "Hamming codes add parity bits whose syndrome identifies the position of a single-bit error so it can be corrected."
+  },
+  {
+   "topic": "Framing",
+   "difficulty": "easy",
+   "question": "In byte-oriented framing, why is byte stuffing used?",
+   "options": [
+    "To increase the frame size to the minimum length",
+    "To add the sequence number to the frame",
+    "To encrypt the frame contents",
+    "So a flag byte appearing inside the data is not mistaken for the end of the frame"
+   ],
+   "answer": 3,
+   "explanation": "An escape byte is inserted before any flag or escape byte in the data so the receiver can tell them apart from real delimiters."
+  },
+  {
+   "topic": "Framing",
+   "difficulty": "easy",
+   "question": "In HDLC bit stuffing with flag 01111110, what does the sender do?",
+   "options": [
+    "Inserts a 1 after every five consecutive 0s in the data",
+    "Inserts a flag after every byte",
+    "Inserts a 0 after every five consecutive 1s in the data",
+    "Removes every sixth bit of the data"
+   ],
+   "answer": 2,
+   "explanation": "Stuffing a 0 after five 1s guarantees six 1s in a row only appear in the flag."
+  },
+  {
+   "topic": "Flow control",
+   "difficulty": "easy",
+   "question": "In the stop-and-wait protocol, what does the sender do after sending a frame?",
+   "options": [
+    "Sends the same frame twice for safety",
+    "Immediately sends the next several frames",
+    "Waits for an acknowledgment before sending the next frame",
+    "Waits for a fixed timeout and then always resends"
+   ],
+   "answer": 2,
+   "explanation": "Stop-and-wait has a send window of 1, so only one unacknowledged frame can be outstanding."
+  },
+  {
+   "topic": "Flow control",
+   "difficulty": "easy",
+   "question": "In the Go-Back-N ARQ protocol, what is the size of the receiver window?",
+   "options": [
+    "2^(m-1)",
+    "2^m - 1",
+    "1",
+    "Equal to the sender window"
+   ],
+   "answer": 2,
+   "explanation": "The Go-Back-N receiver accepts only the next expected frame in order and discards out-of-order frames."
+  },
+  {
+   "topic": "Flow control",
+   "difficulty": "easy",
+   "question": "Which ARQ protocol retransmits only the frames that were lost or damaged?",
+   "options": [
+    "Go-Back-N",
+    "Stop-and-wait with window 1",
+    "Pure ALOHA",
+    "Selective Repeat"
+   ],
+   "answer": 3,
+   "explanation": "Selective Repeat buffers out-of-order frames and resends only the specific missing ones."
+  },
+  {
+   "topic": "MAC protocols",
+   "difficulty": "easy",
+   "question": "What is the maximum throughput of pure ALOHA?",
+   "options": [
+    "About 50%",
+    "About 36.8%",
+    "About 18.4%",
+    "About 100%"
+   ],
+   "answer": 2,
+   "explanation": "Pure ALOHA's throughput S = G e^(-2G) peaks at 1/(2e), about 0.184, when G = 0.5."
+  },
+  {
+   "topic": "MAC protocols",
+   "difficulty": "easy",
+   "question": "What is the maximum throughput of slotted ALOHA?",
+   "options": [
+    "About 25%",
+    "About 36.8%",
+    "About 90%",
+    "About 18.4%"
+   ],
+   "answer": 1,
+   "explanation": "Slotted ALOHA's throughput S = G e^(-G) peaks at 1/e, about 0.368, when G = 1."
+  },
+  {
+   "topic": "MAC protocols",
+   "difficulty": "easy",
+   "question": "CSMA/CD (carrier sense multiple access with collision detection) was designed for which network?",
+   "options": [
+    "Satellite links",
+    "Bluetooth piconets",
+    "IEEE 802.11 Wi-Fi",
+    "Classic shared wired Ethernet"
+   ],
+   "answer": 3,
+   "explanation": "Wired stations can listen while transmitting and detect collisions, which is how half-duplex Ethernet works."
+  },
+  {
+   "topic": "MAC protocols",
+   "difficulty": "easy",
+   "question": "Which MAC method do IEEE 802.11 wireless LANs use to share the channel?",
+   "options": [
+    "CSMA/CA",
+    "Pure ALOHA",
+    "Token passing",
+    "CSMA/CD"
+   ],
+   "answer": 0,
+   "explanation": "Wi-Fi uses collision avoidance (backoff and optional RTS/CTS) because collisions are hard to detect on radio."
+  },
+  {
+   "topic": "Ethernet",
+   "difficulty": "easy",
+   "question": "Which IEEE standard defines Ethernet?",
+   "options": [
+    "IEEE 802.11",
+    "IEEE 802.3",
+    "IEEE 802.15",
+    "IEEE 802.1Q"
+   ],
+   "answer": 1,
+   "explanation": "802.3 is Ethernet; 802.11 is Wi-Fi, 802.15 covers personal networks, and 802.1Q covers VLAN tagging."
+  },
+  {
+   "topic": "MAC addresses",
+   "difficulty": "easy",
+   "question": "Which MAC address is the Ethernet broadcast address?",
+   "options": [
+    "FF:FF:FF:FF:FF:FF",
+    "00:00:00:00:00:00",
+    "FF:FF:FF:00:00:00",
+    "01:00:5E:00:00:01"
+   ],
+   "answer": 0,
+   "explanation": "A destination MAC of all 1s is delivered to every station in the broadcast domain."
+  },
+  {
+   "topic": "MAC addresses",
+   "difficulty": "easy",
+   "question": "What do the first 24 bits (3 bytes) of a globally assigned MAC address identify?",
+   "options": [
+    "The VLAN number",
+    "The manufacturer (OUI)",
+    "The host's position on the switch",
+    "The network the host belongs to"
+   ],
+   "answer": 1,
+   "explanation": "The Organizationally Unique Identifier is assigned by IEEE to the vendor; the vendor assigns the remaining 24 bits."
+  },
+  {
+   "topic": "VLANs",
+   "difficulty": "easy",
+   "question": "Which IEEE standard defines VLAN tagging on trunk links?",
+   "options": [
+    "IEEE 802.3u",
+    "IEEE 802.1Q",
+    "IEEE 802.11n",
+    "IEEE 802.1D"
+   ],
+   "answer": 1,
+   "explanation": "802.1Q inserts a 4-byte tag carrying the VLAN ID into Ethernet frames on trunks."
+  },
+  {
+   "topic": "STP",
+   "difficulty": "easy",
+   "question": "What is the main purpose of the Spanning Tree Protocol (STP)?",
+   "options": [
+    "Encrypt traffic between switches",
+    "Route packets between VLANs",
+    "Assign IP addresses to hosts automatically",
+    "Prevent layer 2 loops in a network with redundant switch links"
+   ],
+   "answer": 3,
+   "explanation": "STP logically blocks redundant ports so there is only one active path between switches, preventing broadcast storms."
+  },
+  {
+   "topic": "Ethernet",
+   "difficulty": "easy",
+   "question": "What is the maximum payload (MTU) of a standard Ethernet frame?",
+   "options": [
+    "1500 bytes",
+    "64 bytes",
+    "1518 bytes",
+    "9000 bytes"
+   ],
+   "answer": 0,
+   "explanation": "Standard Ethernet carries up to 1500 bytes of data; 1518 bytes is the whole frame including header and FCS."
+  }
+ ]
+}

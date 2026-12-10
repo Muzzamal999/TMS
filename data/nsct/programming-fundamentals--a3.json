@@ -1,0 +1,655 @@
+{
+ "section": "programming-fundamentals",
+ "questions": [
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "hard",
+   "question": "What is printed by this C++ code?\nbool t() { cout << \"T\"; return true; }\nbool f() { cout << \"F\"; return false; }\nint main() {\n    if (f() || t() && f()) cout << \"1\";\n    else cout << \"0\";\n}",
+   "options": [
+    "FTF0",
+    "F0",
+    "FT1",
+    "TFF0"
+   ],
+   "answer": 0,
+   "explanation": "&& binds tighter, so this is f() || (t() && f()). f prints F (false), then t prints T (true) and f prints F (false); the result is false, so 0 is printed."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "hard",
+   "question": "A student writes this check. What is printed for x = 4, and why?\nint x = 4;\nif (x & 1 == 0) cout << \"even\";\nelse cout << \"odd\";",
+   "options": [
+    "even, because 4 & 1 equals 0",
+    "odd, because == binds tighter than &, so it computes x & (1 == 0), which is 0",
+    "odd, because & works only on unsigned values",
+    "Compile error, because & cannot be used in a condition"
+   ],
+   "answer": 1,
+   "explanation": "== has higher precedence than bitwise &, so the condition is x & 0 = 0 for every x; the fix is ((x & 1) == 0)."
+  },
+  {
+   "topic": "Data types",
+   "difficulty": "hard",
+   "question": "What happens when this C++ code runs with an empty vector v?\nfor (int i = 0; i < v.size() - 1; i++)\n    cout << v[i];",
+   "options": [
+    "The loop body does not run because the size is 0",
+    "The compiler rejects the comparison of int with size_t",
+    "v.size() - 1 wraps to a huge unsigned value, so the loop accesses invalid elements",
+    "The loop runs exactly once and prints v[0] as 0"
+   ],
+   "answer": 2,
+   "explanation": "size() returns an unsigned size_t, so 0 - 1 wraps to SIZE_MAX and i < SIZE_MAX is true, which leads to out-of-bounds access (undefined behaviour)."
+  },
+  {
+   "topic": "Data types",
+   "difficulty": "hard",
+   "question": "What is the behaviour of this C++ loop?\nfor (unsigned char c = 0; c < 256; c++)\n    cout << (int)c << ' ';",
+   "options": [
+    "It prints 0 to 255 and stops",
+    "It prints 0 to 256 and stops",
+    "It does not compile because 256 does not fit in unsigned char",
+    "It never terminates, because c wraps from 255 back to 0"
+   ],
+   "answer": 3,
+   "explanation": "An unsigned char can never reach 256, so the condition is always true; after 255, c++ wraps to 0 and the loop goes on forever."
+  },
+  {
+   "topic": "Data types",
+   "difficulty": "hard",
+   "question": "What is the most likely behaviour of this C++ loop?\nfor (double d = 0.0; d != 1.0; d += 0.1)\n    cout << d << ' ';",
+   "options": [
+    "It may never stop, because 0.1 is not exact in binary and d can skip past 1.0",
+    "It runs exactly 10 times",
+    "It runs exactly 11 times",
+    "It does not compile, because != cannot compare doubles"
+   ],
+   "answer": 0,
+   "explanation": "Repeatedly adding 0.1 builds up rounding error, so d is about 0.9999999999999999 rather than 1.0 and the inequality stays true; use d < 1.0 or an integer counter instead."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "hard",
+   "question": "What is printed by this C++ code?\nint n = 45, count = 0;\nwhile (n) {\n    n &= n - 1;\n    count++;\n}\ncout << count;",
+   "options": [
+    "6",
+    "4",
+    "3",
+    "5"
+   ],
+   "answer": 1,
+   "explanation": "n &= n - 1 removes one set bit each iteration; 45 = 101101 has four 1-bits, so count is 4."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "hard",
+   "question": "What is printed by this C++ code?\nint i = 0, s = 0;\nwhile (i < 10) {\n    i += 3;\n    if (i % 2 == 0) continue;\n    s += i;\n}\ncout << s;",
+   "options": [
+    "30",
+    "3",
+    "12",
+    "24"
+   ],
+   "answer": 2,
+   "explanation": "i becomes 3 (added), 6 (skipped), 9 (added), then 12 (skipped) and the loop ends, so s = 3 + 9 = 12."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "hard",
+   "question": "What is the value of c after this C++ code?\nint c = 0;\nfor (int i = 0; i < 4; i++) {\n    for (int j = 0; j < 4; j++) {\n        if (j == i) continue;\n        if (j > i) break;\n        c++;\n    }\n}",
+   "options": [
+    "12",
+    "3",
+    "10",
+    "6"
+   ],
+   "answer": 3,
+   "explanation": "For each i, only j < i increments c, giving 0 + 1 + 2 + 3 = 6; at j == i it continues, and at j = i + 1 it breaks."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "hard",
+   "question": "What is printed by this C++ code?\nint n = 6, steps = 0;\nwhile (n != 1) {\n    if (n % 2 == 0) n /= 2;\n    else n = 3 * n + 1;\n    steps++;\n}\ncout << steps;",
+   "options": [
+    "8",
+    "7",
+    "9",
+    "6"
+   ],
+   "answer": 0,
+   "explanation": "The sequence is 6, 3, 10, 5, 16, 8, 4, 2, 1, which takes 8 steps to reach 1."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "hard",
+   "question": "What is the time complexity of this code?\nfor (int i = n; i > 0; i /= 2)\n    for (int j = 0; j < i; j++)\n        sum++;",
+   "options": [
+    "O(n log n)",
+    "O(n)",
+    "O(log n)",
+    "O(n^2)"
+   ],
+   "answer": 1,
+   "explanation": "The inner loop runs n + n/2 + n/4 + ..., a geometric series bounded by 2n, so the total work is linear."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "hard",
+   "question": "What is printed by this C++ code?\nint a = 1, b = 1;\nwhile (a++ < 4 && ++b < 3);\ncout << a << \" \" << b;",
+   "options": [
+    "4 3",
+    "3 2",
+    "3 3",
+    "2 3"
+   ],
+   "answer": 2,
+   "explanation": "Test 1: 1 < 4 (a = 2), ++b = 2 < 3, true. Test 2: 2 < 4 (a = 3), ++b = 3 < 3, false, so the loop ends with a = 3 and b = 3."
+  },
+  {
+   "topic": "Control flow",
+   "difficulty": "hard",
+   "question": "What is the value of s after this C++ code?\nint s = 0;\nfor (int i = 1; i <= 5; i++) {\n    switch (i % 3) {\n        case 0: s += 10; break;\n        case 1: s += 1;\n        case 2: s += 2; break;\n    }\n}",
+   "options": [
+    "17",
+    "26",
+    "15",
+    "20"
+   ],
+   "answer": 3,
+   "explanation": "i=1: +1+2 (fall-through) = 3; i=2: +2 = 5; i=3: +10 = 15; i=4: +3 = 18; i=5: +2 = 20. break leaves only the switch, not the loop."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "hard",
+   "question": "What is printed by this C++ code?\nint i = 0, s = 0;\ndo {\n    i++;\n    if (i == 3) continue;\n    s += i;\n} while (i < 5);\ncout << s;",
+   "options": [
+    "12",
+    "15",
+    "Nothing; it loops forever",
+    "10"
+   ],
+   "answer": 0,
+   "explanation": "In a do-while, continue jumps to the condition test, so the loop still ends; s = 1 + 2 + 4 + 5 = 12."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "hard",
+   "question": "What is the behaviour of this C++ code?\nint i = 0;\nwhile (i < 5) {\n    if (i == 2) continue;\n    cout << i;\n    i++;\n}",
+   "options": [
+    "It prints 0134",
+    "It prints 01 and then loops forever",
+    "It prints 01234",
+    "It prints 01 and then stops"
+   ],
+   "answer": 1,
+   "explanation": "When i reaches 2, continue skips the i++ statement, so i stays 2 and the loop never ends; the increment must come before continue."
+  },
+  {
+   "topic": "Problem solving",
+   "difficulty": "hard",
+   "question": "A binary search computes int mid = (low + high) / 2; on a very large array indexed with int. What can go wrong, and what is the standard fix?",
+   "options": [
+    "Division by 2 loses precision; use (low + high) * 0.5",
+    "mid can become negative only when low is 0; start low at 1",
+    "low + high can overflow int; use low + (high - low) / 2",
+    "Nothing can go wrong; the formula is always safe"
+   ],
+   "answer": 2,
+   "explanation": "For large indices, low + high can exceed INT_MAX (signed overflow); low + (high - low) / 2 gives the same midpoint without overflowing."
+  },
+  {
+   "topic": "Type conversion",
+   "difficulty": "hard",
+   "question": "A shop's inventory program runs this C++ code. What is printed?\nunsigned int stock = 3;\nint sold = 5;\nif (stock - sold < 0) cout << \"shortage\";\nelse cout << \"ok\";",
+   "options": [
+    "shortage",
+    "Compile error",
+    "-2",
+    "ok"
+   ],
+   "answer": 3,
+   "explanation": "sold is converted to unsigned, so stock - sold wraps to a large positive number; an unsigned value is never < 0, so ok is printed."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "hard",
+   "question": "Assuming int i = 1;, which of these C++ expressions has undefined behaviour?",
+   "options": [
+    "i++ + i++",
+    "(i++, i++)",
+    "i++ && i++",
+    "i += 2"
+   ],
+   "answer": 0,
+   "explanation": "The operands of + are unsequenced, so modifying i twice there is undefined; the comma and && operators sequence their left operand before the right one."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "hard",
+   "question": "A colour is stored as 0xRRGGBB in an int. What is printed for color = 0x3C8A1F?\ncout << ((color >> 8) & 0xFF);",
+   "options": [
+    "60",
+    "138",
+    "31",
+    "35466"
+   ],
+   "answer": 1,
+   "explanation": "Shifting right by 8 drops the blue byte, leaving 0x3C8A; masking with 0xFF keeps 0x8A, the green component, which is 138."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "hard",
+   "question": "What is printed by this C++ code?\nint x = 0b10110110;\ncout << (x ^ 0x0F);",
+   "options": [
+    "182",
+    "15",
+    "185",
+    "176"
+   ],
+   "answer": 2,
+   "explanation": "XOR with 0x0F flips the low 4 bits: 1011 0110 becomes 1011 1001 = 0xB9 = 185."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "hard",
+   "question": "On a two's complement system with 32-bit int, what is printed?\ncout << (~5 & 0xFF);",
+   "options": [
+    "-6",
+    "6",
+    "255",
+    "250"
+   ],
+   "answer": 3,
+   "explanation": "~5 is -6, whose bit pattern is 0xFFFFFFFA; masking keeps the low byte 0xFA, which is 250."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "hard",
+   "question": "What are calls and cnt after this C++ code?\nint calls = 0, cnt = 0;\nbool check(int v) { calls++; return v > 2; }\n// in main:\nfor (int i = 0; i < 5; i++)\n    if (i % 2 == 0 && check(i)) cnt++;",
+   "options": [
+    "calls = 3, cnt = 1",
+    "calls = 5, cnt = 2",
+    "calls = 3, cnt = 2",
+    "calls = 5, cnt = 1"
+   ],
+   "answer": 0,
+   "explanation": "check runs only for even i (0, 2, 4) because && short-circuits, so calls = 3; only check(4) returns true, so cnt = 1."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "hard",
+   "question": "What does this Python code print?\nprint(0 or \"\" or \"NSCT\" and 5)",
+   "options": [
+    "NSCT",
+    "5",
+    "True",
+    "0"
+   ],
+   "answer": 1,
+   "explanation": "and binds tighter: \"NSCT\" and 5 returns 5. Then 0 or \"\" or 5 returns the first truthy operand, 5."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "hard",
+   "question": "What do these two snippets print?\nC++:    cout << (1 < 3 > 2);\nPython: print(1 < 3 > 2)",
+   "options": [
+    "Both print 1 (or True)",
+    "C++ prints 1; Python prints False",
+    "C++ prints 0; Python prints True",
+    "Both print 0 (or False)"
+   ],
+   "answer": 2,
+   "explanation": "C++ evaluates (1 < 3) > 2, i.e. 1 > 2, which is false. Python chains comparisons as 1 < 3 and 3 > 2, which is True."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "hard",
+   "question": "What do these lines print?\nC++:    cout << -17 / 5 << \" \" << -17 % 5;\nPython: print(-17 // 5, -17 % 5)",
+   "options": [
+    "C++: -4 3; Python: -4 3",
+    "C++: -3 -2; Python: -3 -2",
+    "C++: -4 -2; Python: -3 3",
+    "C++: -3 -2; Python: -4 3"
+   ],
+   "answer": 3,
+   "explanation": "C++ truncates toward zero (-3, remainder -2), while Python floors (-4) and its remainder takes the divisor's sign: -17 - 5 * (-4) = 3."
+  },
+  {
+   "topic": "Data types",
+   "difficulty": "hard",
+   "question": "With IEEE-754 single-precision float, what is printed?\nfloat f = 16777217;\ncout << (long long)f;",
+   "options": [
+    "16777216",
+    "16777217",
+    "16777218",
+    "0"
+   ],
+   "answer": 0,
+   "explanation": "float has a 24-bit significand, so 2^24 + 1 cannot be represented exactly; it rounds to 16777216."
+  },
+  {
+   "topic": "Data types",
+   "difficulty": "hard",
+   "question": "What is printed by this C++ code?\nfloat x = 0.1;\nif (x == 0.1) cout << \"equal\";\nelse cout << \"not equal\";",
+   "options": [
+    "equal",
+    "not equal",
+    "Compile error",
+    "It depends on whether x is const"
+   ],
+   "answer": 1,
+   "explanation": "0.1 is a double literal; the float x holds a less precise approximation, and when it is promoted to double for the comparison the values differ."
+  },
+  {
+   "topic": "Data types",
+   "difficulty": "hard",
+   "question": "A billing system computes:\nint a = 50000, b = 50000;\nlong long c = a * b;\nWhat is the problem, and what is the fix?",
+   "options": [
+    "long long cannot hold 2.5 billion; use double",
+    "There is no problem; c becomes 2500000000",
+    "a * b overflows int before conversion; write (long long)a * b",
+    "The multiplication is done in long long, but the assignment truncates it"
+   ],
+   "answer": 2,
+   "explanation": "Both operands are int, so the product is computed in int and overflows (undefined behaviour) before being widened; casting one operand first makes the multiplication 64-bit."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "hard",
+   "question": "What is printed by this C++ code?\nint s = 0;\nfor (int i = 1; i <= 3; i++)\n    for (int j = i; j <= 3; j++)\n        s += i * j;\ncout << s;",
+   "options": [
+    "36",
+    "14",
+    "20",
+    "25"
+   ],
+   "answer": 3,
+   "explanation": "i=1: 1+2+3 = 6; i=2: 4+6 = 10; i=3: 9. The total is 6 + 10 + 9 = 25."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "hard",
+   "question": "A student computes the total marks of n students stored in int marks[n] with:\nfor (int i = 0; i <= n; i++)\n    sum += marks[i];\nWhat is wrong?",
+   "options": [
+    "It reads marks[n], one element past the end of the array",
+    "It skips marks[0]",
+    "It adds the last element twice",
+    "Nothing; arrays in C++ are indexed from 1 to n"
+   ],
+   "answer": 0,
+   "explanation": "Valid indices are 0 to n-1; with <= the loop also reads marks[n], which is undefined behaviour. The condition should be i < n."
+  },
+  {
+   "topic": "Problem solving",
+   "difficulty": "hard",
+   "question": "Which input makes this C++ function return a wrong answer?\nbool isPrime(int n) {\n    for (int i = 2; i * i <= n; i++)\n        if (n % i == 0) return false;\n    return true;\n}",
+   "options": [
+    "n = 2",
+    "n = 1",
+    "n = 9",
+    "n = 25"
+   ],
+   "answer": 1,
+   "explanation": "For n = 1 the loop never runs and the function returns true, but 1 is not prime; it needs a check such as if (n < 2) return false."
+  },
+  {
+   "topic": "Problem solving",
+   "difficulty": "hard",
+   "question": "An algorithm finds the largest of a, b and c:\nIF a > b THEN\n    IF a > c THEN max = a ELSE max = c\nELSE\n    max = b\nWhich input gives a wrong result?",
+   "options": [
+    "a = 3, b = 2, c = 1",
+    "a = 2, b = 1, c = 3",
+    "a = 1, b = 2, c = 3",
+    "a = 1, b = 3, c = 2"
+   ],
+   "answer": 2,
+   "explanation": "When a <= b the algorithm picks b without comparing it to c, so for (1, 2, 3) it returns 2 instead of 3."
+  },
+  {
+   "topic": "Problem solving",
+   "difficulty": "hard",
+   "question": "For n = 1000, how many times does the loop body run, and what is the growth rate?\ni = 1\nWHILE i <= n\n    i = i * 3\nEND WHILE",
+   "options": [
+    "333 times; O(n)",
+    "6 times; O(log n)",
+    "7 times; O(n)",
+    "7 times; O(log n)"
+   ],
+   "answer": 3,
+   "explanation": "i takes 1, 3, 9, 27, 81, 243, 729 (7 iterations) before reaching 2187; multiplying by 3 each time gives logarithmic growth."
+  },
+  {
+   "topic": "Control flow",
+   "difficulty": "hard",
+   "question": "What happens when this C++ code is compiled?\nswitch (x) {\n    case 1: int y = 5; cout << y; break;\n    case 2: cout << \"two\"; break;\n}",
+   "options": [
+    "Compile error: the jump to case 2 skips the initialisation of y; enclose case 1 in braces",
+    "It compiles, and case 2 prints two",
+    "It compiles, but y is uninitialised in case 2",
+    "Compile error: a switch cannot contain variable declarations"
+   ],
+   "answer": 0,
+   "explanation": "case labels are jump targets in one scope, and jumping past an initialised declaration is ill-formed; braces give y its own scope."
+  },
+  {
+   "topic": "Control flow",
+   "difficulty": "hard",
+   "question": "A developer writes switch (city) { case \"Lahore\": ... } where city is a std::string. What is the best assessment?",
+   "options": [
+    "It compiles and compares the strings character by character",
+    "It does not compile; switch needs an integral or enum value, so use an if-else chain or a map",
+    "It compiles but compares pointer addresses",
+    "It works only if every case ends with break"
+   ],
+   "answer": 1,
+   "explanation": "A C++ switch needs an integral or enumeration type with constant labels; strings must be compared with if-else or looked up in a std::map or unordered_map."
+  },
+  {
+   "topic": "Type conversion",
+   "difficulty": "hard",
+   "question": "What is printed by this C++ code?\nint a = 5;\ndouble b = 2;\ncout << a / 2 * b << \" \" << a / b * 2;",
+   "options": [
+    "5 5",
+    "4 4",
+    "4 5",
+    "5 4"
+   ],
+   "answer": 2,
+   "explanation": "a / 2 is integer division (2), and 2 * 2.0 = 4. In a / b, a is converted to double: 2.5 * 2 = 5."
+  },
+  {
+   "topic": "Type conversion",
+   "difficulty": "hard",
+   "question": "A programmer converts the string \"4096\" to an int but forgets to subtract '0':\nstring s = \"4096\";\nint n = 0;\nfor (char ch : s) n = n * 10 + ch;\ncout << n;\nWhat is printed (ASCII)?",
+   "options": [
+    "4096",
+    "4097",
+    "52485754",
+    "57424"
+   ],
+   "answer": 3,
+   "explanation": "The ASCII codes 52, 48, 57 and 54 are used: 52, 568, 5737, 57424. Using ch - '0' would give 4096."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "hard",
+   "question": "Two programs count the digits of n:\nA: c = 0; while (n > 0) { c++; n /= 10; }\nB: c = 0; do { c++; n /= 10; } while (n > 0);\nFor n = 0, which statement is correct?",
+   "options": [
+    "A gives 0 (wrong), B gives 1 (correct)",
+    "A gives 1, B gives 0",
+    "Both give 1",
+    "Both give 0"
+   ],
+   "answer": 0,
+   "explanation": "The while loop never runs for 0, but the do-while body runs once, which correctly counts the single digit of 0."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "hard",
+   "question": "What value is stored in r?\nint a = 0;\nint r = 10 + (a == 0) ? 1 : 2;",
+   "options": [
+    "11",
+    "1",
+    "12",
+    "2"
+   ],
+   "answer": 1,
+   "explanation": "?: has lower precedence than +, so this is (10 + 1) ? 1 : 2. Since 11 is non-zero (true), r = 1."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "hard",
+   "question": "What is printed by this C++ code?\nint i, j, c = 0;\nfor (i = 0, j = 10; i < j; i += 2, j -= 3)\n    c++;\ncout << c << \" \" << i << \" \" << j;",
+   "options": [
+    "3 6 1",
+    "2 2 7",
+    "2 4 4",
+    "1 4 4"
+   ],
+   "answer": 2,
+   "explanation": "(0,10) runs, (2,7) runs, then (4,4) fails i < j, so the body ran twice and the loop ends with i = 4 and j = 4."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "hard",
+   "question": "What happens when this C++ statement is compiled?\ncout << 5 & 3;",
+   "options": [
+    "It prints 1",
+    "It prints 53",
+    "It prints 5 and ignores & 3 without any error",
+    "Compile error, because << binds tighter than &, giving (cout << 5) & 3"
+   ],
+   "answer": 3,
+   "explanation": "The shift/insertion operator has higher precedence than bitwise &, and there is no & between an ostream and an int; write cout << (5 & 3)."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "hard",
+   "question": "A linear search uses:\nwhile (a[i] != key && i < n) i++;\nWhat is the flaw?",
+   "options": [
+    "When key is absent it reads a[n] before checking i < n; the conditions should be swapped",
+    "&& should be || so that the loop stops",
+    "The loop never moves past a[0]",
+    "There is no flaw, because && always evaluates both sides"
+   ],
+   "answer": 0,
+   "explanation": "Short-circuit evaluation goes left to right, so the bounds check must come first: while (i < n && a[i] != key) prevents the out-of-bounds read."
+  },
+  {
+   "topic": "Data types",
+   "difficulty": "hard",
+   "question": "On a typical two's complement system (and as guaranteed by C++20), what is printed?\nshort s = 32767;\ns++;\ncout << s;",
+   "options": [
+    "32768",
+    "-32768",
+    "0",
+    "32767"
+   ],
+   "answer": 1,
+   "explanation": "s is promoted to int and becomes 32768, which does not fit in a 16-bit short, so converting it back wraps to -32768."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "hard",
+   "question": "Assuming n > 0, which loop runs its body exactly n times?",
+   "options": [
+    "for (int i = 1; i < n; i++) { ... }",
+    "for (int i = 0; i <= n; i++) { ... }",
+    "int i = n; while (i-- > 0) { ... }",
+    "int i = n; while (--i > 0) { ... }"
+   ],
+   "answer": 2,
+   "explanation": "i-- > 0 tests n, n-1, ..., 1 (n true tests); the other loops run n-1, n+1 and n-1 times respectively."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "hard",
+   "question": "What does this Python code print?\nfor i in range(5):\n    i += 2\n    print(i, end=' ')",
+   "options": [
+    "2 4",
+    "0 2 4",
+    "2 5",
+    "2 3 4 5 6"
+   ],
+   "answer": 3,
+   "explanation": "Changing i inside the body does not affect range; each iteration rebinds i to the next value 0..4, which is then increased by 2."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "hard",
+   "question": "What does this Python code print?\nprint(~7, 7 >> 1, -7 >> 1)",
+   "options": [
+    "-8 3 -4",
+    "-7 3 -3",
+    "-8 3 -3",
+    "8 3 -4"
+   ],
+   "answer": 0,
+   "explanation": "~x equals -x - 1, so ~7 is -8. Right shift floors: 7 >> 1 = 3 and -7 >> 1 = floor(-3.5) = -4."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "hard",
+   "question": "A search must stop both nested loops as soon as a matching CNIC is found in a 2D grid. In C++, which approach is the cleanest correct choice?",
+   "options": [
+    "Use one break in the inner loop, since it exits both loops",
+    "Put the loops in a function and return when the match is found",
+    "Use continue in the inner loop",
+    "Call exit(0) inside the inner loop"
+   ],
+   "answer": 1,
+   "explanation": "break exits only the innermost loop and exit(0) ends the whole program; returning from a helper function (or using a flag) leaves both loops cleanly."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "hard",
+   "question": "What is the time complexity of this code?\nfor (int i = 0; i < n; i++)\n    for (int j = 0; j < i * i; j++)\n        sum++;",
+   "options": [
+    "O(n^2)",
+    "O(n^2 log n)",
+    "O(n^3)",
+    "O(n)"
+   ],
+   "answer": 2,
+   "explanation": "The inner loop runs i^2 times, and the sum of i^2 for i < n is about n^3 / 3, so the work is cubic."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "hard",
+   "question": "What is printed by this C++ code?\nint x = 0;\nfor (int i = 1; i <= 5; i++)\n    x = x * 2 + (i % 2);\ncout << x;",
+   "options": [
+    "31",
+    "10",
+    "42",
+    "21"
+   ],
+   "answer": 3,
+   "explanation": "x goes 1, 2, 5, 10, 21; the loop builds the binary number 10101, which is 21."
+  },
+  {
+   "topic": "Operators & expressions",
+   "difficulty": "hard",
+   "question": "A file-permission module uses READ = 1, WRITE = 2, EXEC = 4. What is the value of perms after this code?\nint perms = READ | EXEC;\nperms &= ~READ;\nperms |= WRITE;",
+   "options": [
+    "6",
+    "7",
+    "5",
+    "2"
+   ],
+   "answer": 0,
+   "explanation": "READ | EXEC is 5; &= ~READ clears bit 0, giving 4; |= WRITE sets bit 1, giving 6 (WRITE and EXEC)."
+  },
+  {
+   "topic": "Loops",
+   "difficulty": "hard",
+   "question": "What is printed by this C++ code?\nint a = 0, b = 20;\nwhile (a < b) {\n    a += 4;\n    b -= 2;\n}\ncout << a << \" \" << b;",
+   "options": [
+    "12 14",
+    "16 12",
+    "20 10",
+    "16 14"
+   ],
+   "answer": 1,
+   "explanation": "(4,18), (8,16), (12,14), (16,12): after the fourth iteration a < b is false, so 16 12 is printed."
+  }
+ ]
+}

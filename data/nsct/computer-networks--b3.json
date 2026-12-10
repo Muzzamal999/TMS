@@ -1,0 +1,655 @@
+{
+ "section": "computer-networks",
+ "questions": [
+  {
+   "topic": "VLSM",
+   "difficulty": "hard",
+   "question": "Using VLSM on 172.16.0.0/24, subnets are allocated largest-first at the lowest free address for LANs needing 60, 28 and 12 hosts, followed by one point-to-point link needing 2 hosts. What is the broadcast address of the point-to-point link?",
+   "options": [
+    "172.16.0.115",
+    "172.16.0.111",
+    "172.16.0.119",
+    "172.16.0.99"
+   ],
+   "answer": 0,
+   "explanation": "Allocations are .0/26 (60 hosts), .64/27 (28), .96/28 (12) and .112/30 for the link, whose broadcast is 172.16.0.115."
+  },
+  {
+   "topic": "Subnetting",
+   "difficulty": "hard",
+   "question": "A PC is configured as 10.0.5.20/22 with default gateway 10.0.8.1. It can reach local hosts but nothing outside its subnet. What is the cause?",
+   "options": [
+    "The /22 mask is invalid for a 10.x.x.x address",
+    "The gateway 10.0.8.1 lies outside the PC's subnet 10.0.4.0/22",
+    "The PC's address is the broadcast address of its subnet",
+    "The PC's address is the network address of its subnet"
+   ],
+   "answer": 1,
+   "explanation": "10.0.5.20/22 belongs to 10.0.4.0 - 10.0.7.255, so 10.0.8.1 is not on-link and the PC cannot reach its gateway via ARP."
+  },
+  {
+   "topic": "VLSM",
+   "difficulty": "hard",
+   "question": "A company owns 200.1.0.0/22 and wants as many equal subnets as possible, each supporting at least 100 hosts. How many such subnets can it create?",
+   "options": [
+    "4",
+    "6",
+    "8",
+    "16"
+   ],
+   "answer": 2,
+   "explanation": "100 hosts need 7 host bits (126 usable), giving /25 subnets; a /22 contains 2^(25-22) = 8 of them."
+  },
+  {
+   "topic": "CIDR",
+   "difficulty": "hard",
+   "question": "Which of these networks is NOT contained in the aggregate 192.168.16.0/20?",
+   "options": [
+    "192.168.31.0/24",
+    "192.168.16.0/24",
+    "192.168.24.0/21",
+    "192.168.32.0/24"
+   ],
+   "answer": 3,
+   "explanation": "192.168.16.0/20 spans 192.168.16.0 to 192.168.31.255, so 192.168.32.0/24 lies outside it."
+  },
+  {
+   "topic": "CIDR",
+   "difficulty": "hard",
+   "question": "A router must advertise only 10.0.1.0/24 and 10.0.2.0/24 using a single summary route. What is the smallest summary that covers both, and what side effect does it have?",
+   "options": [
+    "10.0.0.0/22, which also covers 10.0.0.0/24 and 10.0.3.0/24",
+    "10.0.0.0/23, which covers exactly the two networks",
+    "10.0.1.0/23, which covers exactly the two networks",
+    "10.0.0.0/16, which covers only the two networks"
+   ],
+   "answer": 0,
+   "explanation": "1 = 00000001 and 2 = 00000010 share only the first 6 bits of the third octet, so the summary is /22, which also attracts traffic for 10.0.0.0/24 and 10.0.3.0/24."
+  },
+  {
+   "topic": "Subnetting",
+   "difficulty": "hard",
+   "question": "The network 10.0.0.0/8 is divided into /14 subnets. How many subnets result and how many usable hosts does each have?",
+   "options": [
+    "16 subnets, 1,048,574 hosts each",
+    "64 subnets, 262,142 hosts each",
+    "64 subnets, 262,144 hosts each",
+    "128 subnets, 131,070 hosts each"
+   ],
+   "answer": 1,
+   "explanation": "From /8 to /14 borrows 6 bits giving 64 subnets, and 18 host bits give 2^18 - 2 = 262,142 usable hosts."
+  },
+  {
+   "topic": "Routing algorithms",
+   "difficulty": "hard",
+   "question": "Links and costs: S-A 4, S-B 1, B-A 2, A-C 1, B-C 5, C-D 3, B-D 8. Using Dijkstra's algorithm from S, what is the least-cost path to D and its cost?",
+   "options": [
+    "S-B-D with cost 9",
+    "S-A-C-D with cost 8",
+    "S-B-A-C-D with cost 7",
+    "S-B-C-D with cost 9"
+   ],
+   "answer": 2,
+   "explanation": "Dijkstra settles B=1, A=3 (via B), C=4 (via A), then D=min(1+8, 4+3)=7 along S-B-A-C-D."
+  },
+  {
+   "topic": "Routing algorithms",
+   "difficulty": "hard",
+   "question": "Router X has neighbour Y at link cost 3 and neighbour Z at link cost 1, plus a direct link to router W at cost 9. Y advertises a distance of 4 to W and Z advertises 7 to W. Using the distance-vector equation, what is X's best route to W?",
+   "options": [
+    "Cost 9 via the direct link",
+    "Cost 8 via Z",
+    "Cost 4 via Y",
+    "Cost 7 via Y"
+   ],
+   "answer": 3,
+   "explanation": "X computes min(9, 3 + 4, 1 + 7) = min(9, 7, 8) = 7, reached through Y."
+  },
+  {
+   "topic": "RIP",
+   "difficulty": "hard",
+   "question": "A provincial department links its offices in a chain of routers where the farthest offices are 17 hops apart, and it is considering RIP. What is the main problem?",
+   "options": [
+    "RIP treats 16 hops as infinity, so destinations more than 15 hops away are unreachable",
+    "RIP cannot carry routes for more than 17 networks",
+    "RIP needs a backbone area that a chain topology lacks",
+    "RIP only runs over TCP, which is too slow over many hops"
+   ],
+   "answer": 0,
+   "explanation": "RIP's maximum valid metric is 15 and 16 means unreachable, so a 17-hop network cannot be fully routed with RIP."
+  },
+  {
+   "topic": "OSPF",
+   "difficulty": "hard",
+   "question": "A network engineer designs a multi-area OSPF network for a bank with head office and regional branches. Which design follows OSPF rules?",
+   "options": [
+    "Each branch runs its own isolated area with no link to area 0",
+    "All non-backbone areas connect to the backbone area 0 through area border routers",
+    "Area 0 is placed at the edge and branches connect through each other",
+    "Every router is placed in its own separate area to reduce LSAs"
+   ],
+   "answer": 1,
+   "explanation": "OSPF requires every area to attach to backbone area 0 via ABRs; inter-area traffic passes through the backbone."
+  },
+  {
+   "topic": "BGP",
+   "difficulty": "hard",
+   "question": "A BGP router in AS 65010 receives an update for 203.0.113.0/24 with AS_PATH 65020 65030 65010 65040. What does it do with this route?",
+   "options": [
+    "Installs it because the path is the shortest",
+    "Prepends 65010 again and forwards it",
+    "Rejects it because its own AS number already appears in the AS_PATH",
+    "Converts it into an OSPF route"
+   ],
+   "answer": 2,
+   "explanation": "Seeing its own AS in AS_PATH means the route has looped, so BGP discards it; this is its built-in loop prevention."
+  },
+  {
+   "topic": "BGP",
+   "difficulty": "hard",
+   "question": "A university with its own public prefix connects to two ISPs and wants to control which ISP carries outbound and inbound traffic. Which routing approach is most suitable at its edge?",
+   "options": [
+    "RIP with both ISPs",
+    "Static default routes only, without any advertisement",
+    "OSPF area 0 shared with both ISPs",
+    "eBGP sessions with both ISPs"
+   ],
+   "answer": 3,
+   "explanation": "BGP is the protocol for exchanging routes between autonomous systems and supports policy controls for multihoming."
+  },
+  {
+   "topic": "TCP sequence numbers",
+   "difficulty": "hard",
+   "question": "A TCP sender's current sequence number is 4,294,967,000 and it sends a segment carrying 500 bytes. What is the sequence number of the next byte it will send?",
+   "options": [
+    "204",
+    "4,294,967,500",
+    "499",
+    "296"
+   ],
+   "answer": 0,
+   "explanation": "Sequence numbers are modulo 2^32 = 4,294,967,296, so 4,294,967,000 + 500 = 4,294,967,500 wraps to 204."
+  },
+  {
+   "topic": "TCP sequence numbers",
+   "difficulty": "hard",
+   "question": "A TCP connection sends continuously at 10 Gbps. Roughly how long does it take for the 32-bit sequence number space to wrap around, and what does this imply?",
+   "options": [
+    "About 57 minutes, so wrap-around is never a concern",
+    "About 3.4 seconds, so protection such as timestamps (PAWS) is needed against old duplicates",
+    "About 0.43 seconds, so TCP cannot run at 10 Gbps",
+    "About 34 seconds, so the MSL must be raised"
+   ],
+   "answer": 1,
+   "explanation": "2^32 bytes = 34.36 Gbit, which takes about 3.4 s at 10 Gbps, far shorter than the MSL, so TCP uses timestamps to reject old segments."
+  },
+  {
+   "topic": "Congestion control",
+   "difficulty": "hard",
+   "question": "A TCP Reno sender at cwnd = 16 MSS receives three duplicate ACKs; it sets cwnd to the new ssthresh and then grows by 1 MSS per RTT. After 4 loss-free RTTs a retransmission timeout occurs. What are ssthresh and cwnd right after the timeout?",
+   "options": [
+    "ssthresh = 8, cwnd = 1",
+    "ssthresh = 6, cwnd = 6",
+    "ssthresh = 6, cwnd = 1",
+    "ssthresh = 12, cwnd = 1"
+   ],
+   "answer": 2,
+   "explanation": "Triple dup ACK gives ssthresh = cwnd = 8; four RTTs raise cwnd to 12; a timeout sets ssthresh = 12/2 = 6 and cwnd = 1."
+  },
+  {
+   "topic": "Congestion control",
+   "difficulty": "hard",
+   "question": "Two TCP senders both have cwnd = 20 MSS when each receives three duplicate ACKs. One runs TCP Tahoe and the other TCP Reno. What happens to their windows?",
+   "options": [
+    "Both set cwnd to 1 MSS",
+    "Both set cwnd to 10 MSS",
+    "Tahoe sets cwnd to 10 MSS; Reno sets cwnd to 1 MSS",
+    "Tahoe sets cwnd to 1 MSS; Reno halves cwnd to about 10 MSS"
+   ],
+   "answer": 3,
+   "explanation": "Tahoe treats any loss like a timeout and restarts slow start at 1 MSS, while Reno uses fast recovery and continues from half the window."
+  },
+  {
+   "topic": "Congestion control",
+   "difficulty": "hard",
+   "question": "A file of exactly 63 segments is sent over a new TCP connection with cwnd = 1 MSS, ssthresh = 64 MSS and no losses. If each RTT round sends a full cwnd of segments and cwnd doubles each round, how many rounds are needed?",
+   "options": [
+    "6",
+    "5",
+    "7",
+    "63"
+   ],
+   "answer": 0,
+   "explanation": "Rounds send 1, 2, 4, 8, 16, 32 segments, which sum to 63 after 6 rounds."
+  },
+  {
+   "topic": "TCP timers",
+   "difficulty": "hard",
+   "question": "A TCP sender has EstimatedRTT = 100 ms and DevRTT = 10 ms, with alpha = 0.125 and beta = 0.25. A new SampleRTT of 140 ms arrives. EstimatedRTT is updated first, and DevRTT is then updated using the new EstimatedRTT. What is the new TimeoutInterval = EstimatedRTT + 4 x DevRTT?",
+   "options": [
+    "145 ms",
+    "170 ms",
+    "175 ms",
+    "160 ms"
+   ],
+   "answer": 1,
+   "explanation": "EstimatedRTT = 0.875x100 + 0.125x140 = 105; DevRTT = 0.75x10 + 0.25x|140-105| = 16.25; timeout = 105 + 65 = 170 ms."
+  },
+  {
+   "topic": "TCP timers",
+   "difficulty": "hard",
+   "question": "A segment is retransmitted after a timeout, and then an ACK for it arrives. Why does Karn's algorithm tell TCP not to use this ACK as an RTT sample?",
+   "options": [
+    "Because retransmitted segments always take double the time",
+    "Because the ACK may carry a zero window",
+    "Because TCP cannot tell whether the ACK is for the original or the retransmission",
+    "Because retransmissions are sent over UDP"
+   ],
+   "answer": 2,
+   "explanation": "The ACK is ambiguous, so the sample could be far too long or too short; Karn's algorithm ignores it and keeps the backed-off timeout."
+  },
+  {
+   "topic": "Flow control",
+   "difficulty": "hard",
+   "question": "A remote terminal app sends each keystroke as its own TCP segment, producing many 41-byte packets that each carry 1 byte of data. Which mechanism best reduces this overhead on the sender side?",
+   "options": [
+    "Slow start",
+    "Fast retransmit",
+    "Selective acknowledgment",
+    "Nagle's algorithm"
+   ],
+   "answer": 3,
+   "explanation": "Nagle's algorithm holds small segments while earlier data is unacknowledged and combines them, reducing tiny-packet overhead."
+  },
+  {
+   "topic": "Flow control",
+   "difficulty": "hard",
+   "question": "A receiver advertises rwnd = 0 and its later window update segment is lost. How does TCP avoid both sides waiting forever?",
+   "options": [
+    "The sender's persist timer sends window probes until a non-zero window is advertised",
+    "The receiver resets the connection after one RTT",
+    "The sender ignores rwnd and continues at full speed",
+    "Slow start resets cwnd to 1 MSS which reopens the window"
+   ],
+   "answer": 0,
+   "explanation": "With a zero window, the sender starts a persist timer and periodically sends probe segments that make the receiver report its current window."
+  },
+  {
+   "topic": "Application layer performance",
+   "difficulty": "hard",
+   "question": "Resolving a web server's name takes three DNS lookups done one after another with RTTs of 10 ms, 20 ms and 30 ms. The RTT to the web server is 50 ms. Ignoring transmission times, how long after clicking does a small base HTML page arrive using non-persistent HTTP?",
+   "options": [
+    "110 ms",
+    "160 ms",
+    "210 ms",
+    "100 ms"
+   ],
+   "answer": 1,
+   "explanation": "DNS takes 10 + 20 + 30 = 60 ms, then 1 RTT for the TCP handshake and 1 RTT for the request and response: 60 + 100 = 160 ms."
+  },
+  {
+   "topic": "HTTP",
+   "difficulty": "hard",
+   "question": "A page has a base HTML file and 8 small images on one server. Ignoring transmission time, compare persistent HTTP with pipelining to non-persistent HTTP with up to 5 parallel connections. Which statement is correct?",
+   "options": [
+    "Both need 4 RTTs",
+    "Pipelining needs 10 RTTs and parallel needs 6 RTTs",
+    "Pipelining needs 3 RTTs and parallel needs 6 RTTs",
+    "Pipelining needs 3 RTTs and parallel needs 4 RTTs"
+   ],
+   "answer": 2,
+   "explanation": "Pipelined: handshake, base and all images = 3 RTTs. Parallel: base 2 RTTs, then two batches (5 and 3 images) of 2 RTTs each = 6 RTTs."
+  },
+  {
+   "topic": "Congestion control",
+   "difficulty": "hard",
+   "question": "A TCP connection starts with cwnd = 1 MSS and ssthresh = 8 MSS. cwnd doubles each RTT round while below ssthresh; once it has reached ssthresh it grows by 1 MSS per round. Each round sends a full cwnd of segments and there are no losses. How many rounds are needed to send 30 segments?",
+   "options": [
+    "4",
+    "5",
+    "7",
+    "6"
+   ],
+   "answer": 3,
+   "explanation": "cwnd per round is 1, 2, 4, 8, 9, 10, giving running totals 1, 3, 7, 15, 24, 34, so 30 segments finish in round 6."
+  },
+  {
+   "topic": "DNS",
+   "difficulty": "hard",
+   "question": "A domain has two MX records: preference 10 for mail1.example.pk and preference 20 for mail2.example.pk. How do sending mail servers use them?",
+   "options": [
+    "They try mail1 first and use mail2 only if mail1 is unreachable",
+    "They try mail2 first because its value is higher",
+    "They send each message to both servers at once",
+    "They pick one at random with equal probability"
+   ],
+   "answer": 0,
+   "explanation": "Lower MX preference values have higher priority, so mail2 serves as a backup when mail1 cannot be reached."
+  },
+  {
+   "topic": "NAT",
+   "difficulty": "hard",
+   "question": "Behind a PAT router, an FTP client in active mode logs in successfully but every file transfer fails. What is the underlying reason?",
+   "options": [
+    "NAT routers drop all TCP port 21 traffic",
+    "The PORT command carries the client's private IP and port inside the payload, which the server cannot reach unless an FTP-aware ALG rewrites it",
+    "FTP control and data connections must use UDP through NAT",
+    "The router translates the FTP server's address instead of the client's"
+   ],
+   "answer": 1,
+   "explanation": "Active FTP embeds the client's address in the application data; plain NAT does not rewrite it, so the server's inbound data connection fails."
+  },
+  {
+   "topic": "IPv6",
+   "difficulty": "hard",
+   "question": "An IPv6 router receives a 1,500-byte packet that must leave on a link with MTU 1,280. What does the router do?",
+   "options": [
+    "Fragments it into two packets and forwards them",
+    "Forwards it and lets the next router fragment it",
+    "Drops it and sends an ICMPv6 Packet Too Big message to the source",
+    "Strips extension headers until it fits"
+   ],
+   "answer": 2,
+   "explanation": "IPv6 routers never fragment; only the source can, guided by Packet Too Big messages through path MTU discovery."
+  },
+  {
+   "topic": "IPv6",
+   "difficulty": "hard",
+   "question": "A university receives an IPv6 /48 prefix and uses standard /64 subnets for all LANs. How many /64 subnets are available?",
+   "options": [
+    "256",
+    "4,096",
+    "16",
+    "65,536"
+   ],
+   "answer": 3,
+   "explanation": "From /48 to /64 there are 16 subnet bits, giving 2^16 = 65,536 subnets."
+  },
+  {
+   "topic": "IPv6",
+   "difficulty": "hard",
+   "question": "Two IPv6-only campuses must communicate, but the provider network between them supports only IPv4. Which transition technique fits best?",
+   "options": [
+    "Tunnelling IPv6 packets inside IPv4 between the edge routers",
+    "Running NAT44 at both campus routers",
+    "Using ARP to map IPv6 addresses to IPv4 addresses",
+    "Converting all IPv6 addresses to link-local"
+   ],
+   "answer": 0,
+   "explanation": "Encapsulating IPv6 in IPv4 tunnels lets IPv6 islands talk across an IPv4-only core without changing the core."
+  },
+  {
+   "topic": "ARP",
+   "difficulty": "hard",
+   "question": "When a server cluster fails over, the backup server takes over the shared IP 10.1.1.50 and immediately broadcasts an ARP message announcing its own MAC for that IP. What is this and why is it used?",
+   "options": [
+    "Reverse ARP, to learn its own IP from a server",
+    "Gratuitous ARP, to update other hosts' ARP caches with the new MAC",
+    "Proxy ARP, to answer on behalf of another subnet",
+    "An ARP request, to find the default gateway's MAC"
+   ],
+   "answer": 1,
+   "explanation": "A gratuitous ARP announces an IP-to-MAC mapping unprompted, so neighbours replace stale cache entries and traffic moves to the new server."
+  },
+  {
+   "topic": "ICMP",
+   "difficulty": "hard",
+   "question": "Hosts on 10.1.1.0/24 use R1 (10.1.1.1) as their default gateway. A second router R2 (10.1.1.2) on the same subnet is the better next hop to 172.30.0.0/16. When a host sends a packet for 172.30.5.9 to R1, R1 forwards it out the same interface to R2. What else does R1 typically do?",
+   "options": [
+    "Sends an ICMP Time Exceeded message to the host",
+    "Drops the packet and replies with Destination Unreachable",
+    "Sends an ICMP Redirect telling the host to use 10.1.1.2 for that destination",
+    "Sends a gratuitous ARP claiming R2's IP address"
+   ],
+   "answer": 2,
+   "explanation": "When a router forwards a packet back out the interface it arrived on toward a next hop on the sender's subnet, it sends an ICMP Redirect so the host can use the better gateway directly."
+  },
+  {
+   "topic": "DHCP",
+   "difficulty": "hard",
+   "question": "A client obtains an address with an 8-hour DHCP lease. Using the standard default timers, when does it first try to renew, and how?",
+   "options": [
+    "After 8 hours, by broadcasting a new Discover",
+    "After 1 hour, by unicasting a Request to any server",
+    "After 7 hours, by broadcasting a Request to all servers",
+    "After 4 hours, by unicasting a Request to the server that granted the lease"
+   ],
+   "answer": 3,
+   "explanation": "T1 is 50% of the lease (4 h), when the client unicasts to its server; at T2 (87.5%, 7 h) it broadcasts to any server."
+  },
+  {
+   "topic": "DHCP",
+   "difficulty": "hard",
+   "question": "After a student plugs a home Wi-Fi router into a lab switch, many lab PCs get 192.168.0.x addresses and lose Internet access. Which is the best long-term control?",
+   "options": [
+    "Enable DHCP snooping on the switches and trust only the ports toward the real DHCP server",
+    "Shorten the lease time on the official DHCP server",
+    "Move the lab to a /16 network",
+    "Disable ARP on the lab PCs"
+   ],
+   "answer": 0,
+   "explanation": "A rogue DHCP server answered first; DHCP snooping blocks server messages from untrusted ports, stopping such rogue offers."
+  },
+  {
+   "topic": "ICMP",
+   "difficulty": "hard",
+   "question": "A traceroute shows replies from hops 1 and 2, then '* * *' at hop 3, then normal replies from hops 4 to 9 including the destination. What is the most reasonable conclusion?",
+   "options": [
+    "The path is broken at hop 3 and traffic is being lost",
+    "Router 3 forwards traffic but does not send or rate-limits ICMP Time Exceeded messages",
+    "Hop 3 is a switch, which never decrements TTL",
+    "The destination is blocking all ICMP"
+   ],
+   "answer": 1,
+   "explanation": "Later hops answer, so packets pass hop 3; that router simply suppresses or filters its own ICMP responses."
+  },
+  {
+   "topic": "IPv4 fragmentation",
+   "difficulty": "hard",
+   "question": "A 4,000-byte IPv4 datagram (20-byte header, no options) must cross a link with MTU 1,500 bytes. What is the fragment offset field value of the third fragment?",
+   "options": [
+    "185",
+    "2960",
+    "370",
+    "296"
+   ],
+   "answer": 2,
+   "explanation": "Each fragment carries up to 1,480 data bytes, so the third starts at data byte 2,960 and the offset is in 8-byte units: 2960 / 8 = 370."
+  },
+  {
+   "topic": "Sockets",
+   "difficulty": "hard",
+   "question": "What goes wrong in this Python TCP server?\ns = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\ns.bind(('0.0.0.0', 8080))\ns.listen(5)\nconn, addr = s.accept()\ns.sendall(b'Hello')",
+   "options": [
+    "bind fails because 0.0.0.0 is not a valid address",
+    "listen must be called before bind",
+    "accept returns only the client's address, so conn is undefined",
+    "sendall is called on the listening socket, which is not connected, so it raises an error; it should use conn"
+   ],
+   "answer": 3,
+   "explanation": "accept returns a new connected socket conn; the listening socket s cannot send data, so conn.sendall should be used."
+  },
+  {
+   "topic": "Sockets",
+   "difficulty": "hard",
+   "question": "A UDP client creates a socket and calls sendto() to a server without ever calling bind(). What happens to the client's source port?",
+   "options": [
+    "The OS automatically binds the socket to an ephemeral port",
+    "sendto() fails because the socket has no port",
+    "The datagram is sent with source port 0",
+    "The client must use the server's port as its source port"
+   ],
+   "answer": 0,
+   "explanation": "An unbound socket is implicitly bound to an OS-chosen ephemeral port on its first send, and replies come back to that port."
+  },
+  {
+   "topic": "Sockets",
+   "difficulty": "hard",
+   "question": "A developer stops a TCP server and restarts it immediately, but bind() fails with 'Address already in use'. What is the most likely cause and common fix?",
+   "options": [
+    "Another program uses UDP on the same port; switch to TCP",
+    "Old connections are still in TIME_WAIT; set SO_REUSEADDR before bind()",
+    "The OS limit of 1,024 ports is reached; reboot the machine",
+    "The listen backlog is too small; increase it to 100"
+   ],
+   "answer": 1,
+   "explanation": "Connections closed by the server stay in TIME_WAIT for 2 MSL; SO_REUSEADDR lets the server bind its port again during that time."
+  },
+  {
+   "topic": "Sliding window",
+   "difficulty": "hard",
+   "question": "A TCP connection over a 10 Mbps link has an RTT of 64 ms, and the window is fixed at 32 KB (32,768 bytes) with no window scaling. Ignoring transmission time and losses, what is the maximum throughput and link utilisation?",
+   "options": [
+    "About 10 Mbps, 100% utilisation",
+    "About 0.5 Mbps, 5% utilisation",
+    "About 4.1 Mbps, about 41% utilisation",
+    "About 8.2 Mbps, about 82% utilisation"
+   ],
+   "answer": 2,
+   "explanation": "At most one window per RTT: 32,768 x 8 / 0.064 s = 4.096 Mbps, roughly 41% of the 10 Mbps link."
+  },
+  {
+   "topic": "Congestion control",
+   "difficulty": "hard",
+   "question": "Two TCP flows with the same RTT share a bottleneck link and both use AIMD. One starts with a much larger window than the other. What happens over time?",
+   "options": [
+    "The larger flow keeps its advantage forever",
+    "The smaller flow eventually starves completely",
+    "Both windows grow without limit because AIMD ignores loss",
+    "Their windows converge toward an equal share of the bandwidth"
+   ],
+   "answer": 3,
+   "explanation": "Equal additive increases keep the gap fixed, while each multiplicative decrease halves it, so the flows move toward fairness."
+  },
+  {
+   "topic": "HTTP",
+   "difficulty": "hard",
+   "question": "With HTTP/1.1 pipelining a browser sends requests for a large video file followed by several small icons on one connection. Why might the icons appear slowly?",
+   "options": [
+    "Responses must be returned in request order, so the large response blocks the small ones (head-of-line blocking)",
+    "Pipelining forces a new TCP handshake for each icon",
+    "HTTP/1.1 does not allow images to be pipelined",
+    "The server sends icons over UDP, which is lower priority"
+   ],
+   "answer": 0,
+   "explanation": "HTTP/1.1 pipelined responses must come back in order, so a slow large response delays everything queued behind it."
+  },
+  {
+   "topic": "Email",
+   "difficulty": "hard",
+   "question": "A lecturer uses POP3 with 'delete from server after download' on her laptop and phone. Emails read on the laptop never appear on the phone. What is the best recommendation?",
+   "options": [
+    "Switch both devices to SMTP for reading mail",
+    "Switch both devices to IMAP so mail and folders stay on the server",
+    "Increase the mailbox quota on the server",
+    "Use FTP to copy the mailbox between devices"
+   ],
+   "answer": 1,
+   "explanation": "POP3 with delete removes messages after the first download; IMAP keeps them on the server and syncs state across devices."
+  },
+  {
+   "topic": "Email",
+   "difficulty": "hard",
+   "question": "Why does an email carrying a PDF attachment need MIME encoding such as Base64?",
+   "options": [
+    "Because SMTP runs over UDP and limits message size",
+    "Because POP3 cannot download messages larger than 64 KB",
+    "Because classic SMTP was designed for 7-bit ASCII text, so binary data must be encoded as text",
+    "Because DNS MX records only accept text messages"
+   ],
+   "answer": 2,
+   "explanation": "MIME defines content types and encodings like Base64 so binary attachments can travel through text-oriented SMTP."
+  },
+  {
+   "topic": "DNS",
+   "difficulty": "hard",
+   "question": "A security analyst wants the host name for the IPv4 address 203.0.113.25 using a reverse DNS lookup. Which name is queried for a PTR record?",
+   "options": [
+    "203.0.113.25.in-addr.arpa",
+    "25.113.0.203.ip6.arpa",
+    "in-addr.arpa.203.0.113.25",
+    "25.113.0.203.in-addr.arpa"
+   ],
+   "answer": 3,
+   "explanation": "Reverse lookups reverse the octets under in-addr.arpa, so the query is for 25.113.0.203.in-addr.arpa."
+  },
+  {
+   "topic": "Subnetting",
+   "difficulty": "hard",
+   "question": "The Class B network 172.16.0.0 is subnetted with mask 255.255.255.224. How many subnets are created and how many usable hosts does each have?",
+   "options": [
+    "2,048 subnets with 30 hosts each",
+    "1,024 subnets with 62 hosts each",
+    "2,048 subnets with 32 hosts each",
+    "8 subnets with 30 hosts each"
+   ],
+   "answer": 0,
+   "explanation": "The mask is /27, borrowing 11 bits from the 16 Class B host bits (2^11 = 2,048 subnets), leaving 5 host bits for 30 hosts."
+  },
+  {
+   "topic": "Subnetting",
+   "difficulty": "hard",
+   "question": "Host A is 192.168.1.1/28 with gateway 192.168.1.14. It sends a packet to 192.168.1.20 on the same physical switch. Which MAC address does A put as the frame's destination?",
+   "options": [
+    "The MAC address of 192.168.1.20",
+    "The MAC address of gateway 192.168.1.14",
+    "The broadcast MAC FF:FF:FF:FF:FF:FF",
+    "The MAC address of 192.168.1.15"
+   ],
+   "answer": 1,
+   "explanation": "A's subnet is 192.168.1.0-15, so .20 is off-subnet; A sends the frame to its gateway's MAC even though both hosts share a switch."
+  },
+  {
+   "topic": "TCP sequence numbers",
+   "difficulty": "hard",
+   "question": "A sender transmits three TCP segments: seq 100 (50 bytes), seq 150 (80 bytes) and seq 230 (40 bytes). The second is lost and the third is buffered by the receiver. When the retransmitted second segment arrives, what acknowledgment number does the receiver send?",
+   "options": [
+    "150",
+    "230",
+    "270",
+    "190"
+   ],
+   "answer": 2,
+   "explanation": "With the gap filled, bytes 100 to 269 are all present, so the cumulative ACK jumps to 230 + 40 = 270."
+  },
+  {
+   "topic": "RIP",
+   "difficulty": "hard",
+   "question": "A company uses RIPv1 with 172.16.1.0/24 at Lahore and 172.16.2.0/24 at Karachi, separated by a 10.0.0.0/30 WAN link. Routing to these subnets is erratic. What is the main cause?",
+   "options": [
+    "RIPv1 uses Dijkstra, which fails with /24 masks",
+    "RIPv1 limits networks to 15 routers",
+    "RIPv1 cannot run over WAN links",
+    "RIPv1 is classful and does not send masks, so both sites advertise only 172.16.0.0 and the discontiguous network is confused"
+   ],
+   "answer": 3,
+   "explanation": "Without masks, RIPv1 summarises at classful boundaries; RIPv2 or OSPF carries prefix lengths and fixes discontiguous subnets."
+  },
+  {
+   "topic": "OSPF",
+   "difficulty": "hard",
+   "question": "Four OSPF routers start at the same time on one Ethernet segment: R1 (priority 1, router ID 10.0.0.5), R2 (priority 10, ID 1.1.1.1), R3 (priority 10, ID 2.2.2.2), R4 (priority 0, ID 9.9.9.9). Which router becomes the designated router (DR)?",
+   "options": [
+    "R3",
+    "R4",
+    "R1",
+    "R2"
+   ],
+   "answer": 0,
+   "explanation": "Highest priority wins and ties are broken by highest router ID; R2 and R3 tie at 10, R3 has the higher ID, and priority 0 never becomes DR."
+  },
+  {
+   "topic": "TCP handshake",
+   "difficulty": "hard",
+   "question": "A client sends SYN with seq = 500. The server replies with SYN-ACK (seq = 900, ack = 501), but this segment is lost. What happens next?",
+   "options": [
+    "The client sends ACK 901 anyway after a fixed delay",
+    "The client's retransmission timer expires and it resends the SYN with seq = 500",
+    "The client sends a new SYN with seq = 501",
+    "The server considers the connection established and starts sending data"
+   ],
+   "answer": 1,
+   "explanation": "The client never got the SYN-ACK, so its SYN timer expires and it resends the same SYN; the server may also resend its SYN-ACK."
+  }
+ ]
+}

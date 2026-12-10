@@ -1,0 +1,655 @@
+{
+ "section": "computer-networks",
+ "questions": [
+  {
+   "topic": "Collision and broadcast domains",
+   "difficulty": "hard",
+   "question": "A router has two interfaces. Interface 1 connects to switch S1; S1 has 3 PCs attached directly plus a hub with 4 PCs. Interface 2 connects to a hub with 5 PCs. No VLANs are used. How many collision domains and broadcast domains are there?",
+   "options": [
+    "13 collision domains, 2 broadcast domains",
+    "6 collision domains, 2 broadcast domains",
+    "6 collision domains, 1 broadcast domain",
+    "5 collision domains, 2 broadcast domains"
+   ],
+   "answer": 1,
+   "explanation": "S1 has 5 used ports (3 PCs, hub, router), each one collision domain; the second hub plus router interface is one more, giving 6; each router interface is a broadcast domain, giving 2."
+  },
+  {
+   "topic": "Collision and broadcast domains",
+   "difficulty": "hard",
+   "question": "A 24-port switch is configured with 3 VLANs, and 20 hosts are connected to it. No router is attached. How many collision domains and broadcast domains are there?",
+   "options": [
+    "3 collision domains, 3 broadcast domains",
+    "24 collision domains, 1 broadcast domain",
+    "20 collision domains, 3 broadcast domains",
+    "20 collision domains, 1 broadcast domain"
+   ],
+   "answer": 2,
+   "explanation": "Each connected switch port is its own collision domain (20), and each VLAN is a separate broadcast domain (3)."
+  },
+  {
+   "topic": "Delays",
+   "difficulty": "hard",
+   "question": "A 10^6-bit message crosses 3 links in series (two store-and-forward routers), each 10 Mbps, ignoring propagation and processing. It is split into 1000 packets of 1000 bits each, with no header overhead. How long until the last packet reaches the destination?",
+   "options": [
+    "300 ms",
+    "100.2 ms",
+    "100 ms",
+    "102 ms"
+   ],
+   "answer": 1,
+   "explanation": "Each packet takes 0.1 ms per link; with pipelining the time is (N + links - 1) x Tt = (1000 + 2) x 0.1 ms = 100.2 ms, versus 300 ms without packetizing."
+  },
+  {
+   "topic": "Channel capacity",
+   "difficulty": "hard",
+   "question": "A channel has bandwidth 1 MHz and SNR 63. To reach its Shannon capacity using Nyquist's formula, how many signal levels are needed?",
+   "options": [
+    "8",
+    "16",
+    "6",
+    "64"
+   ],
+   "answer": 0,
+   "explanation": "Shannon gives 10^6 x log2 64 = 6 Mbps; Nyquist 6 x 10^6 = 2 x 10^6 x log2 L gives log2 L = 3, so L = 8."
+  },
+  {
+   "topic": "Channel capacity",
+   "difficulty": "hard",
+   "question": "A telephone-grade line has a bandwidth of 3 kHz and an SNR of 20 dB. Approximately what is its Shannon capacity?",
+   "options": [
+    "About 300 kbps",
+    "About 20 kbps",
+    "About 60 kbps",
+    "About 6 kbps"
+   ],
+   "answer": 1,
+   "explanation": "20 dB means SNR = 100, so C = 3000 x log2(101), about 3000 x 6.66, roughly 20 kbps."
+  },
+  {
+   "topic": "Channel capacity",
+   "difficulty": "hard",
+   "question": "A channel has bandwidth 20 kHz and SNR 255, and the transmitter uses 4-level signaling. What is the highest bit rate actually achievable?",
+   "options": [
+    "160 kbps",
+    "320 kbps",
+    "80 kbps",
+    "40 kbps"
+   ],
+   "answer": 2,
+   "explanation": "Shannon allows 20k x log2 256 = 160 kbps, but Nyquist with 4 levels allows 2 x 20k x 2 = 80 kbps; the lower limit applies."
+  },
+  {
+   "topic": "Channel capacity",
+   "difficulty": "hard",
+   "question": "An ISP improves a line's SNR from 15 to 31 without changing its bandwidth B. How does the Shannon capacity change?",
+   "options": [
+    "It rises from 15B to 31B",
+    "It doubles from 4B to 8B",
+    "It rises from 4B to 5B, a 25% increase",
+    "It stays the same because bandwidth is unchanged"
+   ],
+   "answer": 2,
+   "explanation": "log2(16) = 4 and log2(32) = 5, so roughly doubling SNR adds only one bit per hertz: capacity grows logarithmically with SNR."
+  },
+  {
+   "topic": "Flow control",
+   "difficulty": "hard",
+   "question": "On a link with frame transmission time 1 ms and one-way propagation delay 12 ms, a Go-Back-N sender should keep the link 100% busy. What is the smallest sequence number field that allows this?",
+   "options": [
+    "5 bits",
+    "6 bits",
+    "4 bits",
+    "25 bits"
+   ],
+   "answer": 0,
+   "explanation": "The window must be at least 1 + 2a = 1 + 24 = 25 frames; Go-Back-N needs 2^m - 1 >= 25, so m = 5 (window up to 31)."
+  },
+  {
+   "topic": "Flow control",
+   "difficulty": "hard",
+   "question": "A Go-Back-N link uses 3-bit sequence numbers, frame transmission time 1 ms and one-way propagation delay 10 ms. Using the largest allowed window, what is the maximum utilization?",
+   "options": [
+    "About 33.3%",
+    "About 19%",
+    "About 4.8%",
+    "100%"
+   ],
+   "answer": 0,
+   "explanation": "Window = 2^3 - 1 = 7; cycle = Tt + 2Tp = 21 ms, so utilization = 7/21, about 33.3%."
+  },
+  {
+   "topic": "Flow control",
+   "difficulty": "hard",
+   "question": "A Selective Repeat link uses 3-bit sequence numbers, frame transmission time 2 ms and one-way propagation delay 5 ms. Using the largest allowed window, what is the maximum utilization?",
+   "options": [
+    "About 58.3%",
+    "100%",
+    "About 16.7%",
+    "About 66.7%"
+   ],
+   "answer": 3,
+   "explanation": "SR window = 2^(3-1) = 4; cycle = 2 + 10 = 12 ms, so utilization = 4 x 2 / 12, about 66.7%."
+  },
+  {
+   "topic": "Flow control",
+   "difficulty": "hard",
+   "question": "A stop-and-wait link has a = Tp/Tt = 0.5, and each frame independently has a 20% chance of being corrupted and resent. Ignoring ACK errors and timeout overhead beyond one cycle, what is the effective utilization?",
+   "options": [
+    "30%",
+    "62.5%",
+    "40%",
+    "50%"
+   ],
+   "answer": 2,
+   "explanation": "Error-free utilization = 1/(1 + 2a) = 0.5; on average 1/(1 - 0.2) = 1.25 transmissions are needed, so 0.5 x 0.8 = 0.4."
+  },
+  {
+   "topic": "Flow control",
+   "difficulty": "hard",
+   "question": "A Selective Repeat design uses 2-bit sequence numbers (0 to 3) with a window of 3. The sender sends frames 0, 1, 2; all arrive but all three ACKs are lost. What goes wrong?",
+   "options": [
+    "The sender deadlocks because it cannot time out",
+    "Nothing, because Selective Repeat keeps working with any window size",
+    "The receiver rejects all future frames permanently",
+    "The receiver, now expecting 3, 0, 1, accepts the retransmitted old frame 0 as a new frame"
+   ],
+   "answer": 3,
+   "explanation": "With window 3 the receiver's new window overlaps the old one, so a duplicate is accepted as new data; SR needs window <= 2^(m-1) = 2."
+  },
+  {
+   "topic": "Flow control",
+   "difficulty": "hard",
+   "question": "Frames 0 to 9 are sent with window size 4. Frame 5 is lost on its first attempt only, and all other frames and ACKs arrive. How many more frame transmissions does Go-Back-N need than Selective Repeat?",
+   "options": [
+    "1",
+    "4",
+    "3",
+    "0"
+   ],
+   "answer": 2,
+   "explanation": "GBN resends 5, 6, 7 and 8 (14 total) because the receiver discarded 6 to 8; SR resends only 5 (11 total), a difference of 3."
+  },
+  {
+   "topic": "MAC protocols",
+   "difficulty": "hard",
+   "question": "Three stations share a slotted ALOHA channel. In each slot every station independently transmits with probability 0.2. What is the probability that a given slot is used successfully?",
+   "options": [
+    "0.512",
+    "0.600",
+    "0.384",
+    "0.128"
+   ],
+   "answer": 2,
+   "explanation": "Exactly one station must transmit: 3 x 0.2 x (0.8)^2 = 0.384."
+  },
+  {
+   "topic": "MAC protocols",
+   "difficulty": "hard",
+   "question": "A pure ALOHA channel runs at 200 kbps with 200-bit frames. The stations together generate 1000 frames per second. What is the approximate throughput in successful frames per second?",
+   "options": [
+    "About 368",
+    "About 135",
+    "About 184",
+    "About 1000"
+   ],
+   "answer": 1,
+   "explanation": "Frame time is 1 ms so G = 1; S = G e^(-2G) = e^(-2), about 0.135, which is 135 frames/s."
+  },
+  {
+   "topic": "MAC protocols",
+   "difficulty": "hard",
+   "question": "A slotted ALOHA channel has an offered load of G = 0.5 frames per slot. What is the throughput, and should load be raised to improve it?",
+   "options": [
+    "About 0.50; no, every frame succeeds",
+    "About 0.18; no, it is already at the peak",
+    "About 0.30; yes, throughput peaks at G = 1",
+    "About 0.37; no, it is already at the peak"
+   ],
+   "answer": 2,
+   "explanation": "S = 0.5 e^(-0.5), about 0.303; slotted ALOHA's maximum of 0.368 occurs at G = 1, so a somewhat higher load helps."
+  },
+  {
+   "topic": "CSMA/CD",
+   "difficulty": "hard",
+   "question": "A 10 Mbps CSMA/CD network uses a minimum frame of 64 bytes and signal speed 2 x 10^8 m/s. Ignoring repeaters and jam time, what is the maximum distance between two stations for collisions to be reliably detected?",
+   "options": [
+    "512 m",
+    "10,240 m",
+    "2560 m",
+    "5120 m"
+   ],
+   "answer": 3,
+   "explanation": "Tt = 512 bits / 10^7 = 51.2 microseconds must be at least 2Tp, so Tp <= 25.6 microseconds and distance <= 25.6e-6 x 2e8 = 5120 m."
+  },
+  {
+   "topic": "CSMA/CD",
+   "difficulty": "hard",
+   "question": "A CSMA/CD LAN's speed is raised from 100 Mbps to 1 Gbps while keeping the same minimum frame size. What must happen to keep collision detection working?",
+   "options": [
+    "The minimum frame size can be reduced by a factor of 10",
+    "Nothing changes, because propagation speed is unchanged",
+    "The maximum diameter can grow by a factor of 10",
+    "The maximum network diameter must shrink by about a factor of 10"
+   ],
+   "answer": 3,
+   "explanation": "Frame time falls tenfold while the round trip must still fit within it, so the allowed distance falls tenfold (or the minimum frame must grow)."
+  },
+  {
+   "topic": "CSMA/CD",
+   "difficulty": "hard",
+   "question": "Two stations collide for the second time on the same frame. Each picks K independently and uniformly using binary exponential backoff. What is the probability that they pick different K values and avoid colliding again right away?",
+   "options": [
+    "1/2",
+    "3/4",
+    "1/4",
+    "7/8"
+   ],
+   "answer": 1,
+   "explanation": "After the 2nd collision K is in {0,1,2,3}; they pick the same value with probability 4 x (1/4)^2 = 1/4, so they differ with probability 3/4."
+  },
+  {
+   "topic": "CSMA/CD",
+   "difficulty": "hard",
+   "question": "Stations A and B are 1 km apart on a CSMA/CD bus (signal speed 2 x 10^8 m/s). A starts sending at t = 0; B, sensing the line idle, starts at t = 4 microseconds. When does A detect the collision?",
+   "options": [
+    "At t = 9 microseconds",
+    "At t = 5 microseconds",
+    "At t = 10 microseconds",
+    "At t = 4 microseconds"
+   ],
+   "answer": 0,
+   "explanation": "Propagation takes 5 microseconds; B's signal leaves at t = 4 and reaches A at 4 + 5 = 9 microseconds."
+  },
+  {
+   "topic": "CSMA/CA",
+   "difficulty": "hard",
+   "question": "In a Wi-Fi network, laptops A and C can both reach access point B but cannot hear each other because a wall separates them. Their frames keep colliding at B. Which mechanism best addresses this?",
+   "options": [
+    "RTS/CTS, so C hears B's CTS and defers",
+    "Increasing the binary exponential backoff on wired ports",
+    "Reducing the frame size below the Ethernet minimum",
+    "Switching both laptops to CSMA/CD"
+   ],
+   "answer": 0,
+   "explanation": "This is the hidden terminal problem; B's CTS is heard by every station in its range, which reserves the medium."
+  },
+  {
+   "topic": "CRC",
+   "difficulty": "hard",
+   "question": "Data 101100 is protected with CRC using generator 1101 (x^3 + x^2 + 1). What is the transmitted codeword?",
+   "options": [
+    "101100110",
+    "101100011",
+    "101100101",
+    "101100111"
+   ],
+   "answer": 3,
+   "explanation": "Dividing 101100000 by 1101 in modulo-2 leaves remainder 111, which is appended to the data."
+  },
+  {
+   "topic": "CRC",
+   "difficulty": "hard",
+   "question": "A link uses the CRC generator x + 1 (divisor 11). Which statement about its error detection is correct?",
+   "options": [
+    "It detects all burst errors of any length",
+    "It is equivalent to a single even parity bit, detecting all odd numbers of bit errors",
+    "It can correct any single-bit error",
+    "It detects every 2-bit error but no odd errors"
+   ],
+   "answer": 1,
+   "explanation": "Division by x + 1 gives a 1-bit remainder equal to the XOR of all bits, which is even parity."
+  },
+  {
+   "topic": "Hamming code",
+   "difficulty": "hard",
+   "question": "Data bits 1011 (d1 d2 d3 d4) are encoded with even-parity Hamming(7,4) in the order p1 p2 d1 p4 d2 d3 d4. What codeword is sent?",
+   "options": [
+    "0111011",
+    "0110011",
+    "1010011",
+    "0110110"
+   ],
+   "answer": 1,
+   "explanation": "p1 = d1^d2^d4 = 0, p2 = d1^d3^d4 = 1, p4 = d2^d3^d4 = 0, giving 0 1 1 0 0 1 1."
+  },
+  {
+   "topic": "Hamming code",
+   "difficulty": "hard",
+   "question": "An even-parity Hamming(7,4) codeword (positions 1 to 7, parity bits at 1, 2 and 4) is received as 1010110. Which bit is in error, and what are the corrected data bits (positions 3, 5, 6, 7)?",
+   "options": [
+    "Bit 3; data 0110",
+    "No error; data 1110",
+    "Bit 6; data 1100",
+    "Bit 1; data 1110"
+   ],
+   "answer": 3,
+   "explanation": "Checks: c1 over 1,3,5,7 = 1, c2 over 2,3,6,7 = 0, c4 over 4,5,6,7 = 0, so the syndrome is 001 = position 1; flipping it gives 0010110 with data 1110."
+  },
+  {
+   "topic": "Hamming distance",
+   "difficulty": "hard",
+   "question": "A code has minimum Hamming distance 4. Which statement best describes its capability?",
+   "options": [
+    "It can detect up to 4 errors",
+    "It can correct up to 2 errors",
+    "It can correct 3 errors but detect none",
+    "It can detect up to 3 errors, or correct 1 error while still detecting 2"
+   ],
+   "answer": 3,
+   "explanation": "Detection needs dmin >= d + 1 (d = 3) and correction needs dmin >= 2t + 1 (t = 1); with dmin = 4 it can correct 1 and detect 2 at once."
+  },
+  {
+   "topic": "Error detection",
+   "difficulty": "hard",
+   "question": "A two-dimensional parity scheme uses row and column even parity. Which error pattern will go undetected?",
+   "options": [
+    "Three flipped bits in the same row",
+    "Four flipped bits at the corners of a rectangle",
+    "Two flipped bits in the same row",
+    "A single flipped bit"
+   ],
+   "answer": 1,
+   "explanation": "With four corner errors, every affected row and column has two flips, so all parities still check."
+  },
+  {
+   "topic": "Checksum",
+   "difficulty": "hard",
+   "question": "What is the Internet checksum of the 16-bit words 0x1234, 0xF00F and 0x0F0F?",
+   "options": [
+    "0x1152",
+    "0x1153",
+    "0xEEAB",
+    "0xEEAC"
+   ],
+   "answer": 3,
+   "explanation": "0x1234 + 0xF00F = 0x10243, wrap to 0x0244; + 0x0F0F = 0x1153; one's complement is 0xEEAC."
+  },
+  {
+   "topic": "Checksum",
+   "difficulty": "hard",
+   "question": "A system uses the 16-bit Internet checksum. Which corruption would it fail to detect, while a CRC-32 would most likely catch it?",
+   "options": [
+    "Two 16-bit words swapped in order",
+    "A word changed from 0x0001 to 0x0003",
+    "One bit flipped in the payload",
+    "The final byte dropped and replaced with zeros"
+   ],
+   "answer": 0,
+   "explanation": "One's complement addition is order-independent, so reordering words leaves the sum unchanged, whereas CRC depends on bit positions."
+  },
+  {
+   "topic": "Flow control",
+   "difficulty": "hard",
+   "question": "A geostationary satellite link runs at 1 Mbps with 1000-bit frames and a one-way propagation delay of 270 ms. Using stop-and-wait, what is the approximate utilization?",
+   "options": [
+    "About 3.7%",
+    "About 0.18%",
+    "About 18%",
+    "About 50%"
+   ],
+   "answer": 1,
+   "explanation": "Tt = 1 ms, so utilization = 1 / (1 + 2 x 270) = 1/541, about 0.18%; a large sliding window is needed instead."
+  },
+  {
+   "topic": "Flow control",
+   "difficulty": "hard",
+   "question": "A 10 Mbps link has a 40 ms round-trip propagation delay and uses 1000-byte frames. For Selective Repeat to keep it fully busy, what is the minimum sequence number field size?",
+   "options": [
+    "5 bits",
+    "7 bits",
+    "6 bits",
+    "8 bits"
+   ],
+   "answer": 1,
+   "explanation": "Tt = 0.8 ms and a = 20/0.8 = 25, so W = 1 + 2a = 51; SR needs 2^m >= 2W = 102, so m = 7."
+  },
+  {
+   "topic": "Flow control",
+   "difficulty": "hard",
+   "question": "A sliding-window protocol is limited to 8 outstanding frames of 1000 bytes. The link is 100 Mbps and the RTT is 100 ms. Approximately what throughput can it reach?",
+   "options": [
+    "About 80 kbps",
+    "About 100 Mbps",
+    "About 8 Mbps",
+    "About 640 kbps"
+   ],
+   "answer": 3,
+   "explanation": "At most 8 x 8000 = 64,000 bits can be sent per RTT, so throughput is about 64,000 / 0.1 s = 640 kbps; the window, not bandwidth, is the bottleneck."
+  },
+  {
+   "topic": "Multiplexing",
+   "difficulty": "hard",
+   "question": "A T1 line multiplexes 24 voice channels using TDM. Each frame carries 8 bits per channel plus 1 framing bit, and 8000 frames are sent per second. What is the T1 line rate?",
+   "options": [
+    "1.544 Mbps",
+    "192 kbps",
+    "1.536 Mbps",
+    "2.048 Mbps"
+   ],
+   "answer": 0,
+   "explanation": "Each frame is 24 x 8 + 1 = 193 bits, and 193 x 8000 = 1,544,000 bps."
+  },
+  {
+   "topic": "Multiplexing",
+   "difficulty": "hard",
+   "question": "A telecom company multiplexes 20 bursty data terminals that are each active only about 10% of the time. Which approach makes best use of the trunk, and what is its main cost?",
+   "options": [
+    "FDM; each terminal needs a separate cable",
+    "Synchronous TDM; it needs guard bands",
+    "Statistical TDM; each slot must carry address information",
+    "Synchronous TDM; slots must be dynamically addressed"
+   ],
+   "answer": 2,
+   "explanation": "Statistical TDM gives slots only to active inputs, avoiding the empty slots of synchronous TDM, but slots must carry addresses so the receiver can demultiplex."
+  },
+  {
+   "topic": "Encapsulation",
+   "difficulty": "hard",
+   "question": "A full-size TCP segment carries 1460 bytes of data with 20-byte TCP and 20-byte IP headers, inside an Ethernet frame (18 bytes header plus FCS) with an 8-byte preamble and a 12-byte inter-frame gap. What is the approximate efficiency for application data?",
+   "options": [
+    "About 94.9%",
+    "About 97.4%",
+    "About 90.0%",
+    "About 98.7%"
+   ],
+   "answer": 0,
+   "explanation": "Wire time covers 1460 + 40 + 18 + 8 + 12 = 1538 bytes, and 1460/1538 is about 0.949."
+  },
+  {
+   "topic": "Network devices",
+   "difficulty": "hard",
+   "question": "Ten PCs each want to send to a different PC at once, forming 5 disjoint pairs that each send in one direction. Approximately what aggregate throughput results on a 100 Mbps hub versus a 100 Mbps switch?",
+   "options": [
+    "Hub about 100 Mbps total; switch about 500 Mbps total",
+    "Both about 100 Mbps total",
+    "Both about 500 Mbps total",
+    "Hub about 500 Mbps; switch about 100 Mbps"
+   ],
+   "answer": 0,
+   "explanation": "A hub is one shared collision domain, while a switch forwards each pair independently at full port speed."
+  },
+  {
+   "topic": "Switching",
+   "difficulty": "hard",
+   "question": "A switch has learned A on port 1 and B on port 2. A sends a frame to C (unknown) on port 3, then C replies to A. Which ports does C's reply leave from?",
+   "options": [
+    "Only port 3",
+    "Ports 1 and 2",
+    "All ports except port 3",
+    "Only port 1"
+   ],
+   "answer": 3,
+   "explanation": "A's frame is flooded, and C's reply teaches the switch that C is on port 3; A is already known on port 1, so the reply is forwarded only there."
+  },
+  {
+   "topic": "Switching",
+   "difficulty": "hard",
+   "question": "An attacker floods a switch with thousands of frames carrying random source MAC addresses until its MAC table is full. What is the likely result?",
+   "options": [
+    "The switch floods frames for unknown destinations, letting the attacker capture other users' traffic",
+    "The switch blocks every port using STP",
+    "All VLANs are automatically merged into one",
+    "The switch converts into a router"
+   ],
+   "answer": 0,
+   "explanation": "With no room to learn legitimate addresses, the switch floods unicast frames like a hub, which enables eavesdropping; port security limits this."
+  },
+  {
+   "topic": "VLANs",
+   "difficulty": "hard",
+   "question": "Two switches each have hosts in VLAN 10 and VLAN 20. The link between them is configured as an access port in VLAN 10. What happens?",
+   "options": [
+    "VLAN 10 hosts communicate across switches, but VLAN 20 hosts on different switches cannot",
+    "Neither VLAN works because access ports block all traffic",
+    "VLAN 20 traffic is converted into VLAN 10 automatically",
+    "Both VLANs work because access ports carry all VLANs"
+   ],
+   "answer": 0,
+   "explanation": "An access port carries only one VLAN; to carry both VLANs between switches the link must be an 802.1Q trunk."
+  },
+  {
+   "topic": "VLANs",
+   "difficulty": "hard",
+   "question": "Two switches share an 802.1Q trunk, but one side has native VLAN 1 and the other has native VLAN 99. What is the main problem?",
+   "options": [
+    "The switches elect two root bridges",
+    "All tagged VLANs stop working on the trunk",
+    "The trunk becomes a routed layer 3 link",
+    "Untagged frames from VLAN 1 on one side arrive in VLAN 99 on the other, leaking traffic between VLANs"
+   ],
+   "answer": 3,
+   "explanation": "Native VLAN frames are untagged, so each switch places them in its own native VLAN, mixing two VLANs."
+  },
+  {
+   "topic": "VLANs",
+   "difficulty": "hard",
+   "question": "An office has VLANs 10, 20 and 30 on one switch and a router with a single physical Ethernet interface. How can the router route between all three VLANs?",
+   "options": [
+    "Put the router port in VLAN 10 as an access port",
+    "Assign all three VLANs the same IP subnet",
+    "Enable STP on the router interface",
+    "Configure a trunk to the router and create one 802.1Q subinterface per VLAN (router-on-a-stick)"
+   ],
+   "answer": 3,
+   "explanation": "Subinterfaces each handle one VLAN's tagged frames and act as each VLAN's default gateway over one trunk link."
+  },
+  {
+   "topic": "STP",
+   "difficulty": "hard",
+   "question": "SW1 (root), SW2 and SW3 form a triangle with equal-cost links. SW2's bridge ID is lower than SW3's. Which port is blocked by STP?",
+   "options": [
+    "SW1's port toward SW3",
+    "SW3's port toward SW2",
+    "SW2's port toward SW1",
+    "SW2's port toward SW3"
+   ],
+   "answer": 1,
+   "explanation": "Root ports point to SW1; on the SW2-SW3 segment the costs tie, so the lower bridge ID (SW2) is designated and SW3's port blocks."
+  },
+  {
+   "topic": "STP",
+   "difficulty": "hard",
+   "question": "Switch D has two paths to the root: a direct 100 Mbps link (STP cost 19), or a 1 Gbps link to switch B (cost 4) which has a 1 Gbps link to the root (cost 4). Which port becomes D's root port?",
+   "options": [
+    "The direct port, because it has fewer hops",
+    "Both ports, sharing the load",
+    "The port toward B, with path cost 8",
+    "The direct port, with path cost 19"
+   ],
+   "answer": 2,
+   "explanation": "STP picks the lowest cumulative path cost, 4 + 4 = 8, which beats 19 even with more hops."
+  },
+  {
+   "topic": "STP",
+   "difficulty": "hard",
+   "question": "Under classic 802.1D STP with default timers, about how long can a blocked port take to start forwarding after an indirect link failure?",
+   "options": [
+    "About 5 minutes",
+    "About 50 seconds (20 max age + 15 listening + 15 learning)",
+    "About 2 seconds",
+    "About 30 seconds (15 listening + 15 learning) at most"
+   ],
+   "answer": 1,
+   "explanation": "The port waits for max age to expire, then passes through listening and learning at 15 s each; RSTP was introduced to cut this down."
+  },
+  {
+   "topic": "STP",
+   "difficulty": "hard",
+   "question": "A technician connects two switches with two cables for redundancy on a network with STP disabled. A host then sends one ARP broadcast. What is most likely to happen?",
+   "options": [
+    "The switches load-balance traffic evenly across both cables",
+    "The broadcast is delivered exactly once and then discarded",
+    "A broadcast storm and unstable MAC tables, as frames loop endlessly",
+    "The second cable is automatically ignored by the switches"
+   ],
+   "answer": 2,
+   "explanation": "Ethernet frames have no TTL, so a broadcast keeps circulating and multiplying, flooding links and making MAC entries flap."
+  },
+  {
+   "topic": "Flow control",
+   "difficulty": "hard",
+   "question": "A 1 Gbps link 200 km long (signal speed 2 x 10^8 m/s) carries 1000-bit frames. Which data link design is most appropriate?",
+   "options": [
+    "Stop-and-wait, since frames are small",
+    "A sliding-window protocol with a large window, since a is about 1000",
+    "Stop-and-wait, since a is less than 1",
+    "Any protocol, since propagation delay is negligible"
+   ],
+   "answer": 1,
+   "explanation": "Tt = 1 microsecond and Tp = 1 ms, so a = 1000; stop-and-wait would reach only about 0.05% utilization."
+  },
+  {
+   "topic": "Transmission media",
+   "difficulty": "hard",
+   "question": "A telecom operator must link two exchanges 40 km apart at 10 Gbps. Which medium is best suited, and why?",
+   "options": [
+    "Cat6 UTP, because it supports 10 Gbps",
+    "Coaxial cable, because it resists interference better than fibre",
+    "Single-mode fibre, because it has low attenuation and no modal dispersion over long distances",
+    "Multimode fibre, because its wide core suits long runs"
+   ],
+   "answer": 2,
+   "explanation": "Multimode is limited to hundreds of metres by modal dispersion and UTP to about 100 m, but single-mode fibre carries 10 Gbps for tens of kilometres."
+  },
+  {
+   "topic": "Network devices",
+   "difficulty": "hard",
+   "question": "An office replaces its central hub with a layer 2 switch, without VLANs. What changes for the attached hosts?",
+   "options": [
+    "Each port becomes its own collision domain, but all hosts remain in one broadcast domain",
+    "Each port becomes its own broadcast domain",
+    "Collisions increase because the switch floods everything",
+    "The number of IP subnets increases automatically"
+   ],
+   "answer": 0,
+   "explanation": "Switches split collision domains per port but still forward broadcasts everywhere unless VLANs or routers are used."
+  },
+  {
+   "topic": "Encapsulation",
+   "difficulty": "hard",
+   "question": "PC1 sends a packet to a server on another subnet through Switch1, Router R and Switch2. Which statement is correct about the frame arriving at the server?",
+   "options": [
+    "Its source MAC is PC1's, and the source IP is R's",
+    "Both source MAC and source IP belong to R",
+    "Its source MAC is R's outgoing interface, while the source IP is still PC1's",
+    "Both source MAC and source IP are still PC1's"
+   ],
+   "answer": 2,
+   "explanation": "Routers rewrite the layer 2 header on each hop but leave the IP addresses unchanged (absent NAT); switches change neither."
+  },
+  {
+   "topic": "Ethernet",
+   "difficulty": "hard",
+   "question": "Why do modern full-duplex switched Ethernet links not need CSMA/CD?",
+   "options": [
+    "Each link is a dedicated point-to-point connection with separate transmit and receive paths, so collisions cannot occur",
+    "Full-duplex links run so fast that collisions are harmless",
+    "Switches retransmit any collided frame automatically",
+    "CSMA/CD was replaced by CSMA/CA on all Ethernet links"
+   ],
+   "answer": 0,
+   "explanation": "With only two devices per link and separate send and receive pairs, there is no shared medium to contend for."
+  }
+ ]
+}
