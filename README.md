@@ -2,7 +2,7 @@
 
 A university learning management portal built with **Next.js 15** and **Supabase**, designed to run on free tiers
 (Vercel Hobby + Supabase Free). The first course is preparation for HEC's **National Skills Competency Test (NSCT)**,
-with a bank of **4,980 original MCQs** across all 28 NSCT courses (345 per Computing Core course, 85 per Domain Core course) at easy, medium and hard levels, plus Part B prompt-writing practice with rubric-based grading.
+with a bank of **11,980 original MCQs** across all 28 NSCT courses (595 per Computing Core course, 335 per Domain Core course) at easy, medium and hard levels, plus Part B prompt-writing practice with rubric-based grading.
 
 ## Roles
 
@@ -22,8 +22,8 @@ students only see themselves, focal persons only their department, admin sees ev
 Structure follows HEC's *NSCT 2027 Framework, Design and Specification*:
 
 - **Part A (MCQs, 2 hours, 50–70 questions, no negative marking)**
-  - Section I, Computing Core (75%): Programming Fundamentals, OOP, Database Systems, Data Structures, Information Security, Artificial Intelligence, Computer Networks, Software Engineering, Operating Systems, Analysis of Algorithms. **345 questions each (115 easy / 115 medium / 115 hard).**
-  - Section II, Domain Core (25%): three courses per programme (BS CS, SE, AI, DS, Cyber Security, IT), 18 in total. **85 questions each (29 easy / 28 medium / 28 hard).**
+  - Section I, Computing Core (75%): Programming Fundamentals, OOP, Database Systems, Data Structures, Information Security, Artificial Intelligence, Computer Networks, Software Engineering, Operating Systems, Analysis of Algorithms. **595 questions each (~198 easy / ~199 medium / ~198 hard).**
+  - Section II, Domain Core (25%): three courses per programme (BS CS, SE, AI, DS, Cyber Security, IT), 18 in total. **335 questions each (~112 easy / ~112 medium / ~111 hard).**
 - **Part B** (prompt writing, 30 minutes): six original practice scenarios (hospital OPD queue, admission merit list, crop disease reporting,
   load-shedding schedules, mobile-wallet fraud, urban flooding). Students write a 300–600 word prompt; focal persons (own department) or the
   admin grade it on the five NSCT criteria (C1 20, C2 25, C3 25, C4 20, C5 10 marks; levels 0–4) and the result shows its band

@@ -4,6 +4,9 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { SampleQuestionCard } from '@/components/SampleQuestionCard';
+import { NSCT_QUESTION_FILES } from '@/data/nsct';
+
+const TOTAL_QUESTIONS = NSCT_QUESTION_FILES.reduce((sum, f) => sum + f.questions.length, 0);
 
 export default function LoginPage() {
   const router = useRouter();
@@ -56,7 +59,7 @@ export default function LoginPage() {
               topic.
             </p>
             <div className="animate-fade-in-up delay-2 mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-500">
-              <span><strong className="text-slate-900">4,980</strong> practice MCQs</span>
+              <span><strong className="text-slate-900">{TOTAL_QUESTIONS.toLocaleString()}</strong> practice MCQs</span>
               <span><strong className="text-slate-900">28</strong> NSCT courses</span>
               <span><strong className="text-slate-900">Part A + Part B</strong> coverage</span>
             </div>
