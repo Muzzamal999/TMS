@@ -1,52 +1,655 @@
-{"section":"computer-networks","questions":[
-{"topic":"Subnetting","difficulty":"easy","question":"What is the dotted-decimal subnet mask for a /23 prefix?","options":["255.255.254.0","255.255.252.0","255.255.248.0","255.255.255.0"],"answer":0,"explanation":"/23 leaves one host bit in the third octet's mask byte: 11111110 = 254, giving 255.255.254.0."},
-{"topic":"Subnetting","difficulty":"easy","question":"How many usable host addresses does a /19 subnet provide?","options":["8192","8190","4094","16382"],"answer":1,"explanation":"/19 leaves 13 host bits: 2^13 - 2 = 8190 usable addresses."},
-{"topic":"Subnetting","difficulty":"easy","question":"What is the network address of the subnet containing host 192.168.77.130/25?","options":["192.168.77.0","192.168.77.129","192.168.77.128","192.168.77.255"],"answer":2,"explanation":"/25 splits the last octet into two blocks of 128; 130 falls in 128-255, so the network address is 192.168.77.128."},
-{"topic":"Subnetting","difficulty":"hard","question":"A host is configured as 10.44.50.77/22. What is its network address?","options":["10.44.50.0","10.44.44.0","10.44.52.0","10.44.48.0"],"answer":3,"explanation":"/22 gives block size 4 in the third octet (0,4,8,...,48,52,...); 50 falls in the 48-51 block, so the network address is 10.44.48.0."},
-{"topic":"Subnetting","difficulty":"medium","question":"What is the broadcast address of the subnet containing host 172.30.70.9/20?","options":["172.30.79.255","172.30.70.255","172.30.95.255","172.30.64.255"],"answer":0,"explanation":"/20 gives block size 16 in the third octet; 70 falls in the 64-79 block, so the broadcast address is 172.30.79.255."},
-{"topic":"Subnetting","difficulty":"hard","question":"A company has the block 172.25.0.0/16 and needs subnets that each support at least 500 hosts, while creating as many subnets as possible. Which prefix length should it use?","options":["/22","/23","/24","/21"],"answer":1,"explanation":"500 hosts need 9 host bits (2^9 - 2 = 510); a /24 would give only 254 hosts (too few), while a prefix larger than /23 wastes potential subnets, so /23 maximizes the subnet count while still meeting the requirement."},
-{"topic":"CIDR","difficulty":"medium","question":"What is the wildcard (inverse) mask for a /21 network, used in an access list?","options":["0.0.3.255","0.0.15.255","0.0.7.255","0.0.31.255"],"answer":2,"explanation":"The wildcard mask is 255.255.255.255 minus the subnet mask 255.255.248.0, giving 0.0.7.255."},
-{"topic":"VLSM","difficulty":"hard","question":"A network engineer allocates VLSM subnets from 192.168.50.0/24, largest-first at the lowest free address, for LANs needing 120, 55 and 28 hosts. Which subnet does the 28-host LAN receive?","options":["192.168.50.224/27","192.168.50.128/27","192.168.50.160/28","192.168.50.192/27"],"answer":3,"explanation":"120 hosts need /25 (192.168.50.0/25, .0-.127), 55 hosts need /26 (192.168.50.128/26, .128-.191), so the 28-host LAN gets the next /27 at 192.168.50.192/27."},
-{"topic":"CIDR","difficulty":"hard","question":"Which single route exactly summarizes both 172.20.4.0/24 and 172.20.5.0/24, covering no additional networks?","options":["172.20.4.0/23","172.20.4.0/22","172.20.0.0/22","172.20.4.0/24"],"answer":0,"explanation":"4 and 5 share the first 7 bits of the third octet (0000010), so the two /24 blocks aggregate exactly into 172.20.4.0/23 with no extra addresses included."},
-{"topic":"Troubleshooting","difficulty":"hard","question":"Host A is configured as 192.168.150.40/27 with default gateway 192.168.150.65. A can reach other hosts in 192.168.150.32-192.168.150.63 but cannot reach the Internet. What is the cause?","options":["The address 192.168.150.40 is the broadcast address of its subnet","The gateway address 192.168.150.65 lies outside A's subnet 192.168.150.32/27","The /27 mask is invalid for a 192.168.x.x network","The gateway address is the network address of its own subnet"],"answer":1,"explanation":"A's subnet 192.168.150.32/27 spans .32 to .63, but .65 belongs to the next /27 block, so A cannot ARP for or reach that gateway."},
-{"topic":"Subnetting","difficulty":"easy","question":"Which prefix length is commonly used on point-to-point WAN links to save address space, since RFC 3021 allows it to provide exactly 2 usable addresses with no separate network or broadcast address reserved?","options":["/30","/29","/31","/32"],"answer":2,"explanation":"RFC 3021 defines /31 for point-to-point links, treating both addresses as usable host addresses instead of reserving one for network and one for broadcast."},
-{"topic":"Parity","difficulty":"easy","question":"The 9-bit data 101101101 is sent with an odd-parity bit appended. What is the value of the parity bit?","options":["0","6","9","1"],"answer":3,"explanation":"The data already has six 1s, an even count; odd parity requires an odd total, so the parity bit must be 1."},
-{"topic":"CRC","difficulty":"easy","question":"A CRC generator polynomial is x^5 + x^2 + 1. How many redundant (check) bits does it append to each data block?","options":["5","4","6","2"],"answer":0,"explanation":"The number of CRC bits equals the degree of the generator polynomial, which is 5 here (divisor has 6 bits)."},
-{"topic":"CRC","difficulty":"medium","question":"Data 110101 is protected with CRC using generator 1011 (x^3 + x + 1). What codeword is transmitted?","options":["110101110","110101111","110101101","110101011"],"answer":1,"explanation":"Appending three zeros and dividing 110101000 by 1011 in modulo-2 arithmetic leaves remainder 111, which is appended to the data to give 110101111."},
-{"topic":"CRC","difficulty":"easy","question":"A CRC uses a generator polynomial of degree 4. Which burst error length is CRC always guaranteed to detect?","options":["Any burst of length 5","Any burst of length 8","Any burst of length 4 or less","Any burst of any length"],"answer":2,"explanation":"A CRC with an r-degree generator is guaranteed to detect every burst error of length r or less; longer bursts are usually, but not always, detected."},
-{"topic":"CRC","difficulty":"hard","question":"Data 1101011 is protected with CRC using generator 10011 (x^4 + x + 1). What codeword is transmitted?","options":["11010110001","11010111011","11010100011","11010110011"],"answer":3,"explanation":"Appending four zeros and dividing 11010110000 by 10011 in modulo-2 arithmetic leaves remainder 0011, giving the codeword 11010110011."},
-{"topic":"Hamming code","difficulty":"medium","question":"Data bits 0101 (d1 d2 d3 d4) are encoded with even-parity Hamming(7,4) in the order p1 p2 d1 p4 d2 d3 d4. What codeword is sent?","options":["0100101","0101101","0100111","1100101"],"answer":0,"explanation":"p1 = d1^d2^d4 = 0, p2 = d1^d3^d4 = 1, p4 = d2^d3^d4 = 0, giving the codeword 0 1 0 0 1 0 1."},
-{"topic":"Hamming code","difficulty":"hard","question":"An even-parity Hamming(7,4) codeword (positions 1 to 7, parity bits at 1, 2 and 4) is received as 0100111. Which bit is in error, and what are the corrected data bits (positions 3, 5, 6, 7)?","options":["Bit 3; data 0111","Bit 6; data 0101","No error; data 0111","Bit 7; data 0100"],"answer":1,"explanation":"Checks over {1,3,5,7}, {2,3,6,7} and {4,5,6,7} give syndrome 110 = position 6; flipping bit 6 restores 0100101, whose data bits (positions 3,5,6,7) are 0101."},
-{"topic":"Hamming code","difficulty":"easy","question":"A Hamming code for 5 data bits needs 4 parity bits to support single-bit error correction. What is the total length of the resulting codeword?","options":["8","10","9","5"],"answer":2,"explanation":"The codeword combines the 5 data bits with the 4 parity bits, giving 5 + 4 = 9 bits."},
-{"topic":"Hamming distance","difficulty":"hard","question":"What is the Hamming distance between 11001010 and 10101101?","options":["5","4","7","6"],"answer":3,"explanation":"XOR-ing the two bytes gives 01110111, which has six 1 bits, so the Hamming distance is 6."},
-{"topic":"MAC protocols","difficulty":"easy","question":"In slotted ALOHA, what is the vulnerable period during which a collision can occur for a given frame, relative to the frame transmission time Tfr?","options":["Exactly one frame time (Tfr)","Exactly two frame times (2Tfr)","Half a frame time (Tfr/2)","There is no vulnerable period in slotted ALOHA"],"answer":0,"explanation":"Slotting forces all stations to start only at slot boundaries, so a frame can only collide with another frame sent in the same slot, making the vulnerable period exactly Tfr instead of 2Tfr as in pure ALOHA."},
-{"topic":"CSMA/CD","difficulty":"easy","question":"In classic CSMA/CD, what does a transmitting station do immediately after it detects a collision?","options":["It immediately starts transmitting the next frame","It aborts transmission and sends a jam signal","It waits for an ACK before stopping","It increases its clock frequency to finish faster"],"answer":1,"explanation":"On detecting a collision, a CSMA/CD station stops sending data, transmits a jam signal to ensure all stations notice the collision, and then begins backoff."},
-{"topic":"MAC protocols","difficulty":"medium","question":"A pure ALOHA channel runs at 250 kbps with 250-bit frames, and stations together generate 500 frames per second. What is the approximate successful throughput in frames per second?","options":["About 368","About 250","About 184","About 500"],"answer":2,"explanation":"Frame time is 250/250,000 = 1 ms, so G = 500 x 0.001 = 0.5; S = G e^(-2G) = 0.5 x e^-1 is about 0.184, giving about 184 successful frames per second."},
-{"topic":"MAC protocols","difficulty":"medium","question":"A slotted ALOHA channel runs at 150 kbps with 300-bit frames and an offered load of G = 0.8 frames per slot. What is the approximate successful throughput in frames per second?","options":["About 150","About 240","About 120","About 180"],"answer":3,"explanation":"Frame (slot) time is 300/150,000 = 2 ms; S = G e^-G = 0.8 x e^-0.8 is about 0.359, and 0.359 / 0.002 s is about 180 successful frames per second."},
-{"topic":"CSMA/CD","difficulty":"hard","question":"A CSMA/CD network runs at 1 Gbps with a maximum distance of 1 km between stations and signal speed 2 x 10^8 m/s. What is the minimum frame size needed for reliable collision detection?","options":["1250 bytes","625 bytes","2500 bytes","10,000 bytes"],"answer":0,"explanation":"Round-trip time is 2 x (1000 / 2x10^8) = 10 microseconds; the minimum frame is 1x10^9 x 10x10^-6 = 10,000 bits = 1250 bytes."},
-{"topic":"CSMA/CD","difficulty":"hard","question":"A CSMA/CD network runs at 200 Mbps with a minimum frame size of 512 bytes and signal speed 2 x 10^8 m/s. What is the maximum distance between two stations for collisions to be reliably detected?","options":["1024 m","2048 m","4096 m","512 m"],"answer":1,"explanation":"Transmission time is 4096 bits / 200x10^6 = 20.48 microseconds, which must be at least 2Tp; solving gives Tp <= 10.24 microseconds and distance <= 10.24x10^-6 x 2x10^8 = 2048 m."},
-{"topic":"CSMA/CD","difficulty":"medium","question":"After the 4th collision in Ethernet's binary exponential backoff, two colliding stations each independently pick a random K from the allowed range. What is the probability that both pick the same K value?","options":["1/8","1/4","1/16","15/16"],"answer":2,"explanation":"After the 4th collision K is chosen uniformly from 0 to 15 (16 values); the probability both stations pick the same value is 16 x (1/16)^2 = 1/16."},
-{"topic":"MAC protocols","difficulty":"medium","question":"In p-persistent CSMA on a slotted channel, a station that finds the channel idle transmits with probability p in that slot, and otherwise waits one slot and rechecks. What advantage does this give over 1-persistent CSMA when several stations have been waiting for a busy channel to go idle?","options":["It guarantees that no two stations will ever collide","It removes the need for any stations to sense the carrier at all","It only works correctly on networks with exactly two stations","It lowers the chance that several waiting stations transmit in the very same slot the instant the channel becomes idle, reducing collisions"],"answer":3,"explanation":"Since each waiting station transmits with probability p rather than always transmitting the instant the channel frees up, fewer of them are likely to transmit in the same slot, which reduces (though does not eliminate) collisions compared with 1-persistent CSMA."},
-{"topic":"CSMA/CD","difficulty":"hard","question":"After the 2nd collision, three stations each independently pick a backoff slot K uniformly from {0,1,2,3}. What is the probability that all three pick different values, avoiding an immediate repeat collision?","options":["3/8","1/4","1/2","3/4"],"answer":0,"explanation":"There are 4^3 = 64 equally likely outcomes; the number where all three values differ is 4 x 3 x 2 = 24, giving a probability of 24/64 = 3/8."},
-{"topic":"Delays","difficulty":"easy","question":"Ignoring queuing and processing delay, which two components make up the total delay experienced by a single packet sent across one link?","options":["Transmission delay and queuing delay","Transmission delay and propagation delay","Propagation delay and processing delay","Bandwidth-delay product and jitter"],"answer":1,"explanation":"Per-link delay (without queuing or processing) is the sum of transmission delay (time to push bits onto the link) and propagation delay (time for a bit to travel the link's length)."},
-{"topic":"Delays","difficulty":"medium","question":"What is the transmission delay of a 2500-byte packet on a 4 Mbps link?","options":["2.5 ms","10 ms","5 ms","0.5 ms"],"answer":2,"explanation":"Transmission delay = L/R = (2500 x 8) bits / (4x10^6 bps) = 20,000/4,000,000 = 5 ms."},
-{"topic":"Delays","difficulty":"medium","question":"A signal travels 1500 km over a link at a propagation speed of 2.5 x 10^8 m/s. What is the propagation delay?","options":["3 ms","12 ms","1.5 ms","6 ms"],"answer":3,"explanation":"Propagation delay = distance/speed = 1.5x10^6 m / 2.5x10^8 m/s = 6 ms."},
-{"topic":"Delays","difficulty":"hard","question":"A 12,000-bit packet is sent over a 3 Mbps link that is 900 km long, with a signal speed of 2 x 10^8 m/s. Ignoring queuing and processing, what is the total delay until the last bit arrives?","options":["8.5 ms","9 ms","4.5 ms","13 ms"],"answer":0,"explanation":"Transmission delay = 12,000/3,000,000 = 4 ms; propagation delay = 9x10^5/2x10^8 = 4.5 ms; the total is 4 + 4.5 = 8.5 ms."},
-{"topic":"Bandwidth-delay product","difficulty":"hard","question":"A link has a one-way propagation delay of 25 ms and a bandwidth of 200 Mbps. What is its bandwidth-delay product, the number of bits that can be in flight in one direction at once?","options":["2,500,000 bits","5,000,000 bits (625,000 bytes)","10,000,000 bits","625,000 bits"],"answer":1,"explanation":"Bandwidth-delay product = 200x10^6 bps x 0.025 s = 5,000,000 bits, which is 625,000 bytes that may be in flight before the first acknowledgment returns."},
-{"topic":"Flow control","difficulty":"hard","question":"A satellite data link runs at 50 Mbps with a one-way propagation delay of 50 ms, and uses stop-and-wait with 1000-byte frames. Ignoring ACK size and processing, what is the approximate link utilization?","options":["About 1.6%","About 16%","About 0.16%","About 50%"],"answer":2,"explanation":"Transmission time is 8000/50x10^6 = 0.16 ms, while the round-trip propagation is 100 ms, giving utilization of about 0.16/(0.16+100), roughly 0.16%, which is why a large sliding window is needed instead."},
-{"topic":"Throughput","difficulty":"medium","question":"A TCP transfer achieves a measured link throughput of 5 Mbps, but 10% of the transmitted bits are protocol headers and retransmitted duplicates rather than new application data. What is the approximate goodput (useful application data rate)?","options":["5.5 Mbps","5 Mbps","4 Mbps","4.5 Mbps"],"answer":3,"explanation":"Goodput counts only useful delivered application data; removing the 10% overhead from the 5 Mbps throughput leaves about 4.5 Mbps of goodput."},
-{"topic":"WebRTC","difficulty":"easy","question":"WebRTC is designed primarily to enable what kind of communication directly between two browsers?","options":["Peer-to-peer real-time audio, video and data, without routing the media through a central server","Server-only bulk file downloads","Resolving domain names into IP addresses","Relaying email between mail servers"],"answer":0,"explanation":"WebRTC lets browsers set up direct peer-to-peer media and data channels for real-time communication, avoiding the need to relay audio/video through a central server."},
-{"topic":"WebRTC","difficulty":"easy","question":"In WebRTC's ICE framework, which protocol helps an endpoint discover the public IP address and port that its NAT uses for its traffic?","options":["TURN","STUN","SIP","RTCP"],"answer":1,"explanation":"STUN (Session Traversal Utilities for NAT) lets a host learn its own public-facing address and port as seen from outside its NAT."},
-{"topic":"WebRTC","difficulty":"hard","question":"Two WebRTC peers are both behind symmetric NATs, so STUN-discovered candidates still fail to connect directly. Which ICE component lets their call still succeed?","options":["A second STUN request repeated more times","Switching the call from UDP to ICMP","A TURN relay server that forwards the media between both peers","Increasing the SDP offer's TTL field"],"answer":2,"explanation":"When no direct path works through either peer's NAT, ICE falls back to a TURN server, which relays the media traffic between the two peers as a last resort."},
-{"topic":"SIP","difficulty":"medium","question":"In a SIP call setup, which message does the callee's phone send back after receiving an INVITE and starting to ring, before the call is answered?","options":["200 OK","100 Trying","ACK","180 Ringing"],"answer":3,"explanation":"After an INVITE causes the phone to start ringing, it sends a 180 Ringing provisional response; 200 OK follows only once the call is actually answered."},
-{"topic":"SIP","difficulty":"easy","question":"After a SIP call has been answered and is in progress, which message does either party send to end (hang up) the call?","options":["BYE","CANCEL","REGISTER","100 Trying"],"answer":0,"explanation":"BYE terminates an already-established SIP session; CANCEL is used instead to abort a call attempt before it is answered."},
-{"topic":"RTP/RTCP","difficulty":"easy","question":"In a video call, which protocol carries the actual compressed audio/video payload, using sequence numbers and timestamps so the receiver can reorder and play it out correctly?","options":["RTCP","RTP","SIP","ICE"],"answer":1,"explanation":"RTP carries the real-time media payload itself with sequencing and timing information; RTCP instead carries periodic control and quality feedback, not the media."},
-{"topic":"RTP/RTCP","difficulty":"medium","question":"During an RTP video call, the receiver periodically sends RTCP receiver reports to the sender. What do these reports mainly provide?","options":["The receiver's postal address for billing purposes","A request to renegotiate the SIP username and password","Statistics such as packet loss fraction and interarrival jitter, so the sender can adapt its sending rate or codec","The DNS name of the sender's media server"],"answer":2,"explanation":"RTCP receiver reports summarize reception quality metrics like loss and jitter, letting the sender adjust bitrate, codec or other parameters."},
-{"topic":"HTTP/2","difficulty":"medium","question":"A browser requests a base HTML page and five images from one server over a single HTTP/2 connection. How does HTTP/2 avoid the head-of-line blocking that non-pipelined HTTP/1.1 would suffer in the same situation?","options":["It silently opens six separate TCP connections to the server","It compresses every response into a single combined file before sending","It requires the client to switch from TCP to UDP for this connection","It multiplexes all six requests and responses as independent streams interleaved over the one TCP connection, so a slow response does not block the others"],"answer":3,"explanation":"HTTP/2 introduces stream multiplexing, letting many logical request/response streams share one TCP connection concurrently instead of queuing strictly one after another."},
-{"topic":"HTTP/2","difficulty":"hard","question":"A server configured with HTTP/2 server push proactively pushes a large CSS file on every request, even though most returning visitors already have it cached from a previous visit. What is the main downside of this behavior?","options":["Bandwidth and server resources are wasted sending data the client often does not need, since the server cannot know what the client already has cached","It always causes an HTTP/2 protocol error and aborts the connection","It permanently disables stream multiplexing for that connection","It forces every future request on that connection to downgrade to HTTP/1.1"],"answer":0,"explanation":"Server push sends data without the client first asking for it; if the client already has a cached copy, the pushed data is wasted bandwidth and server effort, which is why overly aggressive push can hurt rather than help performance."},
-{"topic":"Streaming","difficulty":"medium","question":"A news website wants to push breaking headlines to open browser tabs the instant they are published, with the browser never needing to send data back after its initial request. Which lightweight technology fits this one-way need better than a full-duplex channel?","options":["WebSocket","Server-Sent Events (SSE)","FTP passive mode","SIP"],"answer":1,"explanation":"SSE provides a simple one-way server-to-client push over plain HTTP, which suits a scenario that never needs the client to send data back, without the extra complexity of a full-duplex WebSocket channel."},
-{"topic":"Streaming","difficulty":"medium","question":"A video streaming app downloads short segments of video, each available at several quality levels. As the client's measured download bandwidth drops midway through playback, what does an adaptive bitrate protocol such as DASH typically do?","options":["It stops playback completely until the original bandwidth returns","It permanently locks playback to the highest available quality","It requests lower-quality segments for the upcoming chunks to avoid buffering, without interrupting playback","It automatically switches the underlying transport from TCP to UDP"],"answer":2,"explanation":"Adaptive bitrate streaming continuously measures available bandwidth and selects the best-fitting quality level for each upcoming segment, allowing smooth playback despite changing network conditions."},
-{"topic":"NAT64","difficulty":"easy","question":"What is the standard NAT64 well-known prefix used to embed an IPv4 address inside a synthesized IPv6 address?","options":["2002::/16","::ffff:0:0/96","fe80::/10","64:ff9b::/96"],"answer":3,"explanation":"64:ff9b::/96 is the IANA-assigned NAT64 well-known prefix; ::ffff:0:0/96 is instead used for IPv4-mapped IPv6 addresses, a different mechanism."},
-{"topic":"NAT64","difficulty":"medium","question":"Using the well-known NAT64 prefix 64:ff9b::/96, what is the synthesized IPv6 address for the IPv4 address 203.0.113.5?","options":["64:ff9b::cb00:7105","64:ff9b::7105:cb00","64:ff9b::cb00:0705","64:ff9b::203:113"],"answer":0,"explanation":"203.0.113.5 in hex is CB.00.71.05; embedding these four bytes after the /96 prefix gives 64:ff9b::cb00:7105."},
-{"topic":"NAT64","difficulty":"hard","question":"A NAT64 gateway returns the synthesized address 64:ff9b::0a0a:1e05 for a client's query. Which IPv4 address is embedded in it?","options":["10.10.5.30","10.10.30.5","30.10.10.5","10.30.10.5"],"answer":1,"explanation":"The last 32 bits, 0a0a1e05 in hex, convert byte by byte to decimal as 10.10.30.5."}
-]}
+{
+ "section": "computer-networks",
+ "questions": [
+  {
+   "topic": "WebRTC",
+   "difficulty": "easy",
+   "question": "What is the main purpose of WebRTC in modern browsers?",
+   "options": [
+    "To enable direct, real-time peer-to-peer audio, video and data communication between browsers without requiring a plugin",
+    "To replace HTTP entirely for all web page loading",
+    "To provide a server-side database for web applications",
+    "To compress images before they are displayed in a browser"
+   ],
+   "answer": 0,
+   "explanation": "WebRTC provides browser APIs for direct peer-to-peer real-time audio, video and data channels without any plugin."
+  },
+  {
+   "topic": "WebRTC/STUN",
+   "difficulty": "medium",
+   "question": "In a WebRTC call, a client uses a STUN server before attempting to connect to a peer. What does STUN help the client discover?",
+   "options": [
+    "The remote peer's private IP address behind their NAT",
+    "Its own public IP address and port as seen from outside its NAT, so it can share this information with the remote peer for a direct connection attempt",
+    "The video codec that must be used for the call",
+    "The DNS server responsible for resolving the peer's domain name"
+   ],
+   "answer": 1,
+   "explanation": "STUN lets a client learn its own public-facing IP and port through its NAT, which becomes an ICE candidate offered to the remote peer."
+  },
+  {
+   "topic": "WebRTC/TURN",
+   "difficulty": "hard",
+   "question": "Two WebRTC clients are both behind symmetric NATs that assign a different external port for every destination, so the ICE candidates gathered via STUN do not allow a working direct connection. What does the ICE process do next?",
+   "options": [
+    "It gives up entirely and the call cannot be established under any circumstances",
+    "It automatically disables NAT on both clients' routers remotely",
+    "It switches the call from UDP to ICMP to bypass the NAT issue",
+    "It falls back to relaying media through a TURN server, which both clients can reach, since a direct peer-to-peer path is not possible through symmetric NAT"
+   ],
+   "answer": 3,
+   "explanation": "When symmetric NAT prevents a direct peer-to-peer path, ICE falls back to relaying all media through a TURN server reachable by both clients."
+  },
+  {
+   "topic": "SIP",
+   "difficulty": "easy",
+   "question": "In VoIP systems using SIP, what is SIP's role compared to RTP?",
+   "options": [
+    "SIP carries the voice media while RTP only negotiates the call",
+    "SIP and RTP both carry identical copies of the media stream for redundancy",
+    "SIP replaces the need for any media transport protocol",
+    "SIP handles call signaling, such as setting up, modifying and tearing down a session, while RTP actually carries the voice or video media"
+   ],
+   "answer": 3,
+   "explanation": "SIP is purely a signaling protocol for establishing and managing sessions; the actual media travels separately over RTP."
+  },
+  {
+   "topic": "SIP",
+   "difficulty": "medium",
+   "question": "In a typical SIP call setup, the caller sends an INVITE. Which sequence of responses from the callee's side normally follows before the media session begins?",
+   "options": [
+    "180 Ringing, then 200 OK, followed by the caller sending an ACK",
+    "200 OK immediately, with no ACK required afterward",
+    "404 Not Found, then a retry of the INVITE automatically",
+    "ACK, then 180 Ringing, then 200 OK"
+   ],
+   "answer": 0,
+   "explanation": "A normal SIP call setup proceeds INVITE, 180 Ringing, 200 OK, and finally an ACK from the caller to complete the three-way signaling exchange."
+  },
+  {
+   "topic": "RTP",
+   "difficulty": "medium",
+   "question": "An RTP stream's packets arrive with sequence numbers 100, 101, 103, 102, 104 in that order of arrival (packet 103 arrived before 102). What do RTP's sequence numbers allow the receiver to do in this situation?",
+   "options": [
+    "Automatically retransmit packet 102 at the RTP layer",
+    "Detect that packet 102 arrived out of order and reorder it before playout, using the sequence numbers rather than arrival order",
+    "Discard all five packets since RTP cannot tolerate any reordering",
+    "Convert the stream from UDP to TCP to prevent future reordering"
+   ],
+   "answer": 1,
+   "explanation": "RTP sequence numbers let the receiver reconstruct the correct playout order even when packets arrive out of sequence over UDP."
+  },
+  {
+   "topic": "RTCP",
+   "difficulty": "easy",
+   "question": "RTP carries the actual media stream in a VoIP call. What does its companion protocol, RTCP, provide?",
+   "options": [
+    "The actual encoded audio samples, duplicating RTP's job",
+    "The call's signaling, such as establishing and ending the session",
+    "Periodic quality-of-service feedback reports, such as packet loss and jitter statistics, sent separately from the media stream",
+    "Encryption keys used to secure the RTP stream"
+   ],
+   "answer": 2,
+   "explanation": "RTCP is a separate control channel that carries periodic statistics such as loss and jitter, used to monitor and adapt the RTP session."
+  },
+  {
+   "topic": "HTTP/2",
+   "difficulty": "easy",
+   "question": "What key problem does HTTP/2 multiplexing solve compared to HTTP/1.1?",
+   "options": [
+    "It eliminates the need for TCP entirely, running directly over IP",
+    "It removes the need for any request headers",
+    "It forces every request to use a separate UDP socket",
+    "It lets many requests and responses travel as independent interleaved streams over a single TCP connection, removing the need to open several parallel connections to one server"
+   ],
+   "answer": 3,
+   "explanation": "HTTP/2 multiplexes many logical streams over one TCP connection, avoiding HTTP/1.1's reliance on multiple parallel connections to hide latency."
+  },
+  {
+   "topic": "HTTP/2",
+   "difficulty": "medium",
+   "question": "An HTTP/2 server knows that whenever a client requests index.html, it will also need style.css. Using server push, what can the server do differently from HTTP/1.1?",
+   "options": [
+    "Proactively send style.css to the client alongside the response to index.html, before the client has explicitly requested it",
+    "Force the client to download style.css over a separate TCP connection first",
+    "Compress style.css so it never needs to be requested at all",
+    "Delay sending index.html until style.css has already been cached"
+   ],
+   "answer": 0,
+   "explanation": "Server push lets an HTTP/2 server anticipate a client's needs and push an additional resource before it is explicitly requested, saving a round trip."
+  },
+  {
+   "topic": "HTTP/2",
+   "difficulty": "easy",
+   "question": "Why does HTTP/2 use HPACK header compression, maintaining a shared compression context between client and server across many requests?",
+   "options": [
+    "Because HPACK encrypts headers so routers cannot read them",
+    "Because HTTP headers are often repetitive across requests on the same connection, so compressing them (and referencing previously sent values) reduces overhead compared to sending full headers every time",
+    "Because HPACK is required to establish the TCP connection itself",
+    "Because HTTP/1.1 did not support headers at all"
+   ],
+   "answer": 1,
+   "explanation": "HPACK exploits the repetitive nature of HTTP headers across a connection, compressing and referencing previously seen values to cut overhead."
+  },
+  {
+   "topic": "SSE vs WebSocket",
+   "difficulty": "medium",
+   "question": "A dashboard needs the server to continuously push live stock price updates to the browser, but the browser never needs to send anything back on that same channel. Which is the simpler fit, Server-Sent Events (SSE) or WebSocket, and why?",
+   "options": [
+    "WebSocket, because SSE cannot be used over HTTPS",
+    "SSE, because it requires a completely separate browser plugin",
+    "SSE, because it is a one-way server-to-client push over a long-lived HTTP response, which is simpler to set up than a full-duplex WebSocket when the client never needs to send data back",
+    "WebSocket, because it is unidirectional and SSE is bidirectional"
+   ],
+   "answer": 2,
+   "explanation": "SSE is a simpler one-directional push mechanism over plain HTTP, well suited when the client has nothing to send back, unlike full-duplex WebSocket."
+  },
+  {
+   "topic": "DASH",
+   "difficulty": "hard",
+   "question": "A video player using DASH (Dynamic Adaptive Streaming over HTTP) detects that the client's measured download throughput has just dropped significantly due to network congestion. What does the player typically do?",
+   "options": [
+    "It immediately stops playback and requires the user to manually restart the stream",
+    "It switches the underlying transport from HTTP to a raw UDP multicast stream",
+    "It requests the exact same bitrate segment but over a different TCP connection, without actually changing quality",
+    "It requests the next video segment at a lower bitrate/quality level from those available, without interrupting or restarting playback"
+   ],
+   "answer": 3,
+   "explanation": "DASH clients continuously monitor throughput and switch to a lower-bitrate segment representation when conditions worsen, keeping playback smooth."
+  },
+  {
+   "topic": "DASH",
+   "difficulty": "medium",
+   "question": "In DASH streaming, what does the manifest file (MPD, Media Presentation Description) describe?",
+   "options": [
+    "The available video representations (bitrates, resolutions) and how the content is segmented, which the client uses to decide what to request next",
+    "The decryption key used to unlock the video content",
+    "The exact RTP sequence numbers for every media packet",
+    "The client's own IP address and NAT configuration"
+   ],
+   "answer": 0,
+   "explanation": "The MPD manifest lists the available quality representations and segment structure, giving the client the information it needs to make adaptive requests."
+  },
+  {
+   "topic": "WebSocket",
+   "difficulty": "easy",
+   "question": "What is the key capability of a WebSocket connection, once established, compared to a regular HTTP request/response exchange?",
+   "options": [
+    "It only allows the server to send data, never the client",
+    "It provides a persistent, full-duplex channel where either the client or server can send messages at any time without issuing a new HTTP request each time",
+    "It requires a brand new TCP connection for every message sent",
+    "It automatically converts all messages into video streams"
+   ],
+   "answer": 1,
+   "explanation": "After the WebSocket handshake upgrades the connection, both sides can send messages at any time over the same persistent full-duplex channel."
+  },
+  {
+   "topic": "SSE",
+   "difficulty": "hard",
+   "question": "An SSE connection to a live notifications feed is interrupted by a brief network blip. What does the SSE specification define for handling this, compared to a WebSocket disconnection?",
+   "options": [
+    "SSE has no concept of reconnection at all, unlike WebSocket which always reconnects automatically by default",
+    "The server must manually open a new TCP port for every reconnection attempt",
+    "The browser's EventSource API automatically attempts to reconnect to the server, optionally resuming from the last received event ID, which is a built-in part of the SSE protocol",
+    "SSE connections cannot be interrupted because they do not use TCP"
+   ],
+   "answer": 2,
+   "explanation": "SSE's EventSource API has built-in automatic reconnection, and can resume from the last event ID using the Last-Event-ID header, unlike WebSocket which leaves reconnection entirely to application code."
+  },
+  {
+   "topic": "Adaptive streaming",
+   "difficulty": "medium",
+   "question": "How does adaptive streaming (DASH/HLS) fundamentally differ from simply downloading an entire video file progressively over HTTP at a single fixed bitrate?",
+   "options": [
+    "Adaptive streaming always downloads the entire file before playback can begin, unlike progressive download",
+    "Adaptive streaming uses a single fixed bitrate chosen once at the very start and never changes it",
+    "Adaptive streaming splits content into multiple bitrate versions and short segments, letting the client switch quality level between segments based on current network conditions",
+    "Adaptive streaming requires a dedicated non-HTTP transport protocol unrelated to the web server"
+   ],
+   "answer": 2,
+   "explanation": "Adaptive streaming's defining feature is multiple bitrate renditions split into short segments, letting the client switch quality as conditions change, unlike a single fixed-bitrate progressive download."
+  },
+  {
+   "topic": "NAT64",
+   "difficulty": "easy",
+   "question": "What is the general purpose of NAT64 combined with DNS64 in an IPv6-only network?",
+   "options": [
+    "To let IPv6-only clients reach IPv4-only servers by translating IPv6 packets (destined to a synthesized address) into IPv4 packets at a NAT64 gateway",
+    "To translate IPv4 traffic into IPv6 traffic only for internal LAN communication, never for the Internet",
+    "To permanently convert every IPv4-only server into a dual-stack server automatically",
+    "To replace DNSSEC validation with a simpler trust model"
+   ],
+   "answer": 0,
+   "explanation": "DNS64 synthesizes an IPv6 address for an IPv4-only destination, and NAT64 performs the actual protocol translation so IPv6-only clients can reach it."
+  },
+  {
+   "topic": "NAT64",
+   "difficulty": "hard",
+   "question": "A DNS64 resolver synthesizes an IPv6 address for an IPv4-only server at 198.51.100.17 using the well-known NAT64 prefix 64:ff9b::/96, which embeds the full 32-bit IPv4 address in the low-order 32 bits. Converting each octet to 2-digit hexadecimal (198 = C6, 51 = 33, 100 = 64, 17 = 11), what is the synthesized IPv6 address?",
+   "options": [
+    "64:ff9b::6411:c633",
+    "64:ff9b::c633:6411",
+    "2002:c633:6411::",
+    "64:ff9b::c6:33:64:11"
+   ],
+   "answer": 1,
+   "explanation": "198.51.100.17 converts octet-pairs to hex as C633 and 6411, which fill the final 32 bits after the fixed 64:ff9b::/96 prefix, giving 64:ff9b::c633:6411."
+  },
+  {
+   "topic": "NAT64",
+   "difficulty": "medium",
+   "question": "An IPv6-only client wants to reach an IPv4-only web server. After DNS64 synthesizes a AAAA record embedding the server's IPv4 address, what happens to the client's traffic?",
+   "options": [
+    "The client's traffic remains IPv6 all the way to the server, since the server automatically understands synthesized addresses",
+    "The client must manually switch its NIC to IPv4 mode before sending any packets",
+    "The client sends IPv6 packets to the synthesized address, and the NAT64 gateway translates them into IPv4 packets addressed to the real server, translating replies back to IPv6 on the way back",
+    "DNS64 encrypts the traffic so NAT64 is unnecessary"
+   ],
+   "answer": 2,
+   "explanation": "The client only ever sends IPv6; the NAT64 gateway is the point where the actual IPv6-to-IPv4 (and back) protocol translation happens."
+  },
+  {
+   "topic": "NAT64",
+   "difficulty": "medium",
+   "question": "How does NAT64 fundamentally differ in purpose from a mechanism that tunnels IPv6 across an IPv4-only network (such as 6to4)?",
+   "options": [
+    "NAT64 and tunneling mechanisms are functionally identical and interchangeable in every deployment",
+    "NAT64 only works for UDP traffic, while tunneling only works for TCP traffic",
+    "NAT64 requires no DNS involvement at all, unlike every tunneling mechanism",
+    "NAT64 translates between IPv6-only clients and IPv4-only servers at the protocol level, whereas a tunneling mechanism carries one protocol's packets encapsulated inside the other without translating addresses between protocol families"
+   ],
+   "answer": 3,
+   "explanation": "NAT64 performs genuine protocol translation between IPv6 and IPv4, while tunneling mechanisms like 6to4 simply encapsulate one protocol's packets inside the other without translating addresses."
+  },
+  {
+   "topic": "Subnetting",
+   "difficulty": "easy",
+   "question": "A host is configured with the address 192.168.77.130/26. What is the network address of its subnet?",
+   "options": [
+    "192.168.77.128",
+    "192.168.77.0",
+    "192.168.77.64",
+    "192.168.77.192"
+   ],
+   "answer": 0,
+   "explanation": "A /26 creates blocks of 64 in the last octet (0, 64, 128, 192); 130 falls in the 128-191 block, so the network address is 192.168.77.128."
+  },
+  {
+   "topic": "Subnetting",
+   "difficulty": "easy",
+   "question": "What is the broadcast address of the subnet 10.50.20.0/23?",
+   "options": [
+    "10.50.20.255",
+    "10.50.21.255",
+    "10.50.22.255",
+    "10.50.255.255"
+   ],
+   "answer": 1,
+   "explanation": "A /23 groups two consecutive third-octet values (20 and 21 here), so the subnet runs from 10.50.20.0 to 10.50.21.255, making 10.50.21.255 the broadcast address."
+  },
+  {
+   "topic": "Subnetting",
+   "difficulty": "medium",
+   "question": "How many usable host addresses are available in a /29 subnet carved from 203.0.113.0/24?",
+   "options": [
+    "8",
+    "4",
+    "6",
+    "30"
+   ],
+   "answer": 2,
+   "explanation": "A /29 has 2^3 = 8 addresses; subtracting the network and broadcast addresses leaves 6 usable host addresses."
+  },
+  {
+   "topic": "Subnetting",
+   "difficulty": "easy",
+   "question": "A device is configured as 172.20.155.9/25. What is its network address?",
+   "options": [
+    "172.20.155.128",
+    "172.20.0.0",
+    "172.20.154.0",
+    "172.20.155.0"
+   ],
+   "answer": 3,
+   "explanation": "A /25 splits the last octet into two blocks (0-127 and 128-255); since 9 falls in the first block, the network address is 172.20.155.0."
+  },
+  {
+   "topic": "VLSM",
+   "difficulty": "hard",
+   "question": "Using VLSM on 10.20.30.0/24, subnets are allocated largest-first at the lowest available address for LANs needing 90, 40 and 20 hosts, followed by a point-to-point WAN link needing 2 hosts. What is the network address assigned to the 40-host LAN?",
+   "options": [
+    "10.20.30.128/26",
+    "10.20.30.0/25",
+    "10.20.30.192/27",
+    "10.20.30.224/30"
+   ],
+   "answer": 0,
+   "explanation": "The 90-host LAN takes 10.20.30.0/25 (.0-.127); the next-largest, the 40-host LAN, takes the next available block, 10.20.30.128/26 (.128-.191)."
+  },
+  {
+   "topic": "VLSM",
+   "difficulty": "hard",
+   "question": "Continuing the same VLSM allocation on 10.20.30.0/24 (90-host LAN at /25 from .0, 40-host LAN at /26 from .128, 20-host LAN at /27 from .192, and a 2-host WAN link at /30 from .224), what is the broadcast address of the WAN link's subnet?",
+   "options": [
+    "10.20.30.225",
+    "10.20.30.227",
+    "10.20.30.226",
+    "10.20.30.255"
+   ],
+   "answer": 1,
+   "explanation": "The /30 WAN subnet starting at .224 spans .224 to .227, so its broadcast address is 10.20.30.227."
+  },
+  {
+   "topic": "CIDR",
+   "difficulty": "medium",
+   "question": "Which single CIDR block exactly summarizes the four networks 198.51.100.0/24, 198.51.101.0/24, 198.51.102.0/24 and 198.51.103.0/24?",
+   "options": [
+    "198.51.100.0/23",
+    "198.51.96.0/21",
+    "198.51.102.0/23",
+    "198.51.100.0/22"
+   ],
+   "answer": 3,
+   "explanation": "Four contiguous /24s starting at a multiple of 4 (100) share their first 22 bits, aggregating exactly to 198.51.100.0/22."
+  },
+  {
+   "topic": "Subnetting",
+   "difficulty": "medium",
+   "question": "A network administrator subnets 192.168.64.0/18 into equal-sized /24 subnets. How many /24 subnets result?",
+   "options": [
+    "16",
+    "32",
+    "128",
+    "64"
+   ],
+   "answer": 3,
+   "explanation": "Going from /18 to /24 borrows 6 bits, giving 2^6 = 64 equal /24 subnets."
+  },
+  {
+   "topic": "ACL wildcard mask",
+   "difficulty": "medium",
+   "question": "What is the wildcard (inverse) mask for a /29 network, as used in an access control list?",
+   "options": [
+    "0.0.0.7",
+    "0.0.0.3",
+    "0.0.0.15",
+    "0.0.0.31"
+   ],
+   "answer": 0,
+   "explanation": "The /29 subnet mask is 255.255.255.248; subtracting from 255.255.255.255 gives the wildcard mask 0.0.0.7."
+  },
+  {
+   "topic": "Parity",
+   "difficulty": "easy",
+   "question": "The 8-bit data 10110010 is sent with an odd parity bit appended. What is the value of the parity bit?",
+   "options": [
+    "0",
+    "1",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "explanation": "The data has four 1-bits (an even count); odd parity requires the total count of 1s to be odd, so the parity bit must be 1."
+  },
+  {
+   "topic": "CRC",
+   "difficulty": "hard",
+   "question": "Data 1101011 is protected using CRC with generator polynomial x^3 + x + 1 (binary 1011). What is the 3-bit remainder (CRC) appended to the data?",
+   "options": [
+    "101",
+    "011",
+    "110",
+    "111"
+   ],
+   "answer": 2,
+   "explanation": "Dividing 1101011000 (data padded with 3 zeros) by 1011 using modulo-2 division leaves a remainder of 110, which becomes the CRC appended to the data."
+  },
+  {
+   "topic": "CRC",
+   "difficulty": "hard",
+   "question": "Data 10110 is protected with CRC using generator 1101 (x^3 + x^2 + 1). What is the transmitted codeword?",
+   "options": [
+    "10110011",
+    "10110110",
+    "10110101",
+    "10110100"
+   ],
+   "answer": 2,
+   "explanation": "Dividing 10110000 (data padded with 3 zeros) by 1101 in modulo-2 arithmetic leaves remainder 101, which is appended to the data to give the codeword 10110101."
+  },
+  {
+   "topic": "2D Parity",
+   "difficulty": "medium",
+   "question": "A sender arranges 8 data bits into a 2x4 block and computes even row parity for each row:\nRow1: 1 0 1 1\nRow2: 0 1 1 0\nWhat are the row parity bits for Row1 and Row2 respectively?",
+   "options": [
+    "Row1=1, Row2=0",
+    "Row1=0, Row2=1",
+    "Row1=1, Row2=1",
+    "Row1=0, Row2=0"
+   ],
+   "answer": 0,
+   "explanation": "Row1 has three 1s (odd), so its even-parity bit is 1 to make the count even; Row2 has two 1s (already even), so its parity bit is 0."
+  },
+  {
+   "topic": "Hamming code",
+   "difficulty": "hard",
+   "question": "An even-parity Hamming(7,4) codeword (positions 1 to 7, parity bits at 1, 2 and 4) is received as 1100010. Which bit position is in error, and what are the corrected data bits (positions 3, 5, 6, 7)?",
+   "options": [
+    "Bit 3; data 1110",
+    "Bit 5; data 0110",
+    "Bit 6; data 0100",
+    "Bit 2; data 0110"
+   ],
+   "answer": 1,
+   "explanation": "Checks give c1=1 (positions 1,3,5,7), c2=0 (positions 2,3,6,7), c4=1 (positions 4,5,6,7), so the syndrome 101 binary points to position 5; flipping it gives corrected data bits (positions 3,5,6,7) = 0110."
+  },
+  {
+   "topic": "Hamming distance",
+   "difficulty": "medium",
+   "question": "What is the Hamming distance between the two codewords 11010011 and 10011001?",
+   "options": [
+    "2",
+    "4",
+    "3",
+    "5"
+   ],
+   "answer": 2,
+   "explanation": "XOR-ing the two codewords bit by bit gives 01001010, which has three 1-bits, so the Hamming distance is 3."
+  },
+  {
+   "topic": "CRC",
+   "difficulty": "easy",
+   "question": "A CRC scheme uses the generator polynomial x^5 + x^2 + 1. How many CRC check bits are appended to each block of data?",
+   "options": [
+    "6",
+    "4",
+    "5",
+    "7"
+   ],
+   "answer": 2,
+   "explanation": "The number of CRC bits equals the degree of the generator polynomial, which is 5 here (the divisor itself has 6 bits, 100101)."
+  },
+  {
+   "topic": "Checksum",
+   "difficulty": "medium",
+   "question": "Using the Internet (one's complement) checksum method, what is the checksum for the two 16-bit words 0x3456 and 0x2345?",
+   "options": [
+    "0xA864",
+    "0x579B",
+    "0xA865",
+    "0x5798"
+   ],
+   "answer": 0,
+   "explanation": "0x3456 + 0x2345 = 0x579B with no carry; the one's complement checksum is 0xFFFF - 0x579B = 0xA864."
+  },
+  {
+   "topic": "Checksum",
+   "difficulty": "hard",
+   "question": "Using one's complement addition for an Internet checksum, the 16-bit words 0xFFFE and 0x0003 are summed. What is the resulting checksum?",
+   "options": [
+    "0x0002",
+    "0xFFFD",
+    "0x0001",
+    "0xFFFE"
+   ],
+   "answer": 1,
+   "explanation": "0xFFFE + 0x0003 = 0x10001; wrapping the carry bit into the sum gives 0x0002, whose one's complement is 0xFFFD."
+  },
+  {
+   "topic": "ALOHA",
+   "difficulty": "easy",
+   "question": "A pure ALOHA network has an offered load of G = 0.25 frames per frame-time. Using S = G e^(-2G), what is the throughput?",
+   "options": [
+    "about 0.61",
+    "about 0.25",
+    "about 0.15",
+    "about 0.37"
+   ],
+   "answer": 2,
+   "explanation": "S = G e^(-2G) = 0.25 x e^(-0.5), about 0.25 x 0.6065, roughly 0.152."
+  },
+  {
+   "topic": "ALOHA",
+   "difficulty": "hard",
+   "question": "A slotted ALOHA channel runs at 300 kbps, carrying 1500-bit frames. Stations collectively offer traffic equivalent to G = 1 frame per slot (the throughput-maximizing load). Approximately how many successful frames per second does the channel deliver?",
+   "options": [
+    "about 200",
+    "about 37",
+    "about 110",
+    "about 74"
+   ],
+   "answer": 3,
+   "explanation": "Slot rate = 300,000 / 1500 = 200 slots/s; at the optimal G=1, slotted ALOHA achieves S = 1/e, about 0.368, giving about 200 x 0.368, roughly 74 successful frames/s."
+  },
+  {
+   "topic": "CSMA/CD",
+   "difficulty": "hard",
+   "question": "A CSMA/CD network runs at 1 Gbps over a maximum cable length of 200 m, with signal propagation speed 2 x 10^8 m/s. What is the minimum frame size needed for reliable collision detection?",
+   "options": [
+    "250 bytes",
+    "125 bytes",
+    "500 bytes",
+    "1000 bytes"
+   ],
+   "answer": 0,
+   "explanation": "Round-trip propagation = 2 x (200 / 2x10^8) = 2 microseconds; minimum frame = 1x10^9 x 2x10^-6 = 2000 bits = 250 bytes."
+  },
+  {
+   "topic": "CSMA/CD",
+   "difficulty": "medium",
+   "question": "On a CSMA/CD network with slot time 51.2 microseconds, a station has just experienced its 4th collision on the same frame. What is the range from which it randomly selects K (wait = K x slot time) under binary exponential backoff?",
+   "options": [
+    "0 to 7",
+    "0 to 15",
+    "0 to 31",
+    "1 to 16"
+   ],
+   "answer": 1,
+   "explanation": "After the 4th collision, K is chosen uniformly from 0 to 2^4 - 1 = 15 under binary exponential backoff."
+  },
+  {
+   "topic": "ALOHA",
+   "difficulty": "hard",
+   "question": "Four stations share a slotted ALOHA channel. In each slot, every station independently transmits with probability 0.1. What is the probability that a given slot carries exactly one transmission (a success)?",
+   "options": [
+    "0.0656",
+    "0.4",
+    "0.6561",
+    "0.2916"
+   ],
+   "answer": 3,
+   "explanation": "Exactly one of the four stations transmits: 4 x 0.1 x 0.9^3 = 4 x 0.1 x 0.729 = 0.2916."
+  },
+  {
+   "topic": "Delays",
+   "difficulty": "easy",
+   "question": "When computing total end-to-end delay for a packet crossing a single link, which two components are most directly affected by increasing the packet's size, assuming the link's bandwidth and the medium's length stay the same?",
+   "options": [
+    "Both transmission delay and propagation delay increase equally with packet size",
+    "Only propagation delay increases, since larger packets physically occupy more of the cable",
+    "Neither delay component is affected by packet size in any network",
+    "Only transmission delay increases, since it depends on packet size divided by bandwidth, while propagation delay depends only on distance and signal speed"
+   ],
+   "answer": 3,
+   "explanation": "Transmission delay scales with packet size divided by bandwidth, while propagation delay depends only on distance and signal speed, not packet size."
+  },
+  {
+   "topic": "Bandwidth-delay product",
+   "difficulty": "easy",
+   "question": "What does the bandwidth-delay product of a link represent?",
+   "options": [
+    "The maximum number of bits that can be 'in flight' on the link at any instant, before the first bit sent has reached the far end",
+    "The total number of bits a link can ever carry over its entire lifetime",
+    "The number of routers a packet passes through end to end",
+    "The maximum packet size allowed by the link's physical layer"
+   ],
+   "answer": 0,
+   "explanation": "Bandwidth-delay product equals bandwidth times one-way propagation delay, representing the number of bits that can be in transit on the link at once."
+  },
+  {
+   "topic": "Queuing delay",
+   "difficulty": "easy",
+   "question": "A packet arriving at a busy router must wait in a buffer before being transmitted on the outgoing link. Which type of delay does this waiting time represent?",
+   "options": [
+    "Propagation delay, since it depends on the physical distance to be travelled next",
+    "Queuing delay, which depends on current traffic load and can vary significantly, unlike the comparatively fixed transmission and propagation delays",
+    "Transmission delay, since it depends on the packet's own size",
+    "Processing delay, since it is caused by the router's CPU examining the packet header"
+   ],
+   "answer": 1,
+   "explanation": "Time spent waiting in a buffer before transmission is queuing delay, which fluctuates with congestion unlike the more predictable transmission and propagation delays."
+  },
+  {
+   "topic": "Delays",
+   "difficulty": "hard",
+   "question": "A 2000-byte packet is sent over a 2 Mbps link that is 1000 km long, with signal propagation speed 2 x 10^8 m/s. Ignoring queuing and processing delay, what is the total time from when transmission starts until the last bit arrives at the destination?",
+   "options": [
+    "8 ms",
+    "5 ms",
+    "13 ms",
+    "18 ms"
+   ],
+   "answer": 2,
+   "explanation": "Transmission delay = (2000 x 8) / (2x10^6) = 8 ms; propagation delay = 10^6 / (2x10^8) = 5 ms; total = 8 + 5 = 13 ms."
+  },
+  {
+   "topic": "Bandwidth-delay product",
+   "difficulty": "hard",
+   "question": "A link has bandwidth 40 Mbps and one-way propagation delay 25 ms. What is the bandwidth-delay product of this link, expressed in bytes?",
+   "options": [
+    "1,000,000 bytes",
+    "1,000 bytes",
+    "40,000 bytes",
+    "125,000 bytes"
+   ],
+   "answer": 3,
+   "explanation": "BDP = 40x10^6 bps x 0.025 s = 1,000,000 bits = 125,000 bytes that can be in flight on the link at once."
+  },
+  {
+   "topic": "Delays",
+   "difficulty": "hard",
+   "question": "A 2 x 10^6-bit file is sent as 500 packets of 4000 bits each across 3 links in series (two intermediate store-and-forward routers), each link running at 2 Mbps. Ignoring propagation and processing delay, how long does it take for the last packet to reach the destination, using pipelined (store-and-forward) transmission?",
+   "options": [
+    "1004 ms",
+    "1000 ms",
+    "3000 ms",
+    "502 ms"
+   ],
+   "answer": 0,
+   "explanation": "Each packet takes 2 ms per link; with pipelining the time is (packets + links - 1) x Tt = (500 + 2) x 2 ms = 1004 ms, much better than sending the whole file unpacketized."
+  },
+  {
+   "topic": "Throughput",
+   "difficulty": "hard",
+   "question": "A TCP connection has a fixed send window of 48 KB (49,152 bytes) and the measured RTT is 60 ms. Ignoring transmission time, what is the approximate maximum achievable throughput?",
+   "options": [
+    "about 0.655 Mbps",
+    "about 6.55 Mbps",
+    "about 65.5 Mbps",
+    "about 819 kbps"
+   ],
+   "answer": 1,
+   "explanation": "Throughput is about window size in bits divided by RTT: (49,152 x 8) / 0.06 s, about 6.55 Mbps, the cap imposed by the window and RTT regardless of link bandwidth."
+  }
+ ]
+}
