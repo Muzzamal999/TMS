@@ -1,0 +1,655 @@
+{
+ "section": "machine-learning",
+ "questions": [
+  {
+   "topic": "Neural Networks",
+   "difficulty": "easy",
+   "question": "What is the purpose of a bias term in a neuron's weighted sum (w.x + b)?",
+   "options": [
+    "It allows the activation threshold to shift independently of the input values",
+    "It normalizes the input features to zero mean",
+    "It determines the number of layers in the network",
+    "It controls the learning rate during training"
+   ],
+   "answer": 0,
+   "explanation": "The bias term shifts the weighted sum up or down, letting the neuron activate at a threshold that does not depend solely on the inputs."
+  },
+  {
+   "topic": "Backpropagation",
+   "difficulty": "easy",
+   "question": "What is the primary purpose of the backpropagation algorithm in training a neural network?",
+   "options": [
+    "To randomly initialize the network's weights",
+    "To efficiently compute the gradient of the loss with respect to every weight using the chain rule",
+    "To select the number of hidden layers automatically",
+    "To normalize the output probabilities so they sum to 1"
+   ],
+   "answer": 1,
+   "explanation": "Backpropagation applies the chain rule layer by layer to efficiently compute how the loss changes with respect to every weight in the network."
+  },
+  {
+   "topic": "Information Theory",
+   "difficulty": "easy",
+   "question": "In information theory, what does 'entropy' measure about a probability distribution over class labels?",
+   "options": [
+    "The correlation between two labels",
+    "The total number of classes present",
+    "The amount of uncertainty or impurity in the distribution",
+    "The accuracy of a classifier on that distribution"
+   ],
+   "answer": 2,
+   "explanation": "Entropy quantifies the uncertainty or impurity in a distribution: it is 0 when one class is certain and highest when classes are equally likely."
+  },
+  {
+   "topic": "Probability for ML",
+   "difficulty": "easy",
+   "question": "Two events A and B are independent. Which statement must be true?",
+   "options": [
+    "P(A|B) = P(B)",
+    "P(A and B) = P(A) + P(B)",
+    "P(A|B) = 0",
+    "P(A|B) = P(A)"
+   ],
+   "answer": 3,
+   "explanation": "By definition, independence means knowing B occurred does not change the probability of A, so P(A|B) = P(A)."
+  },
+  {
+   "topic": "Dimensionality Reduction",
+   "difficulty": "easy",
+   "question": "Unlike PCA, Linear Discriminant Analysis (LDA) is a supervised technique because it:",
+   "options": [
+    "Uses class labels to find a projection that maximizes separation between classes",
+    "Removes features with low variance",
+    "Requires no training data at all",
+    "Only works on binary classification problems"
+   ],
+   "answer": 0,
+   "explanation": "LDA explicitly uses class labels to find directions that maximize between-class separation relative to within-class scatter, unlike the unsupervised PCA."
+  },
+  {
+   "topic": "Feature Engineering",
+   "difficulty": "easy",
+   "question": "What is 'binning' (or discretization) of a continuous feature such as age?",
+   "options": [
+    "Removing the feature entirely from the dataset",
+    "Converting continuous values into a small number of discrete categories or ranges",
+    "Scaling the feature to have zero mean and unit variance",
+    "Replacing missing values with the feature's mean"
+   ],
+   "answer": 1,
+   "explanation": "Binning groups continuous values into a fixed number of discrete ranges or categories, such as turning exact ages into age groups."
+  },
+  {
+   "topic": "Data Preprocessing",
+   "difficulty": "easy",
+   "question": "A dataset has a feature where 40% of values are missing and the feature is only weakly related to the target. What is usually the most reasonable first approach?",
+   "options": [
+    "Always impute with the mean regardless of missingness level",
+    "Duplicate the feature to reduce missingness",
+    "Consider dropping the feature, since high missingness combined with weak relevance offers little benefit",
+    "Replace all missing values with zero and ignore the issue"
+   ],
+   "answer": 2,
+   "explanation": "When a feature is both heavily missing and weakly related to the target, the cost of keeping and imputing it often outweighs its benefit, so dropping it is a reasonable first step."
+  },
+  {
+   "topic": "Model Selection",
+   "difficulty": "easy",
+   "question": "Which statement about the Akaike Information Criterion (AIC) is correct?",
+   "options": [
+    "A higher AIC always indicates a better model",
+    "AIC can only be used for classification models",
+    "AIC ignores model complexity entirely",
+    "A lower AIC indicates a better trade-off between goodness of fit and model complexity"
+   ],
+   "answer": 3,
+   "explanation": "AIC penalizes model complexity while rewarding goodness of fit, and a lower AIC value indicates a better overall trade-off between the two."
+  },
+  {
+   "topic": "Correlation",
+   "difficulty": "easy",
+   "question": "A scatter plot shows two variables with a Pearson correlation coefficient close to 0. What can be concluded?",
+   "options": [
+    "There is little or no LINEAR relationship between the variables, though a strong non-linear relationship may still exist",
+    "The variables are definitely statistically independent",
+    "One variable causes changes in the other",
+    "The variables must both be normally distributed"
+   ],
+   "answer": 0,
+   "explanation": "Pearson correlation only measures linear association; a value near 0 rules out a strong linear relationship but not a non-linear one."
+  },
+  {
+   "topic": "Class Imbalance",
+   "difficulty": "easy",
+   "question": "Which of these is a common way to handle class imbalance at the algorithm level, without resampling the data?",
+   "options": [
+    "Removing the minority class entirely",
+    "Using class weights in the loss function to penalize minority-class errors more heavily",
+    "Converting the problem to regression",
+    "Increasing the learning rate"
+   ],
+   "answer": 1,
+   "explanation": "Class weighting adjusts the loss function so that errors on the minority class contribute more to the total loss, without changing the dataset itself."
+  },
+  {
+   "topic": "Data Leakage",
+   "difficulty": "easy",
+   "question": "Why is it important to fit a feature-scaling transformer (such as a StandardScaler) only on the training set and then apply it to the test set, rather than fitting it on the combined data?",
+   "options": [
+    "Fitting on combined data always produces a scaler with mean 0 and variance 1",
+    "It makes the computation faster",
+    "Fitting on combined data lets test-set statistics influence the transformation, leaking information from the test set",
+    "Scalers can only be fit on data without missing values"
+   ],
+   "answer": 2,
+   "explanation": "Fitting the scaler on combined data would let test-set mean and variance influence the transformation, which is a subtle form of data leakage into the training process."
+  },
+  {
+   "topic": "Learning Curves",
+   "difficulty": "easy",
+   "question": "On a learning curve plot, if both the training error and validation error are high and nearly equal even with more training data, what does this typically indicate?",
+   "options": [
+    "The model is overfitting",
+    "The model needs more training data to fix the problem",
+    "The validation set is too small",
+    "The model has high bias (underfitting) and needs more capacity or better features"
+   ],
+   "answer": 3,
+   "explanation": "High, closely matched training and validation error that does not improve with more data is the classic signature of high bias (underfitting)."
+  },
+  {
+   "topic": "Hyperparameter Tuning",
+   "difficulty": "easy",
+   "question": "What is the main risk of tuning hyperparameters using the test set instead of a separate validation set?",
+   "options": [
+    "The reported performance becomes an overly optimistic estimate because the test set no longer represents unseen data",
+    "The model will always underfit",
+    "Hyperparameter tuning becomes impossible without a test set",
+    "The training set size effectively increases"
+   ],
+   "answer": 0,
+   "explanation": "Once the test set is used to choose hyperparameters, it is no longer a fair, unseen benchmark, so the reported performance becomes overly optimistic."
+  },
+  {
+   "topic": "Regularization",
+   "difficulty": "easy",
+   "question": "What effect does increasing the regularization strength typically have on a model's bias and variance?",
+   "options": [
+    "Decreases bias, decreases variance",
+    "Increases bias, decreases variance",
+    "Decreases bias, increases variance",
+    "Has no effect on either bias or variance"
+   ],
+   "answer": 1,
+   "explanation": "Stronger regularization constrains the model more, which tends to increase bias (simpler fit) while reducing variance (less sensitivity to the training data)."
+  },
+  {
+   "topic": "Feature Scaling",
+   "difficulty": "easy",
+   "question": "Which of the following algorithms is generally NOT sensitive to the scale of input features?",
+   "options": [
+    "k-nearest neighbours",
+    "Support vector machines with RBF kernel",
+    "A decision tree, since it splits on thresholds for one feature at a time",
+    "k-means clustering"
+   ],
+   "answer": 2,
+   "explanation": "Decision trees choose split thresholds on one feature at a time, so monotonic rescaling of a feature does not change which splits are chosen."
+  },
+  {
+   "topic": "Bias-Variance",
+   "difficulty": "easy",
+   "question": "A model's total expected error is often decomposed into bias squared, variance and irreducible noise. Which component cannot be reduced no matter how good the model or how much data is used?",
+   "options": [
+    "Bias",
+    "Variance",
+    "The sum of bias and variance",
+    "Irreducible noise"
+   ],
+   "answer": 3,
+   "explanation": "Irreducible noise comes from inherent randomness or unmeasured factors in the data-generating process and cannot be eliminated by any model."
+  },
+  {
+   "topic": "Multicollinearity",
+   "difficulty": "easy",
+   "question": "Which symptom is commonly associated with severe multicollinearity in a linear regression model?",
+   "options": [
+    "Coefficient estimates become unstable and can change drastically with small changes in the data",
+    "The model's predictions become perfectly accurate",
+    "The intercept term becomes undefined",
+    "The model can no longer be trained using gradient descent"
+   ],
+   "answer": 0,
+   "explanation": "Severe multicollinearity makes it hard to separate the individual effects of correlated predictors, leading to unstable, high-variance coefficient estimates."
+  },
+  {
+   "topic": "Cross-Validation",
+   "difficulty": "medium",
+   "question": "A dataset has 1200 samples. Using 10-fold cross-validation, how many samples are in each validation fold (assuming equal folds)?",
+   "options": [
+    "100",
+    "120",
+    "150",
+    "12"
+   ],
+   "answer": 1,
+   "explanation": "1200 samples divided into 10 equal folds gives 1200/10 = 120 samples per fold."
+  },
+  {
+   "topic": "Regularization",
+   "difficulty": "medium",
+   "question": "In Lasso (L1-regularized) regression, if the regularization penalty for a particular feature exceeds the magnitude of its unregularized coefficient, what value does Lasso typically assign to that coefficient?",
+   "options": [
+    "A value larger than the unregularized coefficient",
+    "A small negative value",
+    "Exactly zero",
+    "The same value as the unregularized coefficient"
+   ],
+   "answer": 2,
+   "explanation": "The L1 penalty's soft-thresholding effect drives a coefficient to exactly zero once the penalty strength exceeds the coefficient's unregularized magnitude."
+  },
+  {
+   "topic": "Correlation",
+   "difficulty": "medium",
+   "question": "Two variables X and Y have variance 16 and 25 respectively, and their correlation coefficient is 0.6. What is their covariance?",
+   "options": [
+    "20",
+    "0.6",
+    "6",
+    "12"
+   ],
+   "answer": 3,
+   "explanation": "Covariance = r * sqrt(varX * varY) = 0.6 * sqrt(16*25) = 0.6 * 20 = 12."
+  },
+  {
+   "topic": "Feature Scaling",
+   "difficulty": "medium",
+   "question": "A feature has training minimum 5 and maximum 45. What is the min-max scaled value of x = 15?",
+   "options": [
+    "0.25",
+    "0.33",
+    "0.10",
+    "0.15"
+   ],
+   "answer": 0,
+   "explanation": "Min-max scaling gives (15-5)/(45-5) = 10/40 = 0.25."
+  },
+  {
+   "topic": "Data Preprocessing",
+   "difficulty": "medium",
+   "question": "A dataset has Q1 = 50 and Q3 = 90 for a feature. Using the rule that values below Q1 - 1.5*IQR are outliers, what is the lower outlier threshold?",
+   "options": [
+    "10",
+    "-10",
+    "30",
+    "-30"
+   ],
+   "answer": 1,
+   "explanation": "IQR = 90-50 = 40, so 1.5*IQR = 60, and the lower threshold is 50 - 60 = -10."
+  },
+  {
+   "topic": "Model Selection",
+   "difficulty": "medium",
+   "question": "Model A has BIC = 200 and Model B has BIC = 185, both fit on the same dataset. Based on BIC alone, which model is preferred and why?",
+   "options": [
+    "Model A, because higher BIC means better fit",
+    "Neither, BIC cannot compare different models",
+    "Model B, because a lower BIC indicates a better balance of fit and simplicity",
+    "Model A, because it necessarily has fewer parameters"
+   ],
+   "answer": 2,
+   "explanation": "BIC penalizes complexity along with poor fit, and a lower value indicates a better overall trade-off, so Model B is preferred."
+  },
+  {
+   "topic": "Class Imbalance",
+   "difficulty": "medium",
+   "question": "A dataset has 950 negative and 50 positive samples. If random undersampling reduces the negative class to match the positive class exactly, how many samples remain in the balanced training set?",
+   "options": [
+    "950",
+    "500",
+    "50",
+    "100"
+   ],
+   "answer": 3,
+   "explanation": "Matching the negative class to 50 gives 50 negative plus 50 positive samples, for a total of 100."
+  },
+  {
+   "topic": "Data Leakage",
+   "difficulty": "medium",
+   "question": "A time-ordered dataset is shuffled randomly before being split into train and test sets for a stock-price forecasting model. What problem does this create?",
+   "options": [
+    "Future information can leak into the training set, since rows that would occur after the test period may end up in training",
+    "The model becomes unable to use any numeric features",
+    "It guarantees the model will underfit",
+    "It has no real effect as long as the split ratio is correct"
+   ],
+   "answer": 0,
+   "explanation": "Random shuffling of time-ordered data can place future rows into training and past rows into the test set, leaking information that would not be available at prediction time."
+  },
+  {
+   "topic": "Learning Curves",
+   "difficulty": "medium",
+   "question": "On a learning curve, the training error is very low (near 0) while the validation error stays high even as more training data is added. What does this suggest, and what is a reasonable fix?",
+   "options": [
+    "High bias; adding more features is unhelpful, so only collecting more data will help",
+    "High variance (overfitting); adding more training data or regularization is likely to help",
+    "The model is underfitting and needs a more complex model",
+    "The learning curve indicates a bug in the evaluation code, not a bias/variance issue"
+   ],
+   "answer": 1,
+   "explanation": "A large, persistent gap between low training error and high validation error is the classic sign of high variance (overfitting), which more data or regularization can help address."
+  },
+  {
+   "topic": "Hyperparameter Tuning",
+   "difficulty": "medium",
+   "question": "A random search for hyperparameters samples 40 random configurations instead of exhaustively testing a grid of 10,000 combinations. What is the main advantage of this approach when only a few hyperparameters strongly affect performance?",
+   "options": [
+    "It guarantees finding the single best configuration",
+    "It removes the need for a validation set",
+    "It can find good configurations much faster than grid search by not wasting trials on unimportant hyperparameter combinations",
+    "It only works when all hyperparameters are categorical"
+   ],
+   "answer": 2,
+   "explanation": "Random search tends to explore the important hyperparameters more effectively per trial than grid search, since it does not waste evaluations on fine-grained combinations of unimportant hyperparameters."
+  },
+  {
+   "topic": "Regularization",
+   "difficulty": "medium",
+   "question": "A linear model is trained with Ridge regression using lambda = 0. What does the model reduce to?",
+   "options": [
+    "A constant model that always predicts the mean",
+    "Lasso regression",
+    "A model with all coefficients equal to zero",
+    "Ordinary (unregularized) linear regression"
+   ],
+   "answer": 3,
+   "explanation": "With lambda = 0, the Ridge penalty term vanishes entirely, so the model reduces to ordinary least squares linear regression."
+  },
+  {
+   "topic": "Feature Scaling",
+   "difficulty": "medium",
+   "question": "A model uses gradient descent on two features: 'rooms' (range 1-10) and 'price in rupees' (range 1,000,000-50,000,000). Without scaling, what is the most likely consequence?",
+   "options": [
+    "Gradient descent converges slowly and takes an inefficient zig-zag path because the cost surface is highly elongated",
+    "The model will fail to compile",
+    "Both features will automatically be assigned equal importance",
+    "The decision tree threshold for 'price' becomes invalid"
+   ],
+   "answer": 0,
+   "explanation": "Vastly different feature scales create an elongated, poorly conditioned cost surface, causing gradient descent to oscillate and converge slowly."
+  },
+  {
+   "topic": "Bias-Variance",
+   "difficulty": "medium",
+   "question": "A polynomial regression model's degree is increased from 1 to 15 on a small dataset. What is the most likely effect on training error and test error respectively?",
+   "options": [
+    "Both decrease steadily",
+    "Training error keeps decreasing, but test error eventually increases after an initial decrease",
+    "Both increase steadily",
+    "Training error increases while test error decreases"
+   ],
+   "answer": 1,
+   "explanation": "As model complexity grows, training error keeps falling, but test error typically falls then rises again once the model starts overfitting the small dataset."
+  },
+  {
+   "topic": "Multicollinearity",
+   "difficulty": "medium",
+   "question": "Two predictors in a regression model have a correlation of 0.95 with each other. Which of these is the most likely practical consequence?",
+   "options": [
+    "The R-squared of the overall model will necessarily decrease",
+    "The model can no longer make predictions",
+    "The individual coefficient estimates become unstable and hard to interpret, even though overall predictions may remain reasonable",
+    "Multicollinearity always improves generalization to new data"
+   ],
+   "answer": 2,
+   "explanation": "High correlation between predictors makes it difficult to separate their individual effects, destabilizing coefficient estimates even though overall model predictions can still be reasonable."
+  },
+  {
+   "topic": "Dimensionality Reduction",
+   "difficulty": "medium",
+   "question": "A dataset has 3 classes and 10 features. What is the maximum number of linear discriminant components that standard LDA can produce?",
+   "options": [
+    "10",
+    "3",
+    "9",
+    "2"
+   ],
+   "answer": 3,
+   "explanation": "LDA can produce at most min(number of features, number of classes - 1) components, which here is min(10, 2) = 2."
+  },
+  {
+   "topic": "Decision Trees",
+   "difficulty": "medium",
+   "question": "A node has 4 samples, all belonging to the same class. What is its entropy?",
+   "options": [
+    "0 bits, because there is no uncertainty when all samples belong to one class",
+    "1 bit",
+    "4 bits",
+    "Undefined, since entropy requires at least two classes"
+   ],
+   "answer": 0,
+   "explanation": "A pure node (all one class) has zero uncertainty, so its entropy is exactly 0 bits."
+  },
+  {
+   "topic": "Probability for ML",
+   "difficulty": "medium",
+   "question": "A rare disease affects 1% of a population. A test is 90% sensitive (detects 90% of true cases) and 90% specific (correctly clears 90% of healthy people). Using Bayes' theorem, out of 1000 people, roughly what percentage of those who test positive actually have the disease?",
+   "options": [
+    "About 50%",
+    "About 8%",
+    "About 90%",
+    "About 99%"
+   ],
+   "answer": 1,
+   "explanation": "Out of 1000 people, 10 are diseased (9 true positives) and 990 are healthy (about 99 false positives), so among 108 total positives, only about 9/108 ≈ 8% actually have the disease."
+  },
+  {
+   "topic": "Ensembles",
+   "difficulty": "hard",
+   "question": "Bagging combines m = 9 independent models, each with variance V and the same bias. Assuming the models' errors are uncorrelated, using Var(average) = V/m, what is the variance of the bagged ensemble's prediction relative to V?",
+   "options": [
+    "V",
+    "V/3",
+    "V/9",
+    "9V"
+   ],
+   "answer": 2,
+   "explanation": "With 9 independent models of variance V each, averaging gives ensemble variance V/9 under the uncorrelated-error assumption."
+  },
+  {
+   "topic": "Cross-Validation",
+   "difficulty": "hard",
+   "question": "A nested cross-validation uses 5 outer folds and, within each outer fold, a 4-fold inner cross-validation to pick the best of 3 hyperparameter candidates (requiring one model per inner fold per candidate), followed by one final model trained with the chosen hyperparameter. How many models are trained in total?",
+   "options": [
+    "20",
+    "60",
+    "12",
+    "65"
+   ],
+   "answer": 3,
+   "explanation": "Each outer fold trains 4*3=12 inner models for tuning plus 1 final model, totaling 13 per outer fold, times 5 outer folds equals 65."
+  },
+  {
+   "topic": "Regularization",
+   "difficulty": "hard",
+   "question": "A Ridge regression model's coefficients are driven toward (but never exactly to) zero, while a Lasso model on the same data sets several coefficients to exactly zero. If both models use a very large regularization strength, which best describes their behaviour in the extreme?",
+   "options": [
+    "Ridge coefficients all shrink very close to zero but typically remain nonzero, while Lasso coefficients can become exactly zero, effectively performing feature selection",
+    "Both models behave identically once the regularization strength is large enough",
+    "Ridge performs feature selection while Lasso does not",
+    "Neither model's coefficients are affected by regularization strength beyond a small threshold"
+   ],
+   "answer": 0,
+   "explanation": "Ridge's L2 penalty shrinks coefficients smoothly toward zero without typically reaching it exactly, while Lasso's L1 penalty can zero out coefficients entirely, acting as automatic feature selection."
+  },
+  {
+   "topic": "Multicollinearity",
+   "difficulty": "hard",
+   "question": "A regression dataset has two predictors that are perfectly collinear (one is exactly twice the other). What happens when ordinary least squares is used?",
+   "options": [
+    "OLS still finds a unique, stable solution for both coefficients",
+    "The design matrix becomes singular (non-invertible), so OLS cannot find a unique solution for the individual coefficients",
+    "OLS automatically removes one of the two predictors",
+    "The R-squared of the fitted model becomes undefined"
+   ],
+   "answer": 1,
+   "explanation": "Perfect collinearity makes the design matrix singular, so the normal equations have no unique solution for the individual coefficients, even though the combined fit may still be well-defined."
+  },
+  {
+   "topic": "Class Imbalance",
+   "difficulty": "hard",
+   "question": "A highly imbalanced dataset (98% negative, 2% positive) is evaluated using accuracy, and a naive always-negative model scores 98%. A second model achieves 95% accuracy but correctly identifies 60% of positive cases. Which statement is most justified?",
+   "options": [
+    "The naive model is better since it has higher accuracy",
+    "Accuracy proves the second model is clearly worse overall",
+    "Accuracy is misleading here; the second model may be more useful despite lower accuracy because it actually detects positive cases",
+    "Both models are equally useless since accuracy is above 90%"
+   ],
+   "answer": 2,
+   "explanation": "On an imbalanced dataset, accuracy alone hides whether a model can detect the minority class; the second model's ability to catch 60% of positives can make it far more useful despite lower accuracy."
+  },
+  {
+   "topic": "Random Forests",
+   "difficulty": "hard",
+   "question": "A single decision tree has high variance. A random forest averages 100 such trees built on bootstrap samples with random feature subsets at each split. Compared to a single tree, which statement about the random forest's bias and variance is most accurate?",
+   "options": [
+    "Both bias and variance decrease substantially",
+    "Bias decreases substantially while variance stays the same",
+    "Both bias and variance increase",
+    "Variance decreases substantially due to averaging, while bias stays similar to or slightly higher than a single deep tree"
+   ],
+   "answer": 3,
+   "explanation": "Averaging many decorrelated trees mainly reduces variance; the forest's bias is typically similar to or slightly higher than that of a single deep tree, not lower."
+  },
+  {
+   "topic": "Dimensionality Reduction",
+   "difficulty": "hard",
+   "question": "A dataset originally has 50 features. After PCA, the first 5 principal components explain 95% of the variance. A team decides to keep only these 5 components for a downstream classifier. Which risk is most directly associated with this choice?",
+   "options": [
+    "Some discriminative information for the classification task may lie in directions of lower variance that PCA discards, since PCA is unsupervised and does not consider class labels",
+    "PCA components can no longer be used as inputs to any classifier",
+    "The dataset will now have more features than before",
+    "The components will necessarily be correlated with each other"
+   ],
+   "answer": 0,
+   "explanation": "Because PCA selects directions of maximum variance without regard to class labels, class-discriminative information can sometimes live in lower-variance directions that get discarded."
+  },
+  {
+   "topic": "Feature Engineering",
+   "difficulty": "hard",
+   "question": "A dataset has a 'date of purchase' column. Which engineered feature is most likely to help a model detect weekly shopping patterns (such as higher spending on weekends)?",
+   "options": [
+    "The raw timestamp converted to a Unix integer",
+    "The day of the week extracted from the date",
+    "The total number of rows in the dataset",
+    "A one-hot encoding of the exact date value"
+   ],
+   "answer": 1,
+   "explanation": "Extracting the day of the week directly exposes the weekly cyclical pattern to the model, unlike a raw timestamp or a per-date encoding that treats every date as unrelated."
+  },
+  {
+   "topic": "Model Monitoring",
+   "difficulty": "hard",
+   "question": "A model's offline test accuracy is 92%, but after deployment its live accuracy on new incoming data steadily drops to 78% over three months, even though the model was not changed. Which explanation is most plausible, and what is a reasonable response?",
+   "options": [
+    "The deployment environment has a software bug; retrain on the same old data",
+    "The original test accuracy was measured incorrectly; recompute it",
+    "The underlying data distribution has likely shifted (concept drift); the model should be monitored and periodically retrained on recent data",
+    "Live accuracy is always lower than offline accuracy and requires no action"
+   ],
+   "answer": 2,
+   "explanation": "A steady decline in live performance with an unchanged model strongly suggests the input or target distribution has shifted over time, which periodic retraining on recent data can address."
+  },
+  {
+   "topic": "Hyperparameter Tuning",
+   "difficulty": "hard",
+   "question": "A team selects the model with the single highest accuracy among 100 random hyperparameter configurations, each evaluated using only a single train/validation split (no cross-validation). What is the main risk of this procedure?",
+   "options": [
+    "The procedure is guaranteed to underfit the validation set",
+    "The validation set becomes part of the training set automatically",
+    "The model's complexity will be artificially minimized",
+    "With 100 configurations evaluated on one split, the best score is likely partly due to noise in that split, giving an optimistic and unreliable estimate of true performance"
+   ],
+   "answer": 3,
+   "explanation": "Searching over many configurations on a single validation split increases the chance that the top score reflects noise in that particular split rather than genuinely superior performance."
+  },
+  {
+   "topic": "Naive Bayes",
+   "difficulty": "hard",
+   "question": "A Gaussian Naive Bayes model assumes features are conditionally independent given the class. A dataset has two features that are, in fact, almost perfectly correlated within each class. What is the most likely consequence for the model?",
+   "options": [
+    "The model effectively double-counts the shared information between the two correlated features, which can bias its probability estimates and class predictions",
+    "The model's training time becomes impossible to compute",
+    "The model automatically removes one of the correlated features before training",
+    "Conditional independence violations have no effect on Naive Bayes in practice"
+   ],
+   "answer": 0,
+   "explanation": "Violating the conditional independence assumption means the shared signal from correlated features is counted twice in the product of likelihoods, which can distort the posterior probabilities."
+  },
+  {
+   "topic": "Clustering",
+   "difficulty": "hard",
+   "question": "k-means is run with k=3 on a dataset that actually contains 2 natural clusters of very different densities and sizes, plus scattered noise points. Which outcome is most likely?",
+   "options": [
+    "k-means will automatically detect that k=3 is wrong and output 2 clusters",
+    "k-means will likely split one true cluster into two or force noise points into the clusters, since it must assign every point to exactly k clusters regardless of actual structure",
+    "k-means will treat all noise points as a separate automatic fourth cluster",
+    "k-means results will be identical to using k=2"
+   ],
+   "answer": 1,
+   "explanation": "k-means always partitions all points into exactly k clusters, so with the wrong k it must either split a true cluster or absorb noise points into existing clusters."
+  },
+  {
+   "topic": "Evaluation Metrics",
+   "difficulty": "hard",
+   "question": "A highly imbalanced dataset has 1000 negatives and 20 positives. A model's ROC-AUC is 0.95, but its average precision (area under the precision-recall curve) is only 0.40. What does this gap most likely indicate?",
+   "options": [
+    "The ROC-AUC calculation must contain an error",
+    "The model performs equally well on both classes in absolute terms",
+    "ROC-AUC can look high even when precision is poor at useful recall levels, because it is less sensitive to class imbalance than precision-recall metrics",
+    "Average precision and ROC-AUC always move together, so this situation is impossible"
+   ],
+   "answer": 2,
+   "explanation": "Because ROC-AUC uses the true negative rate, which stays high even with many false positives on a large negative class, it can look deceptively high while precision-recall, which directly reflects how many flagged cases are truly positive, reveals weaker performance."
+  },
+  {
+   "topic": "Gradient Descent",
+   "difficulty": "hard",
+   "question": "Standard gradient descent oscillates back and forth across a narrow, steep ravine in the cost surface, slowing convergence. Which technique is specifically designed to dampen such oscillations by incorporating a fraction of the previous update direction?",
+   "options": [
+    "Increasing the learning rate further",
+    "L2 regularization",
+    "Mini-batching with a smaller batch size",
+    "Momentum, which adds a fraction of the previous update to the current one to smooth the trajectory"
+   ],
+   "answer": 3,
+   "explanation": "Momentum accumulates a moving average of past gradients, which smooths out oscillations across steep, narrow valleys and speeds convergence."
+  },
+  {
+   "topic": "Ensembles",
+   "difficulty": "hard",
+   "question": "In a stacking ensemble, base models are trained on the full training set, and a meta-model is then trained directly on the base models' predictions on that SAME training set. What problem does this create, and how is it usually avoided?",
+   "options": [
+    "The meta-model sees overly optimistic (overfit) base-model predictions; this is avoided by generating base predictions via out-of-fold (cross-validated) predictions instead",
+    "There is no problem, since the meta-model only reduces bias",
+    "This setup always causes the base models to underfit the training data",
+    "This setup is mathematically identical to simple averaging of base models"
+   ],
+   "answer": 0,
+   "explanation": "Base models' predictions on their own training data are overly optimistic, so stacking typically uses out-of-fold predictions so the meta-model learns from realistic, held-out predictions."
+  },
+  {
+   "topic": "Decision Trees",
+   "difficulty": "hard",
+   "question": "Cost-complexity pruning for a decision tree adds a penalty alpha times the number of leaf nodes to the training error, then selects the subtree minimizing this penalized measure. As alpha increases from 0 to a very large value, what happens to the selected tree?",
+   "options": [
+    "The tree always keeps the exact same size regardless of alpha",
+    "The selected tree becomes progressively smaller, shrinking toward a single root node for very large alpha",
+    "The tree grows progressively deeper as alpha increases",
+    "Alpha only affects which feature is chosen at the root, not the tree size"
+   ],
+   "answer": 1,
+   "explanation": "As alpha grows, the penalty for having more leaves dominates, so the optimal pruned subtree becomes progressively smaller, eventually collapsing to the root for very large alpha."
+  }
+ ]
+}

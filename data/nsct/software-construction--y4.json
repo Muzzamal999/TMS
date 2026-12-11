@@ -1,0 +1,655 @@
+{
+ "section": "software-construction",
+ "questions": [
+  {
+   "topic": "Code smells",
+   "difficulty": "medium",
+   "question": "A Payment class stores amount as a plain double, and a bug appears when 0.1 + 0.2 is compared to 0.3 and found unequal due to floating-point rounding, causing refunds to be rejected. Which refactoring most directly addresses the root cause, and how?",
+   "options": [
+    "Feature Envy: move the amount field into the Customer class",
+    "Long Parameter List: add more parameters to the Payment constructor",
+    "Primitive Obsession: replace the raw double with a dedicated Money value object that stores the amount as an integer number of the smallest currency unit (e.g. paisa) and defines its own comparison and arithmetic",
+    "Shotgun Surgery: delete the Payment class entirely"
+   ],
+   "answer": 2,
+   "explanation": "Using raw floating-point primitives for money is a classic Primitive Obsession smell; a Money type built on integer minor units avoids binary floating-point rounding errors and centralizes currency-aware comparison and arithmetic."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "hard",
+   "question": "A class OrderService must be edited whenever a new tax rule is added, whenever a new shipping carrier is introduced, and whenever the email template changes, because all three concerns live inside its methods. Which smell is this, and how does it differ from Shotgun Surgery?",
+   "options": [
+    "Divergent Change and Shotgun Surgery describe exactly the same situation with different names",
+    "Feature Envy: OrderService should move all its methods into the Order class",
+    "Primitive Obsession: tax, shipping and email should be represented as plain integers",
+    "Divergent Change: one class changes for many unrelated reasons, unlike Shotgun Surgery where one change forces edits across many classes; the fix is to split OrderService so each reason to change lives in its own class"
+   ],
+   "answer": 3,
+   "explanation": "Divergent Change is many different changes causing edits to one class; Shotgun Surgery is one conceptual change forcing edits across many classes. Both are addressed by better separating responsibilities, but the direction of the problem is opposite."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "medium",
+   "question": "Class ReportFacade has ten public methods, and nine of them simply call the identically named method on an internal ReportEngine field with no extra logic, such as public void export(){ engine.export(); }. Which smell is this, and what is a reasonable fix?",
+   "options": [
+    "Middle Man: the class adds delegation with little added value; consider removing the unnecessary wrapper methods so callers use ReportEngine directly, keeping only methods that add real behaviour",
+    "Feature Envy: ReportFacade should be merged into another unrelated class",
+    "Large Class: ReportFacade should be split into ten separate classes, one per method",
+    "Switch Statements: replace every delegating method with a switch on report type"
+   ],
+   "answer": 0,
+   "explanation": "A Middle Man class forwards almost every call without adding value; once delegation stops earning its keep, Remove Middle Man lets callers talk to the real object directly."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "easy",
+   "question": "A class AuditTimestamp has one private field and only a getter, with no other behaviour, and is used in exactly one place where a plain field would do. Which code smell best describes this class?",
+   "options": [
+    "God Class: a class that does too much",
+    "Lazy Class: a class that does too little to justify its own existence and maintenance cost",
+    "Feature Envy: a method more interested in another class's data",
+    "Shotgun Surgery: one change needing edits across many classes"
+   ],
+   "answer": 1,
+   "explanation": "A Lazy Class adds overhead, an extra file, a name to track, tests to write, without providing enough distinct behaviour to be worth keeping separate; it is often removed via Inline Class."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "easy",
+   "question": "A private method computeLegacyDiscount() exists in a class but is never called from anywhere in the codebase, confirmed by searching all usages. What is this called, and what should usually be done?",
+   "options": [
+    "Speculative Generality: it should be kept and made more generic",
+    "Duplicated Code: it should be copied into every class that might need it",
+    "Dead Code: code that is never executed; it should normally be deleted, relying on version control history to recover it later if ever needed",
+    "Temporary Field: it should be converted into a local variable"
+   ],
+   "answer": 2,
+   "explanation": "Unused code adds reading and maintenance cost with no benefit; since version control preserves history, deleting dead code is safe and keeps the codebase smaller and clearer."
+  },
+  {
+   "topic": "Refactoring",
+   "difficulty": "easy",
+   "question": "A method named doIt(Customer c) actually validates a customer's KYC documents. A new teammate cannot tell what it does without reading its body. Which refactoring most directly fixes this?",
+   "options": [
+    "Extract Class: move the method into a brand-new unrelated class",
+    "Inline Method: delete the method and copy its body everywhere it is called",
+    "Replace Constructor with Factory Method: convert it into a static factory",
+    "Rename Method: change doIt to a clear, intention-revealing name such as validateKycDocuments"
+   ],
+   "answer": 3,
+   "explanation": "Rename Method directly addresses unclear naming by giving the method a name that states its purpose, without changing any behaviour."
+  },
+  {
+   "topic": "Refactoring",
+   "difficulty": "medium",
+   "question": "A field discountRate lives in class Customer, but it is read and updated almost exclusively by methods in class LoyaltyProgram, with Customer itself barely using it. Which refactoring is most appropriate?",
+   "options": [
+    "Move Field: relocate discountRate from Customer into LoyaltyProgram, where it is actually used, and have Customer reference LoyaltyProgram if it still needs the value",
+    "Move Method: relocate every method of Customer into LoyaltyProgram",
+    "Extract Superclass: create a shared superclass for Customer and LoyaltyProgram",
+    "Encapsulate Field: make discountRate public instead of private"
+   ],
+   "answer": 0,
+   "explanation": "When a field is used mostly by another class, moving it there improves cohesion, mirroring how Move Method relocates a misplaced method to where its data actually lives."
+  },
+  {
+   "topic": "Refactoring",
+   "difficulty": "hard",
+   "question": "A legacy method int withdraw(double amount) returns 0 for success, -1 for insufficient funds, and -2 for an invalid amount, and every caller must remember to check the integer result before proceeding, with several callers forgetting to. Applying 'Replace Error Code with Exception' here means:",
+   "options": [
+    "Changing the return type from int to String so the error message is readable",
+    "Changing withdraw to perform the operation and throw a specific exception, such as InsufficientFundsException or InvalidAmountException, on failure, instead of returning an integer code that callers can silently ignore",
+    "Adding a fourth error code, -3, to cover more cases",
+    "Removing all error handling so withdraw always appears to succeed"
+   ],
+   "answer": 1,
+   "explanation": "Integer error codes are easy to ignore; exceptions propagate automatically until handled, making it much harder for a caller to silently continue after a failure such as insufficient funds."
+  },
+  {
+   "topic": "Refactoring",
+   "difficulty": "hard",
+   "question": "A method assumes its input list is never empty, relying on this throughout its body, but nothing documents or checks this assumption, and a caller eventually passes an empty list, causing a confusing IndexOutOfBoundsException deep inside unrelated logic. Applying 'Introduce Assertion' here means:",
+   "options": [
+    "Wrapping the entire method body in a try/catch that silently ignores all exceptions",
+    "Deleting the assumption by allowing the method to handle empty lists silently with no documented change in behaviour",
+    "Adding an explicit assertion near the top of the method, such as assert !list.isEmpty() : \"list must not be empty\";, to document the assumption and fail clearly and immediately at the real source of the problem rather than confusingly later",
+    "Rewriting the method to always return null instead of processing the list"
+   ],
+   "answer": 2,
+   "explanation": "Introduce Assertion makes an implicit assumption explicit and checkable, turning a confusing downstream failure into a clear, immediate signal at the point the assumption is actually violated."
+  },
+  {
+   "topic": "Refactoring",
+   "difficulty": "hard",
+   "question": "A base class Shape directly uses its own field this.color in several methods, written as plain field access rather than through a getter. A subclass ColorfulShape wants to override how color is computed, for example by cycling through a palette, without duplicating every method that reads color. Applying 'Self Encapsulate Field' in Shape means:",
+   "options": [
+    "Making the color field public so ColorfulShape can edit it directly from outside",
+    "Deleting the color field entirely and hardcoding a single color",
+    "Converting color into a static field shared by all shapes and subclasses",
+    "Replacing direct uses of this.color inside Shape's own methods with calls to a getColor() method, so subclasses can override getColor() to change the computed value without needing to override every method that used the field directly"
+   ],
+   "answer": 3,
+   "explanation": "Self Encapsulate Field routes even a class's own internal access to its field through accessor methods, creating a seam that subclasses can override, which plain field access does not allow."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "hard",
+   "question": "A small rules engine must evaluate simple boolean expressions built from AND, OR and NOT nodes, where each node type knows how to evaluate itself given a context, and new expression types may be added later. Which pattern does an interpreter built this way, with classes like AndExpression, OrExpression and NotExpression each implementing an evaluate(context) method, best match?",
+   "options": [
+    "Interpreter pattern: it represents each grammar rule as a class with its own evaluation method, letting a tree of such objects be evaluated recursively",
+    "Builder pattern: it is used to assemble the expression string character by character",
+    "Singleton pattern: it ensures only one expression can ever be evaluated",
+    "Proxy pattern: it controls access to a single shared expression object"
+   ],
+   "answer": 0,
+   "explanation": "Interpreter represents each rule of a simple language as its own class with an evaluation method, letting a composed tree of expressions be evaluated by recursively calling evaluate on each node."
+  },
+  {
+   "topic": "SOLID principles",
+   "difficulty": "medium",
+   "question": "An OrderProcessor class writes log lines by calling System.out.println directly at over a dozen call sites. The team wants to switch to a file-based or remote logging system later without editing OrderProcessor again. Which principle should guide the fix, and how?",
+   "options": [
+    "Liskov Substitution Principle: make System.out a subclass of OrderProcessor",
+    "Dependency Inversion Principle: have OrderProcessor depend on a small Logger abstraction (interface) injected from outside, rather than directly calling a concrete low-level mechanism like System.out.println",
+    "Interface Segregation Principle: split println into ten smaller methods",
+    "Single Responsibility Principle: OrderProcessor should implement the Logger interface itself and also log for other classes"
+   ],
+   "answer": 1,
+   "explanation": "Depending on a Logger abstraction instead of a concrete global call lets the logging implementation be swapped or tested without touching every class that logs, which is exactly what DIP recommends."
+  },
+  {
+   "topic": "SOLID principles",
+   "difficulty": "medium",
+   "question": "An interface MultiFunctionDevice declares print(), scan() and fax(). A SimplePrinter class that can only print must still implement scan() and fax(), throwing UnsupportedOperationException from both. Which principle is violated, and what is the recommended fix?",
+   "options": [
+    "Open/Closed Principle; add a boolean canScan field to MultiFunctionDevice",
+    "Liskov Substitution Principle; make SimplePrinter a superclass of MultiFunctionDevice",
+    "Interface Segregation Principle; split MultiFunctionDevice into smaller interfaces such as Printable, Scannable and Faxable, so SimplePrinter only implements Printable",
+    "Dependency Inversion Principle; make MultiFunctionDevice depend on SimplePrinter directly"
+   ],
+   "answer": 2,
+   "explanation": "ISP says no client should be forced to depend on methods it does not use; splitting a fat interface into focused ones lets each implementer support only what it actually offers."
+  },
+  {
+   "topic": "Clean code",
+   "difficulty": "medium",
+   "question": "Code in a university portal reads: String deptName = student.getEnrollment().getProgram().getDepartment().getName();, coupling the caller to the exact structure of four chained objects. Which principle does this chain violate, and what is a typical fix?",
+   "options": [
+    "Open/Closed Principle; prevent Department from ever being subclassed",
+    "DRY; store the department name in five different places for convenience",
+    "Liskov Substitution Principle; make Enrollment extend Program",
+    "Law of Demeter ('talk only to your immediate friends'); add a method such as student.getDepartmentName() that hides the internal navigation, so callers depend on one simple method instead of the whole chain"
+   ],
+   "answer": 3,
+   "explanation": "Long chains of getter calls tightly couple a caller to the internal structure of several collaborating objects; hiding the navigation behind one method (Hide Delegate) narrows that coupling."
+  },
+  {
+   "topic": "Clean code",
+   "difficulty": "medium",
+   "question": "Code reads: if (account.getBalance() < amount) { throw new InsufficientFundsException(); } account.setBalance(account.getBalance() - amount);, pulling data out of Account to decide and update it externally. Applying 'Tell, Don't Ask' here means:",
+   "options": [
+    "Moving the balance check and update inside Account itself, for example as account.withdraw(amount), which internally validates and updates its own balance, so external code tells Account what to do instead of asking for its data and deciding on its behalf",
+    "Making every field of Account public so external code can access them faster",
+    "Deleting the InsufficientFundsException and always allowing the withdrawal",
+    "Renaming getBalance to fetchBalance with no other change"
+   ],
+   "answer": 0,
+   "explanation": "Tell, Don't Ask favors sending a command to the object that owns the data, letting it enforce its own invariants, instead of extracting internal data and deciding externally, which risks logic being duplicated or inconsistent."
+  },
+  {
+   "topic": "Design patterns in code",
+   "difficulty": "hard",
+   "question": "A Duck base class is subclassed into FlyingDuck, SwimmingDuck and ToyDuck (which can neither fly nor swim nor quack like a real duck), and adding a RobotDuck that flies but does not quack forces awkward overriding and empty method bodies across the hierarchy. What does the 'favor composition over inheritance' guideline suggest instead, and why?",
+   "options": [
+    "Add a new subclass for every possible combination of behaviours, no matter how many are needed",
+    "Give Duck behaviour objects, such as a FlyBehavior and a QuackBehavior, that are composed into each duck instance and can be mixed and matched freely, instead of trying to express every combination through a single inheritance tree",
+    "Remove the Duck class entirely and duplicate all code everywhere",
+    "Make every behaviour a static method so no object composition is needed at all"
+   ],
+   "answer": 1,
+   "explanation": "Inheritance hierarchies struggle to express independent, mix-and-matchable behaviours without combinatorial explosion or awkward overrides; composing behaviour objects lets each duck combine capabilities freely at run time."
+  },
+  {
+   "topic": "Clean code",
+   "difficulty": "easy",
+   "question": "What does the YAGNI (You Aren't Gonna Need It) principle recommend during software construction?",
+   "options": [
+    "Always build the most general and configurable solution possible from the start",
+    "Write all possible unit tests before writing any production code",
+    "Avoid building functionality, flexibility or abstraction for requirements that are not actually needed yet, even if they seem likely to be needed someday",
+    "Reuse every existing class in the codebase regardless of fit"
+   ],
+   "answer": 2,
+   "explanation": "YAGNI warns against speculative generality: building for imagined future needs usually adds complexity and maintenance cost without a corresponding present benefit."
+  },
+  {
+   "topic": "Clean code",
+   "difficulty": "easy",
+   "question": "A developer solves a simple problem, filtering a list by one condition, using a complicated generic rule engine with pluggable strategies and reflection, when a single filter() call with a lambda would do. Which principle is being ignored?",
+   "options": [
+    "DRY: the filter logic must be duplicated in at least three places",
+    "Open/Closed Principle: the rule engine should never be allowed to change",
+    "Liskov Substitution Principle: the filter must be implemented as a subclass of List",
+    "KISS (Keep It Simple): prefer the simplest solution that correctly solves the actual problem, rather than unnecessary complexity"
+   ],
+   "answer": 3,
+   "explanation": "KISS favors the simplest adequate design; introducing unnecessary machinery like a generic rule engine for a one-line filtering need adds complexity without real benefit."
+  },
+  {
+   "topic": "Build tools",
+   "difficulty": "easy",
+   "question": "Compared to Maven's XML-based pom.xml, what is a key characteristic of Gradle build scripts?",
+   "options": [
+    "Gradle build scripts are typically written in Groovy or Kotlin DSL, allowing more flexible, programmatic build logic than Maven's declarative XML",
+    "Gradle cannot manage dependencies at all, only Maven can",
+    "Gradle requires every project to also have a pom.xml file",
+    "Gradle only works with C and C++ projects, never Java"
+   ],
+   "answer": 0,
+   "explanation": "Gradle uses a Groovy or Kotlin-based DSL that supports scripting and flexible custom logic, while Maven's pom.xml is a more rigid, declarative XML format."
+  },
+  {
+   "topic": "Build tools",
+   "difficulty": "hard",
+   "question": "A build system computes a cache key for a compile task by hashing its declared inputs, such as source file contents and compiler flags, and reuses a previous task's output whenever a new run's key matches a cached key. If a source file's content is edited but then reverted back to the exact original bytes before the next build, what does a correctly implemented hash-based build cache do?",
+   "options": [
+    "It always recompiles, because any edit permanently invalidates the cache entry regardless of final content",
+    "It reuses the previously cached output, since the hash of the reverted file's content is identical to the hash computed before the edit, even though the file was briefly changed in between",
+    "It corrupts the cache and requires a full clean rebuild",
+    "It ignores file content entirely and only checks the file's modification timestamp"
+   ],
+   "answer": 1,
+   "explanation": "Content-hash-based caching keys off the actual bytes of the inputs, not edit history or timestamps, so reverting a file to its original content restores the original hash and allows a cache hit."
+  },
+  {
+   "topic": "Build tools",
+   "difficulty": "easy",
+   "question": "What is a 'fat jar' (or 'uber jar') in Java build tooling?",
+   "options": [
+    "A jar file that has been compressed twice for extra space savings",
+    "A jar file containing only test classes, never production code",
+    "A single JAR file that bundles the application's own compiled classes together with all of its dependencies, so it can be run or deployed without separately managing a classpath of external jars",
+    "A jar file that automatically updates itself over the network at runtime"
+   ],
+   "answer": 2,
+   "explanation": "Fat/uber jars package an application with its dependencies into one self-contained artifact, simplifying deployment compared to shipping many separate dependency jars and a classpath file."
+  },
+  {
+   "topic": "Build tools",
+   "difficulty": "hard",
+   "question": "A multi-module build reports a 'dependency convergence' failure because module A transitively pulls in library X version 1.2 while module B transitively pulls in library X version 1.5, and the enforcer plugin is configured to fail on any such mismatch. What is the direct purpose of this kind of check?",
+   "options": [
+    "To automatically delete one of the two modules from the project",
+    "To increase the build's compiled binary size intentionally",
+    "To disable all transitive dependency resolution going forward",
+    "To catch and force a decision about conflicting transitive dependency versions during the build itself, before an unpredictable or silently chosen version causes subtle runtime bugs"
+   ],
+   "answer": 3,
+   "explanation": "Dependency convergence checks surface version conflicts explicitly so the team can pin a single agreed version, rather than relying on whichever resolution order the build tool happens to pick."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "hard",
+   "question": "A repository adds another repository as a git submodule at path libs/shared, pointing at a specific recorded commit of that other repository. A teammate clones the parent repository normally, without any extra flags, and then looks inside libs/shared. What do they find?",
+   "options": [
+    "An empty directory, because a plain clone does not automatically fetch submodule content; they must also run git submodule update --init (or clone with --recurse-submodules) to populate it",
+    "The submodule's latest commit from its default branch, fetched automatically",
+    "A symbolic link to the other repository's remote URL, with no local files",
+    "A compile error, because git refuses to clone a repository containing submodules"
+   ],
+   "answer": 0,
+   "explanation": "Submodules only record a reference (a specific commit) in the parent repository; a plain clone does not recursively fetch that linked repository's content, which is a common source of 'why is this folder empty' confusion."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "easy",
+   "question": "What is a key trade-off commonly cited in favor of a monorepo (all projects in one repository) compared to many separate polyrepos?",
+   "options": [
+    "Monorepos make it impossible to use more than one programming language",
+    "Cross-project changes, such as updating a shared library and all of its consumers, can be made and reviewed together in one atomic commit, at the cost of needing tooling that scales to a much larger single repository",
+    "Monorepos always build faster than polyrepos with no extra tooling needed",
+    "Monorepos remove the need for any version control system at all"
+   ],
+   "answer": 1,
+   "explanation": "A monorepo simplifies coordinated cross-project changes and dependency visibility, but requires build and tooling investment to handle its larger scale well; polyrepos isolate projects but make cross-cutting changes harder to coordinate."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "easy",
+   "question": "What is the purpose of a CODEOWNERS file in a GitHub or GitLab repository?",
+   "options": [
+    "It lists every contributor's email address for a mailing list",
+    "It defines which files are ignored by git, similar to .gitignore",
+    "It maps specific files or directories to the people or teams who must be automatically requested as reviewers when a pull request changes them",
+    "It stores the encryption keys used to sign commits"
+   ],
+   "answer": 2,
+   "explanation": "CODEOWNERS automatically routes review requests to the right people based on which paths a pull request touches, helping enforce accountable ownership of parts of a codebase."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "easy",
+   "question": "A developer is in the middle of a large, uncommitted change on branch feature-x and urgently needs to check out branch main in a separate folder to run a quick test, without stashing or committing the in-progress work. Which git feature supports this directly?",
+   "options": [
+    "git clone --bare, which creates a repository with no working directory at all",
+    "git stash branch, which always deletes the stash permanently",
+    "git fetch --all, which only updates remote-tracking references",
+    "git worktree add, which creates an additional working directory linked to the same repository, checked out to a different branch, alongside the existing one"
+   ],
+   "answer": 3,
+   "explanation": "git worktree lets multiple branches be checked out simultaneously in separate directories backed by one repository, avoiding the need to stash or commit unfinished work just to switch branches temporarily."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "easy",
+   "question": "What is the main purpose of signing git commits with a GPG key?",
+   "options": [
+    "To let others cryptographically verify that a commit genuinely came from the claimed author and was not tampered with or forged by someone else",
+    "To automatically encrypt the entire repository's contents",
+    "To compress commits so the repository takes less disk space",
+    "To prevent a commit from ever being reverted"
+   ],
+   "answer": 0,
+   "explanation": "GPG-signed commits carry a cryptographic signature that tools like GitHub can verify against the author's public key, giving confidence the commit was not forged."
+  },
+  {
+   "topic": "CI/CD",
+   "difficulty": "easy",
+   "question": "What does it mean for a CI/CD pipeline to be defined as 'pipeline as code', for example in a Jenkinsfile committed to the repository?",
+   "options": [
+    "The pipeline can only run if written in the same programming language as the application",
+    "The pipeline's stages and steps are defined in a version-controlled file alongside the application code, so pipeline changes are reviewed, versioned and branched just like any other code change",
+    "The pipeline configuration is stored exclusively in the CI server's database with no file involved",
+    "Pipeline as code means tests are no longer required before merging"
+   ],
+   "answer": 1,
+   "explanation": "Defining pipelines as code brings the same version control, review and branching benefits to build/deploy configuration that already apply to application source code."
+  },
+  {
+   "topic": "CI/CD",
+   "difficulty": "medium",
+   "question": "Immediately after deploying a new version to production, an automated job hits a handful of critical endpoints, such as login and checkout, to confirm they return successful responses before declaring the deployment healthy. What is this practice called, and what is its main purpose?",
+   "options": [
+    "Mutation testing: deliberately introducing bugs into the new release to measure test quality",
+    "Load testing: simulating thousands of concurrent users to measure throughput",
+    "Smoke testing: a small, fast set of checks that the most critical functionality is working at all right after a deploy, to catch a badly broken release quickly before relying on slower, more thorough testing",
+    "Unit testing: verifying individual functions in isolation before the code is even built"
+   ],
+   "answer": 2,
+   "explanation": "Smoke tests are a quick sanity check run right after deployment to catch catastrophic failures immediately, distinct from the deeper, slower testing done earlier in the pipeline."
+  },
+  {
+   "topic": "CI/CD",
+   "difficulty": "hard",
+   "question": "A team deploys a new application version to multiple servers one at a time (a rolling deployment), so old and new code run simultaneously against the same database for several minutes. The new version needs a database column renamed. What migration approach avoids breaking the old code still running during the rollout?",
+   "options": [
+    "Rename the column directly in one migration run immediately before deploying the new code",
+    "Drop the old column immediately and let the old code fail until the rollout finishes",
+    "Rename the column only in a local developer database, never in production",
+    "Perform the rename in backward-compatible stages: add the new column, write to both old and new columns, backfill data, switch reads to the new column, and only drop the old column in a later release once no code depends on it"
+   ],
+   "answer": 3,
+   "explanation": "A single-step rename breaks whichever version, old or new, expects the other column name during a rolling deployment; expanding the change into compatible stages lets both versions coexist safely until the migration is fully complete."
+  },
+  {
+   "topic": "CI/CD",
+   "difficulty": "medium",
+   "question": "A pipeline builds one versioned artifact after the test stage, then promotes that exact same artifact through staging and, after approval, to production, rather than rebuilding the application separately for each environment. What problem does this practice specifically avoid?",
+   "options": [
+    "It avoids 'build drift', where rebuilding separately for each environment could pick up different dependency versions or compiler output, causing production to run code that was never actually the one tested in staging",
+    "It avoids the need for any automated tests in the pipeline",
+    "It avoids ever needing more than one environment",
+    "It avoids the need for version control entirely"
+   ],
+   "answer": 0,
+   "explanation": "Promoting one immutable, already-tested artifact guarantees that what passed staging is exactly what reaches production, whereas rebuilding per environment risks subtle differences slipping in between builds."
+  },
+  {
+   "topic": "Error handling",
+   "difficulty": "hard",
+   "question": "What happens when this Java method runs?\nvoid run() {\n  try {\n    throw new RuntimeException(\"A\");\n  } finally {\n    System.out.println(\"cleanup\");\n  }\n}",
+   "options": [
+    "The exception is silently discarded and nothing is printed",
+    "\"cleanup\" is printed, and then the RuntimeException(\"A\") propagates out of run() to its caller, since finally runs before the exception continues propagating but does not swallow it by itself",
+    "Only the exception propagates; \"cleanup\" is never printed",
+    "A compile error occurs because finally cannot follow a try that throws"
+   ],
+   "answer": 1,
+   "explanation": "A finally block always executes before an exception continues propagating; here finally does not itself throw or return, so the original exception still escapes the method after cleanup runs."
+  },
+  {
+   "topic": "Error handling",
+   "difficulty": "hard",
+   "question": "This Java method opens a file but an exception thrown by processLine() would skip the close call entirely:\nvoid read(String path) throws IOException {\n  FileInputStream in = new FileInputStream(path);\n  processLine(in);\n  in.close();\n}\nWhat is the most robust fix, and why?",
+   "options": [
+    "Move the close() call to the very first line of the method, before opening the file",
+    "Remove the close() call entirely, since Java's garbage collector reliably closes file handles immediately",
+    "Use try-with-resources: try (FileInputStream in = new FileInputStream(path)) { processLine(in); }, so the stream's close() is guaranteed to run even if processLine throws, unlike the current code where an exception skips the final close() call",
+    "Wrap only the close() call itself in a try/catch that logs and ignores any exception"
+   ],
+   "answer": 2,
+   "explanation": "Without try-with-resources or an explicit finally block, an exception between opening and closing a resource skips the close call, leaking the file handle; try-with-resources guarantees the resource closes regardless of how the block exits."
+  },
+  {
+   "topic": "Error handling",
+   "difficulty": "medium",
+   "question": "A REST API wants every error response to include a stable machine-readable error code, such as \"ORDER_NOT_FOUND\", alongside a human-readable message, so client applications can branch on the code without parsing the message text. What is a reasonable way to support this in a custom exception hierarchy?",
+   "options": [
+    "Have client applications parse the English error message text with regular expressions to detect the error type",
+    "Return error codes only in server logs, never in the API response body",
+    "Use a single generic Exception everywhere and let clients guess the cause from the HTTP status code alone",
+    "Give a common base class, such as ApiException, a final errorCode field set through its constructor, and have each specific subclass, such as OrderNotFoundException, pass its own fixed code to the superclass constructor"
+   ],
+   "answer": 3,
+   "explanation": "Attaching a stable, explicit error code field to a shared exception base class gives clients a reliable, language-independent way to branch on error type without fragile text parsing."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "hard",
+   "question": "Service A calls Service B's REST API. Service A's tests mock Service B's responses based on guesses about its format. Six months later, Service B changes its response format, and Service A's production calls start failing, even though Service A's mocked tests still pass. What testing practice would have caught this gap earlier?",
+   "options": [
+    "Contract testing: a shared, verifiable contract (or consumer-driven contract) between A and B that is checked against B's real implementation, so a real-format change in B is detected automatically instead of only being assumed in A's mocks",
+    "Writing even more unit tests for Service A that mock Service B the same way as before",
+    "Deleting all of Service A's tests, since mocking clearly does not help",
+    "Increasing Service A's code coverage percentage target to 100%"
+   ],
+   "answer": 0,
+   "explanation": "Plain mocks encode assumptions about a dependency's behaviour that can silently drift from reality; contract tests verify those assumptions against the real provider, catching breaking changes before production."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "easy",
+   "question": "What does a snapshot test typically do?",
+   "options": [
+    "It takes a screenshot of the developer's screen during manual testing",
+    "It captures the output of a piece of code, such as rendered UI markup or a generated document, and saves it as a reference; later runs compare new output against the saved snapshot and fail if it differs unexpectedly",
+    "It permanently deletes old versions of a file from git history",
+    "It measures how much memory a program uses at a single instant"
+   ],
+   "answer": 1,
+   "explanation": "Snapshot tests record expected output once and flag any future difference, which is reviewed to confirm whether the change was intentional or a regression."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "easy",
+   "question": "Which test method name best follows the common should/when-style naming convention for communicating test intent?",
+   "options": [
+    "test1",
+    "checkStuff",
+    "shouldThrowInsufficientFundsException_whenBalanceIsLessThanWithdrawAmount",
+    "doTest_final_v2"
+   ],
+   "answer": 2,
+   "explanation": "Descriptive should/when-style names communicate the scenario and expected outcome directly from the test's name, making failures easier to understand without opening the test body."
+  },
+  {
+   "topic": "Performance tuning",
+   "difficulty": "hard",
+   "question": "A dynamic array (such as Java's ArrayList) doubles its internal capacity whenever it is full and an element is appended. Appending n elements one at a time to an initially empty array sometimes triggers an O(current size) copy during resize, yet the standard result is that the total cost of n appends is still O(n) overall. What is this result called, and why does it hold?",
+   "options": [
+    "It is called worst-case analysis, and it holds because every single append is always exactly O(1) with no exceptions",
+    "It is called Amdahl's law, and it holds because only part of the array is ever used",
+    "It is called the halting problem, and it holds because resizing cannot be predicted in advance",
+    "Amortized analysis shows the append is O(1) amortized: because capacity doubles rather than growing by a fixed amount, the total cost of all the resize copies across n appends sums to O(n), so the average cost per append stays constant even though individual appends can occasionally be more expensive"
+   ],
+   "answer": 3,
+   "explanation": "Doubling capacity means resize costs form a geometric series that sums to O(n) total across n appends, so even though some individual appends cost more, the amortized (averaged) cost per append is O(1)."
+  },
+  {
+   "topic": "Performance tuning",
+   "difficulty": "hard",
+   "question": "A recursive function sums a list by calling itself once per element with no loop, and Python (which does not perform tail-call optimization) raises a RecursionError when it is called on a list of 50,000 elements, even though the logic is correct. What is the most direct fix for processing such large lists safely in Python?",
+   "options": [
+    "Rewrite the function using an explicit loop (iteration) instead of recursion, since each recursive call consumes stack frame space and Python does not optimize away tail calls, so deep recursion on large inputs exhausts the call stack",
+    "Add a print statement at the start of the function to make it run faster",
+    "Increase the integer values being summed so fewer calls are needed",
+    "Switch the parameter type from a list to a tuple, which removes the stack limit entirely"
+   ],
+   "answer": 0,
+   "explanation": "Each recursive call adds a stack frame; without tail-call optimization, sufficiently deep recursion exhausts the stack, so converting genuinely deep recursive logic to an explicit loop avoids the limit entirely."
+  },
+  {
+   "topic": "Performance tuning",
+   "difficulty": "medium",
+   "question": "A naive recursive implementation of a function has exponential time complexity because it recomputes the same subproblems repeatedly. Adding a cache so each distinct subproblem is computed only once, reusing the stored result on repeat calls, is called:",
+   "options": [
+    "Garbage collection: it automatically frees memory that is no longer reachable",
+    "Memoization: it trades additional memory for storing previously computed results in exchange for avoiding redundant recomputation, typically reducing time complexity from exponential to polynomial for problems with overlapping subproblems",
+    "Lazy initialization: it defers creating an object until it is first accessed",
+    "Short-circuit evaluation: it skips evaluating the second operand of a boolean expression when possible"
+   ],
+   "answer": 1,
+   "explanation": "Memoization caches the results of expensive function calls keyed by their inputs, so overlapping subproblems in recursive algorithms are computed once instead of exponentially many times."
+  },
+  {
+   "topic": "Performance tuning",
+   "difficulty": "easy",
+   "question": "In Python, building a list of squares for 0 to n-1 with squares = [x*x for x in range(n)] versus an equivalent explicit for loop that calls squares.append(x*x) each time, what is generally true about a list comprehension's performance?",
+   "options": [
+    "A list comprehension always has worse, quadratic time complexity compared to the equivalent loop",
+    "A list comprehension can only be used with numbers, never with strings or objects",
+    "A list comprehension is usually at least as fast, and often slightly faster, than the equivalent explicit loop with repeated append calls, due to internal optimizations in how comprehensions are executed",
+    "A list comprehension and an explicit loop cannot produce the same list contents under any circumstances"
+   ],
+   "answer": 2,
+   "explanation": "Both approaches are O(n) overall, but list comprehensions are typically implemented with less per-iteration overhead than a Python-level loop with repeated attribute lookups for append, making them often somewhat faster in practice."
+  },
+  {
+   "topic": "Concurrency",
+   "difficulty": "hard",
+   "question": "A server handles thousands of concurrent network requests, most of which spend nearly all their time waiting on slow downstream calls rather than using the CPU. Comparing a model using one OS thread per request against a single-threaded event loop using async/await, what is a key reason the async model often handles far more concurrent connections with less memory?",
+   "options": [
+    "OS threads cannot wait on network I/O at all, so this comparison is not meaningful",
+    "Async/await always runs tasks truly in parallel on multiple CPU cores while threads cannot",
+    "Single-threaded event loops are always slower than one-thread-per-request for every possible workload",
+    "Each OS thread reserves its own stack and carries kernel-level context-switching overhead, so thousands of threads consume significant memory and CPU just existing, whereas async/await multiplexes many waiting tasks onto one thread using lightweight, cheaply suspended coroutines or callbacks"
+   ],
+   "answer": 3,
+   "explanation": "Thread-per-request models pay a fixed memory and scheduling cost per concurrent connection regardless of how much CPU it actually uses; cooperative async models avoid that per-connection thread overhead, which particularly pays off for mostly-waiting, IO-bound workloads."
+  },
+  {
+   "topic": "Concurrency",
+   "difficulty": "hard",
+   "question": "Two threads each need both lockA and lockB, but acquire them in opposite orders, risking the classic deadlock. Instead of reordering the locks, a developer changes both threads to use lock.tryLock(500, TimeUnit.MILLISECONDS) for the second lock, releasing the first lock and retrying if it cannot be acquired in time. How does this avoid a permanent deadlock?",
+   "options": [
+    "By using a timed attempt instead of blocking forever, a thread that cannot get the second lock within the timeout backs off and releases what it already holds, breaking the circular wait that causes deadlock, rather than both threads waiting on each other indefinitely",
+    "It avoids deadlock because tryLock always acquires both locks instantly regardless of contention",
+    "It avoids deadlock because timed locks are automatically acquired in alphabetical order internally",
+    "It does not actually avoid deadlock; it only makes the deadlock happen more slowly"
+   ],
+   "answer": 0,
+   "explanation": "Deadlock requires threads to wait on each other forever; a timeout-based lock attempt that gives up and releases its held lock on failure breaks that indefinite circular wait, letting at least one thread make progress and retry."
+  },
+  {
+   "topic": "Concurrency",
+   "difficulty": "easy",
+   "question": "A Money class has only private final fields set in its constructor, and every operation such as add(Money other) returns a brand new Money instance instead of modifying the existing one. Multiple threads share and read the same Money instances concurrently with no locks. Is this safe?",
+   "options": [
+    "No, because any object accessed by more than one thread always needs an explicit lock, regardless of mutability",
+    "Yes, because the object is immutable, no thread can ever observe it in a partially updated or corrupted state, so no synchronization is needed for concurrent reads",
+    "No, because final fields are reassignable at runtime by any thread",
+    "Yes, but only if the number of threads is exactly two"
+   ],
+   "answer": 1,
+   "explanation": "Immutable objects cannot be mutated after construction, so concurrent threads can only ever read a complete, consistent instance, which removes the need for synchronization on reads."
+  },
+  {
+   "topic": "Logging",
+   "difficulty": "easy",
+   "question": "What is the main purpose of configuring log rotation and retention, for example keeping daily log files compressed for 30 days and then deleting them?",
+   "options": [
+    "To make every log line print twice for redundancy",
+    "To encrypt log files automatically after 30 days",
+    "To prevent log files from growing indefinitely and filling up disk space, while still keeping a bounded, useful history for recent debugging and audits",
+    "To guarantee the application never writes another log line after 30 days of uptime"
+   ],
+   "answer": 2,
+   "explanation": "Rotation and retention policies cap disk usage from ever-growing log files while still preserving a reasonable recent window of logs for troubleshooting."
+  },
+  {
+   "topic": "Logging",
+   "difficulty": "medium",
+   "question": "A tight loop processing a million records calls logger.debug(\"processing record: \" + buildExpensiveDebugString(record)); on every iteration, where buildExpensiveDebugString does significant work, even though DEBUG-level logging is disabled in production. What is the main performance problem, and the usual fix?",
+   "options": [
+    "There is no problem, since disabled log levels never execute any of the surrounding code",
+    "The fix is to increase the logging level to ERROR so messages print faster",
+    "The fix is to remove the loop entirely, since logging inside a loop is always forbidden",
+    "The expensive string concatenation and buildExpensiveDebugString() call still run on every iteration even when the DEBUG message is discarded; guard the call with a level check, such as if (logger.isDebugEnabled()) { ... }, or use a logging API that defers message construction until it is actually needed"
+   ],
+   "answer": 3,
+   "explanation": "Most logging frameworks still evaluate a log statement's arguments eagerly before checking whether the level is enabled, so expensive argument construction wastes time unless guarded explicitly or deferred via lazy evaluation."
+  },
+  {
+   "topic": "Documentation",
+   "difficulty": "medium",
+   "question": "Comparing putting an API's version in the URL path, such as /v2/orders, against putting it in a request header, such as Accept: application/vnd.myapi.v2+json, what is a practical advantage commonly cited for the URL path approach?",
+   "options": [
+    "It is immediately visible and easy to test, cache, and route on, since the version is part of the resource path itself that developers, browsers, caches and gateways can all see and act on directly",
+    "URL path versioning is the only approach that works over HTTPS",
+    "Header-based versioning is impossible to implement in any web framework",
+    "Only URL path versioning can ever support more than two simultaneous versions"
+   ],
+   "answer": 0,
+   "explanation": "Version information embedded directly in the URL is simple to see, bookmark, cache and route by, which is why many public APIs favor it despite header-based versioning being considered by some to be more 'correct' REST."
+  },
+  {
+   "topic": "Documentation",
+   "difficulty": "medium",
+   "question": "A project adopts the Conventional Commits format for every commit message and uses a tool that scans commit history to automatically generate a CHANGELOG.md and decide the next semantic version number. What does the tool rely on to make these decisions correctly?",
+   "options": [
+    "The tool reads only the pull request title and ignores every commit message entirely",
+    "Commit messages consistently using recognized prefixes, such as feat:, fix: and the convention for marking breaking changes (e.g. a ! or a BREAKING CHANGE footer), so the tool can categorize each commit and infer whether the release needs a major, minor or patch bump",
+    "The tool randomly selects a new version number regardless of the commits included",
+    "The tool requires every commit to be exactly one line long with no other formatting rules"
+   ],
+   "answer": 1,
+   "explanation": "Automated changelog and versioning tools parse the structured prefixes and breaking-change markers that Conventional Commits defines; consistent commit formatting is what makes this categorization possible."
+  },
+  {
+   "topic": "Code reviews",
+   "difficulty": "medium",
+   "question": "A pull request unavoidably touches 1,800 lines because it introduces a new module. What review strategy helps a reviewer give it a meaningful review rather than a quick rubber-stamp approval?",
+   "options": [
+    "Approve immediately without reading, since large diffs are too time-consuming to review properly",
+    "Ask the author to delete comments and documentation so there is less to read",
+    "Ask the author to split the review into logical commits or request a walkthrough, and review the change in focused passes, such as public API/interfaces first, then core logic, then tests, rather than scrolling through the whole diff once top to bottom",
+    "Review only the file names changed, without opening any of the diffs"
+   ],
+   "answer": 2,
+   "explanation": "Review quality drops sharply on very large diffs; breaking the review into logical, focused passes or commits, or asking for a guided walkthrough, helps maintain real scrutiny when a large diff cannot be avoided."
+  },
+  {
+   "topic": "Static analysis",
+   "difficulty": "medium",
+   "question": "A static analysis tool flags a line as a potential null pointer dereference, but a developer has manually verified the value cannot be null at that point due to validation earlier in the method that the tool cannot see. What is the recommended way to handle this specific false positive?",
+   "options": [
+    "Disable the entire static analysis tool for the whole project so it stops reporting anything",
+    "Delete the validation logic so the tool no longer sees any related code path",
+    "Ignore every future warning from the tool, since this one case was a false positive",
+    "Suppress only that specific warning with a narrowly scoped, documented suppression comment or annotation explaining why it is safe, rather than disabling the rule globally or ignoring all of the tool's warnings project-wide"
+   ],
+   "answer": 3,
+   "explanation": "Narrow, documented suppressions handle genuine false positives without losing the tool's ability to catch real issues elsewhere; disabling rules globally or ignoring all warnings throws away real signal along with the false positive."
+  }
+ ]
+}

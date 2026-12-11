@@ -1,0 +1,655 @@
+{
+ "section": "software-construction",
+ "questions": [
+  {
+   "topic": "Anti-patterns",
+   "difficulty": "easy",
+   "question": "A team becomes expert in one particular framework and then forces that same framework onto every new problem, even projects for which it is a poor fit, simply because it is familiar. What anti-pattern is this?",
+   "options": [
+    "Boat Anchor: keeping an unused dependency around for sentimental reasons",
+    "Golden Hammer: over-relying on a familiar tool or technology and applying it everywhere, regardless of whether it actually fits the problem",
+    "Lava Flow: leaving dead code in a system because no one understands it anymore",
+    "Spaghetti Code: code with a tangled, undisciplined control flow"
+   ],
+   "answer": 1,
+   "explanation": "Golden Hammer describes defaulting to a familiar solution out of comfort rather than suitability, which can produce a poor fit for problems the tool was never designed to solve."
+  },
+  {
+   "topic": "Anti-patterns",
+   "difficulty": "easy",
+   "question": "A developer copies a complex design pattern implementation from a tutorial into their project without understanding why it is structured that way, simply because 'that's how the example did it'. What is this practice called?",
+   "options": [
+    "Pair Programming: two developers writing the same code together",
+    "Code Review: a teammate checking the code before merging",
+    "Cargo Cult Programming: imitating a pattern or practice's surface form without understanding the underlying reasons, which often fails to deliver the same benefits and may add needless complexity",
+    "Refactoring: restructuring code without changing its behaviour"
+   ],
+   "answer": 2,
+   "explanation": "Cargo Cult Programming copies the visible form of a solution while missing its purpose, so the imitation often fails to provide the intended benefit in a different context."
+  },
+  {
+   "topic": "Anti-patterns",
+   "difficulty": "medium",
+   "question": "A system has no discernible internal structure: modules call each other in every direction, there are no clear layers or boundaries, and almost any change risks breaking something seemingly unrelated. What anti-pattern describes this system, and what commonly causes it?",
+   "options": [
+    "Singleton: too many classes implemented as Singletons",
+    "Template Method: inconsistent step overrides across subclasses",
+    "Flyweight: excessive sharing of object state across modules",
+    "Big Ball of Mud: a system that grew haphazardly, usually under schedule pressure with little architectural oversight, until there is no clear separation of concerns left to guide safe changes"
+   ],
+   "answer": 3,
+   "explanation": "A Big Ball of Mud typically results from continuous incremental changes without architectural discipline, producing a tangled system where structure has effectively broken down."
+  },
+  {
+   "topic": "Anti-patterns",
+   "difficulty": "hard",
+   "question": "In an e-commerce system, Order, Customer and Product classes contain only private fields with public getters and setters and no other behaviour; all business logic, such as calculating totals, applying discounts and validating stock, lives in separate *Service classes that pull data out of these objects. What anti-pattern does this illustrate, and what is the usual criticism?",
+   "options": [
+    "Anemic Domain Model: domain objects hold data but no behaviour, so classes that should encapsulate business rules become pure data holders, pushing logic into service classes and giving up the benefits of object-oriented encapsulation, such as keeping invariants close to the data they protect",
+    "God Class: the Order class has too many unrelated responsibilities concentrated in one place",
+    "Feature Envy: the Service classes are jealous of each other's methods",
+    "Singleton: Order, Customer and Product should each have only one instance"
+   ],
+   "answer": 0,
+   "explanation": "An anemic domain model separates data from the behaviour that should operate on it, which is sometimes necessary but is often criticized for abandoning encapsulation, scattering related logic across service classes instead of keeping it with the data it protects."
+  },
+  {
+   "topic": "Anti-patterns",
+   "difficulty": "easy",
+   "question": "A project still includes a large third-party library in its dependencies and build output, even though the code that used it was removed over a year ago and nothing references it anymore. What is this unused, dragged-along dependency an example of?",
+   "options": [
+    "Singleton: a class designed to have only one instance",
+    "Boat Anchor: a piece of a system, such as a dependency or module, that serves no current purpose but is kept around anyway, adding size and risk for no benefit",
+    "Flyweight: a shared object used to save memory",
+    "Decorator: an object that adds behaviour to another object at run time"
+   ],
+   "answer": 1,
+   "explanation": "A Boat Anchor is dead weight retained in a system, like an unused dependency, that adds maintenance burden, build size or security exposure without providing any current value."
+  },
+  {
+   "topic": "Anti-patterns",
+   "difficulty": "hard",
+   "question": "To understand what happens when process() is called on an object, a developer must jump from the object's concrete class, up to its parent class, back down to an overridden method in a different subclass, and up again several times, following the call through many lightly-populated inheritance levels. What is this debugging difficulty called, and what design issue usually causes it?",
+   "options": [
+    "The Dining Philosophers problem: a classic deadlock scenario involving shared resources",
+    "The N+1 query problem: redundant database queries triggered in a loop",
+    "The Yo-yo Problem: understanding behaviour requires repeatedly jumping up and down a deep or overly fragmented inheritance hierarchy; it is usually caused by excessive, fine-grained inheritance layers where responsibility for one behaviour is spread thinly across many levels",
+    "Amdahl's law: a limit on parallel speedup caused by a sequential portion of a program"
+   ],
+   "answer": 2,
+   "explanation": "The Yo-yo Problem names the disorienting back-and-forth navigation needed to trace behaviour through a deep or poorly organized inheritance chain, which is one practical cost of overusing inheritance for code reuse."
+  },
+  {
+   "topic": "Anti-patterns",
+   "difficulty": "medium",
+   "question": "A codebase contains a large, oddly structured module that nobody currently on the team wrote or fully understands, but everyone is afraid to delete or change because it might be load-bearing in some non-obvious way. What is this phenomenon usually called?",
+   "options": [
+    "Feature Envy: a method that is more interested in another class's data than its own",
+    "Shotgun Surgery: a single logical change that requires edits across many classes",
+    "Template Method: an algorithm's skeleton defined in a base class",
+    "Lava Flow: obsolete or poorly understood code that has 'solidified' in place and is kept untouched out of fear, long after the original context or author that could explain it is gone"
+   ],
+   "answer": 3,
+   "explanation": "Lava Flow describes leftover code from earlier, often abandoned, design directions that nobody is confident enough to remove, so it stays in the system indefinitely, adding to its complexity."
+  },
+  {
+   "topic": "Anti-patterns",
+   "difficulty": "hard",
+   "question": "Instead of injecting dependencies through constructors, a codebase has classes call a global ServiceLocator.get(SomeInterface.class) from deep inside their methods whenever they need a collaborator. Unit tests for these classes become difficult to isolate, since the global registry must be fully configured even for simple tests. What is the core problem with this approach?",
+   "options": [
+    "It hides a class's real dependencies behind a global registry instead of declaring them explicitly in the constructor or method signature, making dependencies implicit, harder to test in isolation, and easier to leave unconfigured or mismatched at runtime",
+    "It is strictly faster at runtime than any form of dependency injection, which is its only drawback",
+    "It causes a compile-time error whenever more than one service is registered",
+    "It is impossible to implement in any object-oriented language"
+   ],
+   "answer": 0,
+   "explanation": "A Service Locator accessed globally hides a class's true dependencies, unlike constructor injection where they are explicit in the signature; this implicit coupling to global, mutable state makes testing in isolation and reasoning about dependencies much harder."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "hard",
+   "question": "Instead of writing a test for sort() with a few specific example lists, a developer writes a test that generates hundreds of random lists and checks a general property: for every generated list, the result of sort(list) is always sorted in non-decreasing order and contains exactly the same elements as the input. What kind of testing is this?",
+   "options": [
+    "Mutation testing: deliberately introducing small bugs into the code to check whether tests catch them",
+    "Property-based testing: instead of fixed example inputs, a tool generates many (often random or edge-case) inputs and checks that a general property holds for all of them, which can uncover edge cases that a few hand-picked examples would miss",
+    "Load testing: measuring how the system behaves under heavy simulated traffic",
+    "Smoke testing: a small set of checks confirming critical functionality works right after a deployment"
+   ],
+   "answer": 1,
+   "explanation": "Property-based testing checks that a stated property holds across many generated inputs rather than a handful of fixed examples, often surfacing edge cases, such as empty lists or duplicate values, that example-based tests might never think to include."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "medium",
+   "question": "A function classifies an applicant's age, an integer, as 'minor' for ages below 18 and 'adult' for 18 and above. Using equivalence partitioning, which two representative test inputs best cover the input space with the fewest test cases?",
+   "options": [
+    "All 150 possible ages from 0 to 150, tested individually",
+    "Only the single value 18, since it is the only interesting input",
+    "One value from the minor partition, e.g. 10, and one value from the adult partition, e.g. 25, since every value within a partition is expected to be handled the same way",
+    "Two random values that are both greater than or equal to 18"
+   ],
+   "answer": 2,
+   "explanation": "Equivalence partitioning groups inputs into classes expected to be handled identically, so testing just one representative value per class is usually sufficient, complementing boundary value analysis, which specifically targets the edges between classes."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "easy",
+   "question": "A tester writes test cases purely from the documented requirements and the public interface of a function, without ever looking at its source code. What kind of testing approach is this?",
+   "options": [
+    "White-box testing: test cases are designed with full knowledge of the internal code structure, such as branches and paths",
+    "Mutation testing: test cases are designed by deliberately introducing bugs into the code",
+    "Regression testing: test cases are designed to check that old bugs have not reappeared",
+    "Black-box testing: test cases are designed based on specified behaviour and inputs/outputs, without knowledge of or reference to the internal implementation"
+   ],
+   "answer": 3,
+   "explanation": "Black-box testing treats the system as an opaque box, designing cases from its specified external behaviour; white-box testing, by contrast, uses knowledge of the code's internal structure to guide test design."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "medium",
+   "question": "After a small bug fix, a tester quickly checks only the specific area that was changed to confirm the fix works and nothing obviously broke nearby, without re-running the entire test suite. What is this quick, narrow check usually called, as distinct from a full regression test suite?",
+   "options": [
+    "Sanity testing: a narrow, quick check focused on the area that changed, to confirm the specific fix behaves as expected, which is lighter weight than a full regression run covering the whole application",
+    "Load testing: simulating many concurrent users to measure performance under stress",
+    "Mutation testing: seeding artificial bugs to measure how good the test suite is",
+    "Unit testing: testing one function in complete isolation from the rest of the system"
+   ],
+   "answer": 0,
+   "explanation": "Sanity testing is a quick, focused check after a small change or fix, narrower than a full regression suite, which instead re-verifies that previously working functionality across the whole system still works after a broader set of changes."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "easy",
+   "question": "A tester, without a predefined script, freely interacts with a new feature, trying unusual input combinations and following up on anything that looks suspicious as they go, learning about the system while testing it. What is this testing approach called?",
+   "options": [
+    "Regression testing: re-running a fixed, previously written test suite after a change",
+    "Exploratory testing: simultaneously learning about the application and designing and executing tests, without following a fixed, pre-written script",
+    "Unit testing: testing individual functions in isolation using automated test code",
+    "Mutation testing: measuring test suite quality by seeding artificial faults"
+   ],
+   "answer": 1,
+   "explanation": "Exploratory testing is an unscripted, investigative approach where the tester's next steps are guided by what they discover as they go, useful for finding issues that predefined scripts might miss."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "hard",
+   "question": "A configuration screen has 4 independent settings, each with 3 possible values, giving 3^4 = 81 possible combinations to fully test. Instead of testing all 81, the team uses pairwise testing to generate a much smaller set of test cases that still covers every possible pair of values between any two settings at least once. What is the main benefit of this approach?",
+   "options": [
+    "It guarantees finding every possible bug, including ones caused by three or more settings interacting at once, with no exceptions",
+    "It is mathematically identical to testing all 81 combinations, just reordered",
+    "It dramatically reduces the number of test cases needed, since many real-world defects are triggered by the interaction of just two settings at a time, so covering all pairs catches most such interaction bugs without needing to test every full combination",
+    "It eliminates the need for any other kind of testing on the same feature"
+   ],
+   "answer": 2,
+   "explanation": "Pairwise testing exploits the empirical observation that most interaction defects involve only two factors at a time, letting a much smaller, carefully chosen set of test cases cover all pairwise combinations instead of the full combinatorial explosion."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "medium",
+   "question": "In a JUnit test class, a method annotated @BeforeEach creates a fresh database connection before every single test method runs, and a method annotated @AfterEach closes it afterward. What is the main reason for repeating this setup and teardown for every test, instead of sharing one connection across the whole class?",
+   "options": [
+    "To make the whole test suite run slower on purpose, for more realistic timing",
+    "Because JUnit requires a new method for every line of test code",
+    "Because shared resources are forbidden by the Java language specification",
+    "To keep tests independent of each other: starting from a fresh, known state for every test prevents one test's leftover data or connection state from accidentally affecting another test's result"
+   ],
+   "answer": 3,
+   "explanation": "Repeating setup and teardown per test keeps tests isolated from one another's side effects, which is essential for tests to be reliably repeatable and independent of execution order."
+  },
+  {
+   "topic": "Debugging",
+   "difficulty": "easy",
+   "question": "A developer stuck on a bug explains their code line by line, out loud, to a rubber duck on their desk, and partway through the explanation suddenly spots the mistake. What technique is this an example of?",
+   "options": [
+    "Rubber duck debugging: the act of explaining code or a problem out loud, in detail, to an inanimate object or another person, which often surfaces overlooked assumptions or mistakes simply through the act of articulating them clearly",
+    "Pair programming: two developers actively writing code together at one workstation",
+    "Mutation testing: deliberately introducing small faults to measure test suite quality",
+    "Static analysis: a tool automatically scanning code for likely defects"
+   ],
+   "answer": 0,
+   "explanation": "Rubber duck debugging works because carefully verbalizing each step forces precise thinking, often revealing a flawed assumption that silent reading would skip over."
+  },
+  {
+   "topic": "Debugging",
+   "difficulty": "hard",
+   "question": "A long batch script fails somewhere in its 60 sequential steps, but the error message does not indicate which step caused it. A developer comments out (disables) the last 30 steps, reruns the script, and observes whether the failure still occurs, then repeats this halving process on whichever half still fails. What debugging technique is this, and what is its main benefit?",
+   "options": [
+    "Rubber duck debugging: explaining the script out loud to find the bug, without disabling any code",
+    "Binary/bisection debugging: repeatedly narrowing down the faulty region by eliminating half of the remaining suspect code at each step, which locates the problem in roughly log2(60) ≈ 6 rounds instead of checking all 60 steps one by one",
+    "Mutation testing: seeding artificial faults into the script to measure test coverage",
+    "Load testing: running the script under heavy simulated traffic to find performance issues"
+   ],
+   "answer": 1,
+   "explanation": "Repeatedly halving the search space, whether applied to code sections or to commit history as in git bisect, finds a single faulty point in logarithmic rather than linear time relative to the number of candidates."
+  },
+  {
+   "topic": "Debugging",
+   "difficulty": "medium",
+   "question": "A race condition bug reliably reproduces in production but disappears almost every time a developer attaches a debugger or adds extra logging to investigate it, because the extra overhead changes the exact timing between threads. What is this kind of elusive, observation-sensitive bug commonly called?",
+   "options": [
+    "A Boat Anchor: an unused dependency kept in the codebase for no reason",
+    "A Mondo bug: a term with no standard meaning in software engineering",
+    "A Heisenbug: a bug whose behaviour appears to change, or vanish, when someone attempts to study or observe it, often because the very act of debugging alters timing in a timing-sensitive, such as concurrency-related, defect",
+    "A regression: a previously fixed bug that has reappeared after a later change"
+   ],
+   "answer": 2,
+   "explanation": "Heisenbugs are often timing- or environment-sensitive defects, commonly in concurrent code, where added observation overhead, like a debugger or extra logging, shifts timing enough to mask the very race condition being investigated."
+  },
+  {
+   "topic": "Debugging",
+   "difficulty": "easy",
+   "question": "Comparing adding temporary print statements to trace variable values against using an interactive debugger with breakpoints, what is a key advantage of using breakpoints?",
+   "options": [
+    "Print statements always provide more information than any debugger ever could",
+    "Breakpoints automatically fix the underlying bug once triggered",
+    "Print statements are the only method that works for compiled languages",
+    "A debugger lets a developer pause execution at a chosen point and inspect any variable's live value interactively, without having to predict in advance which values will matter and add print statements for each one"
+   ],
+   "answer": 3,
+   "explanation": "Interactive debuggers allow on-the-spot inspection of any state at a paused point, whereas print-statement debugging requires guessing beforehand which values are worth printing and editing code to add each one."
+  },
+  {
+   "topic": "Construction practices",
+   "difficulty": "easy",
+   "question": "In pair programming, one developer actively writes code (the 'driver') while the other continuously reviews each line, thinks ahead, and suggests improvements (the 'navigator'), regularly swapping roles. What is a commonly cited benefit of this practice?",
+   "options": [
+    "Defects and design issues are often caught immediately as code is written, and knowledge of the code spreads naturally between both developers, rather than being discovered later in a separate review",
+    "It always takes exactly half as long as one developer working alone on the same task",
+    "It removes the need for any automated tests, since a second person already checked the code",
+    "It is only effective for writing documentation, never for writing code"
+   ],
+   "answer": 0,
+   "explanation": "Pair programming provides continuous, real-time review and shared understanding of the code as it is written, which is different from, and complementary to, after-the-fact pull request review."
+  },
+  {
+   "topic": "Construction practices",
+   "difficulty": "medium",
+   "question": "A repository configures a pre-commit hook that automatically runs a linter and a formatter on changed files, and blocks the commit if the linter reports any errors. What is the main benefit of enforcing this at commit time rather than only in the CI pipeline later?",
+   "options": [
+    "Pre-commit hooks replace the need for a CI pipeline entirely",
+    "Problems are caught and can be fixed immediately, before they are even committed, giving the fastest possible feedback and keeping obviously broken or unformatted code out of the repository's history in the first place",
+    "Pre-commit hooks run on the remote server, not on the developer's own machine",
+    "Pre-commit hooks can only check spelling errors in comments"
+   ],
+   "answer": 1,
+   "explanation": "Catching issues locally before a commit is created gives the fastest feedback loop and prevents obviously broken code from ever entering version control, complementing, not replacing, CI checks that run later."
+  },
+  {
+   "topic": "Construction practices",
+   "difficulty": "easy",
+   "question": "What is the purpose of an .editorconfig file committed to a repository?",
+   "options": [
+    "To list which files git should ignore when committing",
+    "To store each developer's personal editor theme preferences",
+    "To define basic formatting conventions, such as indentation style and size, line endings and character encoding, that supported editors and IDEs automatically apply for anyone working on the project",
+    "To define the project's automated test suite configuration"
+   ],
+   "answer": 2,
+   "explanation": ".editorconfig standardizes basic formatting settings across different editors and IDEs, so contributors using different tools still produce consistently formatted files."
+  },
+  {
+   "topic": "Construction practices",
+   "difficulty": "easy",
+   "question": "A team configures their editors to automatically run a code formatter, such as Prettier or Black, on every file save, enforcing one consistent style for the whole codebase. What recurring team problem does this most directly reduce?",
+   "options": [
+    "It removes the need for the application to ever be compiled",
+    "It automatically finds and fixes all logic bugs in the code",
+    "It makes the application's runtime performance faster",
+    "Pull request discussions and diffs cluttered with purely stylistic disagreements or changes, such as spacing or quote style, since the formatter settles those questions automatically and consistently"
+   ],
+   "answer": 3,
+   "explanation": "Automatic, consistent formatting removes subjective style debates and style-only diff noise from code review, letting reviewers focus on logic and design instead."
+  },
+  {
+   "topic": "Construction practices",
+   "difficulty": "medium",
+   "question": "A framework's CLI can generate a new module's boilerplate files, such as a controller, model and test stub, from a single command. What is an important trade-off to keep in mind when relying heavily on such generated code?",
+   "options": [
+    "Generated boilerplate still needs to be understood and maintained like any other code; blindly accepting generated files without reviewing or trimming unused parts can leave unnecessary complexity or unused code in the project",
+    "Generated code never needs to be reviewed, tested, or understood by the team",
+    "Code generation tools always produce code that is impossible to modify afterward",
+    "Using a scaffolding tool guarantees the resulting application has no bugs"
+   ],
+   "answer": 0,
+   "explanation": "Scaffolding speeds up repetitive setup, but generated files become ordinary project code that still needs review, understanding and pruning, rather than being treated as untouchable or automatically correct."
+  },
+  {
+   "topic": "Configuration management",
+   "difficulty": "medium",
+   "question": "An application currently hardcodes its database password directly inside a source file that is committed to version control. Following the Twelve-Factor App guideline for configuration, what is the recommended fix?",
+   "options": [
+    "Encrypt the source file containing the password and commit the encrypted version instead",
+    "Move the password, and other environment-specific configuration, out of the source code entirely and read it from environment variables (or a secrets manager) at runtime, so the same built artifact can run across environments with different configuration and the secret never appears in source control",
+    "Store the password as a comment above the hardcoded value so it is easier to find later",
+    "Hardcode a different password for every environment directly inside separate copies of the source file"
+   ],
+   "answer": 1,
+   "explanation": "The Twelve-Factor App methodology recommends storing configuration, especially secrets, in the environment rather than in code, keeping the same build deployable across environments and secrets out of version control."
+  },
+  {
+   "topic": "Configuration management",
+   "difficulty": "hard",
+   "question": "A team develops and tests locally using SQLite, while production runs on PostgreSQL. A query that relies on SQLite-specific date formatting works fine in every local test but fails immediately after deployment to production. What principle was violated, and what is the recommended fix?",
+   "options": [
+    "Separation of Concerns; split the query into two separate queries regardless of database type",
+    "Open/Closed Principle; make the query extensible to any possible future database engine",
+    "Dev/prod parity (keeping development, staging and production environments as similar as possible); use the same type of database, ideally the same version, in development and testing as in production, for example running PostgreSQL locally too, often via a container",
+    "YAGNI; remove the date formatting logic entirely since it is rarely needed"
+   ],
+   "answer": 2,
+   "explanation": "Differences between development and production environments, such as using a different database engine, let bugs slip through locally only to surface after deployment; minimizing such differences, often via containerized environments, catches these issues earlier."
+  },
+  {
+   "topic": "Configuration management",
+   "difficulty": "easy",
+   "question": "A developer accidentally commits a file containing a live API key to a public GitHub repository, then quickly deletes the file in a follow-up commit. Is the API key now safe?",
+   "options": [
+    "Yes, because deleting the file in a later commit fully erases it from the repository everywhere",
+    "Yes, as long as the repository is later made private, which retroactively removes it from history",
+    "No further action is needed, since GitHub automatically scrubs all secrets from every commit",
+    "No, the key is still exposed in the repository's commit history and must be treated as compromised and rotated (revoked and replaced), since deleting the file in a later commit does not remove it from earlier commits that remain in history"
+   ],
+   "answer": 3,
+   "explanation": "Git history retains old commits and their content indefinitely unless the history itself is rewritten and force-pushed (and even then, caches and forks may retain it); a leaked secret must be rotated promptly rather than relying on simply deleting the file afterward."
+  },
+  {
+   "topic": "Functional programming",
+   "difficulty": "medium",
+   "question": "A function calculateTax(amount, rate) always returns the same result for the same inputs, reads no external state, and has no observable side effects such as modifying a global variable or writing to a file. What is this function an example of, and why does this property make it easy to test?",
+   "options": [
+    "A pure function; because its output depends only on its inputs and it causes no side effects, a test only needs to supply inputs and check the returned value, with no need to set up or verify any external state",
+    "A singleton function; because it can only be called once per program run",
+    "A recursive function; because it must always call itself at least once",
+    "A static function; because static functions are always side-effect free in every language"
+   ],
+   "answer": 0,
+   "explanation": "Purity (deterministic output from inputs alone, with no side effects) makes a function's behaviour fully captured by its input/output relationship, which is exactly what makes it simple and reliable to unit test."
+  },
+  {
+   "topic": "Functional programming",
+   "difficulty": "hard",
+   "question": "A function recommendDiscount(customerId) internally reads a mutable global variable currentPromotionRate that other parts of the application can change at any time, and also writes a log entry as a side effect. Running the exact same test with the same customerId sometimes returns different discount values depending on what else ran earlier in the test suite. What is the root cause, and the general fix?",
+   "options": [
+    "The root cause is that discounts are stored as floating-point numbers instead of integers",
+    "The function's result depends on hidden, mutable shared state outside its parameters, making it impure and non-deterministic from the caller's point of view; making the promotion rate an explicit parameter instead of a global dependency would make the function's behaviour predictable and independent of execution order",
+    "The root cause is that the function's name is too long, confusing the test runner",
+    "The fix is to run the test suite single-threaded, which would make the function pure"
+   ],
+   "answer": 1,
+   "explanation": "A function that silently depends on mutable global state is effectively non-deterministic from a caller's perspective, since its result can vary based on unrelated code that ran earlier and changed that shared state; making dependencies explicit parameters removes this hidden coupling."
+  },
+  {
+   "topic": "Functional programming",
+   "difficulty": "easy",
+   "question": "An expression is 'referentially transparent' if:",
+   "options": [
+    "It must always return a reference (pointer) rather than a value",
+    "It can only be used once per program, after which it becomes invalid",
+    "It can be replaced by its evaluated result anywhere in the program without changing the program's overall behaviour, which holds for calls to pure functions with no side effects",
+    "It is transparent to the compiler but hidden from the programmer"
+   ],
+   "answer": 2,
+   "explanation": "Referential transparency means an expression's value can be substituted for the expression itself without changing what the program does, a property guaranteed by purity (no side effects, deterministic output)."
+  },
+  {
+   "topic": "Type systems",
+   "difficulty": "medium",
+   "question": "Comparing a statically typed language, where type errors such as passing a string where an integer is expected are caught at compile time, against a dynamically typed language, where the same error is only caught at run time when that line actually executes, what is a key practical trade-off?",
+   "options": [
+    "Static typing guarantees a program has no bugs of any kind",
+    "Dynamic typing is always strictly faster at runtime than static typing in every case",
+    "Dynamically typed languages cannot be used to build large applications under any circumstances",
+    "Static typing can catch many type-related mistakes before the program ever runs, which is valuable for large codebases, but dynamic typing often allows faster, more flexible prototyping with less upfront type-related ceremony"
+   ],
+   "answer": 3,
+   "explanation": "Static type checking shifts a category of errors earlier, to compile time, at some cost in verbosity and flexibility, while dynamic typing trades that early safety net for more flexible, quicker-to-write code, with type errors surfacing only when the relevant code path actually runs."
+  },
+  {
+   "topic": "Type systems",
+   "difficulty": "easy",
+   "question": "In a dynamically typed language, a function accepts any object that has a .quack() method and calls it, without checking the object's actual class or requiring it to implement a specific interface. This flexible style of typing, judged by 'if it walks like a duck and quacks like a duck', is called:",
+   "options": [
+    "Duck typing: an object's suitability is determined by whether it supports the needed methods or properties, not by its declared type or class",
+    "Static typing: types are checked strictly at compile time before the code can run",
+    "Strong typing: implicit type conversions are forbidden everywhere in the language",
+    "Boxing: a primitive value is wrapped in an object"
+   ],
+   "answer": 0,
+   "explanation": "Duck typing focuses on whether an object behaves as needed (supports the right methods) rather than on its formal declared type, common in dynamically typed languages like Python and Ruby."
+  },
+  {
+   "topic": "Type systems",
+   "difficulty": "hard",
+   "question": "A method Optional<Customer> findCustomer(String id) returns Optional.empty() instead of null when no customer is found, and callers are required to explicitly call methods like isPresent() or orElse() before accessing the value. Compared to simply returning a nullable Customer directly, what is the main benefit of using Optional here?",
+   "options": [
+    "Optional makes the method run measurably faster than returning a nullable reference directly",
+    "The return type itself signals that a result might be absent, and the API design makes it much harder for a caller to accidentally dereference a missing value without first handling that possibility, reducing a common source of NullPointerExceptions",
+    "Optional guarantees the method can never throw any exception under any circumstances",
+    "Optional removes the need for the method to ever actually find a matching customer"
+   ],
+   "answer": 1,
+   "explanation": "Returning Optional makes the possibility of absence part of the type itself, nudging callers toward handling the missing case explicitly, rather than relying on every caller remembering to add a manual null check."
+  },
+  {
+   "topic": "Equality and hashing",
+   "difficulty": "hard",
+   "question": "A class Point overrides equals() so that two Point objects with the same x and y are considered equal, but does not override hashCode(), leaving the default identity-based hash code inherited from Object. Two equal Point instances are then both inserted as keys into a HashMap, and a lookup using a third, separately constructed but equal Point fails to find either entry. What causes this, and what is the required fix?",
+   "options": [
+    "HashMap always ignores hashCode() entirely and compares every key using equals() regardless of hash code",
+    "The fix is to remove the equals() override entirely and rely only on hashCode()",
+    "Violating the equals/hashCode contract: HashMap relies on hashCode() to locate the bucket to search, and since equal objects here have different (identity-based) hash codes, the map looks in the wrong bucket; hashCode() must be overridden consistently with equals(), so that objects considered equal always produce the same hash code",
+    "This is expected correct behaviour; HashMap is not designed to support custom equals() at all"
+   ],
+   "answer": 2,
+   "explanation": "Java's collections contract requires that equal objects produce equal hash codes; overriding equals() without overriding hashCode() consistently breaks hash-based collections like HashMap and HashSet, since lookups search the bucket determined by hashCode() first."
+  },
+  {
+   "topic": "Equality and hashing",
+   "difficulty": "hard",
+   "question": "What does this Java code print?\nString a = \"hello\";\nString b = \"hello\";\nString c = new String(\"hello\");\nSystem.out.println((a == b) + \" \" + (a == c) + \" \" + a.equals(c));",
+   "options": [
+    "true true true",
+    "false false true",
+    "true false false",
+    "true false true"
+   ],
+   "answer": 3,
+   "explanation": "String literals a and b are interned and share the same object in the string pool, so a == b is true; c is explicitly created with new, giving a separate object, so a == c is false, while a.equals(c) compares content and is true."
+  },
+  {
+   "topic": "Equality and hashing",
+   "difficulty": "easy",
+   "question": "In Python, what is the key difference between using == and using is to compare two variables that both refer to separately constructed but equal-content lists?",
+   "options": [
+    "== compares the lists' contents (value equality) and returns True if they hold equal elements, while is compares object identity and returns False if they are two distinct list objects in memory, even with identical contents",
+    "== and is always behave identically in Python for every type of object",
+    "is checks content equality and == checks memory address, which is the reverse of the correct behaviour",
+    "Neither operator can be used to compare two lists in Python"
+   ],
+   "answer": 0,
+   "explanation": "Python's == invokes the object's equality logic (content comparison for lists), while is checks whether two references point to the exact same object in memory, which two separately created lists do not, even if their contents match."
+  },
+  {
+   "topic": "API design",
+   "difficulty": "medium",
+   "question": "A client's network request to PUT /accounts/42/balance {\"balance\": 500} times out, so the client automatically retries the exact same request. If the server correctly implements PUT as idempotent, what should be true after the retry succeeds, compared to if the first request had actually succeeded silently?",
+   "options": [
+    "The balance ends up double the first request's effect, since the operation ran twice",
+    "The end result is identical either way: the account's balance ends up set to exactly 500, since repeating the same idempotent request any number of times produces the same final state as doing it once",
+    "The second request is always rejected outright with an error, since PUT can only be called once ever",
+    "Idempotency guarantees the request will never time out again"
+   ],
+   "answer": 1,
+   "explanation": "Idempotent operations, such as a well-designed PUT that sets a resource to an exact given state, produce the same end result whether performed once or multiple times, which is exactly why they are safe to retry automatically after a timeout."
+  },
+  {
+   "topic": "API design",
+   "difficulty": "medium",
+   "question": "An API needs to let clients update only a single field, such as a user's email address, without having to resend the user's entire record. Which HTTP method is semantically intended for this kind of partial update, as distinct from replacing the whole resource?",
+   "options": [
+    "GET, which is intended only for retrieving data, never for modifying it",
+    "DELETE, which is intended for removing a resource entirely",
+    "PATCH, which is intended for partial modifications to a resource, unlike PUT, which conventionally represents replacing the resource's full representation",
+    "OPTIONS, which is intended for discovering what methods a resource supports"
+   ],
+   "answer": 2,
+   "explanation": "PATCH is the HTTP method semantically designed for partial updates, letting a client send only the changed fields, while PUT is conventionally understood as replacing a resource's entire representation."
+  },
+  {
+   "topic": "API design",
+   "difficulty": "hard",
+   "question": "An API uses offset-based pagination, such as GET /items?offset=1000&limit=50, over a table that has new rows inserted frequently near the beginning of the sort order. Clients report occasionally seeing duplicate or skipped items when paging through results. What causes this, and what alternative pagination approach avoids it?",
+   "options": [
+    "The cause is that limit=50 is too small a page size; using limit=5000 instead would fix the duplication",
+    "Offset-based pagination is always faster and should always be preferred over cursor-based pagination regardless of this issue",
+    "The cause is a caching bug unrelated to pagination; switching databases would be required to fix it",
+    "Offset-based pagination recalculates position by counting rows from the start on every request, so rows inserted or deleted between page requests shift every later row's offset, causing duplicates or skips; cursor-based pagination, which uses a stable reference such as the last seen item's ID or timestamp instead of a numeric offset, avoids this because it is unaffected by insertions elsewhere in the set"
+   ],
+   "answer": 3,
+   "explanation": "Offset pagination is positionally defined and sensitive to insertions and deletions shifting the underlying row order between requests; cursor-based pagination anchors to a specific item rather than a numeric position, making it stable against concurrent changes to the data set."
+  },
+  {
+   "topic": "Clean code",
+   "difficulty": "easy",
+   "question": "A web page's server-side code directly builds HTML strings by concatenating tags together with business logic such as tax calculations in the very same function. Refactoring this into a template file for rendering and a separate function purely for the tax calculation is an example of applying which general principle?",
+   "options": [
+    "Separation of concerns: distinct responsibilities, such as presentation (how something looks) and business logic (what the numbers mean), are kept in separate parts of the code so each can be understood, changed and tested independently",
+    "DRY: the same calculation must be duplicated in both the template and the function",
+    "YAGNI: unused presentation logic should be deleted entirely",
+    "Liskov Substitution Principle: the template must be substitutable for the tax function"
+   ],
+   "answer": 0,
+   "explanation": "Separation of concerns keeps unrelated responsibilities, like rendering and business rules, in different places, so a change to one, such as a new tax rate, does not require touching unrelated presentation code and vice versa."
+  },
+  {
+   "topic": "Construction practices",
+   "difficulty": "medium",
+   "question": "Before committing to a design, a team writes a small, throwaway piece of code purely to answer a specific technical question, such as whether a particular library can parse a given file format fast enough, with no intention of keeping or polishing this code. What is this kind of exploratory, disposable code usually called?",
+   "options": [
+    "A hotfix: an urgent production bug fix deployed outside the normal release cycle",
+    "A spike (or spike solution): a focused, temporary piece of code written to answer a specific technical question or reduce uncertainty, which is expected to be thrown away once the question is answered rather than evolved into production code",
+    "A mutant: a deliberately introduced fault used to measure test suite quality",
+    "A fixture: reusable setup code shared across multiple test cases"
+   ],
+   "answer": 1,
+   "explanation": "A spike is explicitly disposable exploratory code meant to resolve a specific unknown quickly; treating its result as production-ready without a proper rewrite is a common pitfall, since spikes are not built with the same care as shipped code."
+  },
+  {
+   "topic": "Construction practices",
+   "difficulty": "medium",
+   "question": "A team generates DTO (data transfer object) classes automatically from an OpenAPI specification file every time the spec changes, rather than hand-writing and maintaining them manually. What is the main benefit of this approach, and what should the generated files normally never be?",
+   "options": [
+    "The DTOs become permanently correct and never need regeneration again after the first run",
+    "The generated files should always be edited by hand afterward to add custom business logic directly inside them",
+    "The DTOs always stay consistent with the API contract automatically, since they are regenerated whenever the spec changes; the generated files should normally never be hand-edited directly, since manual edits would be silently overwritten the next time the generator runs",
+    "Code generation from a schema removes the need for the OpenAPI specification file altogether"
+   ],
+   "answer": 2,
+   "explanation": "Generating code from a single source of truth, such as a schema, keeps the generated artifacts automatically in sync with it, but editing the generated output directly defeats that benefit, since the next generation run would overwrite those manual changes."
+  },
+  {
+   "topic": "Construction practices",
+   "difficulty": "hard",
+   "question": "A linter's '--fix' option can automatically rewrite code to resolve many reported issues, such as reordering imports or changing variable declarations. A developer runs it across the whole codebase and commits the result without review, and a subtle bug later appears traced back to one of the automatic rewrites changing behaviour in an edge case the linter's rule did not fully account for. What does this scenario illustrate about auto-fix tooling?",
+   "options": [
+    "Linters with an auto-fix option can never introduce behavioural changes, by definition, so review is always unnecessary",
+    "The bug must have been present before the auto-fix ran and is unrelated to it",
+    "Auto-fix tools should always be disabled permanently after encountering a single bug",
+    "Automatic code rewrites, even from trusted tooling, are still code changes that can alter behaviour in ways the tool's author did not anticipate for every edge case, so auto-fixed changes should still be reviewed and tested like any other code change rather than committed blindly"
+   ],
+   "answer": 3,
+   "explanation": "Auto-fix tooling is still a mechanical code transformation and can occasionally change behaviour in edge cases the rule's author did not foresee; treating its output as automatically safe and skipping review or tests removes an important safety net."
+  },
+  {
+   "topic": "Construction practices",
+   "difficulty": "easy",
+   "question": "Literate programming, a style popularized by Donald Knuth, structures source files mainly as:",
+   "options": [
+    "Human-readable prose explaining the program's design and reasoning, with the actual source code embedded within that narrative and later extracted by a tool to produce the compilable program",
+    "Machine-generated bytecode with no human-readable text at all",
+    "Code with every variable name shortened to a single letter for brevity",
+    "A single very long function containing the entire program with no comments"
+   ],
+   "answer": 0,
+   "explanation": "Literate programming inverts the usual code-with-comments structure, treating the written explanation as the primary document and weaving the actual source code into it, extracted separately for compilation."
+  },
+  {
+   "topic": "Construction practices",
+   "difficulty": "hard",
+   "question": "A team needs users to describe validation rules, such as 'age must be between 18 and 65'. Option A is a fluent Java API like rule().field(\"age\").between(18, 65).build(), built entirely from ordinary Java method calls. Option B is a small custom text format parsed by a hand-written parser, such as age BETWEEN 18 AND 65. What distinguishes these two approaches?",
+   "options": [
+    "Both options are external DSLs, since both describe validation rules outside of normal business logic",
+    "Option A is an internal DSL, built using the host language's own syntax and tooling (so it gets the host compiler's checking and the IDE's autocomplete for free), while Option B is an external DSL with its own independent grammar and parser, offering more natural syntax at the cost of needing custom parsing, error handling and tooling",
+    "Option A is an external DSL because it uses method chaining, and option B is an internal DSL because it is shorter",
+    "There is no meaningful difference; DSL only refers to the problem domain, never to how the syntax is implemented"
+   ],
+   "answer": 1,
+   "explanation": "Internal DSLs are embedded in and constrained by the host language's own syntax, gaining its tooling for free, while external DSLs have their own independent syntax and require writing and maintaining a separate parser, offering more expressive freedom at a higher implementation cost."
+  },
+  {
+   "topic": "Performance tuning",
+   "difficulty": "hard",
+   "question": "A UI screen loads instantly by only fetching a user's basic profile data up front, and defers loading their full order history until the user actually clicks an 'Order History' tab, at which point there is a noticeable pause while that data loads for the first time. What design trade-off does this lazy-loading approach illustrate?",
+   "options": [
+    "Lazy loading guarantees every subsequent access is also slow, with no actual benefit over loading everything up front",
+    "Lazy loading has no trade-off at all and should always replace eager loading everywhere",
+    "It trades a faster perceived initial load, since unnecessary data is not fetched up front, for a delay the first time the deferred data is actually needed, so lazy loading helps most when the deferred data is not always needed, but can surprise users with unexpected latency exactly when they do need it",
+    "Lazy loading only applies to database queries and cannot be used for UI data fetching"
+   ],
+   "answer": 2,
+   "explanation": "Lazy loading defers cost to the point of actual need, improving the common case where that data is never needed, at the cost of a visible delay exactly when it is eventually accessed for the first time; the right choice depends on how often the deferred data is actually used."
+  },
+  {
+   "topic": "Performance tuning",
+   "difficulty": "hard",
+   "question": "This Java loop sums one million numbers using the wrapper type Integer instead of the primitive int for the accumulator:\nInteger sum = 0;\nfor (int i = 0; i < 1_000_000; i++) {\n  sum += i;\n}\nWhat performance problem does using Integer here cause, compared to using a primitive int accumulator?",
+   "options": [
+    "Integer and int have identical performance in every situation, since Java treats them as the same type internally",
+    "Using Integer makes the loop run in O(log n) instead of O(n)",
+    "The code fails to compile, because Integer cannot be used inside a for loop",
+    "Each sum += i triggers unboxing of sum to an int, the addition, and then autoboxing the result back into a brand new Integer object, creating roughly a million short-lived wrapper objects and adding significant overhead compared to a primitive int, which never needs boxing at all"
+   ],
+   "answer": 3,
+   "explanation": "Autoboxing/unboxing on every iteration allocates a new Integer object each time, since Integer is immutable, adding allocation and garbage collection overhead that a primitive int accumulator, which performs the addition directly on stack-based data, avoids entirely."
+  },
+  {
+   "topic": "Performance tuning",
+   "difficulty": "medium",
+   "question": "In the condition if (list != null && !list.isEmpty() && list.get(0).isActive()), what role does short-circuit evaluation of && play if list happens to be null?",
+   "options": [
+    "Because && stops evaluating as soon as one operand is false, list != null being false means the remaining checks, including list.get(0), are never evaluated at all, which avoids a NullPointerException that would occur if list.isEmpty() or list.get(0) ran on a null reference",
+    "All three conditions are always evaluated regardless of the result of the first one, including when list is null",
+    "Short-circuit evaluation has no effect on which parts of the expression run, only on performance",
+    "The expression throws a NullPointerException regardless, since list appears anywhere in the condition at all"
+   ],
+   "answer": 0,
+   "explanation": "Short-circuit && guarantees later operands are skipped once an earlier operand makes the overall result already determined to be false, which is exactly what makes a null-guard-then-check pattern like this safe from null-related exceptions."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "hard",
+   "question": "A long-lived feature branch is repeatedly rebased onto main, and the exact same small conflict in a configuration file reappears and must be manually resolved the same way after almost every rebase. Which git feature is specifically designed to remember a previous conflict resolution and automatically reapply it the next time the identical conflict occurs?",
+   "options": [
+    "git bisect, which is designed to find the commit that introduced a bug via binary search",
+    "git rerere ('reuse recorded resolution'), which records how a specific conflict was resolved and can automatically reapply that same resolution if the identical conflict pattern appears again in a later rebase or merge",
+    "git cherry-pick, which applies a single specific commit's changes onto another branch",
+    "git reflog, which records where branch references and HEAD have pointed recently"
+   ],
+   "answer": 1,
+   "explanation": "git rerere is purpose-built for exactly this situation: recurring, identical conflicts from repeated rebases or merges, letting git remember and automatically reapply a previously recorded resolution instead of requiring the same manual fix every time."
+  },
+  {
+   "topic": "Code reviews",
+   "difficulty": "medium",
+   "question": "A team debates replacing all pull-request-based code review with full-time pair programming, reasoning that pairing provides continuous review as code is written. What is a reasonable argument for keeping some asynchronous pull-request review even if the team adopts pairing for most work?",
+   "options": [
+    "Asynchronous review is strictly faster than pairing in every single case, with no exceptions",
+    "Pair programming and pull-request review always catch exactly the same categories of issues, so combining them is pointless",
+    "Asynchronous review lets a reviewer who was not involved in writing the code look at it with fresh eyes and at their own convenience, catching assumptions both pairing developers might share and miss, and it creates a written record of the discussion attached to the change",
+    "Pull-request review is only useful for projects that do not use git"
+   ],
+   "answer": 2,
+   "explanation": "Pairing and independent asynchronous review tend to catch different kinds of issues: pairing provides immediate, continuous feedback from someone already in the same mental context, while separate review brings a fresh, independent perspective and leaves a durable discussion record."
+  }
+ ]
+}

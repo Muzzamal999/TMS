@@ -1,0 +1,655 @@
+{
+ "section": "machine-learning",
+ "questions": [
+  {
+   "topic": "Reinforcement Learning",
+   "difficulty": "easy",
+   "question": "In reinforcement learning, what is the 'exploration versus exploitation' trade-off about?",
+   "options": [
+    "Deciding whether to try new, uncertain actions (explore) or choose the action currently believed to be best (exploit)",
+    "Choosing between supervised and unsupervised learning",
+    "Deciding how many hidden layers to use in a neural network",
+    "Splitting the dataset into training and test sets"
+   ],
+   "answer": 0,
+   "explanation": "The trade-off is between exploring new actions to gather information and exploiting the best known action to maximize immediate reward."
+  },
+  {
+   "topic": "Reinforcement Learning",
+   "difficulty": "easy",
+   "question": "In reinforcement learning, what is a 'reward signal'?",
+   "options": [
+    "A hyperparameter set before training begins",
+    "Feedback from the environment indicating how good or bad an action was in a given state",
+    "The gradient of the loss function",
+    "A label provided for every training example in advance"
+   ],
+   "answer": 1,
+   "explanation": "The reward signal is feedback the agent receives from the environment after taking an action, guiding it toward better behaviour over time."
+  },
+  {
+   "topic": "TF-IDF",
+   "difficulty": "easy",
+   "question": "In text processing, what does the 'IDF' part of TF-IDF down-weight?",
+   "options": [
+    "Words that appear only once in the entire corpus",
+    "Numeric tokens within documents",
+    "Words that appear in almost every document, since they carry little distinguishing information",
+    "The length of each document"
+   ],
+   "answer": 2,
+   "explanation": "Inverse document frequency reduces the weight of terms that occur in most documents, since such common terms are less useful for distinguishing documents."
+  },
+  {
+   "topic": "Word Embeddings",
+   "difficulty": "easy",
+   "question": "What is the main idea behind word embeddings such as Word2Vec?",
+   "options": [
+    "Encoding each word as a one-hot vector with a single 1 and the rest 0s",
+    "Counting the exact frequency of each word per document",
+    "Replacing words with their dictionary definitions",
+    "Representing words as dense vectors such that words with similar meanings or contexts end up close together in vector space"
+   ],
+   "answer": 3,
+   "explanation": "Word embeddings learn dense, low-dimensional vectors where semantically or contextually similar words are positioned near each other."
+  },
+  {
+   "topic": "Neural Networks",
+   "difficulty": "easy",
+   "question": "What property does the softmax function guarantee for its output vector, given any real-valued input vector?",
+   "options": [
+    "All outputs are positive and sum to exactly 1, so they can be interpreted as class probabilities",
+    "All outputs are integers",
+    "The output vector always has the same values as the input vector",
+    "Exactly one output is 1 and the rest are 0"
+   ],
+   "answer": 0,
+   "explanation": "Softmax exponentiates and normalizes its inputs so every output is positive and the outputs sum to exactly 1, forming a valid probability distribution."
+  },
+  {
+   "topic": "Regularization",
+   "difficulty": "easy",
+   "question": "What does 'dropout' do during the training of a neural network?",
+   "options": [
+    "Removes outlier samples from the training set",
+    "Randomly disables a fraction of neurons during each training step to reduce overfitting",
+    "Permanently deletes unused layers from the network architecture",
+    "Normalizes the input features before training"
+   ],
+   "answer": 1,
+   "explanation": "Dropout randomly deactivates a fraction of neurons at each training step, preventing the network from relying too heavily on any specific neuron and reducing overfitting."
+  },
+  {
+   "topic": "Vanishing Gradient",
+   "difficulty": "easy",
+   "question": "What is the 'vanishing gradient' problem commonly associated with deep networks using sigmoid or tanh activations?",
+   "options": [
+    "Gradients become so large that training diverges",
+    "The loss function becomes undefined",
+    "Gradients shrink as they are propagated back through many layers, making early layers learn extremely slowly",
+    "The model's weights are all initialized to zero"
+   ],
+   "answer": 2,
+   "explanation": "Because sigmoid and tanh derivatives are small, repeatedly multiplying them during backpropagation through many layers shrinks the gradient, slowing learning in early layers."
+  },
+  {
+   "topic": "Batch Normalization",
+   "difficulty": "easy",
+   "question": "What is the main purpose of batch normalization layers in a neural network?",
+   "options": [
+    "To reduce the number of training examples needed",
+    "To replace the need for an activation function",
+    "To perform feature selection automatically",
+    "To normalize layer inputs during training, which helps stabilize and speed up training"
+   ],
+   "answer": 3,
+   "explanation": "Batch normalization normalizes the inputs to a layer within each mini-batch, which helps stabilize training dynamics and often speeds up convergence."
+  },
+  {
+   "topic": "Clustering",
+   "difficulty": "easy",
+   "question": "How does k-means++ initialization differ from standard random initialization of k-means centroids?",
+   "options": [
+    "It chooses initial centroids probabilistically so that points farther from already-chosen centroids are more likely to be picked, spreading centroids out",
+    "It always places centroids at the dataset's mean and median",
+    "It requires the true number of clusters to be unknown",
+    "It eliminates the need to specify k in advance"
+   ],
+   "answer": 0,
+   "explanation": "k-means++ selects initial centroids with a probability proportional to their distance from already-chosen centroids, spreading them out and improving convergence over purely random initialization."
+  },
+  {
+   "topic": "Feature Engineering",
+   "difficulty": "easy",
+   "question": "For a high-cardinality categorical feature (such as 'city' with 500 distinct values), why might one-hot encoding be a poor choice?",
+   "options": [
+    "One-hot encoding cannot represent categorical data at all",
+    "It would create hundreds of new sparse columns, greatly increasing dimensionality and often hurting model performance or training time",
+    "One-hot encoding only works for binary features",
+    "It would remove the feature from the dataset entirely"
+   ],
+   "answer": 1,
+   "explanation": "One-hot encoding a feature with hundreds of categories produces hundreds of sparse columns, which can hurt training time and model performance, motivating alternatives like target encoding."
+  },
+  {
+   "topic": "Dimensionality Reduction",
+   "difficulty": "easy",
+   "question": "As the number of dimensions in a feature space increases while the number of data points stays fixed, what generally happens to the data?",
+   "options": [
+    "Points become increasingly clustered close together",
+    "Distance-based algorithms become more reliable",
+    "Data points become increasingly sparse, and distances between points become less meaningful for comparison",
+    "The dataset automatically becomes linearly separable"
+   ],
+   "answer": 2,
+   "explanation": "This is the curse of dimensionality: as dimensions grow, the available data becomes sparse relative to the space, and distance measures lose their ability to discriminate between points."
+  },
+  {
+   "topic": "Expectation-Maximization",
+   "difficulty": "easy",
+   "question": "At a high level, what do the two steps of the EM algorithm (used to fit models like Gaussian Mixture Models) do?",
+   "options": [
+    "The E-step updates the model parameters, and the M-step assigns hard cluster labels",
+    "Both steps only normalize the input features",
+    "The E-step removes outliers, and the M-step retrains from scratch",
+    "The E-step estimates the probability of each point belonging to each component, and the M-step updates the parameters to maximize the expected likelihood"
+   ],
+   "answer": 3,
+   "explanation": "EM alternates between estimating soft cluster membership probabilities (E-step) and updating model parameters to maximize the expected log-likelihood given those probabilities (M-step)."
+  },
+  {
+   "topic": "Markov Property",
+   "difficulty": "easy",
+   "question": "What does the 'Markov property' assume about a sequential process?",
+   "options": [
+    "The next state depends only on the current state, not on the full history of previous states",
+    "Every state must occur with equal probability",
+    "The process must be deterministic with no randomness",
+    "States must be continuous rather than discrete"
+   ],
+   "answer": 0,
+   "explanation": "The Markov property means the future state depends only on the present state, making the full past history unnecessary for predicting what comes next."
+  },
+  {
+   "topic": "Feature Importance",
+   "difficulty": "easy",
+   "question": "In a trained random forest, what does a high 'feature importance' score for a given feature typically indicate?",
+   "options": [
+    "The feature has the largest numeric range in the dataset",
+    "The feature contributes substantially to reducing impurity (or error) across the splits where it is used in the forest's trees",
+    "The feature has the most missing values",
+    "The feature was the first one added to the dataset"
+   ],
+   "answer": 1,
+   "explanation": "Feature importance in tree ensembles is usually based on how much a feature reduces impurity or error across the splits where it is used, averaged over all trees."
+  },
+  {
+   "topic": "Active Learning",
+   "difficulty": "easy",
+   "question": "In active learning, which samples does the model typically request labels for first from a human annotator?",
+   "options": [
+    "Randomly selected samples, regardless of the model's confidence",
+    "Samples the model is already very confident about",
+    "Samples the model is most uncertain about, since labelling these is expected to improve the model the most",
+    "Samples that are duplicates of already-labelled examples"
+   ],
+   "answer": 2,
+   "explanation": "Active learning prioritizes labelling the samples the current model is least certain about, since these are expected to be the most informative for improving the model."
+  },
+  {
+   "topic": "Semi-Supervised Learning",
+   "difficulty": "easy",
+   "question": "What distinguishes semi-supervised learning from standard supervised learning?",
+   "options": [
+    "It never uses any labelled data at all",
+    "It can only be applied to clustering tasks",
+    "It requires manually labelling every single data point before training",
+    "It trains using a combination of a small labelled dataset and a much larger unlabelled dataset"
+   ],
+   "answer": 3,
+   "explanation": "Semi-supervised learning leverages a small amount of labelled data together with a much larger pool of unlabelled data to improve learning beyond what the labelled data alone would allow."
+  },
+  {
+   "topic": "Hierarchical Clustering",
+   "difficulty": "easy",
+   "question": "On a dendrogram produced by agglomerative clustering, how is the final number of clusters typically chosen?",
+   "options": [
+    "By cutting the dendrogram horizontally at a chosen height, where each resulting vertical branch below the cut forms one cluster",
+    "By always taking the two topmost branches regardless of the data",
+    "The number of clusters is fixed automatically to 2",
+    "By counting the total number of leaf nodes in the tree"
+   ],
+   "answer": 0,
+   "explanation": "Cutting the dendrogram at a chosen height separates it into a number of branches below that cut, each representing one cluster, letting the analyst choose the resulting number of clusters."
+  },
+  {
+   "topic": "Neural Networks",
+   "difficulty": "medium",
+   "question": "A softmax layer receives logits [1, 2, 3] for three classes. Which class receives the highest probability, and is this consistent with having the largest logit?",
+   "options": [
+    "Class 1, no",
+    "Class 3, yes, since softmax is monotonic in the logits",
+    "Class 2, no",
+    "All classes equal probability"
+   ],
+   "answer": 1,
+   "explanation": "Softmax is a strictly increasing function of each logit (holding others fixed), so the class with the largest logit (class 3) always receives the highest probability."
+  },
+  {
+   "topic": "TF-IDF",
+   "difficulty": "medium",
+   "question": "A term appears in 2 of 20 documents in a corpus. Using IDF = log(N/df) with the natural log, N=20 documents total, and df=2, what is the IDF value, to two decimal places (ln(10) is approximately 2.303)?",
+   "options": [
+    "0.10",
+    "1.00",
+    "2.30",
+    "10.00"
+   ],
+   "answer": 2,
+   "explanation": "IDF = ln(20/2) = ln(10) ≈ 2.30."
+  },
+  {
+   "topic": "Text Similarity",
+   "difficulty": "medium",
+   "question": "Two document vectors are (3, 4) and (6, 8). What is the cosine similarity between them?",
+   "options": [
+    "0.5",
+    "0.8",
+    "0.96",
+    "1.0"
+   ],
+   "answer": 3,
+   "explanation": "Since (6,8) is exactly twice (3,4), the two vectors point in the same direction, so their cosine similarity is 1.0."
+  },
+  {
+   "topic": "Evaluation Metrics",
+   "difficulty": "medium",
+   "question": "A 3-class confusion matrix has these correct predictions on the diagonal: 40 for class A, 30 for class B and 20 for class C, out of 100 total samples. What is the overall accuracy?",
+   "options": [
+    "0.90",
+    "0.80",
+    "0.70",
+    "1.00"
+   ],
+   "answer": 0,
+   "explanation": "Overall accuracy is the sum of correct predictions divided by the total: (40+30+20)/100 = 90/100 = 0.90."
+  },
+  {
+   "topic": "Evaluation Metrics",
+   "difficulty": "medium",
+   "question": "Two annotators have observed agreement Po = 0.75 and expected chance agreement Pe = 0.5. Using Cohen's Kappa = (Po - Pe)/(1 - Pe), what is Kappa?",
+   "options": [
+    "0.25",
+    "0.50",
+    "0.75",
+    "1.25"
+   ],
+   "answer": 1,
+   "explanation": "Kappa = (0.75 - 0.5)/(1 - 0.5) = 0.25/0.5 = 0.50."
+  },
+  {
+   "topic": "Reinforcement Learning",
+   "difficulty": "medium",
+   "question": "A Q-learning update is Q(s,a) <- Q(s,a) + alpha * (reward + gamma * max_a' Q(s',a') - Q(s,a)). Given Q(s,a) = 2, alpha = 0.5, reward = 3, gamma = 0.9 and max_a' Q(s',a') = 4, what is the updated Q(s,a)?",
+   "options": [
+    "2.0",
+    "4.6",
+    "4.3",
+    "6.6"
+   ],
+   "answer": 2,
+   "explanation": "The TD target is 3 + 0.9*4 = 6.6, the TD error is 6.6 - 2 = 4.6, and the update is 2 + 0.5*4.6 = 4.3."
+  },
+  {
+   "topic": "Regularization",
+   "difficulty": "medium",
+   "question": "A neural network layer uses a dropout rate of 0.3 during training. If the layer has 200 neurons, how many are expected to be dropped (deactivated) on average during a single training step?",
+   "options": [
+    "30",
+    "140",
+    "70",
+    "60"
+   ],
+   "answer": 3,
+   "explanation": "On average, 0.3 * 200 = 60 neurons are deactivated at each training step under a dropout rate of 0.3."
+  },
+  {
+   "topic": "Feature Importance",
+   "difficulty": "medium",
+   "question": "A feature's permutation importance is measured by shuffling that feature's values and observing the drop in model accuracy, from 0.85 to 0.80. A different feature's shuffling causes a drop of only 0.01. What does the larger drop (0.05) for the first feature indicate?",
+   "options": [
+    "The first feature is more important to the model's predictions, since permuting it causes a larger loss of performance",
+    "The first feature is less important, since a bigger drop means it was less useful",
+    "Both features are equally important since both cause some drop",
+    "Permutation importance cannot be compared across different features"
+   ],
+   "answer": 0,
+   "explanation": "A larger performance drop after shuffling a feature indicates the model relied on it more heavily, so permutation importance ranks the first feature as more important."
+  },
+  {
+   "topic": "Multiclass Strategies",
+   "difficulty": "medium",
+   "question": "A dataset has 7 classes. Using the one-vs-one (OvO) strategy, how many binary classifiers are trained?",
+   "options": [
+    "7",
+    "21",
+    "14",
+    "49"
+   ],
+   "answer": 1,
+   "explanation": "One-vs-one trains one classifier for every pair of classes: C(7,2) = 7*6/2 = 21."
+  },
+  {
+   "topic": "Feature Engineering",
+   "difficulty": "medium",
+   "question": "A categorical feature has 12 distinct categories. After one-hot encoding with one column dropped to avoid redundancy (the common 'drop first' approach), how many new binary columns are created?",
+   "options": [
+    "12",
+    "13",
+    "11",
+    "6"
+   ],
+   "answer": 2,
+   "explanation": "Dropping one category to avoid redundancy leaves 12 - 1 = 11 binary columns."
+  },
+  {
+   "topic": "Dimensionality Reduction",
+   "difficulty": "medium",
+   "question": "A hypercube in d dimensions has side length 1, and a smaller concentric hypercube capturing 90% of the volume has side length s = 0.9^(1/d). For d = 10, what is s, to two decimal places (0.9^0.1 is approximately 0.9895)?",
+   "options": [
+    "0.90",
+    "0.81",
+    "0.95",
+    "0.99"
+   ],
+   "answer": 3,
+   "explanation": "s = 0.9^(1/10) = 0.9^0.1 ≈ 0.99, illustrating that in high dimensions most of the volume lies near the outer shell."
+  },
+  {
+   "topic": "Clustering",
+   "difficulty": "medium",
+   "question": "A Gaussian Mixture Model gives a point responsibility (posterior probability) of 0.7 for cluster 1 and 0.3 for cluster 2. If hard assignment is used instead, which cluster does the point get assigned to, and is any information lost?",
+   "options": [
+    "Cluster 1, and yes, information is lost because the model no longer represents the 30% chance the point belongs to cluster 2",
+    "Cluster 2, and no information is lost",
+    "Cluster 1, and no information is lost since probabilities under 1 are negligible",
+    "The point cannot be hard-assigned since no cluster exceeds 90%"
+   ],
+   "answer": 0,
+   "explanation": "Hard assignment picks the most probable cluster (cluster 1), but discards the softer information that the point also has a meaningful 30% chance of belonging to cluster 2."
+  },
+  {
+   "topic": "Association Rule Mining",
+   "difficulty": "medium",
+   "question": "A rule has confidence 0.8 and the consequent's overall support is 0.4. Using lift = confidence / support(consequent), what is the lift, and does it indicate positive or negative association?",
+   "options": [
+    "0.5, negative association",
+    "2.0, positive association",
+    "2.0, negative association",
+    "0.5, positive association"
+   ],
+   "answer": 1,
+   "explanation": "Lift = 0.8/0.4 = 2.0. Since lift is greater than 1, the rule indicates a positive association between the antecedent and the consequent."
+  },
+  {
+   "topic": "SVM and Kernels",
+   "difficulty": "medium",
+   "question": "A binary classification dataset has classes arranged in an XOR-like pattern (class 1 in two diagonal quadrants, class 2 in the other two). Which model is best suited to separate these classes without manual feature engineering?",
+   "options": [
+    "A linear SVM",
+    "Plain logistic regression on the raw two features",
+    "An SVM with an RBF (or polynomial) kernel, or a decision tree/random forest",
+    "Linear discriminant analysis"
+   ],
+   "answer": 2,
+   "explanation": "An XOR-like pattern is not linearly separable in the original feature space, so a nonlinear model such as a kernel SVM, decision tree, or random forest is needed."
+  },
+  {
+   "topic": "Cross-Validation",
+   "difficulty": "medium",
+   "question": "A dataset has 300 samples: 240 of class A and 60 of class B. Using stratified 5-fold cross-validation, approximately how many class B samples should appear in each fold's validation set?",
+   "options": [
+    "60",
+    "48",
+    "6",
+    "12"
+   ],
+   "answer": 3,
+   "explanation": "Stratified folds preserve class proportions, so the 60 class-B samples are split evenly across the 5 folds: 60/5 = 12 per fold."
+  },
+  {
+   "topic": "Model Evaluation",
+   "difficulty": "medium",
+   "question": "A model's accuracy is estimated via bootstrapping: it is retrained and evaluated on 1000 bootstrap resamples, producing 1000 accuracy values. What is this collection of 1000 values primarily used for?",
+   "options": [
+    "Estimating the variability (such as a confidence interval) of the accuracy estimate, not just a single point value",
+    "Selecting the single best hyperparameter configuration",
+    "Replacing the need for a test set with the training set",
+    "Reducing the number of features in the dataset"
+   ],
+   "answer": 0,
+   "explanation": "Bootstrapping many resampled estimates lets practitioners quantify the uncertainty (such as a confidence interval) of the performance estimate, rather than relying on one single value."
+  },
+  {
+   "topic": "Data Preprocessing",
+   "difficulty": "medium",
+   "question": "A feature representing household income is highly right-skewed, with a few extremely large values. Which transformation is commonly applied before fitting a linear model to reduce the influence of this skew?",
+   "options": [
+    "Min-max scaling only",
+    "A log transformation (such as log(1 + x))",
+    "One-hot encoding",
+    "Converting the feature to its rank without any other change"
+   ],
+   "answer": 1,
+   "explanation": "A log transformation compresses large values much more than small ones, reducing the influence of a few extreme values and making a right-skewed distribution more symmetric."
+  },
+  {
+   "topic": "Reinforcement Learning",
+   "difficulty": "hard",
+   "question": "An epsilon-greedy policy with epsilon = 0.1 is used for an agent with 4 possible actions. On any given step, the agent exploits the best-known action with probability (1-epsilon), and explores by picking uniformly among all 4 actions (including the best one) with probability epsilon. What is the overall probability that the agent ends up choosing the best-known action?",
+   "options": [
+    "0.90",
+    "0.10",
+    "0.925",
+    "0.25"
+   ],
+   "answer": 2,
+   "explanation": "The best action is chosen either via exploitation (probability 0.9) or via the random exploration draw landing on it (probability 0.1/4 = 0.025), giving a total of 0.9 + 0.025 = 0.925."
+  },
+  {
+   "topic": "Expectation-Maximization",
+   "difficulty": "hard",
+   "question": "During EM algorithm iterations for fitting a Gaussian Mixture Model, the log-likelihood of the data is computed after each iteration: -150, -142, -138, -138. What does this sequence best indicate?",
+   "options": [
+    "The algorithm has diverged and should be restarted",
+    "The number of components k must be increased",
+    "The E-step and M-step are implemented incorrectly since likelihood should decrease",
+    "The algorithm is converging, since EM guarantees the log-likelihood never decreases between iterations and it has nearly stabilized"
+   ],
+   "answer": 3,
+   "explanation": "EM is guaranteed to never decrease the log-likelihood between iterations, and the sequence rising then stabilizing at -138 indicates convergence."
+  },
+  {
+   "topic": "Word Embeddings",
+   "difficulty": "hard",
+   "question": "Word vectors satisfy vector('king') - vector('man') + vector('woman') is approximately equal to vector('queen'). What property of the embedding space does this famous example primarily illustrate?",
+   "options": [
+    "Semantic relationships between words can correspond to consistent, nearly linear directions in the embedding vector space",
+    "Word embeddings are always exactly one-hot vectors",
+    "Embeddings can only capture word frequency, not meaning",
+    "Vector arithmetic on embeddings always produces another valid English word with 100% accuracy"
+   ],
+   "answer": 0,
+   "explanation": "This analogy illustrates that certain semantic relationships, such as gender, are captured as roughly consistent linear directions in the embedding space, allowing vector arithmetic to approximate such relationships."
+  },
+  {
+   "topic": "Vanishing Gradient",
+   "difficulty": "hard",
+   "question": "A deep network has 5 layers, and at each layer backpropagation multiplies the gradient by a factor of 0.4 (a typical magnitude for the sigmoid derivative). Approximately what fraction of the original gradient reaches the first layer after passing through all 5 layers, to three decimal places?",
+   "options": [
+    "0.400",
+    "0.082",
+    "0.010",
+    "0.200"
+   ],
+   "answer": 2,
+   "explanation": "The fraction is 0.4^5 = 0.4*0.4*0.4*0.4*0.4 = 0.01024, which rounds to 0.010."
+  },
+  {
+   "topic": "PCA",
+   "difficulty": "hard",
+   "question": "A dataset's features are strongly correlated, so a team applies PCA and keeps all components (no dimensionality reduction), then scales each component to unit variance. What is this specific preprocessing procedure called, and what does it primarily achieve?",
+   "options": [
+    "Standardization; it centers the original features only",
+    "One-hot encoding; it removes correlated features entirely",
+    "Whitening; it produces decorrelated features that each have unit variance",
+    "Min-max scaling; it bounds all features between 0 and 1"
+   ],
+   "answer": 2,
+   "explanation": "Rotating to principal components and then scaling each to unit variance is called whitening, which produces features that are both decorrelated and have equal variance."
+  },
+  {
+   "topic": "Ensembles",
+   "difficulty": "hard",
+   "question": "A stacking ensemble uses 5-fold cross-validation to generate out-of-fold predictions from 3 base models as meta-features, on a training set of 1000 samples. How many out-of-fold prediction values are generated in total across all base models and samples?",
+   "options": [
+    "1000",
+    "5000",
+    "15000",
+    "3000"
+   ],
+   "answer": 3,
+   "explanation": "Each of the 1000 samples receives one out-of-fold prediction from each of the 3 base models, giving 1000 * 3 = 3000 prediction values in total."
+  },
+  {
+   "topic": "Clustering",
+   "difficulty": "hard",
+   "question": "A clustering solution has a LOW Davies-Bouldin index and a HIGH silhouette score. What does this combination suggest about the clustering quality?",
+   "options": [
+    "The clusters are likely well-separated and internally compact, since both a low Davies-Bouldin index and a high silhouette score indicate good cluster structure",
+    "The clustering is poor, since both metrics should ideally be high",
+    "The two metrics contradict each other and cannot both describe a good clustering",
+    "The number of clusters k must be increased further"
+   ],
+   "answer": 0,
+   "explanation": "A low Davies-Bouldin index indicates well-separated, compact clusters, and a high silhouette score indicates the same, so together they point to good overall clustering quality."
+  },
+  {
+   "topic": "Support Vector Machines",
+   "difficulty": "hard",
+   "question": "The 'kernel trick' allows an SVM to operate as if data were mapped into a very high-dimensional (or infinite-dimensional) feature space. Why is this computationally feasible?",
+   "options": [
+    "Because the kernel trick reduces the dataset size before training",
+    "Because the kernel function computes the dot product between mapped points directly, without ever explicitly constructing the high-dimensional feature vectors",
+    "Because high-dimensional spaces always make optimization problems convex",
+    "Because the kernel trick converts the problem into an unsupervised clustering task"
+   ],
+   "answer": 1,
+   "explanation": "The kernel trick computes the inner product that would result from mapping points into a higher-dimensional space, without ever explicitly forming those high-dimensional vectors, keeping computation feasible."
+  },
+  {
+   "topic": "Neural Networks",
+   "difficulty": "hard",
+   "question": "A convolutional layer uses 16 filters, each of size 3x3, applied to a single-channel (grayscale) input. Including one bias per filter, how many trainable parameters does this layer have?",
+   "options": [
+    "144",
+    "16",
+    "160",
+    "9"
+   ],
+   "answer": 2,
+   "explanation": "Each filter has 3*3*1=9 weights plus 1 bias, giving 10 parameters per filter, times 16 filters equals 160 parameters."
+  },
+  {
+   "topic": "Ensembles",
+   "difficulty": "hard",
+   "question": "A gradient boosting model uses a learning rate of 0.1 with 200 trees, versus a second configuration using a learning rate of 0.5 with 40 trees, chosen so their total contribution (learning_rate * n_trees = 20) is similar. Which configuration is generally expected to generalize better, and why?",
+   "options": [
+    "The 0.5 learning rate with 40 trees, because fewer trees always train faster and generalize identically",
+    "Both configurations are mathematically guaranteed to produce identical models",
+    "The 0.5 learning rate with 40 trees, because larger learning rates always reduce variance",
+    "The 0.1 learning rate with 200 trees, because smaller steps combined with more trees typically produce smoother, more regularized models that generalize better"
+   ],
+   "answer": 3,
+   "explanation": "Smaller learning rates with more trees tend to build a smoother, more gradually refined ensemble that generalizes better than a few large, aggressive boosting steps, even if the raw contribution total is similar."
+  },
+  {
+   "topic": "Decision Trees",
+   "difficulty": "hard",
+   "question": "Gain ratio = information gain / split information, where split information is the entropy of the branch-size proportions. A feature splits 8 samples into 8 branches of 1 sample each (split information = 3 bits, information gain = 1 bit). Another feature splits the same 8 samples into 2 branches of 4 each (split information = 1 bit, information gain = 0.9 bits). Which feature has the higher gain ratio, and what is it approximately?",
+   "options": [
+    "Feature 2, with gain ratio approximately 0.9",
+    "Feature 1, with gain ratio approximately 3.0",
+    "Feature 1, with gain ratio approximately 0.33",
+    "Feature 2, with gain ratio approximately 1.0"
+   ],
+   "answer": 0,
+   "explanation": "Feature 1's gain ratio is 1/3 ≈ 0.33, while Feature 2's gain ratio is 0.9/1 = 0.9, so feature 2 has the higher gain ratio despite feature 1's higher raw information gain being biased by having many branches."
+  },
+  {
+   "topic": "Reinforcement Learning",
+   "difficulty": "hard",
+   "question": "In a Markov Decision Process, the discount factor gamma is set very close to 0 instead of close to 1. What effect does this have on the agent's learned policy?",
+   "options": [
+    "The agent becomes purely focused on long-term cumulative reward",
+    "The agent becomes myopic, valuing immediate rewards far more than future rewards",
+    "The agent's policy becomes identical regardless of gamma's value",
+    "The agent can no longer learn from any reward signal"
+   ],
+   "answer": 1,
+   "explanation": "A discount factor near 0 heavily discounts future rewards relative to immediate ones, making the agent myopic and focused mainly on short-term gains."
+  },
+  {
+   "topic": "Ensembles",
+   "difficulty": "hard",
+   "question": "A dataset has a complex, highly non-linear decision boundary that a single shallow decision tree (depth 2) badly underfits. Between bagging 100 such shallow trees and boosting 100 such shallow trees sequentially, which ensemble is more likely to fix the underfitting, and why?",
+   "options": [
+    "Bagging, because averaging many high-bias models reduces bias",
+    "Neither, since ensembles cannot address underfitting",
+    "Boosting, because it sequentially focuses new trees on previous errors, which can reduce bias that bagging (which mainly reduces variance) cannot fix",
+    "Bagging, because it always converts weak learners into strong learners regardless of their bias"
+   ],
+   "answer": 2,
+   "explanation": "Bagging mainly reduces variance and does little to fix a consistently high-bias model, while boosting sequentially targets the residual errors of previous models, which can substantially reduce bias."
+  },
+  {
+   "topic": "Regularization",
+   "difficulty": "hard",
+   "question": "L2-regularized linear regression is trained once on raw (unscaled) features and once on standardized features, with the same regularization strength lambda in both cases. Why can this produce very different models?",
+   "options": [
+    "Regularization has no interaction with feature scale under any circumstance",
+    "Standardized features always produce a model with zero bias term",
+    "Unscaled features cause the regularization penalty to be ignored entirely",
+    "The regularization penalty is applied uniformly to all coefficients, so features on larger scales naturally get smaller coefficients and are penalized unevenly compared to standardized features"
+   ],
+   "answer": 3,
+   "explanation": "Since the L2 penalty treats all coefficients the same way, features with larger raw scales naturally have smaller optimal coefficients and are therefore penalized differently than when all features are standardized to comparable scales."
+  },
+  {
+   "topic": "Clustering",
+   "difficulty": "hard",
+   "question": "A dataset is clustered with k=2, 3 and 4, giving average silhouette scores 0.55, 0.62 and 0.58 respectively. Based solely on silhouette score, which k should be preferred, and why?",
+   "options": [
+    "k=3, because it has the highest average silhouette score, indicating the best balance of cohesion and separation among the tested options",
+    "k=4, because more clusters always better capture the true structure",
+    "k=2, because simpler models are always preferred regardless of metric values",
+    "All three values of k are equally good since the scores are close"
+   ],
+   "answer": 0,
+   "explanation": "Among the tested values, k=3 has the highest average silhouette score (0.62), indicating the best balance of intra-cluster cohesion and inter-cluster separation."
+  },
+  {
+   "topic": "Neural Networks",
+   "difficulty": "hard",
+   "question": "A fully connected (dense) neural network layer takes an input of 100 features and has 50 output neurons, each with its own bias. How many trainable parameters does this layer have?",
+   "options": [
+    "5000",
+    "5050",
+    "150",
+    "50"
+   ],
+   "answer": 1,
+   "explanation": "There are 100*50 = 5000 weights plus 50 biases (one per output neuron), giving a total of 5050 trainable parameters."
+  }
+ ]
+}

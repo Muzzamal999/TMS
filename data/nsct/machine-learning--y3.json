@@ -1,0 +1,655 @@
+{
+ "section": "machine-learning",
+ "questions": [
+  {
+   "topic": "Neural Networks",
+   "difficulty": "easy",
+   "question": "What does a single perceptron compute from its input vector before the activation function is applied?",
+   "options": [
+    "A weighted sum of the inputs plus a bias term",
+    "The Euclidean distance between the input and a reference point",
+    "The product of all input values",
+    "The median of the input values"
+   ],
+   "answer": 0,
+   "explanation": "A perceptron computes z = w1*x1 + w2*x2 + ... + b, a linear weighted sum plus a bias, before applying an activation function."
+  },
+  {
+   "topic": "Neural Networks",
+   "difficulty": "easy",
+   "question": "What is the range of output values produced by a standard sigmoid activation function?",
+   "options": [
+    "(-1, 1)",
+    "(0, 1)",
+    "(-infinity, infinity)",
+    "[0, infinity)"
+   ],
+   "answer": 1,
+   "explanation": "The sigmoid function squashes any real input into the open interval (0, 1), which is why it is often used to represent probabilities."
+  },
+  {
+   "topic": "Neural Networks",
+   "difficulty": "easy",
+   "question": "Which activation function is defined as f(x) = max(0, x)?",
+   "options": [
+    "Sigmoid",
+    "Tanh",
+    "ReLU",
+    "Softmax"
+   ],
+   "answer": 2,
+   "explanation": "ReLU (Rectified Linear Unit) outputs x when x is positive and 0 otherwise, which is exactly max(0, x)."
+  },
+  {
+   "topic": "Association Rule Mining",
+   "difficulty": "easy",
+   "question": "In association rule mining (market basket analysis), what does the 'support' of an itemset measure?",
+   "options": [
+    "How often the rule's conclusion is correct when the condition holds",
+    "The ratio of confidence to lift",
+    "The number of distinct items in the itemset",
+    "The fraction of all transactions that contain the itemset"
+   ],
+   "answer": 3,
+   "explanation": "Support measures how frequently an itemset appears across all transactions, independent of any rule's direction."
+  },
+  {
+   "topic": "Association Rule Mining",
+   "difficulty": "easy",
+   "question": "In association rule mining, the rule {bread} -> {butter} has confidence 0.7. What does this mean?",
+   "options": [
+    "70% of transactions containing bread also contain butter",
+    "70% of all transactions contain both bread and butter",
+    "Butter is bought 70% more often than bread",
+    "70% of transactions containing butter also contain bread"
+   ],
+   "answer": 0,
+   "explanation": "Confidence of a rule A -> B is the conditional probability of B given A, so 70% of transactions with bread also have butter."
+  },
+  {
+   "topic": "Clustering",
+   "difficulty": "easy",
+   "question": "How does a Gaussian Mixture Model (GMM) clustering assignment differ from standard k-means?",
+   "options": [
+    "GMM cannot be used for more than two clusters",
+    "GMM assigns each point a probability of belonging to each cluster, while k-means assigns each point to exactly one cluster",
+    "GMM requires categorical features while k-means requires numeric features",
+    "GMM always produces spherical clusters while k-means does not"
+   ],
+   "answer": 1,
+   "explanation": "GMM performs soft clustering, giving each point a membership probability for every component, unlike the hard assignment of k-means."
+  },
+  {
+   "topic": "Probability for ML",
+   "difficulty": "easy",
+   "question": "Which formula correctly states Bayes' theorem for events A and B?",
+   "options": [
+    "P(A|B) = P(A) + P(B) - P(A and B)",
+    "P(A|B) = P(A and B) + P(B)",
+    "P(A|B) = P(B|A) * P(A) / P(B)",
+    "P(A|B) = P(B) / P(A)"
+   ],
+   "answer": 2,
+   "explanation": "Bayes' theorem relates the conditional probabilities P(A|B) and P(B|A) through the prior probabilities P(A) and P(B)."
+  },
+  {
+   "topic": "Decision Trees",
+   "difficulty": "easy",
+   "question": "When building a regression tree (predicting a continuous target), which criterion is typically used to choose the best split, instead of Gini impurity or entropy?",
+   "options": [
+    "Chi-square statistic",
+    "Information gain ratio",
+    "Classification accuracy",
+    "Reduction in variance (or mean squared error) of the target within child nodes"
+   ],
+   "answer": 3,
+   "explanation": "Regression trees usually split to minimize the variance (or MSE) of the target values within each resulting child node."
+  },
+  {
+   "topic": "Loss Functions",
+   "difficulty": "easy",
+   "question": "Which loss function is most commonly minimized when training a linear regression model with gradient descent?",
+   "options": [
+    "Mean squared error",
+    "Cross-entropy loss",
+    "Hinge loss",
+    "0/1 loss"
+   ],
+   "answer": 0,
+   "explanation": "Linear regression is typically trained by minimizing the mean squared error between predictions and true target values."
+  },
+  {
+   "topic": "Feature Selection",
+   "difficulty": "easy",
+   "question": "What distinguishes a 'wrapper' feature selection method from a 'filter' method?",
+   "options": [
+    "Wrapper methods only work on categorical features",
+    "Wrapper methods use the performance of a specific learning algorithm to evaluate feature subsets, while filter methods use statistical measures independent of any model",
+    "Filter methods always select more features than wrapper methods",
+    "Wrapper methods are a type of unsupervised learning"
+   ],
+   "answer": 1,
+   "explanation": "Wrapper methods train and evaluate a model on candidate feature subsets, whereas filter methods rank features using statistics like correlation, without training a model."
+  },
+  {
+   "topic": "Learning Paradigms",
+   "difficulty": "easy",
+   "question": "What is the key characteristic of 'online learning' as opposed to 'batch learning'?",
+   "options": [
+    "It only works with unlabeled data",
+    "It requires the entire training set to be reloaded before every prediction",
+    "The model is updated incrementally as new data arrives, one instance or small batch at a time",
+    "It can only be used with decision trees"
+   ],
+   "answer": 2,
+   "explanation": "Online learning updates the model incrementally as new data streams in, rather than retraining on the whole dataset at once as in batch learning."
+  },
+  {
+   "topic": "Random Forests",
+   "difficulty": "easy",
+   "question": "In bagging or random forests, what are the 'out-of-bag' (OOB) samples for a given tree?",
+   "options": [
+    "The samples used to prune the tree after training",
+    "The samples with missing feature values",
+    "The samples the tree predicts incorrectly",
+    "The training samples not included in that tree's bootstrap sample, which can be used to estimate generalization error"
+   ],
+   "answer": 3,
+   "explanation": "Each tree in bagging is trained on a bootstrap sample; the roughly one-third of samples left out (out-of-bag) can be used to estimate generalization error without a separate validation set."
+  },
+  {
+   "topic": "Evaluation Metrics",
+   "difficulty": "easy",
+   "question": "In a per-class classification report, what does the 'support' column for a class represent?",
+   "options": [
+    "The number of actual (true) instances of that class in the dataset",
+    "The model's confidence score for that class",
+    "The number of features used to predict that class",
+    "The precision of that class"
+   ],
+   "answer": 0,
+   "explanation": "Support is simply the count of true instances of each class in the evaluated dataset, independent of model performance."
+  },
+  {
+   "topic": "Data Preprocessing",
+   "difficulty": "easy",
+   "question": "What is the main purpose of data augmentation when training a model on a limited image dataset?",
+   "options": [
+    "To remove noisy or mislabeled images automatically",
+    "To artificially increase the training set size and diversity by applying transformations such as rotation or flipping",
+    "To reduce the number of features used by the model",
+    "To compress images for faster storage"
+   ],
+   "answer": 1,
+   "explanation": "Data augmentation creates additional training examples through label-preserving transformations, helping the model generalize better with limited original data."
+  },
+  {
+   "topic": "Learning Paradigms",
+   "difficulty": "easy",
+   "question": "What is the main idea behind transfer learning?",
+   "options": [
+    "Training several models on the same data and averaging their predictions",
+    "Splitting training across several machines to speed it up",
+    "Reusing a model already trained on one task as a starting point for a related task with less data",
+    "Transferring labels from the test set into the training set"
+   ],
+   "answer": 2,
+   "explanation": "Transfer learning reuses knowledge (such as learned weights) from a model trained on a source task to help learning on a related target task, often with limited data."
+  },
+  {
+   "topic": "Model Selection",
+   "difficulty": "easy",
+   "question": "In a decision tree classifier, which of the following is a hyperparameter set before training rather than a value learned from the data?",
+   "options": [
+    "The impurity value at a specific node",
+    "The feature chosen for the root split",
+    "The predicted class at a leaf node",
+    "The maximum depth allowed for the tree"
+   ],
+   "answer": 3,
+   "explanation": "Maximum depth is a hyperparameter chosen before training to control model complexity, unlike split choices and leaf predictions which are learned from the data."
+  },
+  {
+   "topic": "Clustering",
+   "difficulty": "easy",
+   "question": "What is the possible range of values for a single point's silhouette score?",
+   "options": [
+    "-1 to 1",
+    "0 to 1",
+    "0 to 100",
+    "-infinity to infinity"
+   ],
+   "answer": 0,
+   "explanation": "The silhouette score for a point ranges from -1 (poorly clustered) to 1 (well clustered), based on comparing within-cluster and nearest-other-cluster distances."
+  },
+  {
+   "topic": "Neural Networks",
+   "difficulty": "medium",
+   "question": "A perceptron has weights w1=2, w2=-1 and bias b=-1. For input (x1=3, x2=4), using step activation (output 1 if the weighted sum is >= 0, else 0), what is the output?",
+   "options": [
+    "0",
+    "1",
+    "-1",
+    "Undefined"
+   ],
+   "answer": 1,
+   "explanation": "The weighted sum is 2*3 + (-1)*4 + (-1) = 6 - 4 - 1 = 1, which is >= 0, so the step activation outputs 1."
+  },
+  {
+   "topic": "Association Rule Mining",
+   "difficulty": "medium",
+   "question": "A rule {A} -> {B} has support(A and B) = 0.2, support(A) = 0.4 and support(B) = 0.5. Using confidence = support(A and B)/support(A) and lift = confidence/support(B), what is the lift of this rule?",
+   "options": [
+    "0.5",
+    "0.4",
+    "1.0",
+    "2.0"
+   ],
+   "answer": 2,
+   "explanation": "Confidence = 0.2/0.4 = 0.5, and lift = 0.5/0.5 = 1.0, meaning the rule shows no association beyond chance."
+  },
+  {
+   "topic": "Logistic Regression",
+   "difficulty": "medium",
+   "question": "A logistic regression model has weights w1 = 1.5, w2 = -2 and bias b = 0.5. For input (x1=2, x2=1), what is the value of the linear combination z = w1*x1 + w2*x2 + b before applying the sigmoid?",
+   "options": [
+    "0.5",
+    "2.0",
+    "-1.5",
+    "1.5"
+   ],
+   "answer": 3,
+   "explanation": "z = 1.5*2 + (-2)*1 + 0.5 = 3 - 2 + 0.5 = 1.5."
+  },
+  {
+   "topic": "Decision Trees",
+   "difficulty": "medium",
+   "question": "A regression-tree node has target values 2, 4, 6 and 8 (node variance = 5). A split produces left child {2, 4} and right child {6, 8}, each with variance 1. What is the variance reduction achieved by this split?",
+   "options": [
+    "4",
+    "1",
+    "5",
+    "6"
+   ],
+   "answer": 0,
+   "explanation": "The weighted average child variance is (2*1 + 2*1)/4 = 1, so the variance reduction is 5 - 1 = 4."
+  },
+  {
+   "topic": "Evaluation Metrics",
+   "difficulty": "medium",
+   "question": "A binary classifier predicts probability 0.2 that a sample belongs to the positive class, but the true label is 0 (negative). Using log loss = -[y*ln(p) + (1-y)*ln(1-p)], what is the log loss, to three decimal places (ln(0.8) is approximately -0.223)?",
+   "options": [
+    "0.097",
+    "0.223",
+    "1.609",
+    "0.800"
+   ],
+   "answer": 1,
+   "explanation": "With y=0, log loss reduces to -ln(1-p) = -ln(0.8), which is approximately 0.223."
+  },
+  {
+   "topic": "Regularization",
+   "difficulty": "medium",
+   "question": "Elastic Net regularization combines an L1 penalty and an L2 penalty using a mixing parameter alpha, where alpha = 1 means pure L1 and alpha = 0 means pure L2. Which setting is most likely to produce a perfectly sparse (many exactly zero) coefficient vector?",
+   "options": [
+    "alpha = 0",
+    "alpha = 0.25",
+    "alpha = 1",
+    "Sparsity is independent of alpha"
+   ],
+   "answer": 2,
+   "explanation": "Pure L1 (alpha = 1) is the setting most associated with driving coefficients to exactly zero, since the L1 penalty alone produces sparse solutions."
+  },
+  {
+   "topic": "Random Forests",
+   "difficulty": "medium",
+   "question": "A random forest has 300 trees. For a given test point, 210 trees predict class A and 90 trees predict class B. Using majority voting, what is the predicted class and the proportion of trees agreeing with it?",
+   "options": [
+    "Class B, 0.30",
+    "Class A, 0.63",
+    "Class B, 0.70",
+    "Class A, 0.70"
+   ],
+   "answer": 3,
+   "explanation": "210 out of 300 trees vote for class A, which is 210/300 = 0.70, so class A wins by majority vote with 70% agreement."
+  },
+  {
+   "topic": "Evaluation Metrics",
+   "difficulty": "medium",
+   "question": "A classifier gives TP=25, FN=10, TN=60 and FP=5. Using balanced accuracy = (sensitivity + specificity)/2, what is the balanced accuracy, to two decimal places?",
+   "options": [
+    "0.82",
+    "0.85",
+    "0.77",
+    "0.90"
+   ],
+   "answer": 0,
+   "explanation": "Sensitivity = 25/35 ≈ 0.714 and specificity = 60/65 ≈ 0.923, so balanced accuracy ≈ (0.714 + 0.923)/2 ≈ 0.82."
+  },
+  {
+   "topic": "Feature Selection",
+   "difficulty": "medium",
+   "question": "In sequential forward feature selection starting from an empty set with 5 candidate features, how many models must be trained to evaluate all possible single-feature additions at the first step?",
+   "options": [
+    "1",
+    "5",
+    "10",
+    "25"
+   ],
+   "answer": 1,
+   "explanation": "At the first step, one model is trained for each of the 5 candidate features considered individually, so 5 models are trained."
+  },
+  {
+   "topic": "Model Monitoring",
+   "difficulty": "medium",
+   "question": "An e-commerce recommendation model's accuracy steadily drops over 6 months even though it is not retrained, while user purchasing behaviour has changed significantly. This is best described as:",
+   "options": [
+    "Overfitting",
+    "Data leakage",
+    "Concept drift",
+    "Underfitting"
+   ],
+   "answer": 2,
+   "explanation": "Concept drift occurs when the statistical relationship between inputs and the target changes over time, degrading a static model's performance."
+  },
+  {
+   "topic": "Hierarchical Clustering",
+   "difficulty": "medium",
+   "question": "Agglomerative clustering with complete linkage runs on the 1-D points 1, 4, 9 and 20. After the first merge combines 1 and 4, which pair merges next?",
+   "options": [
+    "{1, 4} and 20",
+    "{1, 4} and 9",
+    "9 and 20",
+    "All three remaining clusters merge simultaneously"
+   ],
+   "answer": 1,
+   "explanation": "Complete linkage distance is the maximum pairwise distance: dist({1,4},9) = max(8,5) = 8, dist({1,4},20) = max(19,16) = 19, and dist(9,20) = 11. The smallest is 8, so {1,4} merges with 9 next."
+  },
+  {
+   "topic": "PCA",
+   "difficulty": "medium",
+   "question": "PCA on a dataset produces eigenvalues 10, 5, 3 and 2 for its four components. What fraction of total variance is captured by the first two principal components?",
+   "options": [
+    "0.75",
+    "0.50",
+    "0.65",
+    "0.85"
+   ],
+   "answer": 0,
+   "explanation": "Total variance is 10+5+3+2 = 20, and the first two components sum to 15, so the captured fraction is 15/20 = 0.75."
+  },
+  {
+   "topic": "Support Vector Machines",
+   "difficulty": "medium",
+   "question": "A linear SVM has weight vector w = (6, 8), so ||w|| = 10. The margin width is given by 2/||w||. What is the margin width?",
+   "options": [
+    "0.1",
+    "0.2",
+    "0.4",
+    "5"
+   ],
+   "answer": 1,
+   "explanation": "Margin width = 2/||w|| = 2/10 = 0.2."
+  },
+  {
+   "topic": "k-NN",
+   "difficulty": "medium",
+   "question": "In weighted k-NN with weight = 1/distance, a query's 4 nearest neighbours are: class A at distance 1, class A at distance 2, class B at distance 2 and class B at distance 4. What is the predicted class?",
+   "options": [
+    "B, because it has two neighbours same as A",
+    "Cannot be determined",
+    "A, because its total weight (1.5) exceeds B's total weight (0.75)",
+    "A and B tie exactly"
+   ],
+   "answer": 2,
+   "explanation": "A's total weight is 1/1 + 1/2 = 1.5, while B's total weight is 1/2 + 1/4 = 0.75, so class A wins under distance-weighted voting."
+  },
+  {
+   "topic": "Naive Bayes",
+   "difficulty": "medium",
+   "question": "A sentiment classifier has P(positive)=0.5, P(negative)=0.5, P('great'|positive)=0.6 and P('great'|negative)=0.1. Using Naive Bayes, what is P(positive | 'great'), to two decimal places?",
+   "options": [
+    "0.60",
+    "0.50",
+    "0.14",
+    "0.86"
+   ],
+   "answer": 3,
+   "explanation": "Unnormalized scores are 0.5*0.6=0.3 for positive and 0.5*0.1=0.05 for negative; normalizing gives 0.3/0.35 ≈ 0.86."
+  },
+  {
+   "topic": "Gradient Descent",
+   "difficulty": "medium",
+   "question": "A cost function is J(theta) = 3*theta^2, so dJ/dtheta = 6*theta. Gradient descent starts at theta = 4 with learning rate 0.1. What is theta after one update step?",
+   "options": [
+    "1.6",
+    "2.4",
+    "4.6",
+    "0.4"
+   ],
+   "answer": 0,
+   "explanation": "The gradient at theta=4 is 6*4=24. The update is theta - 0.1*24 = 4 - 2.4 = 1.6."
+  },
+  {
+   "topic": "Multiclass Strategies",
+   "difficulty": "medium",
+   "question": "A dataset has 6 classes. Using the one-vs-rest (OvR) strategy with a binary classifier, how many binary classifiers must be trained?",
+   "options": [
+    "15",
+    "6",
+    "30",
+    "36"
+   ],
+   "answer": 1,
+   "explanation": "One-vs-rest trains exactly one classifier per class to distinguish it from all other classes combined, so 6 classifiers are needed."
+  },
+  {
+   "topic": "Ensembles",
+   "difficulty": "hard",
+   "question": "AdaBoost trains a weak learner on 4 equally weighted samples (weight 0.25 each). The learner misclassifies exactly 1 sample, giving weighted error e = 0.25. Using alpha = 0.5 * ln((1-e)/e), what is alpha, to two decimal places (ln(3) is approximately 1.0986)?",
+   "options": [
+    "0.25",
+    "1.10",
+    "0.55",
+    "2.20"
+   ],
+   "answer": 2,
+   "explanation": "(1-e)/e = 0.75/0.25 = 3, and alpha = 0.5 * ln(3) ≈ 0.5 * 1.0986 ≈ 0.55."
+  },
+  {
+   "topic": "ROC-AUC",
+   "difficulty": "hard",
+   "question": "A classifier gives these (score, true label) pairs: (0.8, P), (0.6, N), (0.55, P) and (0.4, N). Considering all positive-negative score pairs, what is the ROC-AUC?",
+   "options": [
+    "0.25",
+    "0.50",
+    "1.00",
+    "0.75"
+   ],
+   "answer": 3,
+   "explanation": "Of the four positive-negative pairs, three are ranked correctly (0.8>0.6, 0.8>0.4, 0.55>0.4) and one is ranked incorrectly (0.55<0.6), giving AUC = 3/4 = 0.75."
+  },
+  {
+   "topic": "Multicollinearity",
+   "difficulty": "hard",
+   "question": "A regression feature has R-squared = 0.8 when regressed on the other predictors. Using VIF = 1/(1 - R-squared), what is this feature's Variance Inflation Factor?",
+   "options": [
+    "5",
+    "0.8",
+    "1.25",
+    "8"
+   ],
+   "answer": 0,
+   "explanation": "VIF = 1/(1-0.8) = 1/0.2 = 5, indicating moderate-to-high multicollinearity."
+  },
+  {
+   "topic": "Class Imbalance",
+   "difficulty": "hard",
+   "question": "A fraud model assigns cost 1 to a false positive and cost 15 to a false negative. Model X yields FP=40, FN=10 (cost = 40*1 + 10*15 = 190). Model Y yields FP=200, FN=2 (cost = 200*1 + 2*15 = 230). Which model has the lower total cost, and what is it?",
+   "options": [
+    "Model Y, 230",
+    "Model X, 190",
+    "Model X, 230",
+    "Model Y, 190"
+   ],
+   "answer": 1,
+   "explanation": "Model X's total cost is 40 + 150 = 190, while Model Y's is 200 + 30 = 230, so Model X is cheaper despite having a different error trade-off."
+  },
+  {
+   "topic": "Support Vector Machines",
+   "difficulty": "hard",
+   "question": "A polynomial kernel is defined as K(x, z) = (x*z + 1)^3 for 1-D inputs. What is K(1, 2)?",
+   "options": [
+    "8",
+    "9",
+    "27",
+    "6"
+   ],
+   "answer": 2,
+   "explanation": "K(1,2) = (1*2 + 1)^3 = 3^3 = 27."
+  },
+  {
+   "topic": "Decision Trees",
+   "difficulty": "hard",
+   "question": "A decision-tree node has 5 class-A and 3 class-B samples (8 total). What is its entropy in bits, to two decimal places (log2(0.625) is approximately -0.678 and log2(0.375) is approximately -1.415)?",
+   "options": [
+    "0.81",
+    "1.00",
+    "0.68",
+    "0.95"
+   ],
+   "answer": 3,
+   "explanation": "Entropy = -(0.625*log2(0.625) + 0.375*log2(0.375)) ≈ -(0.625*-0.678 + 0.375*-1.415) ≈ 0.424 + 0.531 ≈ 0.95 bits."
+  },
+  {
+   "topic": "Hyperparameter Tuning",
+   "difficulty": "hard",
+   "question": "A team must tune 3 continuous hyperparameters where each training run takes 10 hours, allowing only about 30 total runs. Which tuning strategy is most likely to find good hyperparameters within this budget?",
+   "options": [
+    "Bayesian optimization, which uses previous results to choose the next promising configuration",
+    "Exhaustive grid search over a fine grid of all three hyperparameters",
+    "Testing every combination of 10 values per hyperparameter",
+    "Leave-one-out cross-validation repeated for each hyperparameter"
+   ],
+   "answer": 0,
+   "explanation": "With a very limited run budget, Bayesian optimization is designed to use past evaluations to intelligently pick the next configuration, making the most of few runs, unlike exhaustive grid search."
+  },
+  {
+   "topic": "Data Leakage",
+   "difficulty": "hard",
+   "question": "A churn-prediction model includes a feature 'number of customer support calls in the month after the prediction date'. What problem does this feature introduce?",
+   "options": [
+    "It increases variance without affecting bias",
+    "It leaks future information not available at prediction time, inflating evaluation performance unrealistically",
+    "It causes multicollinearity with other features",
+    "It has no effect since it is still numeric and scaled consistently"
+   ],
+   "answer": 1,
+   "explanation": "This feature uses information from after the prediction point, which would not be available in real deployment, causing data leakage and overly optimistic evaluation."
+  },
+  {
+   "topic": "Ensembles",
+   "difficulty": "hard",
+   "question": "Gradient boosting for regression on targets {10, 20, 30} starts with an initial prediction equal to their mean (20). The residuals are fit perfectly by the first tree and added back with a learning rate of 0.5. What is the updated prediction for the sample whose target is 10?",
+   "options": [
+    "10",
+    "20",
+    "15",
+    "25"
+   ],
+   "answer": 2,
+   "explanation": "The residual for this sample is 10 - 20 = -10. With learning rate 0.5, the updated prediction is 20 + 0.5*(-10) = 15."
+  },
+  {
+   "topic": "PCA",
+   "difficulty": "hard",
+   "question": "PCA on a standardized dataset gives eigenvalues 9, 4, 1 and 1. If only the first principal component is kept, what fraction of total variance is lost (unexplained)?",
+   "options": [
+    "0.60",
+    "0.27",
+    "0.73",
+    "0.40"
+   ],
+   "answer": 3,
+   "explanation": "Total variance is 9+4+1+1=15. The first component explains 9/15=0.6, so the unexplained (lost) fraction is 1-0.6=0.4."
+  },
+  {
+   "topic": "Support Vector Machines",
+   "difficulty": "hard",
+   "question": "Two SVM models are trained on the same noisy dataset: Model P uses a very small C and Model Q uses a very large C. Which statement is most accurate?",
+   "options": [
+    "Model P tolerates more margin violations and is likely to underfit, while Model Q fits the training data more closely and risks overfitting",
+    "Model Q will always generalize better because it minimizes training error",
+    "C only affects the kernel function, not the margin",
+    "Both models will produce an identical decision boundary since C does not affect soft-margin SVMs"
+   ],
+   "answer": 0,
+   "explanation": "A small C favors a wider margin at the cost of more training errors (underfitting risk), while a large C penalizes margin violations heavily, fitting training data closely and risking overfitting."
+  },
+  {
+   "topic": "Clustering",
+   "difficulty": "hard",
+   "question": "DBSCAN runs on the 1-D points 0, 1, 2, 10, 10.5, 11 and 20 with eps = 1.5 and minPts = 3 (a point counts itself). How many clusters does DBSCAN find, and how many points are labelled as noise?",
+   "options": [
+    "3 clusters, 1 noise point",
+    "2 clusters, 1 noise point",
+    "2 clusters, 0 noise points",
+    "1 cluster, 1 noise point"
+   ],
+   "answer": 1,
+   "explanation": "Point 1 is a core point connecting 0 and 2 into one cluster {0,1,2}; points 10, 10.5 and 11 are all mutually within eps and form a second core cluster; point 20 has no neighbour within eps and is noise. This gives 2 clusters and 1 noise point."
+  },
+  {
+   "topic": "Cross-Validation",
+   "difficulty": "hard",
+   "question": "A team runs 5-fold cross-validation 10 times with different random splits and averages the 50 resulting scores instead of running it once. What is the primary benefit of this repeated cross-validation approach?",
+   "options": [
+    "It guarantees a higher final test accuracy",
+    "It eliminates the need for a separate test set entirely",
+    "It reduces the variance of the performance estimate caused by the randomness of any single fold split",
+    "It increases the effective size of the training set used in each fold"
+   ],
+   "answer": 2,
+   "explanation": "Repeating cross-validation with different random splits averages out the noise from any single particular split, giving a more stable estimate of generalization performance."
+  },
+  {
+   "topic": "Anomaly Detection",
+   "difficulty": "hard",
+   "question": "A sensor reading has training mean 200 and standard deviation 8. Using a rule that flags any value more than 3 standard deviations from the mean as anomalous, is a new reading of 225 flagged, and why?",
+   "options": [
+    "No, because its deviation of 25 is less than the threshold of 24",
+    "Yes, because it is above the mean",
+    "No, anomaly detection cannot use this rule for a sample this close to the mean",
+    "Yes, because its deviation of 25 exceeds the threshold of 24"
+   ],
+   "answer": 3,
+   "explanation": "The threshold is 3*8=24, and the reading's deviation from the mean is |225-200|=25, which exceeds 24, so it is flagged as anomalous."
+  },
+  {
+   "topic": "Time Series",
+   "difficulty": "hard",
+   "question": "Daily sales for 6 consecutive days are 4, 8, 12, 16, 20 and 24. What is the 4-day simple moving average ending at the most recent day?",
+   "options": [
+    "18",
+    "15",
+    "20",
+    "16"
+   ],
+   "answer": 0,
+   "explanation": "The most recent 4 values are 12, 16, 20 and 24, which sum to 72; dividing by 4 gives a moving average of 18."
+  },
+  {
+   "topic": "Recommender Systems",
+   "difficulty": "hard",
+   "question": "Two item rating vectors are (2, 3) and (4, 1). What is the cosine similarity between them, to two decimal places (sqrt(13) is approximately 3.61 and sqrt(17) is approximately 4.12)?",
+   "options": [
+    "0.37",
+    "0.74",
+    "0.89",
+    "1.00"
+   ],
+   "answer": 1,
+   "explanation": "The dot product is 2*4+3*1=11, and the norms are sqrt(13)≈3.61 and sqrt(17)≈4.12, giving cosine similarity ≈ 11/(3.61*4.12) ≈ 0.74."
+  }
+ ]
+}

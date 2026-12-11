@@ -1,0 +1,655 @@
+{
+ "section": "software-construction",
+ "questions": [
+  {
+   "topic": "Naming conventions",
+   "difficulty": "easy",
+   "question": "Which boolean variable name best follows common naming guidance for readability?",
+   "options": [
+    "isEligibleForLoan",
+    "eligibleFlag1",
+    "flag",
+    "chkElig"
+   ],
+   "answer": 0,
+   "explanation": "Boolean names read best as a question-like predicate (is/has/can...), making call sites self-explanatory; vague names like flag or abbreviations like chkElig hide meaning."
+  },
+  {
+   "topic": "Naming conventions",
+   "difficulty": "easy",
+   "question": "What is the main problem with Hungarian notation style names such as strName or iCount in modern statically typed languages with good IDE support?",
+   "options": [
+    "It makes the code compile faster",
+    "The type prefix duplicates information the IDE and compiler already show, and becomes stale or misleading if the variable's type later changes",
+    "It is required by the Java Language Specification",
+    "It prevents all null pointer exceptions"
+   ],
+   "answer": 1,
+   "explanation": "Modern tooling already displays types; baking the type into the name adds noise and risks becoming wrong after a refactor, e.g. strName holding an int."
+  },
+  {
+   "topic": "Clean code",
+   "difficulty": "medium",
+   "question": "A method save(Customer c, boolean sendEmail, boolean isUpdate, boolean skipValidation) is called at different sites as save(c, true, false, true) and save(c, false, true, false). What is the main readability problem, and the usual fix?",
+   "options": [
+    "The method has too few parameters and should take more flags",
+    "Boolean parameters are illegal in most languages",
+    "Boolean flag arguments make call sites unreadable since the meaning of each true/false is hidden; split the method into clearly named methods, such as saveNewCustomer and saveWithEmail, or use named parameters/an options object",
+    "The fix is to rename the method to save2"
+   ],
+   "answer": 2,
+   "explanation": "Flag arguments force readers to count positions and cross-reference the signature; replacing them with separate methods or a descriptive options object restores readability."
+  },
+  {
+   "topic": "Clean code",
+   "difficulty": "medium",
+   "question": "A method called getNextInvoiceNumber() both returns the next invoice number AND increments a shared counter as a side effect, surprising callers who only expected a query. Which guideline does this violate?",
+   "options": [
+    "DRY, because the method is duplicated elsewhere",
+    "Open/Closed Principle, because the method cannot be extended",
+    "YAGNI, because counters are never needed",
+    "Command-Query Separation: a method should either answer a question (query) or perform an action with a side effect (command), not both"
+   ],
+   "answer": 3,
+   "explanation": "Command-Query Separation says asking a question should not change observable state; mixing both makes code unpredictable to call repeatedly or in different orders."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "easy",
+   "question": "Following the Conventional Commits convention, which commit message prefix is intended for a change that fixes a bug without adding a feature?",
+   "options": [
+    "fix: correct off-by-one error in pagination",
+    "feat: correct off-by-one error in pagination",
+    "chore: correct off-by-one error in pagination",
+    "docs: correct off-by-one error in pagination"
+   ],
+   "answer": 0,
+   "explanation": "Conventional Commits reserves fix: for bug fixes, feat: for new features, and chore:/docs: for maintenance and documentation changes; the prefixes drive changelog generation and version bumps."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "medium",
+   "question": "A developer wants to see only the commits made by 'ayesha' in the last 2 weeks on the current branch. Which git command does this?",
+   "options": [
+    "git log --all --graph",
+    "git log --author=ayesha --since=\"2 weeks ago\"",
+    "git blame --author=ayesha",
+    "git show --author=ayesha"
+   ],
+   "answer": 1,
+   "explanation": "--author filters commits by author and --since filters by date; git blame annotates lines of one file rather than listing commits, and git show displays one specific commit."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "easy",
+   "question": "In the classic Git Flow branching model, which branch is intended to collect integrated feature work before it is prepared for a release?",
+   "options": [
+    "main/master only",
+    "hotfix",
+    "develop",
+    "a release tag"
+   ],
+   "answer": 2,
+   "explanation": "Git Flow uses develop as the integration branch for ongoing work, with release branches cut from it and main reserved for released code."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "medium",
+   "question": "Compared to Git Flow's long-lived develop and feature branches, what is a defining characteristic of trunk-based development?",
+   "options": [
+    "It forbids any branching at all, even for a single commit",
+    "It requires a dedicated release branch for every feature",
+    "It is only usable with Subversion, not Git",
+    "Changes are integrated into a single shared main line very frequently, in small increments, often using feature flags instead of long-lived branches"
+   ],
+   "answer": 3,
+   "explanation": "Trunk-based development minimizes branch lifetime and merge divergence by integrating small changes to trunk/main often, hiding unfinished work behind flags rather than branches."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "easy",
+   "question": "Git does not track empty directories. What is the common convention for keeping an otherwise-empty directory, such as an empty 'logs/' folder, present in a repository?",
+   "options": [
+    "Add a placeholder file inside it, by convention often named .gitkeep, since git tracks files, not empty directories",
+    "Add the directory name to .gitignore",
+    "Run git mkdir logs",
+    "Create an empty commit referencing the directory"
+   ],
+   "answer": 0,
+   "explanation": "Git's index stores file blobs, not directories; an empty directory has nothing to track, so teams commit a placeholder file to keep the directory present after cloning."
+  },
+  {
+   "topic": "Version control",
+   "difficulty": "hard",
+   "question": "A file config.txt contains one line: timeout=30. After editing it to timeout=45 and running git diff, which output correctly represents the change using unified diff format?",
+   "options": [
+    "+timeout=30\\n-timeout=45",
+    "-timeout=30\\n+timeout=45",
+    "*timeout=30\\n*timeout=45",
+    "!timeout=30\\n!timeout=45"
+   ],
+   "answer": 1,
+   "explanation": "Unified diff marks removed lines from the old version with a leading minus and added lines from the new version with a leading plus; the old value 30 is removed and the new value 45 is added."
+  },
+  {
+   "topic": "Dependency management",
+   "difficulty": "easy",
+   "question": "In npm, what does declaring a package as a 'peerDependency' communicate?",
+   "options": [
+    "The dependency is optional and will never be installed",
+    "The dependency is only used for tests and never shipped",
+    "The package expects the host project to already provide a compatible version of that dependency itself, rather than npm installing a separate private copy for it",
+    "The dependency must be installed globally on the operating system"
+   ],
+   "answer": 2,
+   "explanation": "Peer dependencies declare compatibility requirements on a dependency the consuming project supplies, common for plugins that must share a single instance of a host library such as React."
+  },
+  {
+   "topic": "Dependency management",
+   "difficulty": "medium",
+   "question": "A CI pipeline runs npm audit after installing dependencies and fails the build when a high-severity vulnerability is found in a transitive dependency. What is the main benefit of placing this check in CI rather than relying on developers to run it manually?",
+   "options": [
+    "It replaces the need for code review entirely",
+    "It automatically rewrites the vulnerable library's source code",
+    "It guarantees the application has no security bugs of any kind",
+    "It consistently catches known vulnerable dependency versions on every build, before the vulnerable code can reach a release, instead of depending on individuals remembering to check"
+   ],
+   "answer": 3,
+   "explanation": "Automated dependency scanning in CI provides consistent, repeatable coverage against known vulnerability databases, catching issues manual spot-checks would miss, though it cannot find unknown or logic-level security bugs."
+  },
+  {
+   "topic": "Documentation",
+   "difficulty": "easy",
+   "question": "In Python, what is the main purpose of a function's docstring, written as a string literal directly below the def line?",
+   "options": [
+    "To document the function's purpose, parameters and return value in a way tools like help() and IDEs can read directly from the code",
+    "To make the function run without being compiled",
+    "To mark the function as deprecated automatically",
+    "To improve the function's runtime performance"
+   ],
+   "answer": 0,
+   "explanation": "Docstrings are stored as the function's __doc__ attribute and surfaced by help(), IDE tooltips and documentation generators, keeping documentation next to the code it describes."
+  },
+  {
+   "topic": "Documentation",
+   "difficulty": "easy",
+   "question": "A tricky line of code reads: count = count & ~1. Which comment best follows the guideline that comments should explain 'why', not restate 'what'?",
+   "options": [
+    "// bitwise and count with not 1 and assign to count",
+    "// clear the lowest bit to round count down to an even number before pairing items",
+    "// this line does some bit stuff",
+    "// do not touch this line"
+   ],
+   "answer": 1,
+   "explanation": "A useful comment explains the intent behind non-obvious code; simply restating the operators in English or warning vaguely adds no understanding of why it is done."
+  },
+  {
+   "topic": "Code reviews",
+   "difficulty": "medium",
+   "question": "A reviewer is checking a pull request that adds a new discount calculation. Besides reading the implementation, which check is most important for the reviewer to make before approving?",
+   "options": [
+    "Confirm the author's commit count for the month",
+    "Confirm the pull request description uses a formal tone",
+    "Confirm that automated tests exist and actually cover the new discount logic, including edge cases such as zero and negative amounts",
+    "Confirm the diff uses tabs instead of spaces"
+   ],
+   "answer": 2,
+   "explanation": "Reviewing logic alone can miss untested edge cases; verifying meaningful test coverage for the new behaviour is central to catching defects before merge."
+  },
+  {
+   "topic": "Code reviews",
+   "difficulty": "easy",
+   "question": "A reviewer leaves two comments on a pull request: 'nit: rename tmp to something clearer' and 'this will throw NullPointerException when input is empty'. Which comment should block merging until addressed?",
+   "options": [
+    "The naming nit, since style issues are always the top priority",
+    "Neither; nothing should ever block a merge",
+    "Both equally, since all review comments carry the same weight",
+    "The comment about the NullPointerException, since it is a correctness bug, while the naming nit is a minor style suggestion"
+   ],
+   "answer": 3,
+   "explanation": "Correctness and reliability issues should block merging; cosmetic nitpicks are useful but lower priority and often optional."
+  },
+  {
+   "topic": "Release management",
+   "difficulty": "easy",
+   "question": "Which of these is a commonly used category of feature flag, distinguished mainly by how long it is expected to stay in the codebase?",
+   "options": [
+    "A release toggle, used temporarily to hide an in-progress feature until it is finished, then removed",
+    "A syntax toggle, used to switch programming languages at runtime",
+    "A compiler toggle, used to change the CPU architecture",
+    "A network toggle, used to disable the internet connection"
+   ],
+   "answer": 0,
+   "explanation": "Feature flags are often categorized by lifetime and purpose; release toggles are short-lived and removed once a feature ships, unlike longer-lived ops or permission toggles."
+  },
+  {
+   "topic": "Release management",
+   "difficulty": "hard",
+   "question": "A library is at version 2.3.0 in production. A critical bug is found and fixed via a hotfix branched from the 2.3.0 release, with no new features included. Following semantic versioning, what should the hotfix be released as?",
+   "options": [
+    "2.4.0",
+    "2.3.1",
+    "3.0.0",
+    "2.3.0-hotfix"
+   ],
+   "answer": 1,
+   "explanation": "A bug fix with no new features and no breaking change is a PATCH bump under semantic versioning, so 2.3.0 becomes 2.3.1."
+  },
+  {
+   "topic": "Technical debt",
+   "difficulty": "easy",
+   "question": "Martin Fowler's technical debt quadrant classifies debt along two axes. What are they?",
+   "options": [
+    "Cheap versus expensive, and visible versus hidden",
+    "Frontend versus backend, and old versus new",
+    "Reckless versus prudent, and deliberate versus inadvertent",
+    "Legal versus illegal, and public versus private"
+   ],
+   "answer": 2,
+   "explanation": "Fowler's quadrant distinguishes whether a shortcut was taken carelessly or knowingly (reckless/prudent) and whether it was a conscious choice or only discovered later (deliberate/inadvertent)."
+  },
+  {
+   "topic": "Technical debt",
+   "difficulty": "hard",
+   "question": "A senior developer skips writing tests for a feature, under deadline pressure, fully aware this will likely cause bugs later, and documents the decision and the plan to add tests next sprint. Using Fowler's technical debt quadrant, how is this debt best classified?",
+   "options": [
+    "Prudent and inadvertent, since the developer did not realize tests were skipped",
+    "Prudent and deliberate, since skipping tests under pressure with a documented follow-up plan is always considered a careful trade-off",
+    "Reckless and inadvertent, since the developer never considered testing at all",
+    "Reckless and deliberate, since the risk was knowingly accepted rather than taken carefully, even though it was a conscious choice rather than an accident"
+   ],
+   "answer": 3,
+   "explanation": "The decision was conscious (deliberate), but skipping tests entirely under pressure is a risky shortcut (reckless) rather than a carefully reasoned trade-off; prudent-deliberate debt usually involves a more measured choice, such as deferring a minor non-critical improvement."
+  },
+  {
+   "topic": "Logging",
+   "difficulty": "easy",
+   "question": "What is the main purpose of attaching a correlation ID, also called a request ID or trace ID, to every log line produced while handling one request?",
+   "options": [
+    "It lets engineers find and group all log lines across different services that belong to the same single request, making it possible to trace that request's full path",
+    "It encrypts the log file automatically",
+    "It increases the log file's compression ratio",
+    "It is required syntax for all logging frameworks"
+   ],
+   "answer": 0,
+   "explanation": "In systems with multiple services or threads, a shared correlation ID lets scattered log lines from one request be reassembled into a single timeline during debugging."
+  },
+  {
+   "topic": "Logging",
+   "difficulty": "medium",
+   "question": "A team's logs currently look like free text: \"User 123 failed login at 10:02\". Switching to structured logging, such as emitting JSON fields {event:\"login_failed\", userId:123, time:...}, mainly helps with:",
+   "options": [
+    "Making the log files smaller in every case",
+    "Allowing log data to be reliably parsed, filtered and aggregated by machines, for example counting failed logins per user, instead of relying on fragile text pattern matching",
+    "Making the application run faster",
+    "Removing the need to ever look at logs manually"
+   ],
+   "answer": 1,
+   "explanation": "Structured logging encodes fields explicitly, so log aggregation tools can query and aggregate on them reliably, unlike free text which requires brittle regular expressions."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "medium",
+   "question": "A method generateReport() is 320 lines long, mixes data fetching, filtering, formatting and file writing, and new developers avoid touching it out of fear of breaking something. Which smell is this, and what is the first useful step?",
+   "options": [
+    "Feature Envy; move the whole method into another class unchanged",
+    "Primitive Obsession; replace every int with a wrapper object",
+    "Long Method; break it into smaller, well-named private methods, one per responsibility, such as fetchData(), filterRows(), formatReport() and writeToFile(), ideally guided by tests",
+    "Lazy Class; delete the method entirely"
+   ],
+   "answer": 2,
+   "explanation": "Long methods that mix many responsibilities are hard to understand and modify safely; Extract Method applied repeatedly breaks them into small, independently understandable pieces."
+  },
+  {
+   "topic": "Refactoring",
+   "difficulty": "medium",
+   "question": "This condition is hard to scan at a glance:\nif ((order.getTotal() - order.getDiscount()) * (1 + TAX_RATE) > CREDIT_LIMIT) { reject(); }\nApplying 'Extract Variable' here means:",
+   "options": [
+    "Deleting the condition and always calling reject()",
+    "Moving the entire if statement into a comment",
+    "Converting CREDIT_LIMIT into a method parameter with no other change",
+    "Introducing a well-named local variable, such as double payableAmount = (order.getTotal() - order.getDiscount()) * (1 + TAX_RATE);, and using it in the condition instead of the inline expression"
+   ],
+   "answer": 3,
+   "explanation": "Extract Variable names part of a complex expression so the condition reads in terms of domain concepts, improving readability without changing behaviour."
+  },
+  {
+   "topic": "Refactoring",
+   "difficulty": "easy",
+   "question": "A method has: double rate = 0.05; return amount * rate;, and rate is used nowhere else and never changes. Applying 'Inline Variable' here means:",
+   "options": [
+    "Removing the rate variable and writing return amount * 0.05; directly, since the variable adds an indirection without adding clarity or reuse",
+    "Renaming rate to interestRatePerMonth without any other change",
+    "Moving rate into a separate configuration file",
+    "Converting rate into a static final class constant"
+   ],
+   "answer": 0,
+   "explanation": "Inline Variable removes a temporary variable that does not clarify the code or get reused, replacing its uses with its expression directly."
+  },
+  {
+   "topic": "Refactoring",
+   "difficulty": "medium",
+   "question": "Throughout a billing module, the literal 0.17 appears in several places to compute sales tax. A rate change next year would require finding and editing every occurrence. Which refactoring directly fixes this, and how?",
+   "options": [
+    "Extract Superclass: move the billing module into a parent class",
+    "Replace Magic Number with Symbolic Constant: introduce a single named constant, such as SALES_TAX_RATE = 0.17, and use it everywhere 0.17 previously appeared",
+    "Replace Conditional with Polymorphism: turn the tax rate into subclasses",
+    "Collapse Hierarchy: merge the billing classes into one"
+   ],
+   "answer": 1,
+   "explanation": "A single named constant gives the value one authoritative definition and a clear meaning, so future changes touch only one place instead of several scattered literals."
+  },
+  {
+   "topic": "Refactoring",
+   "difficulty": "hard",
+   "question": "Classes SavingsAccount and CurrentAccount each independently implement an identical method validateIban(String iban) with the exact same body, while both already extend an abstract class Account. Which refactoring is most appropriate, and why?",
+   "options": [
+    "Push Down Method: move validateIban further down into even more specific subclasses",
+    "Extract Interface: create a new interface with no implementation and leave both duplicates in place",
+    "Pull Up Method: move the identical validateIban method into the shared Account superclass and delete the duplicate from both subclasses, since the behaviour is common to all accounts",
+    "Replace Inheritance with Delegation: remove the Account superclass entirely"
+   ],
+   "answer": 2,
+   "explanation": "When subclasses of a common superclass contain identical members, Pull Up Method consolidates them into the superclass, removing duplication while preserving behaviour for every subclass."
+  },
+  {
+   "topic": "Refactoring",
+   "difficulty": "medium",
+   "question": "A superclass Vehicle has a method calculateTollDiscount() that is only meaningful for the TruckVehicle subclass and throws UnsupportedOperationException in every other subclass, such as CarVehicle and BikeVehicle. Which refactoring is most appropriate, and why?",
+   "options": [
+    "Pull Up Method: move it further up into an even more general superclass",
+    "Inline Method: delete the method and copy its body everywhere it was ever called",
+    "Extract Class: split Vehicle into two unrelated classes with no inheritance",
+    "Push Down Method: move calculateTollDiscount() out of Vehicle and down into only TruckVehicle, since it is not a general behaviour shared by all vehicles"
+   ],
+   "answer": 3,
+   "explanation": "A member relevant to only one subclass should move down to that subclass rather than burden a shared superclass and force unrelated subclasses to override or reject it."
+  },
+  {
+   "topic": "Refactoring",
+   "difficulty": "hard",
+   "question": "Both branches of this code perform the same final step:\nif (isPremiumUser) {\n  applyDiscount();\n  logAction(\"processed\");\n} else {\n  applyStandardPrice();\n  logAction(\"processed\");\n}\nApplying 'Consolidate Duplicate Conditional Fragments' means:",
+   "options": [
+    "Moving the identical logAction(\"processed\") call outside the if/else, after it, since it executes unconditionally in both branches anyway",
+    "Deleting the logAction call from both branches with no replacement",
+    "Duplicating applyDiscount() into the else branch as well",
+    "Merging the two branches into a single ternary with no logging at all"
+   ],
+   "answer": 0,
+   "explanation": "When the same statement appears at the end, or start, of every branch of a conditional, it can be moved outside the conditional entirely, reducing duplication without changing behaviour."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "easy",
+   "question": "A method body contains:\n// increment i by 1\ni = i + 1;\n// now call save\nsave();\nWhich code smell do these comments illustrate?",
+   "options": [
+    "Speculative Generality, because the method anticipates unused future needs",
+    "The Comments smell: comments that merely restate what the next line obviously does, adding clutter instead of explaining intent",
+    "Shotgun Surgery, because one change needs many edits",
+    "Message Chain, because of long navigation through several objects"
+   ],
+   "answer": 1,
+   "explanation": "Comments that just narrate obvious code in English add noise without value; if a comment is needed, it should explain why, not restate what the code already says."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "hard",
+   "question": "Across a codebase, the trio of parameters startDate, endDate and timeZoneId appears together in the signatures of at least eight different methods, such as scheduleMeeting, generateReport and exportLogs. Which smell is this, and what is the recommended fix?",
+   "options": [
+    "Long Parameter List only, fixed by removing endDate and timeZoneId entirely",
+    "Feature Envy, fixed by moving all eight methods into one class",
+    "Data Clumps: group the three related values into a single class, such as DateRange, and pass one DateRange object instead of three separate parameters everywhere",
+    "Primitive Obsession, fixed by replacing them with a single long timestamp with no timezone"
+   ],
+   "answer": 2,
+   "explanation": "Data Clumps are groups of variables that always travel together; bundling them into one class, often called Introduce Parameter Object, reduces repetition and gives the group a clear identity."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "hard",
+   "question": "Subclass PartTimeEmployee extends the abstract class Employee, which defines calculateYearlyBonus(), calculateOvertimePay() and calculatePension(). PartTimeEmployee overrides calculatePension() to immediately return 0 and throws UnsupportedOperationException from calculateOvertimePay(), since part-time staff do not receive either benefit under this company's policy. Which smell does this illustrate?",
+   "options": [
+    "Shotgun Surgery, because one change needs edits in many classes",
+    "Divergent Change, because one class changes for unrelated reasons",
+    "Switch Statements, because of a repeated type-code check",
+    "Refused Bequest: the subclass inherits members it does not want or cannot honestly support, suggesting the superclass's interface does not fit this subclass and the hierarchy may need restructuring"
+   ],
+   "answer": 3,
+   "explanation": "Refused Bequest appears when a subclass rejects or stubs out inherited behaviour it should logically support as a true subtype; it often signals that the superclass should be split or the hierarchy redesigned, for example by extracting a smaller interface that only full-benefit employees implement."
+  },
+  {
+   "topic": "Code smells",
+   "difficulty": "hard",
+   "question": "A codebase has a family of Shape subclasses (Circle, Square, Triangle) and, separately, a parallel family of ShapeRenderer subclasses (CircleRenderer, SquareRenderer, TriangleRenderer), where adding any new shape always requires adding a matching new renderer subclass with the same name pattern. Which smell is this, and what does it suggest?",
+   "options": [
+    "Parallel Inheritance Hierarchies: every subclass added to one hierarchy forces a matching subclass in another hierarchy; consider merging the hierarchies or having one reference instances of the other, so growth in one does not always force growth in the other",
+    "Lazy Class, because ShapeRenderer classes do too little work individually",
+    "Speculative Generality, because the renderers anticipate unused future shapes",
+    "Inappropriate Intimacy, because shapes access renderer internals directly"
+   ],
+   "answer": 0,
+   "explanation": "Parallel Inheritance Hierarchies make simple additions expensive because they must be mirrored across two class families; folding one hierarchy into instances held by the other removes the forced duplication."
+  },
+  {
+   "topic": "Error handling",
+   "difficulty": "medium",
+   "question": "In Java, a block may throw either IOException or SQLException, and both should be handled identically by logging and rethrowing as a ServiceException. Which syntax avoids duplicating the handler code for both exception types?",
+   "options": [
+    "catch (IOException e) catch (SQLException e) { log(e); throw new ServiceException(e); }",
+    "catch (IOException | SQLException e) { log(e); throw new ServiceException(e); }",
+    "catch (Exception | RuntimeException e) { log(e); throw new ServiceException(e); }",
+    "catch IOException, SQLException as e: log(e); raise ServiceException(e)"
+   ],
+   "answer": 1,
+   "explanation": "Java's multi-catch syntax, catch (TypeA | TypeB e), lets one handler body cover several unrelated exception types without duplicating code; the other options are invalid Java syntax or Python syntax."
+  },
+  {
+   "topic": "Error handling",
+   "difficulty": "hard",
+   "question": "A team designs a custom InsufficientFundsException for a banking library. Callers are always expected to decide, case by case, whether to retry, show the balance, or abort, and the team wants the compiler to force every caller to explicitly acknowledge this possibility. Should InsufficientFundsException extend RuntimeException or Exception, and why?",
+   "options": [
+    "It should extend RuntimeException, since checked exceptions are deprecated in all modern Java code",
+    "It does not matter, since Java treats checked and unchecked exceptions identically at compile time",
+    "It should extend Exception (as a checked exception), since the compiler then forces every caller to either catch it or declare it, matching the goal of making the possibility explicit and unavoidable",
+    "It should extend Error, since insufficient funds is a fatal JVM-level problem"
+   ],
+   "answer": 2,
+   "explanation": "Checked exceptions in Java are enforced by the compiler, making them appropriate when callers must be forced to consider a recoverable condition explicitly; unchecked exceptions are better for programmer errors that should not require boilerplate everywhere."
+  },
+  {
+   "topic": "Error handling",
+   "difficulty": "medium",
+   "question": "A legacy C-style API signals failure by returning -1 and setting a global errno-like variable, forcing every caller to remember to check the return value or risk silently continuing after a failure. Compared to this, what is a key advantage of using exceptions for error signalling in a language that supports them?",
+   "options": [
+    "Exceptions are always faster to execute than a plain integer comparison",
+    "Exceptions remove the need for any error handling code at all",
+    "Exceptions guarantee the program never crashes",
+    "An unhandled exception propagates automatically and stops normal execution, so a forgotten check cannot silently let the program continue as if nothing failed"
+   ],
+   "answer": 3,
+   "explanation": "Error codes are easy to forget to check, letting failures be silently ignored; exceptions propagate until handled, making it much harder to accidentally swallow a failure."
+  },
+  {
+   "topic": "Error handling",
+   "difficulty": "hard",
+   "question": "What does this Java method return when called?\nint test() {\n  try {\n    return 1;\n  } finally {\n    return 2;\n  }\n}",
+   "options": [
+    "2, because a return statement inside finally overrides the pending return from the try block",
+    "1, because try's return always takes precedence",
+    "It fails to compile, because a method cannot return twice",
+    "It throws an exception at runtime because of the conflicting returns"
+   ],
+   "answer": 0,
+   "explanation": "If finally itself contains a return, it discards the value the try block was about to return (and would even discard a propagating exception), so the method returns 2."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "medium",
+   "question": "Test methods in a suite run in file order. testCreateUser() creates a static, class-level list of users. testUserCount() later asserts that the static list's size is exactly 1. The suite passes when run alone, but testUserCount() fails when the whole suite runs together because other tests also added users to the same static list first. What is the main problem, and the usual fix?",
+   "options": [
+    "Static fields are illegal in test classes and must be removed from the language entirely",
+    "Tests share mutable static state, making them order-dependent instead of independent; reset or avoid shared static state, for example by resetting it in a setup/teardown method before each test",
+    "The test runner's thread pool size is too small",
+    "testCreateUser must always run after testUserCount to fix the order"
+   ],
+   "answer": 1,
+   "explanation": "Good unit tests should be independent and runnable in any order; sharing mutable state, especially static state, between tests creates hidden order dependencies that cause intermittent failures."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "easy",
+   "question": "The Given-When-Then structure, common in behaviour-driven development, maps most directly onto which other well-known test structuring pattern?",
+   "options": [
+    "Red-Green-Refactor, the test-driven development cycle",
+    "Model-View-Controller, a UI architecture pattern",
+    "Arrange-Act-Assert: Given sets up state (Arrange), When performs the action (Act), and Then checks the outcome (Assert)",
+    "Fork-Join, a parallel programming pattern"
+   ],
+   "answer": 2,
+   "explanation": "Given-When-Then and Arrange-Act-Assert describe the same three-part shape for a test case, using different vocabulary from BDD versus classic unit testing."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "hard",
+   "question": "A module has 5 functions. A test run executes every statement in functions A, B and C at least once, but never calls functions D or E at all. If A, B, C, D and E together contain 200 statements, and D and E contain 40 statements combined, what is the statement coverage percentage for this run, assuming A, B and C's statements were all reached?",
+   "options": [
+    "60%",
+    "92%",
+    "100%",
+    "80%"
+   ],
+   "answer": 3,
+   "explanation": "Statements covered = 200 - 40 = 160 out of 200 total, giving 160/200 = 0.8, that is 80% statement coverage."
+  },
+  {
+   "topic": "Unit testing",
+   "difficulty": "easy",
+   "question": "What is the main purpose of a parameterized test, where the same test logic runs once for each row in a table of inputs and expected outputs?",
+   "options": [
+    "To test one piece of behaviour against many different input/output combinations without duplicating the test method's code for each case",
+    "To run the same test on multiple different programming languages at once",
+    "To automatically generate production code from the test cases",
+    "To measure how long each test takes to execute"
+   ],
+   "answer": 0,
+   "explanation": "Parameterized tests separate the fixed test logic from varying data, letting many cases, such as boundary values, be covered concisely instead of copy-pasting near-identical test methods."
+  },
+  {
+   "topic": "Concurrency",
+   "difficulty": "hard",
+   "question": "A service has two kinds of tasks: CPU-bound tasks that do heavy computation with almost no waiting, and IO-bound tasks that mostly wait on network calls. For a thread pool sizing rule of thumb, which statement is most accurate?",
+   "options": [
+    "Both kinds of tasks always perform best with exactly one thread, since threads mainly add overhead",
+    "CPU-bound tasks benefit from a thread pool sized close to the number of available CPU cores, since more threads than cores mostly just add context-switching overhead, while IO-bound tasks can often use many more threads than cores, since most of them are waiting rather than using the CPU",
+    "IO-bound tasks should use fewer threads than CPU cores, since waiting threads still fully occupy a CPU core",
+    "CPU-bound tasks always benefit from far more threads than CPU cores, since more threads always increase throughput"
+   ],
+   "answer": 1,
+   "explanation": "CPU-bound work saturates cores quickly, so extra threads beyond the core count mostly add scheduling overhead; IO-bound work spends most of its time blocked waiting, so many more threads than cores can run concurrently without contending for the CPU."
+  },
+  {
+   "topic": "Concurrency",
+   "difficulty": "hard",
+   "question": "A background thread sets a plain (non-volatile, non-synchronized) boolean field shouldStop = true to ask a long-running loop in another thread to exit, but the loop thread keeps running indefinitely and never seems to notice the change. What is the most likely cause?",
+   "options": [
+    "Boolean fields cannot be shared between threads in any language",
+    "The loop thread's CPU core is physically disconnected from memory until the program restarts",
+    "Without volatile or another synchronization mechanism, the loop thread may keep reading a cached copy of shouldStop and never see the update made by the other thread, since there is no memory-visibility guarantee between the two threads",
+    "Java silently converts unsynchronized booleans into constants after compilation"
+   ],
+   "answer": 2,
+   "explanation": "Without a visibility guarantee such as volatile, synchronized access, or an atomic type, one thread's write to a shared field is not guaranteed to become visible to another thread in a timely way, so the reading thread can loop on a stale cached value indefinitely."
+  },
+  {
+   "topic": "Concurrency",
+   "difficulty": "medium",
+   "question": "A class wraps its entire set of public methods, including unrelated read-only getters, inside one single synchronized block guarded by the same lock, even though most calls are read-only lookups and only one method actually mutates shared state. What is the main downside of this overly coarse-grained locking?",
+   "options": [
+    "Coarse-grained locking always causes a deadlock within a few seconds",
+    "It makes the code throw a compile error, since Java forbids multiple synchronized methods in one class",
+    "It has no downside, since more locking is always safer and never affects performance",
+    "All callers, even those only reading data, must wait for the single lock, serializing access and hurting concurrency far more than necessary, when a narrower lock (or no lock) around just the mutating method would have sufficed"
+   ],
+   "answer": 3,
+   "explanation": "Locking more code than necessary serializes unrelated operations and reduces concurrency; the general principle is to keep the critical section, and the data it protects, as small as correctness allows."
+  },
+  {
+   "topic": "Concurrency",
+   "difficulty": "hard",
+   "question": "A producer thread adds tasks to a shared queue and a consumer thread removes and processes them. Using a plain ArrayList with no synchronization, under high load the consumer sometimes crashes with a ConcurrentModificationException or corrupted data. Which standard fix addresses this directly?",
+   "options": [
+    "Replace the plain ArrayList with a thread-safe blocking queue, such as Java's BlockingQueue implementations, which handle concurrent access safely and let the consumer block when the queue is empty instead of busy-waiting",
+    "Add more producer threads to spread out the work",
+    "Convert the ArrayList into an array of fixed size 10",
+    "Have the consumer thread sleep for a random amount of time before each read"
+   ],
+   "answer": 0,
+   "explanation": "A plain ArrayList provides no thread safety for concurrent producer/consumer access; a blocking queue designed for this pattern provides safe concurrent add/remove operations and built-in waiting behaviour."
+  },
+  {
+   "topic": "Performance tuning",
+   "difficulty": "hard",
+   "question": "Binary search is run on a sorted array of 1,000,000 elements to find a target value. What is the maximum number of comparisons binary search needs in the worst case, rounding up to the nearest whole comparison?",
+   "options": [
+    "1,000,000",
+    "20",
+    "1,000",
+    "500,000"
+   ],
+   "answer": 1,
+   "explanation": "Binary search halves the search space each comparison, needing about log2(1,000,000) ≈ 19.93 comparisons in the worst case, which rounds up to 20; this is why its time complexity is O(log n)."
+  },
+  {
+   "topic": "Performance tuning",
+   "difficulty": "hard",
+   "question": "A developer compares sorting a list of n=1,000,000 random integers using a correctly implemented merge sort, O(n log n), against a bubble sort, O(n^2). Roughly how many times more comparisons does bubble sort need relative to merge sort's for this input, treating log2(1,000,000) as approximately 20?",
+   "options": [
+    "Roughly 2 times more, since both algorithms are fundamentally similar in speed",
+    "Roughly 20 times more, matching the log factor directly",
+    "Roughly 50,000 times more, since n^2 / (n log n) = n / log n = 1,000,000 / 20 = 50,000",
+    "Roughly 1,000,000 times more, since n^2 always equals n times itself with no log factor involved"
+   ],
+   "answer": 2,
+   "explanation": "Dividing the two complexity expressions, n^2 by n log n, leaves n / log n, and substituting n=1,000,000 and log n ≈ 20 gives a ratio of about 50,000, showing why the asymptotic gap matters enormously at scale."
+  },
+  {
+   "topic": "Performance tuning",
+   "difficulty": "easy",
+   "question": "Donald Knuth's widely cited guidance on 'premature optimization' is best summarized as:",
+   "options": [
+    "Every line of code should be optimized for speed before it is first written",
+    "Optimization should never be performed under any circumstances",
+    "Code should always be rewritten in a lower-level language before release",
+    "Developers should first make code correct and clear, and optimize only the small, identified hot spots that profiling shows actually matter, rather than guessing and optimizing everything upfront"
+   ],
+   "answer": 3,
+   "explanation": "Knuth's point, 'premature optimization is the root of all evil', warns against sacrificing clarity for speculative performance gains before data shows where the real bottlenecks are."
+  },
+  {
+   "topic": "Performance tuning",
+   "difficulty": "medium",
+   "question": "A weather app caches a city's forecast for 6 hours to reduce calls to a paid external API, but this means a sudden severe-weather update can take up to 6 hours to reach users. Reducing the cache duration to 1 minute everywhere would multiply the API cost. What is a reasonable middle-ground approach?",
+   "options": [
+    "Keep a longer default cache duration for normal conditions, but add a separate mechanism, such as a push-based alert or a shorter cache specifically for severe-weather data, so urgent updates are not held back by the general cache policy",
+    "Remove caching entirely and call the API on every single page view",
+    "Increase the cache duration to 24 hours to reduce cost further",
+    "Cache the forecast only on the server's local disk with no expiry at all"
+   ],
+   "answer": 0,
+   "explanation": "A single global cache duration forces a trade-off between cost and freshness for all data equally; differentiating policy by data type or urgency, or invalidating specific entries, often satisfies both goals better than one blanket setting."
+  },
+  {
+   "topic": "Performance tuning",
+   "difficulty": "medium",
+   "question": "A program frequently inserts and removes elements from the front of a large collection of 500,000 items, and rarely accesses elements by numeric index. Choosing between a Java ArrayList and a LinkedList for this collection, which is the better choice, and why?",
+   "options": [
+    "ArrayList, because LinkedList does not support insertion or removal at all",
+    "LinkedList, because removing or inserting at the front of an ArrayList is O(n), requiring every remaining element to shift, while LinkedList does it in O(1) by just relinking a node",
+    "Neither; arrays and lists have identical performance characteristics in Java",
+    "ArrayList, because its insert-at-front operation is always O(1) regardless of size"
+   ],
+   "answer": 1,
+   "explanation": "ArrayList stores elements contiguously, so inserting or removing near the front shifts all later elements, an O(n) operation; a doubly linked list performs front insert/remove in O(1) by adjusting a few node references, though it sacrifices O(1) indexed access."
+  }
+ ]
+}
